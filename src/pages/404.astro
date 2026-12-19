@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+
+<Base title="Halaman tidak ditemukan">
+  <PageHead crumb="404" title="Kabelnya tidak tersambung" lead="Halaman yang Anda cari tidak ada atau alamatnya berubah." />
+  <section class="page-sec">
+    <div class="wrap aksi">
+      <a class="cta" href="/"><span class="led" aria-hidden="true"></span>Ke Beranda</a>
+      <a class="link" href="/praktikum">Praktikum & modul</a>
+      <a class="link" href="/kontak">Hubungi lab</a>
+      <p lang="en" class="muted">This page does not exist. <a class="link" href="/en">Go to the English homepage</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 32px;
+  }
+  .aksi p {
+    flex-basis: 100%;
+  }
+</style>

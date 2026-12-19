@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Konsep desain: Meja praktikum Lab DSS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=JetBrains+Mono:wght@400;600&family=Carlito:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --board: #fafaf7; --hole: #c9c7c1; --ink: #1c1b22; --muted: #55536a;
+    --orange: #ed5e02; --orange-ink: #b84800; --yellow: #ecb705;
+    --rail-red: #d9342b; --rail-blue: #2b59c3; --uno: #00878f;
+    --code: #1e1d26; --xl: #107c41; --sim: #e7edf2; --r: 4px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'Archivo', system-ui, sans-serif; color: var(--ink); background: #ecebe7; line-height: 1.55; }
+  .doc { max-width: 1240px; margin: 0 auto; padding: 56px 32px 96px; }
+  .doc > header h1 { font-size: 56px; font-stretch: 85%; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+  .doc > header p { font-size: 19px; max-width: 70ch; margin-top: 16px; }
+  h2.sh { font-size: 30px; font-stretch: 85%; font-weight: 850; margin: 72px 0 8px; letter-spacing: -0.01em; }
+  p.n { max-width: 75ch; color: #2f2e38; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .chip { width: 150px; background: #fff; border-radius: var(--r); overflow: hidden; font-size: 13px; }
+  .chip i { display: block; height: 64px; }
+  .chip span { display: block; padding: 8px 10px; }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  .rule { background: #fff; padding: 18px; border-radius: var(--r); }
+  .rule b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: var(--r); background: var(--ink); color: #fff; margin-bottom: 8px; }
+
+  /* ---------- Mockup frame (satu section situs, skala 1:1 lebar 1200) ---------- */
+  .mock { margin-top: 20px; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgb(28 27 34 / 0.12); background: var(--board); }
+  .cap { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+  /* Breadboard ground */
+  .holes { background-color: var(--board); background-image: radial-gradient(circle, var(--hole) 2px, transparent 2.4px); background-size: 20px 20px; background-position: 10px 10px; }
+  .rails { position: relative; }
+  .rails::before, .rails::after { content: ''; position: absolute; left: 0; right: 0; height: 10px; border-top: 3px solid var(--rail-red); border-bottom: 3px solid var(--rail-blue); }
+  .rails::before { top: 14px; } .rails::after { bottom: 14px; }
+
+  /* HERO */
+  .hero { position: relative; height: 640px; }
+  .nav { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 34px 48px 0; font-weight: 700; }
+  .nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
+  .nav .brand img { width: 34px; height: 34px; }
+  .nav ul { display: flex; gap: 26px; list-style: none; padding: 0; font-size: 15px; }
+  .hero h3 { position: absolute; left: 48px; top: 120px; font-size: 88px; line-height: 0.9; font-stretch: 80%; font-weight: 900; letter-spacing: -0.03em; background: var(--board); padding: 0 8px 6px 0; }
+  .hero .lead { position: absolute; left: 50px; top: 330px; width: 470px; font-size: 18px; background: var(--board); padding: 4px 6px 4px 0; }
+  .cta { position: absolute; left: 50px; top: 440px; display: inline-flex; gap: 12px; align-items: center; background: var(--orange); color: var(--ink); font-weight: 800; font-size: 18px; padding: 16px 22px; border-radius: var(--r); }
+  .led { width: 16px; height: 16px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px #fff, 0 0 16px var(--yellow); }
+  .ic { position: absolute; width: 140px; height: 84px; border-radius: var(--r); color: #fff; display: grid; place-items: center; text-align: center; font-weight: 850; font-size: 17px; line-height: 1.1; }
+  .ic small { display: block; font-weight: 600; font-size: 11px; opacity: 0.85; margin-top: 3px; }
+  .ic::before, .ic::after { content: ''; position: absolute; left: 10px; right: 10px; height: 9px; background: repeating-linear-gradient(90deg, #a9a7a1 0 6px, transparent 6px 14px); }
+  .ic::before { top: -9px; } .ic::after { bottom: -9px; }
+  .ic.logpem { left: 690px; top: 140px; background: var(--code); }
+  .ic.iot { left: 850px; top: 140px; background: var(--uno); }
+  .ic.sim { left: 1010px; top: 140px; background: #3b5b7a; }
+  .ic.ppti { left: 770px; top: 300px; background: var(--ink); }
+  .ic.vba { left: 930px; top: 300px; background: var(--xl); }
+  .ic.on { outline: 3px solid var(--orange); outline-offset: 4px; }
+  .wires { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .hero h3, .hero .lead, .cta, .ic, .status { z-index: 1; }
+  .status { position: absolute; right: 48px; bottom: 60px; display: flex; gap: 12px; align-items: center; background: #fff; padding: 12px 16px; border-radius: var(--r); font-weight: 700; font-size: 14px; }
+  .status .led { width: 12px; height: 12px; box-shadow: 0 0 10px var(--yellow); }
+
+  /* Device window (dipakai semua section praktikum) */
+  .sec { padding: 56px 48px; position: relative; }
+  .sec .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
+  .sec h4 { font-size: 44px; font-stretch: 85%; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+  .sec .head p { max-width: 46ch; }
+  .win { border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 0 2px 0 rgb(28 27 34 / 0.08); }
+  .win .bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600; }
+  .win .bar .dots { display: flex; gap: 6px; } .win .bar .dots i { width: 11px; height: 11px; border-radius: 50%; background: #c9c7c1; }
+  .jumper { position: absolute; left: 0; top: 0; width: 60px; height: 100%; pointer-events: none; }
+
+  /* Python */
+  .py { background: var(--code); color: #e9e7ef; }
+  .py .bar { background: #15141c; color: #b9b6c6; }
+  .py .split { display: grid; grid-template-columns: 1.35fr 1fr; }
+  .py pre { font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75; padding: 22px 26px; margin: 0; }
+  .py .ln { color: #5f5c70; margin-right: 18px; user-select: none; }
+  .k { color: var(--orange); } .s { color: var(--yellow); } .c { color: #8e8aa3; } .f { color: #7fd3da; }
+  .term { background: #100f15; border-left: 1px solid #2a2935; }
+  .term .bar { background: #100f15; }
+  .run { margin-left: auto; background: var(--orange); color: var(--ink); font-weight: 800; padding: 4px 12px; border-radius: var(--r); }
+
+  /* Simulasi */
+  .simwin .bar { background: #3b5b7a; color: #fff; }
+  .simwin .canvas { background-color: var(--sim); background-image: linear-gradient(#d6dfe7 1px, transparent 1px), linear-gradient(90deg, #d6dfe7 1px, transparent 1px); background-size: 24px 24px; padding: 40px 30px; display: flex; align-items: center; gap: 0; }
+  .blk { background: #fff; border: 2px solid #3b5b7a; border-radius: var(--r); padding: 14px 16px; min-width: 150px; font-weight: 700; font-size: 15px; position: relative; }
+  .blk small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  .blk.create, .blk.dispose { border-radius: 40px; background: #3b5b7a; color: #fff; } .blk.create small, .blk.dispose small { color: #d6dfe7; }
+  .blk .q { position: absolute; top: -12px; right: -10px; background: var(--yellow); color: var(--ink); font-size: 11px; padding: 2px 6px; border-radius: var(--r); }
+  .arr { flex: 1; min-width: 40px; height: 2px; background: #3b5b7a; position: relative; }
+  .arr::after { content: ''; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 8px solid #3b5b7a; border-right: 0; }
+  .arr i { position: absolute; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); }
+  .stats { display: flex; gap: 0; border-top: 1px solid #c8d3dd; font-size: 13px; background: #fff; }
+  .stats span { padding: 10px 16px; border-right: 1px solid #e1e7ec; }
+
+
+  /* Simulasi: worksheet ala ExtendSim */
+  .xs .bar { background: #e9ecef; color: var(--ink); border-bottom: 1px solid #cfd4d9; }
+  .xs-run { margin-left: auto; background: #2f8f3a; color: #fff; font-weight: 700; padding: 4px 12px; border-radius: var(--r); font-size: 12px; }
+  .xs-body { display: grid; grid-template-columns: 150px 1fr; }
+  .xs-lib { background: #f4f6f8; border-right: 1px solid #dde2e6; padding: 12px; display: grid; gap: 8px; align-content: start; font-size: 13px; }
+  .xs-lib b { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .xs-lib span { display: flex; align-items: center; gap: 8px; }
+  .xs-sheet { position: relative; height: 250px; background-color: #fff; background-image: radial-gradient(circle, #dfe3e7 1px, transparent 1.2px); background-size: 12px 12px; }
+  .xs-wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .xs-wires path { stroke: #1c1b22; stroke-width: 2.5; fill: none; }
+  .xs-wires .item { fill: var(--orange); }
+  .xb { position: absolute; width: 76px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.2; }
+  .xb .g { display: block; width: 52px; height: 52px; margin: 0 auto; }
+  .xb em { display: block; font-style: normal; margin-top: 6px; width: 120px; margin-left: -22px; }
+  .xb em small { font-weight: 500; color: var(--muted); }
+  .xb u { position: absolute; top: 20px; width: 10px; height: 12px; background: #1c1b22; }
+  .xb u.in { left: 2px; } .xb u.out { right: 2px; }
+  .xb.hot .g { outline: 3px solid var(--orange); outline-offset: 3px; }
+  .xb.exec .g { width: 40px; height: 40px; }
+  .xb.exec em { width: auto; margin-left: 0; font-weight: 600; color: var(--muted); }
+  .g { border: 2px solid #1c1b22; border-radius: 3px; background: #fff; position: relative; }
+  .g-create { background: #dbeafe; } .g-create::after { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: #2b59c3; }
+  .g-act { background: #fff4e6; } .g-act::after { content: ''; position: absolute; left: 12px; right: 12px; top: 14px; bottom: 14px; border: 2px solid #b84800; border-radius: 2px; }
+  .g-queue { background: #f1f3f5; } .g-queue::after { content: ''; position: absolute; left: 8px; right: 8px; top: 18px; height: 8px; background: repeating-linear-gradient(90deg, #55536a 0 6px, transparent 6px 9px); }
+  .g-exit { background: #fde8e8; } .g-exit::after { content: ''; position: absolute; inset: 14px; background: #d9342b; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .g-exec { background: #1c1b22; } .g-exec::after { content: ''; position: absolute; inset: 9px; border: 2px solid #ecb705; border-radius: 50%; }
+  .xs-lib .g { width: 20px; height: 20px; border-width: 1.5px; }
+  .xs-lib .g::after { inset: 5px !important; left: 5px !important; right: 5px !important; top: 6px !important; }
+
+  .xbv { display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 14px; font-weight: 700; }
+  .xbv .g { width: 40px; height: 40px; flex: none; } .xbv small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }
+  .xbv.hot .g { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .vw { width: 2.5px; height: 18px; background: #1c1b22; margin: 4px 0 4px 37px; }
+
+
+  /* ExtendSim worksheet */
+  .es-win { border: 1px solid #b9c3cf; }
+  .es-title { display: flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 13px; background: linear-gradient(#e9eef5, #dce4ee); color: #1c1b22; } /* taste-skill-ignore: tiru chrome jendela ExtendSim */
+  .es-logo { width: 14px; height: 14px; background: conic-gradient(#e84d3d 0 25%, #f4b400 0 50%, #2b59c3 0 75%, #58c258 0); } /* taste-skill-ignore: ikon jendela */
+  .es-tabs { display: flex; gap: 2px; padding: 4px 10px 0; background: #eef2f6; font-size: 14px; border-bottom: 1px solid #c8d1db; }
+  .es-tabs span { padding: 5px 14px; color: #3b3a44; }
+  .es-tabs .on { background: #fff; border: 1px solid #c8d1db; border-bottom-color: #fff; margin-bottom: -1px; }
+  .es-sheet { background: #fff; padding: 8px 12px; }
+  .es { width: 100%; height: auto; display: block; font-family: Arial, sans-serif; }
+  .es .lb { font-size: 12px; fill: #1c1b22; }
+  .es .lb.hot { fill: #b84800; font-weight: 700; }
+  .es .br { font-size: 13px; fill: #1c1b22; text-anchor: middle; }
+  .es .it { fill: #ED5E02; }
+
+  /* Excel / VBA */
+  .xl { font-family: 'Carlito', 'Calibri', sans-serif; }
+  .xl .bar { background: var(--xl); color: #fff; font-family: 'Archivo', sans-serif; }
+  .ribbon { display: flex; gap: 18px; padding: 8px 14px; background: #f3f2f1; font-size: 13px; border-bottom: 1px solid #e1dfdd; }
+  .ribbon b { color: var(--xl); }
+  .fx { display: flex; gap: 10px; padding: 6px 14px; font-size: 13px; border-bottom: 1px solid #e1dfdd; }
+  .fx em { font-style: normal; color: #605e5c; border-right: 1px solid #e1dfdd; padding-right: 10px; }
+  table.sheet { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .sheet th, .sheet td { border: 1px solid #e1dfdd; padding: 7px 10px; text-align: left; }
+  .sheet thead th { background: #f3f2f1; font-weight: 400; color: #605e5c; text-align: center; font-size: 12px; }
+  .sheet .hdr td { font-weight: 700; background: #fff; }
+  .sheet .rn { width: 38px; background: #f3f2f1; color: #605e5c; text-align: center; font-size: 12px; }
+  .sheet .sel { outline: 2px solid var(--xl); outline-offset: -2px; }
+  .tabs { display: flex; gap: 2px; padding: 0 14px; background: #f3f2f1; font-size: 13px; }
+  .tabs span { padding: 7px 14px; } .tabs .on { background: #fff; color: var(--xl); font-weight: 700; border-bottom: 2px solid var(--xl); }
+  .vbe { margin-top: 16px; background: #fff; border: 1px solid #c8c6c4; }
+  .vbe .bar { background: #dfe6ee; color: var(--ink); }
+  .vbe pre { font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7; padding: 14px 18px; }
+  .vb-k { color: #1f4fbf; } .vb-c { color: #2e7d32; }
+
+  /* Proyek TI: Gantt */
+  .gantt .bar { background: var(--ink); color: #fff; }
+  .gt { display: grid; grid-template-columns: 280px repeat(12, 1fr); font-size: 13px; }
+  .gt > div { border-bottom: 1px solid #ecebe7; border-right: 1px solid #f3f2ef; padding: 9px 10px; min-height: 40px; position: relative; }
+  .gt .m { background: #f6f5f3; font-weight: 700; text-align: center; }
+  .gt .t { font-weight: 700; font-size: 14px; }
+  .ms { position: absolute; top: 12px; width: 14px; height: 14px; background: var(--orange); transform: rotate(45deg); }
+  .ms.y { background: var(--yellow); }
+
+  /* Serial monitor */
+  .serial { background: #fff; }
+  .serial .bar { background: var(--uno); color: #fff; }
+  .serial pre { font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.8; padding: 18px 22px; background: #fbfbfa; }
+  .serial .in { display: flex; gap: 10px; padding: 10px 14px; border-top: 1px solid #e6e5e1; font-size: 14px; }
+  .serial .in span { flex: 1; border: 1px solid #c9c7c1; padding: 6px 10px; border-radius: var(--r); color: var(--muted); }
+  .serial .in b { background: var(--uno); color: #fff; padding: 6px 14px; border-radius: var(--r); }
+
+  /* Phone */
+  .phones { display: flex; gap: 28px; margin-top: 20px; flex-wrap: wrap; }
+  .phone { width: 300px; height: 620px; border-radius: 28px; border: 10px solid var(--ink); overflow: hidden; background: var(--board); position: relative; }
+  .phone .ph-in { position: absolute; inset: 0; padding: 22px 18px; }
+  .phone h5 { font-size: 44px; line-height: 0.92; font-stretch: 80%; font-weight: 900; letter-spacing: -0.02em; background: var(--board); display: inline; }
+  .phone .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+  .phone .ic { position: relative; left: auto; top: auto; width: auto; height: 62px; font-size: 14px; }
+  .phone .cta { position: static; margin-top: 30px; width: 100%; justify-content: center; font-size: 16px; }
+
+  table.map { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; }
+  .map th, .map td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #ecebe7; vertical-align: top; }
+  .map th { background: var(--ink); color: #fff; font-weight: 700; }
+  @media (max-width: 900px) { .grid2, .rules { grid-template-columns: 1fr; } .mock { overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Konsep: Meja praktikum Lab DSS</h1>
+    <p>Situsnya adalah satu breadboard. Beranda menampilkan papannya: lima chip praktikum tercolok dan disambung kabel jumper. Setiap section, dan halaman detail praktikumnya, dibuka dengan "alat" milik praktikum itu sendiri: editor Python, serial monitor Arduino, worksheet model simulasi ala ExtendSim, lembar kerja Excel + VBA, dan bagan Gantt proyek. Semua isi adalah data asli lab; yang belum ada tampil sebagai kosong yang jujur.</p>
+  </header>
+
+  <h2 class="sh">1. Sistem yang mengikat semuanya</h2>
+  <p class="n">Lima alat berbeda bisa jadi kacau. Yang menjaga satu dunia: semua alat hidup di atas papan yang sama, memakai bingkai jendela yang sama, dan hanya oranye yang menandai "sedang aktif".</p>
+  <div class="chips">
+    <div class="chip"><i style="background:#fafaf7;background-image:radial-gradient(circle,#c9c7c1 2px,transparent 2.4px);background-size:14px 14px"></i><span><b>#FAFAF7</b><br />Papan breadboard (dasar)</span></div>
+    <div class="chip"><i style="background:#1c1b22"></i><span><b>#1C1B22</b><br />Tinta, chip IC</span></div>
+    <div class="chip"><i style="background:#ed5e02"></i><span><b>#ED5E02</b><br />Kabel aktif, aksi utama</span></div>
+    <div class="chip"><i style="background:#ecb705"></i><span><b>#ECB705</b><br />LED status/sinyal</span></div>
+    <div class="chip"><i style="background:linear-gradient(#d9342b 50%,#2b59c3 50%)"></i><span><b>Rel daya</b><br />Pemisah section</span></div>
+    <div class="chip"><i style="background:#00878f"></i><span><b>#00878F</b><br />IoT / Arduino</span></div>
+    <div class="chip"><i style="background:#3b5b7a"></i><span><b>#3B5B7A</b><br />Simulasi</span></div>
+    <div class="chip"><i style="background:#107c41"></i><span><b>#107C41</b><br />VBA / Excel</span></div>
+  </div>
+  <div class="rules">
+    <div class="rule"><b>Chip = praktikum</b>Lima chip IC di papan, satu per praktikum, berwarna alatnya. Klik chip: LED menyala, kabel oranye tersambung, halaman turun ke section praktikum itu.</div>
+    <div class="rule"><b>Kabel jumper = alur</b>Kabel oranye menyambung chip yang dipilih ke tombol utama. Di section bawah, satu kabel masuk dari tepi kiri ke jendela alat (sekali tergambar saat section terlihat).</div>
+    <div class="rule"><b>Rel daya = pemisah</b>Rel merah-biru breadboard menggantikan garis pemisah antar section. Bukan dekorasi: ia "mengalirkan daya" dari section ke section.</div>
+    <div class="rule"><b>Jendela alat yang sama</b>Editor, monitor, model, sheet, dan Gantt memakai bingkai, radius 4px, dan tinggi bar yang sama; hanya isi dan warna bar yang berganti.</div>
+    <div class="rule"><b>Huruf</b>Archivo lebar sempit (condensed) untuk judul, seperti label komponen; Archivo biasa untuk teks. JetBrains Mono hanya di kode & serial monitor asli. Carlito (setara Calibri) hanya di dalam sheet Excel.</div>
+    <div class="rule"><b>Gerak ringan</b>Hanya: kabel tergambar sekali, LED menyala saat hover/fokus, titik entitas berjalan di model simulasi. Semua CSS, tanpa WebGL. Di HP dan reduced motion: tampil statis langsung.</div>
+  </div>
+
+  <h2 class="sh">2. Beranda, layar pertama: papan breadboard</h2>
+  <div class="mock holes rails">
+    <div class="hero">
+      <div class="nav"><span class="brand"><img src="../public/images/logo-dss.svg" alt="" />Lab DSS</span><ul><li>Tentang</li><li>Dosen</li><li>Riset</li><li>Praktikum</li><li>Kegiatan</li><li>Fasilitas</li><li>Kontak</li><li>EN</li></ul></div>
+      <h3>Laboratorium<br />DSS</h3>
+      <p class="lead">Laboratorium Decision Support System, Teknik Industri Universitas Diponegoro. Lima praktikum: dari logika dan kode, data dari sensor, model simulasi, sampai keputusan.</p>
+      <span class="cta"><span class="led"></span>Lihat praktikum &amp; modul</span>
+      <div class="ic logpem on">Logika<br />Pemrograman<small>Python</small></div>
+      <div class="ic iot">Internet of<br />Things<small>Arduino</small></div>
+      <div class="ic sim">Simulasi<br />Komputer<small>Model sistem</small></div>
+      <div class="ic ppti">Proyek<br />Teknik Industri<small>Proyek terpadu</small></div>
+      <div class="ic vba">VBA<small>Excel</small></div>
+      <svg class="wires" viewBox="0 0 1240 640" preserveAspectRatio="none"><path d="M760 233 C760 400 520 380 300 458" stroke="#ED5E02" stroke-width="7" fill="none" stroke-linecap="round" /><path d="M920 233 C920 270 880 270 840 291" stroke="#ECB705" stroke-width="6" fill="none" stroke-linecap="round" /><path d="M1080 233 C1080 280 1020 270 1000 291" stroke="#2B59C3" stroke-width="6" fill="none" stroke-linecap="round" /></svg>
+      <div class="status"><span class="led"></span>Rekrutmen aslab: belum dibuka</div>
+    </div>
+  </div>
+  <p class="cap">Chip yang dipilih (di sini Logpem) bergaris oranye dan kabelnya menyala ke tombol. Lampu status di pojok membaca <code>oprec.buka</code> dari data situs.</p>
+
+  <h2 class="sh">3. Section per praktikum</h2>
+  <p class="n">Urutan di Beranda mengikuti chip. Tiap section memperkenalkan satu sisi lab memakai alat praktikum yang paling cocok dengan isinya, jadi isinya tetap informasi nyata, bukan sekadar hiasan.</p>
+
+  <!-- PYTHON -->
+  <div class="mock holes">
+    <div class="sec">
+      <div class="head"><h4>Kenalan dengan lab,<br />dalam Python</h4><p>Section Logika Pemrograman. Fakta lab ditulis sebagai kode yang bisa dijalankan. Tombol Run mencetak ringkasannya di terminal.</p></div>
+      <div class="win py"><div class="bar"><span class="dots"><i></i><i></i><i></i></span>kenalan_lab_dss.py<span class="run">Run</span></div>
+        <div class="split">
+<pre><span class="ln">1</span><span class="c"># Laboratorium Decision Support System</span>
+<span class="ln">2</span>lab = <span class="s">"Lab DSS, Teknik Industri Undip"</span>
+<span class="ln">3</span>lokasi = <span class="s">"Lantai 4, Gedung Teknik Industri"</span>
+<span class="ln">4</span>praktikum = [<span class="s">"Logpem"</span>, <span class="s">"IoT"</span>, <span class="s">"Simulasi Komputer"</span>,
+<span class="ln">5</span>             <span class="s">"Proyek TI"</span>, <span class="s">"VBA"</span>]
+<span class="ln">6</span>
+<span class="ln">7</span><span class="k">for</span> p <span class="k">in</span> praktikum:
+<span class="ln">8</span>    <span class="f">print</span>(<span class="s">f"Praktikum {p}: modul ada di arsip"</span>)</pre>
+          <div class="term"><div class="bar">Terminal</div>
+<pre><span class="c">$ python kenalan_lab_dss.py</span>
+Praktikum Logpem: modul ada di arsip
+Praktikum IoT: modul ada di arsip
+Praktikum Simulasi Komputer: ...
+Praktikum Proyek TI: ...
+Praktikum VBA: modul ada di arsip
+<span class="s">&gt;&gt;&gt; Lihat praktikum &amp; modul</span></pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cap">Baris terakhir terminal adalah link sungguhan. Semua teks tetap teks HTML biasa (bisa dibaca screen reader dan mesin pencari).</p>
+
+  <!-- SIMULASI -->
+  <div class="mock" style="background:#fff">
+    <div class="sec">
+      <div class="head"><h4>Satu modul,<br />disimulasikan</h4><p>Section Simulasi Komputer, bergaya worksheet ExtendSim: blok-blok model disambung garis item seperti sirkuit. Alur nyata satu modul praktikum jadi modelnya; titik item (praktikan) mengalir dari Create ke Exit.</p></div>
+      <div class="win es-win"><div class="es-title"><span class="es-logo"></span>alur_modul_praktikum.mox<span class="xs-run">&#9654; Run</span></div>
+        <div class="es-tabs"><span class="on">Worksheet</span><span>Notebook</span><span>+</span></div>
+        <div class="es-sheet"><svg class="es" viewBox="0 8 860 252" role="img" aria-label="Model simulasi alur satu modul praktikum: Praktikan masuk, ditandai jenis praktikum, antre pre-test dan briefing, praktikum di lab, laporan dan post-test, lalu modul selesai.">
+<defs>
+  <g id="cn-in"><rect x="-4" y="-4" width="8" height="8" fill="#fff" stroke="#58C258" stroke-width="1.6"/></g>
+  <g id="cn-out"><rect x="-4" y="-4" width="8" height="8" fill="#9a9a9a"/></g>
+</defs>
+<!-- Executive -->
+<circle cx="40" cy="40" r="22" fill="#fff" stroke="#58C258" stroke-width="4"/><path d="M40 40 L40 26 M40 40 L30 46" stroke="#2b59c3" stroke-width="3"/><g stroke="#2b59c3" stroke-width="2"><path d="M40 20v4M40 56v4M20 40h4M56 40h4"/></g>
+<path d="M118 190 H170" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M118 190 H170" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M232 190 H286" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M232 190 H286" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M348 190 H404" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M348 190 H404" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M466 190 H520" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M466 190 H520" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M588 190 H660" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M588 190 H660" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M722 190 H776" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M722 190 H776" stroke="#fff" stroke-width="2.2" fill="none"/>
+<!-- Create: Praktikan -->
+<g transform="translate(66,166)"><path d="M2 0v48M10 0v48" stroke="#58C258" stroke-width="4"/><path d="M18 14h14v-10l18 20-18 20v-10h-14z" fill="#fff" stroke="#58C258" stroke-width="3"/><use href="#cn-out" x="56" y="24"/></g>
+<text x="66" y="236" class="lb">Praktikan</text>
+<!-- Set: jenis praktikum -->
+<g transform="translate(170,168)"><use href="#cn-in" x="0" y="22"/><path d="M14 0h46l-14 44h-46z" fill="#fff" stroke="#58C258" stroke-width="3" transform="translate(8,0)"/><text x="40" y="27" class="br">{...}</text><path d="M24 30l6 6-6 6-6-6z" fill="#f0a030" stroke="#7a4a00" stroke-width="1"/><use href="#cn-out" x="64" y="22"/></g>
+<text x="176" y="160" class="lb">Jenis praktikum</text>
+<!-- Queue: pre-test -->
+<g transform="translate(286,150)"><use href="#cn-in" x="0" y="40"/><path d="M10 0v56h40v-56" fill="#fff" stroke="#58C258" stroke-width="4"/><use href="#cn-out" x="62" y="40"/></g>
+<text x="270" y="232" class="lb">Antre pre-test</text><text x="270" y="246" class="lb">&amp; briefing</text>
+<!-- Activity: praktikum di lab (aktif) -->
+<g transform="translate(404,166)"><use href="#cn-in" x="0" y="24"/><path d="M8 0h40l14 24-14 24h-40z" fill="#fff" stroke="#ED5E02" stroke-width="4"/><circle cx="30" cy="24" r="11" fill="#fff" stroke="#55536a" stroke-width="2"/><path d="M30 24v-7M30 24l5 3" stroke="#55536a" stroke-width="2"/><use href="#cn-out" x="66" y="24"/></g>
+<text x="398" y="236" class="lb hot">Praktikum di lab</text>
+<!-- Set: laporan -->
+<g transform="translate(520,168)"><use href="#cn-in" x="0" y="22"/><path d="M14 0h46l-14 44h-46z" fill="#fff" stroke="#58C258" stroke-width="3" transform="translate(8,0)"/><text x="40" y="27" class="br">{...}</text><path d="M24 30l6 6-6 6-6-6z" fill="#f0a030" stroke="#7a4a00" stroke-width="1"/><use href="#cn-out" x="64" y="22"/></g>
+<text x="514" y="160" class="lb">Laporan dikumpulkan</text>
+<!-- Activity: post-test -->
+<g transform="translate(604,166)"><use href="#cn-in" x="56" y="24"/></g>
+<g transform="translate(660,166)"><use href="#cn-in" x="0" y="24"/><path d="M8 0h40l14 24-14 24h-40z" fill="#fff" stroke="#58C258" stroke-width="4"/><circle cx="30" cy="24" r="11" fill="#fff" stroke="#55536a" stroke-width="2"/><path d="M30 24v-7M30 24l5 3" stroke="#55536a" stroke-width="2"/><use href="#cn-out" x="66" y="24"/></g>
+<text x="660" y="236" class="lb">Post-test</text>
+<!-- Exit -->
+<g transform="translate(776,166)"><use href="#cn-in" x="0" y="24"/><path d="M8 14h14v-10l18 20-18 20v-10h-14z" fill="#fff" stroke="#58C258" stroke-width="3"/><path d="M46 0v48M54 0v48" stroke="#58C258" stroke-width="4"/></g>
+<text x="768" y="236" class="lb">Modul selesai</text>
+<!-- item yang berjalan -->
+<circle class="it" cx="140" cy="190" r="5"/><circle class="it" cx="378" cy="190" r="5"/><circle class="it" cx="742" cy="190" r="5"/>
+</svg></div>
+        <div class="stats"><span>Worksheet: alur 1 modul praktikum</span><span>Blok: Create, Set, Queue, Activity, Exit + Executive</span><span>Sumber: alur praktikum Lab DSS</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="cap">Blok dipilih (oranye) membuka penjelasan tahap itu di bawah kanvas. Tanpa angka karangan: tidak ada waktu proses, antrean, atau plotter hasil. Titik item berjalan pelan di garis; di HP dan reduced motion, diam.</p>
+
+  <!-- VBA -->
+  <div class="mock" style="background:#fff">
+    <div class="sec">
+      <div class="head"><h4>Dosen &amp; arsip modul,<br />dalam satu workbook</h4><p>Section VBA. Data yang memang berbentuk tabel ditampilkan sebagai sheet Excel. Tab bawah berpindah antara Dosen dan Arsip modul; tombol makro membuka profil.</p></div>
+      <div class="win xl"><div class="bar"><span class="dots"><i></i><i></i><i></i></span>lab_dss.xlsm</div>
+        <div class="ribbon"><b>Beranda</b><span>Sisip</span><span>Data</span><span>Developer</span></div>
+        <div class="fx"><em>B3</em>Ir. Wiwik Budiawan, S.T., M.T., Ph.D., IPM., ASEAN Eng.</div>
+        <table class="sheet">
+          <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+          <tbody>
+            <tr class="hdr"><td class="rn">1</td><td>No</td><td>Nama</td><td>Peran</td><td>Profil</td></tr>
+            <tr><td class="rn">2</td><td>1</td><td>Ir. Wiwik Budiawan, S.T., M.T., Ph.D., IPM., ASEAN Eng.</td><td>Kepala Laboratorium</td><td>Buka</td></tr>
+            <tr><td class="rn">3</td><td>2</td><td class="sel">Prof. Dr. Ir. Ratna Purwaningsih, S.T., M.T., IPU., ASEAN Eng.</td><td>Dosen ahli</td><td>Buka</td></tr>
+            <tr><td class="rn">4</td><td>3</td><td>Dr. Singgih Saptadi, S.T., M.T.</td><td>Dosen ahli</td><td>Buka</td></tr>
+            <tr><td class="rn">5</td><td>4</td><td>Dr. Ary Arvianto, S.T., M.T.</td><td>Dosen ahli</td><td>Buka</td></tr>
+            <tr><td class="rn">6</td><td>…</td><td>(4 dosen ahli lainnya)</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="tabs"><span class="on">Dosen</span><span>Arsip modul</span><span>Pelatihan</span></div>
+      </div>
+      <div class="win vbe"><div class="bar">Microsoft Visual Basic: Module1</div>
+<pre><span class="vb-k">Sub</span> BukaProfilDosen()
+    <span class="vb-c">' Pindah ke halaman profil dosen yang dipilih</span>
+    Halaman.Buka <span class="vb-k">"/dosen/"</span> &amp; Selection.Value
+<span class="vb-k">End Sub</span></pre></div>
+    </div>
+  </div>
+  <p class="cap">Di halaman Praktikum, tab "Arsip modul" memakai sheet yang sama dengan filter tahun di header kolom. Saat belum ada modul, baris 2 berbunyi "Belum ada modul yang diunggah".</p>
+
+  <!-- GANTT -->
+  <div class="mock" style="background:#fff">
+    <div class="sec">
+      <div class="head"><h4>Kegiatan 2026,<br />sebagai jadwal proyek</h4><p>Section Proyek Teknik Industri. Kegiatan lab dipetakan di bagan Gantt per bulan; titik belah ketupat adalah tanggal kegiatan yang tercatat.</p></div>
+      <div class="win gantt"><div class="bar"><span class="dots"><i></i><i></i><i></i></span>kegiatan_lab_2026</div>
+        <div class="gt">
+          <div class="m" style="text-align:left">Kegiatan</div><div class="m">Jan</div><div class="m">Feb</div><div class="m">Mar</div><div class="m">Apr</div><div class="m">Mei</div><div class="m">Jun</div><div class="m">Jul</div><div class="m">Agu</div><div class="m">Sep</div><div class="m">Okt</div><div class="m">Nov</div><div class="m">Des</div>
+          <div class="t">Penutupan Praktikum IoT &amp; Logpem</div><div></div><div></div><div></div><div></div><div></div><div><i class="ms" style="left:70%"></i></div><div></div><div></div><div></div><div></div><div></div><div></div>
+          <div class="t">Kepengurusan 2026/2027</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><i class="ms" style="left:85%"></i></div><div></div><div></div><div></div>
+          <div class="t">Pelatihan Logika Pemrograman</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><i class="ms" style="left:55%"></i></div><div></div><div></div>
+          <div class="t">Rekrutmen asisten lab</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div style="font-size:12px;color:#55536a">belum dijadwalkan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cap">Hanya tanggal yang benar-benar tercatat di artikel kegiatan. Klik baris membuka artikelnya. Di HP, bagan berganti jadi daftar bulan berurutan.</p>
+
+  <!-- SERIAL -->
+  <div class="mock holes rails">
+    <div class="sec">
+      <div class="head"><h4>Status lab,<br />lewat serial monitor</h4><p>Section IoT. Informasi yang "berubah" (rekrutmen, lokasi, kontak) dibaca seperti log dari Arduino. Kolom kirim di bawah adalah tautan ke kontak.</p></div>
+      <div class="win serial"><div class="bar"><span class="dots"><i></i><i></i><i></i></span>Serial Monitor: Lab DSS</div>
+<pre>&gt; lokasi       : Lantai 4, Gedung Teknik Industri, Tembalang
+&gt; praktikum    : 5 (Logpem, IoT, Simulasi, Proyek TI, VBA)
+&gt; rekrutmen    : <span style="background:#ecb705;padding:0 6px">BELUM DIBUKA</span>  pantau Instagram @labdss.undip
+&gt; ruang lab    : dipakai juga untuk Sidang TA, Sempro, Seminar KP</pre>
+        <div class="in"><span>Tulis pertanyaan ke Lab DSS…</span><b>Kirim lewat Instagram</b></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sh">4. Di HP</h2>
+  <p class="n">Papan tetap papan, tapi chip disusun dua kolom dan kabel jumper dipendekkan jadi garis lurus. Jendela alat jadi satu kolom: editor dan terminal bertumpuk, model ExtendSim berubah jadi rangkaian blok vertikal, sheet bisa digeser ke samping dengan kolom nama tetap, Gantt jadi daftar bulan. Animasi di HP hanya LED dan perubahan warna saat ditekan.</p>
+  <div class="phones">
+    <div class="phone holes"><div class="ph-in"><h5>Laboratorium<br />DSS</h5>
+      <div class="row"><div class="ic logpem on">Logpem<small>Python</small></div><div class="ic iot">IoT<small>Arduino</small></div><div class="ic sim">Simulasi<small>Model</small></div><div class="ic vba">VBA<small>Excel</small></div><div class="ic ppti" style="grid-column:1/-1">Proyek TI<small>Proyek terpadu</small></div></div>
+      <span class="cta"><span class="led"></span>Lihat praktikum &amp; modul</span></div></div>
+    <div class="phone" style="background:#fff"><div class="ph-in">
+      <div class="win es-win"><div class="es-title"><span class="es-logo"></span>alur_modul.mox</div><div class="es-sheet"><svg class="es" viewBox="0 0 240 520" aria-hidden="true">
+<path d="M60 64 V96" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M60 64 V96" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M60 148 V178" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M60 148 V178" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M60 238 V268" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M60 238 V268" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M60 318 V348" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M60 318 V348" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M60 398 V428" stroke="#9c9c9c" stroke-width="6" fill="none"/><path d="M60 398 V428" stroke="#fff" stroke-width="2.2" fill="none"/>
+<g transform="translate(36,16)"><path d="M0 2h48M0 10h48" stroke="#58C258" stroke-width="4"/><path d="M14 18h20v14h10l-20 18-20-18h10z" fill="#fff" stroke="#58C258" stroke-width="3"/></g><text x="104" y="48" class="lb">Praktikan</text>
+<g transform="translate(30,100)"><path d="M14 0h46l-14 44h-46z" fill="#fff" stroke="#58C258" stroke-width="3" transform="translate(8,0)"/><text x="34" y="27" class="br">{...}</text></g><text x="104" y="128" class="lb">Jenis praktikum</text>
+<g transform="translate(34,182)"><path d="M0 0v52h52v-52" fill="#fff" stroke="#58C258" stroke-width="4"/></g><text x="104" y="214" class="lb">Antre pre-test</text>
+<g transform="translate(30,270)"><path d="M8 0h40l14 24-14 24h-40z" fill="#fff" stroke="#ED5E02" stroke-width="4"/><circle cx="30" cy="24" r="10" fill="#fff" stroke="#55536a" stroke-width="2"/></g><text x="104" y="298" class="lb hot">Praktikum di lab</text>
+<g transform="translate(30,350)"><path d="M8 0h40l14 24-14 24h-40z" fill="#fff" stroke="#58C258" stroke-width="4"/><circle cx="30" cy="24" r="10" fill="#fff" stroke="#55536a" stroke-width="2"/></g><text x="104" y="378" class="lb">Laporan &amp; post-test</text>
+<g transform="translate(36,432)"><path d="M14 0h20v14h10l-20 18-20-18h10z" fill="#fff" stroke="#58C258" stroke-width="3"/><path d="M0 40h48M0 48h48" stroke="#58C258" stroke-width="4"/></g><text x="104" y="470" class="lb">Modul selesai</text>
+</svg></div>
+      </div></div></div>
+  </div>
+
+  <h2 class="sh">5. Alat mana dipakai di halaman mana</h2>
+  <table class="map">
+    <tr><th>Halaman</th><th>Alat utama</th><th>Isinya</th></tr>
+    <tr><td>Beranda</td><td>Breadboard + kelima alat</td><td>Papan chip, lalu satu section per alat seperti di atas</td></tr>
+    <tr><td>Praktikum (daftar)</td><td>Breadboard</td><td>Lima chip besar, tiap chip menuju halaman detailnya</td></tr>
+    <tr><td>Detail Logpem</td><td>Editor Python</td><td>Materi modul 1–3 sebagai file, alur modul, arsip modul</td></tr>
+    <tr><td>Detail IoT</td><td>Serial monitor + skema Arduino</td><td>Materi, perangkat, arsip modul</td></tr>
+    <tr><td>Detail Simulasi Komputer</td><td>Worksheet ala ExtendSim</td><td>Alur modul sebagai model blok tersambung, arsip modul</td></tr>
+    <tr><td>Detail Proyek TI</td><td>Bagan Gantt</td><td>Tahapan proyek (setelah dikonfirmasi aslab), arsip modul</td></tr>
+    <tr><td>Detail VBA</td><td>Workbook Excel + editor VBA</td><td>Materi, arsip modul sebagai sheet</td></tr>
+    <tr><td>Dosen</td><td>Sheet Excel</td><td>Daftar 8 dosen; profil dosen pakai bingkai jendela polos</td></tr>
+    <tr><td>Kegiatan</td><td>Gantt (ringkas) + daftar artikel</td><td>Kegiatan per bulan, artikel tetap halaman baca biasa</td></tr>
+    <tr><td>Tentang, Fasilitas, Kontak, Rekrutmen</td><td>Breadboard tenang + serial monitor</td><td>Halaman baca: papan hanya di kepala halaman, isi teks bersih</td></tr>
+  </table>
+
+  <h2 class="sh">6. Risiko dan cara menjaganya</h2>
+  <div class="rules">
+    <div class="rule"><b>Terlalu banyak "kostum"</b>Halaman baca (artikel, Tentang, profil dosen) tidak memakai alat; hanya kepala halamannya di atas papan. Alat dipakai hanya bila isinya memang berbentuk kode, tabel, alur, atau jadwal.</div>
+    <div class="rule"><b>Aksesibilitas</b>Semua alat dibangun dari HTML asli (tabel = &lt;table&gt;, kode = &lt;pre&gt;), bukan gambar. Kontras dicek; teks di sheet minimal 15px.</div>
+    <div class="rule"><b>Data kosong</b>Arsip modul, profil dosen, dan publikasi masih kosong: tiap alat punya tampilan kosong yang jujur (baris "belum ada data"), bukan angka contoh.</div>
+  </div>
+</div>
+</body>
+</html>

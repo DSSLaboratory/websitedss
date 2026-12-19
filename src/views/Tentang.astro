@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SerialMonitor from '../components/tools/SerialMonitor.astro';
+import profil from '../data/profil.json';
+import site from '../data/site.json';
+import asisten from '../data/asisten.json';
+import { href, pick, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const aktif = asisten.find((a) => a.aktif);
+const visi = pick(lang, profil.visi, profil.visi_en);
+const misi = en && profil.misi_en.length ? profil.misi_en : profil.misi;
+---
+
+<Base lang={lang} title={en ? 'About' : 'Tentang'} alt={en ? '/tentang' : '/en/tentang'}>
+  <PageHead lang={lang} crumb={en ? 'About' : 'Tentang'} title={en ? 'About the DSS Lab' : 'Tentang Lab DSS'} lead={pick(lang, profil.tagline, profil.tagline_en)}>
+    <div slot="aside">
+      <SerialMonitor
+        title="Serial Monitor"
+        lines={[
+          { k: en ? 'department' : 'departemen', v: en ? 'Industrial Engineering, Undip' : 'Teknik Industri, Undip' },
+          { k: en ? 'location' : 'lokasi', v: en ? '4th floor, IE building' : 'Lantai 4, Gedung TI' },
+          { k: en ? 'lecturers' : 'dosen', v: '8' },
+          { k: en ? 'divisions' : 'divisi', v: `${aktif?.divisi.length ?? 0} (${aktif?.periode ?? ''})` },
+        ]}
+      />
+    </div>
+  </PageHead>
+  <section class="page-sec">
+    <div class="wrap two">
+      <div class="prose">
+        <p class="big">{pick(lang, profil.profil, profil.profil_en)}</p>
+        <h2>{en ? 'Vision & mission' : 'Visi & misi'}</h2>
+        {visi ? <p>{visi}</p> : <p class="empty-note">{en ? 'The official vision and mission have not been published yet.' : 'Visi dan misi resmi belum dicantumkan.'}</p>}
+        {misi.length > 0 && <ol>{misi.map((m) => <li>{m}</li>)}</ol>}
+        <h2>{en ? 'What the lab does' : 'Yang dikerjakan lab'}</h2>
+        <ul class="svc">
+          {
+            profil.layanan.map((l) => (
+              <li>
+                <strong>{pick(lang, l.nama, l.nama_en)}</strong>
+                <span>{pick(lang, l.deskripsi, l.deskripsi_en)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="side">
+        <img class="photo" src="/images/foto/divisi-c.webp" alt={en ? 'DSS Lab assistants on the Tembalang campus' : 'Asisten Lab DSS di kampus Tembalang'} width="900" height="1600" loading="lazy" />
+        <h2 class="h3">{en ? 'Areas of study' : 'Bidang keilmuan'}</h2>
+        <ul class="tags">{profil.bidang.map((b) => <li>{pick(lang, b.nama, b.nama_en)}</li>)}</ul>
+        <h2 class="h3">{en ? 'Lab structure' : 'Struktur lab'} {aktif?.periode}</h2>
+        <ul class="facts">
+          {aktif?.divisi.map((d) => <li><b>{d.nama}</b><span>{d.tugas}</span></li>)}
+        </ul>
+        <a class="link" href="/asisten">{en ? 'Lab assistants (Indonesian)' : 'Asisten lab'}</a>
+      </div>
+    </div>
+  </section>
+  <div class="rail" aria-hidden="true"></div>
+  <section class="page-sec holes">
+    <div class="wrap close">
+      <h2>{en ? 'See the five practicums' : 'Lihat lima praktikumnya'}</h2>
+      <a class="cta" href={href(lang, '/praktikum')}><span class="led" aria-hidden="true"></span>{en ? 'Practicum & modules' : 'Praktikum & modul'}</a>
+      <p class="muted addr">{pick(lang, site.alamat, site.alamat_en)}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .big {
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+  .svc {
+    list-style: none;
+    padding: 0 !important;
+  }
+  .svc li {
+    display: grid;
+    gap: 2px;
+    padding: 14px 0;
+    border-top: 1px solid #e6e5e1;
+  }
+  .svc strong {
+    font-size: 1.1rem;
+  }
+  .side {
+    display: grid;
+    gap: 18px;
+  }
+  .side .photo {
+    aspect-ratio: 4 / 3;
+  }
+  .h3 {
+    font-size: 1.6rem;
+    margin-top: 12px;
+  }
+  .side .facts li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .side .facts b {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .close {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+  }
+  .close h2,
+  .addr {
+    background: var(--board);
+    padding-right: 8px;
+  }
+</style>

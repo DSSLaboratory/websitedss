@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ModulSheet from '../components/ModulSheet.astro';
+import { chipOf } from '../data/alat';
+import { pick, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const praktikum = (await getCollection('praktikum')).sort((a, b) => a.data.urutan - b.data.urutan);
+const names = Object.fromEntries(praktikum.map((p) => [p.id, pick(lang, p.data.nama, p.data.nama_en)]));
+---
+
+<Base lang={lang} title={en ? 'Practicum' : 'Praktikum'} alt={en ? '/praktikum' : '/en/praktikum'}>
+  <PageHead
+    lang={lang}
+    crumb={en ? 'Practicum' : 'Praktikum'}
+    title={en ? 'Five practicums, five tools' : 'Lima praktikum, lima alat'}
+    lead={en ? 'Each practicum is a chip on the board, coloured after the tool it uses. Open one for its materials, its tool and its module archive.' : 'Setiap praktikum adalah satu chip di papan, berwarna sesuai alat yang dipakainya. Buka satu untuk materi, alat, dan arsip modulnya.'}
+  />
+
+  <section class="board holes">
+    <div class="wrap">
+      <ul class="bigchips">
+        {
+          praktikum.map((p, i) => {
+            const c = chipOf(p.id);
+            return (
+              <li class={`bc bc--${i}`}>
+                <a class="ic" href={`/praktikum/${p.id}`} style={`--c:${c.warna}`}>
+                  <span class="notch" aria-hidden="true" />
+                  <span class="nm">{pick(lang, p.data.nama, p.data.nama_en)}</span>
+                  <small>{pick(lang, c.alat, c.alat_en)}</small>
+                </a>
+                <p>{pick(lang, p.data.deskripsi, p.data.deskripsi_en)}</p>
+                {en && <p class="muted note">Detail page in Indonesian.</p>}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+  <div class="rail" aria-hidden="true"></div>
+
+  <section class="sec sec--plain" id="arsip">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2><span>{en ? 'Module archive' : 'Arsip modul'}</span></h2>
+        <p>
+          {
+            en
+              ? 'Last years’ modules, open for download. A module is listed only after a lecturer approves it.'
+              : 'Modul tahun-tahun sebelumnya, terbuka untuk diunduh. Modul baru dicantumkan setelah disetujui dosen.'
+          }
+        </p>
+      </div>
+      <ModulSheet names={names} lang={lang} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .board {
+    padding-block: 72px 80px;
+  }
+  .bigchips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 64px 28px;
+  }
+  .bc {
+    grid-column: span 2;
+    display: grid;
+    gap: 22px;
+    align-content: start;
+  }
+  .bc--3 {
+    grid-column: 2 / 4;
+  }
+  .bc--4 {
+    grid-column: 4 / 6;
+  }
+  .bc .ic {
+    min-height: 132px;
+    font-size: 23px;
+  }
+  .bc .ic small {
+    font-size: 14px;
+  }
+  .bc p {
+    background: var(--board);
+    padding: 2px 6px 2px 0;
+    color: var(--ink-2);
+    max-width: 40ch;
+  }
+  .note {
+    font-size: 14px;
+  }
+  @media (max-width: 900px) {
+    .bigchips {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+    .bc,
+    .bc--3,
+    .bc--4 {
+      grid-column: auto;
+    }
+    .bc .ic {
+      min-height: 100px;
+      font-size: 20px;
+    }
+  }
+</style>

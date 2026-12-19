@@ -1,0 +1,126 @@
+---
+import site from '../data/site.json';
+import { t, href, pick, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const l = t(lang);
+const sosmed = Object.entries(site.sosmed).filter(([, s]) => s.url);
+const names: Record<string, string> = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', linkedin: 'LinkedIn' };
+---
+
+<footer class="footer">
+  <div class="wrap grid">
+    <div class="id">
+      <img src="/images/logo-dss.svg" alt="" width="40" height="40" />
+      <p class="name">{pick(lang, site.nama, site.nama_en)}</p>
+      <p>{pick(lang, site.departemen, site.departemen_en)}</p>
+      <p class="soft">{pick(lang, site.alamat, site.alamat_en)}</p>
+    </div>
+    <nav aria-label={lang === 'en' ? 'Pages' : 'Halaman'}>
+      <p class="title">{lang === 'en' ? 'Pages' : 'Halaman'}</p>
+      <ul>
+        <li><a href={href(lang, '/tentang')}>{l.nav.tentang}</a></li>
+        <li><a href={href(lang, '/dosen')}>{l.nav.dosen}</a></li>
+        <li><a href={href(lang, '/riset')}>{l.nav.riset}</a></li>
+        <li><a href={href(lang, '/praktikum')}>{l.nav.praktikum}</a></li>
+        <li><a href="/kegiatan">{l.nav.kegiatan}</a></li>
+        <li><a href="/asisten">{l.asisten}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={lang === 'en' ? 'Services' : 'Layanan'}>
+      <p class="title">{l.layanan}</p>
+      <ul>
+        <li><a href={href(lang, '/praktikum')}>{l.unduhModul}</a></li>
+        <li><a href={href(lang, '/fasilitas')}>{l.nav.fasilitas}</a></li>
+        <li><a href="/rekrutmen">{l.rekrutmen}</a></li>
+        <li><a href={href(lang, '/kontak')}>{l.nav.kontak}</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="title">{l.sosmed}</p>
+      <ul>
+        {
+          sosmed.map(([k, s]) => (
+            <li>
+              <a href={s.url} rel="noopener" target="_blank">
+                {names[k]}: {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <span>© {new Date().getFullYear()} {site.nama_en}, Diponegoro University</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink);
+    color: #c9c6d1;
+    padding-top: 4.5rem;
+  }
+  .grid {
+    display: grid;
+    gap: 2.5rem 4rem;
+    grid-template-columns: 1.6fr 0.7fr 0.8fr 1.3fr;
+  }
+  .id {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+  .name {
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--white);
+    line-height: 1.25;
+  }
+  .soft {
+    color: #9c99a8;
+    font-size: 0.9rem;
+  }
+  .title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: #c9c6d1;
+    text-decoration: none;
+    transition: color var(--t-fast) var(--ease);
+  }
+  li a:hover {
+    color: var(--white);
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+  }
+  .bottom {
+    margin-top: 3rem;
+    padding-block: 1.5rem 2rem;
+    font-size: 0.85rem;
+    color: #9c99a8;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .id {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

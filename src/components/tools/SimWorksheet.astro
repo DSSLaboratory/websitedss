@@ -1,0 +1,316 @@
+---
+/**
+ * Worksheet model ala ExtendSim: alur satu modul praktikum sebagai blok tersambung.
+ * Tanpa angka karangan (tidak ada waktu proses/antrean). Klik blok = penjelasan tahap.
+ */
+interface Props {
+  lang?: 'id' | 'en';
+  file?: string;
+}
+const { lang = 'id', file = 'alur_modul_praktikum.mox' } = Astro.props;
+const en = lang === 'en';
+const stages = [
+  { id: 'praktikan', blok: 'Create', label: en ? 'Students' : 'Praktikan', desc: en ? 'Students enter the practicum flow at the start of each module.' : 'Praktikan masuk ke alur praktikum di awal setiap modul.' },
+  { id: 'jenis', blok: 'Set', label: en ? 'Practicum type' : 'Jenis praktikum', desc: en ? 'Each student is tagged with the practicum they take: Programming Logic, IoT, Computer Simulation, IE Project or VBA.' : 'Praktikan ditandai sesuai praktikum yang diambil: Logika Pemrograman, IoT, Simulasi Komputer, Proyek Teknik Industri, atau VBA.' },
+  { id: 'antre', blok: 'Queue', label: en ? 'Pre-test & briefing' : 'Antre pre-test & briefing', desc: en ? 'Before the session: a pre-test and a briefing from the lab assistants.' : 'Sebelum praktikum: pre-test dan briefing dari asisten lab.' },
+  { id: 'lab', blok: 'Activity', label: en ? 'Practicum in the lab' : 'Praktikum di lab', desc: en ? 'The module is worked through in the lab on the 4th floor of the Industrial Engineering building, with assistants on hand.' : 'Modul dikerjakan di lab, lantai 4 Gedung Teknik Industri, didampingi asisten.' },
+  { id: 'laporan', blok: 'Set', label: en ? 'Report submitted' : 'Laporan dikumpulkan', desc: en ? 'Students submit the practicum report for the module.' : 'Praktikan mengumpulkan laporan praktikum untuk modul itu.' },
+  { id: 'post', blok: 'Activity', label: 'Post-test', desc: en ? 'A post-test closes the module.' : 'Post-test menutup modul.' },
+  { id: 'selesai', blok: 'Exit', label: en ? 'Module done' : 'Modul selesai', desc: en ? 'The module is complete; students move on to the next one.' : 'Modul selesai; praktikan lanjut ke modul berikutnya.' },
+];
+const aktif = 'lab';
+const now = stages.find((s) => s.id === aktif)!;
+---
+
+<div class="win es" data-sim>
+  <div class="es-title">
+    <span class="es-logo" aria-hidden="true"></span>
+    {file}
+    <span class="es-run">
+      <svg width="9" height="10" viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0L9 5L0 10Z" fill="currentColor"></path></svg>
+      {en ? 'Running' : 'Berjalan'}
+    </span>
+  </div>
+  <div class="es-tabs" aria-hidden="true"><span class="on">Worksheet</span><span>Notebook</span></div>
+  <div class="es-sheet">
+    <svg class="model" viewBox="0 8 860 252" role="group" aria-label={en ? 'Simulation model of one practicum module. Select a block to read its stage.' : 'Model simulasi alur satu modul praktikum. Pilih blok untuk membaca tahapnya.'}>
+      <defs>
+        <g id="cn-in"><rect x="-4" y="-4" width="8" height="8" fill="#fff" stroke="#58C258" stroke-width="1.6"></rect></g>
+        <g id="cn-out"><rect x="-4" y="-4" width="8" height="8" fill="#9a9a9a"></rect></g>
+      </defs>
+      <!-- Executive -->
+      <g aria-hidden="true">
+        <circle cx="40" cy="40" r="22" fill="#fff" stroke="#58C258" stroke-width="4"></circle>
+        <path d="M40 40 L40 26 M40 40 L30 46" stroke="#2b59c3" stroke-width="3"></path>
+        <g stroke="#2b59c3" stroke-width="2"><path d="M40 20v4M40 56v4M20 40h4M56 40h4"></path></g>
+        <text x="70" y="45" class="lb muted-lb">Executive</text>
+      </g>
+      <!-- Jalur item -->
+      <g aria-hidden="true">
+        {[[118, 170], [232, 286], [348, 404], [466, 520], [588, 660], [722, 776]].map(([a, b]) => (
+          <>
+            <path d={`M${a} 190 H${b}`} stroke="#9c9c9c" stroke-width="6" fill="none" />
+            <path d={`M${a} 190 H${b}`} stroke="#fff" stroke-width="2.2" fill="none" />
+          </>
+        ))}
+        <circle class="it" cx="118" cy="190" r="5"></circle>
+        <circle class="it it2" cx="118" cy="190" r="5"></circle>
+        <circle class="it it3" cx="118" cy="190" r="5"></circle>
+      </g>
+
+      <g class="blk" data-stage="praktikan" tabindex="0" role="button" aria-label={stages[0].label}>
+        <rect class="hit" x="56" y="150" width="76" height="96"></rect>
+        <g transform="translate(66,166)"><path class="sh" d="M2 0v48M10 0v48" stroke-width="4"></path><path class="sh" d="M18 14h14v-10l18 20-18 20v-10h-14z" fill="#fff" stroke-width="3"></path><use href="#cn-out" x="56" y="24"></use></g>
+        <text x="66" y="236" class="lb">{stages[0].label}</text>
+      </g>
+      <g class="blk" data-stage="jenis" tabindex="0" role="button" aria-label={stages[1].label}>
+        <rect class="hit" x="166" y="140" width="90" height="80"></rect>
+        <g transform="translate(170,168)"><use href="#cn-in" x="0" y="22"></use><path class="sh" d="M14 0h46l-14 44h-46z" fill="#fff" stroke-width="3" transform="translate(8,0)"></path><text x="40" y="27" class="br">{'{...}'}</text><path d="M24 30l6 6-6 6-6-6z" fill="#f0a030" stroke="#7a4a00" stroke-width="1"></path><use href="#cn-out" x="64" y="22"></use></g>
+        <text x="172" y="160" class="lb">{stages[1].label}</text>
+      </g>
+      <g class="blk" data-stage="antre" tabindex="0" role="button" aria-label={stages[2].label}>
+        <rect class="hit" x="268" y="146" width="100" height="106"></rect>
+        <g transform="translate(286,150)"><use href="#cn-in" x="0" y="40"></use><path class="sh" d="M10 0v56h40v-56" fill="#fff" stroke-width="4"></path><use href="#cn-out" x="62" y="40"></use></g>
+        {en ? <text x="272" y="232" class="lb">Pre-test &amp;</text> : <text x="270" y="232" class="lb">Antre pre-test</text>}
+        {en ? <text x="272" y="246" class="lb">briefing</text> : <text x="270" y="246" class="lb">&amp; briefing</text>}
+      </g>
+      <g class="blk" data-stage="lab" tabindex="0" role="button" aria-label={stages[3].label}>
+        <rect class="hit" x="392" y="160" width="100" height="86"></rect>
+        <g transform="translate(404,166)"><use href="#cn-in" x="0" y="24"></use><path class="sh" d="M8 0h40l14 24-14 24h-40z" fill="#fff" stroke-width="4"></path><circle cx="30" cy="24" r="11" fill="#fff" stroke="#55536a" stroke-width="2"></circle><path d="M30 24v-7M30 24l5 3" stroke="#55536a" stroke-width="2"></path><use href="#cn-out" x="66" y="24"></use></g>
+        <text x="394" y="236" class="lb">{stages[3].label}</text>
+      </g>
+      <g class="blk" data-stage="laporan" tabindex="0" role="button" aria-label={stages[4].label}>
+        <rect class="hit" x="508" y="140" width="110" height="80"></rect>
+        <g transform="translate(520,168)"><use href="#cn-in" x="0" y="22"></use><path class="sh" d="M14 0h46l-14 44h-46z" fill="#fff" stroke-width="3" transform="translate(8,0)"></path><text x="40" y="27" class="br">{'{...}'}</text><path d="M24 30l6 6-6 6-6-6z" fill="#f0a030" stroke="#7a4a00" stroke-width="1"></path><use href="#cn-out" x="64" y="22"></use></g>
+        <text x="510" y="160" class="lb">{stages[4].label}</text>
+      </g>
+      <g class="blk" data-stage="post" tabindex="0" role="button" aria-label={stages[5].label}>
+        <rect class="hit" x="652" y="160" width="80" height="86"></rect>
+        <g transform="translate(660,166)"><use href="#cn-in" x="0" y="24"></use><path class="sh" d="M8 0h40l14 24-14 24h-40z" fill="#fff" stroke-width="4"></path><circle cx="30" cy="24" r="11" fill="#fff" stroke="#55536a" stroke-width="2"></circle><path d="M30 24v-7M30 24l5 3" stroke="#55536a" stroke-width="2"></path><use href="#cn-out" x="66" y="24"></use></g>
+        <text x="660" y="236" class="lb">{stages[5].label}</text>
+      </g>
+      <g class="blk" data-stage="selesai" tabindex="0" role="button" aria-label={stages[6].label}>
+        <rect class="hit" x="762" y="160" width="92" height="86"></rect>
+        <g transform="translate(776,166)"><use href="#cn-in" x="0" y="24"></use><path class="sh" d="M8 14h14v-10l18 20-18 20v-10h-14z" fill="#fff" stroke-width="3"></path><path class="sh" d="M46 0v48M54 0v48" stroke-width="4"></path></g>
+        <text x="768" y="236" class="lb">{stages[6].label}</text>
+      </g>
+    </svg>
+  </div>
+  <div class="es-info" aria-live="polite">
+    <p class="blk-type" data-type>{now.blok}</p>
+    <div>
+      <p class="blk-name" data-name>{now.label}</p>
+      <p data-desc>{now.desc}</p>
+    </div>
+  </div>
+  <div class="es-stats">
+    <span>{en ? 'Worksheet: one practicum module' : 'Worksheet: alur 1 modul praktikum'}</span>
+    <span>{en ? 'Blocks' : 'Blok'}: Create, Set, Queue, Activity, Exit + Executive</span>
+    <span>{en ? 'Source: DSS Lab practicum flow' : 'Sumber: alur praktikum Lab DSS'}</span>
+  </div>
+  <script type="application/json" data-stages set:html={JSON.stringify(stages)} />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sim]').forEach((win) => {
+    const stages = JSON.parse(win.querySelector('[data-stages]')?.textContent ?? '[]');
+    const blks = [...win.querySelectorAll<SVGGElement>('.blk')];
+    const set = (id: string) => {
+      const s = stages.find((x: { id: string }) => x.id === id);
+      if (!s) return;
+      blks.forEach((b) => {
+        const on = b.dataset.stage === id;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      win.querySelector('[data-type]')!.textContent = s.blok;
+      win.querySelector('[data-name]')!.textContent = s.label;
+      win.querySelector('[data-desc]')!.textContent = s.desc;
+    };
+    blks.forEach((b) => {
+      b.addEventListener('click', () => set(b.dataset.stage!));
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          set(b.dataset.stage!);
+        }
+      });
+    });
+    set('lab');
+  });
+</script>
+
+<style>
+  .es {
+    border: 1px solid #b9c3cf;
+  }
+  .es-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+    background: #e3e9f1;
+    color: var(--ink);
+  }
+  .es-logo {
+    width: 14px;
+    height: 14px;
+    background: conic-gradient(#e84d3d 0 25%, #f4b400 0 50%, #2b59c3 0 75%, #58c258 0); /* ikon jendela */
+  }
+  .es-run {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #26782f;
+    color: #fff;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--r);
+    font-size: 12px;
+  }
+  .es-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 4px 10px 0;
+    background: #eef2f6;
+    font-size: 14px;
+    border-bottom: 1px solid #c8d1db;
+  }
+  .es-tabs span {
+    padding: 5px 14px;
+    color: #3b3a44;
+  }
+  .es-tabs .on {
+    background: #fff;
+    border: 1px solid #c8d1db;
+    border-bottom-color: #fff;
+    margin-bottom: -1px;
+  }
+  .es-sheet {
+    background-color: #fff;
+    background-image: radial-gradient(circle, #e3e6ea 1px, transparent 1.2px);
+    background-size: 12px 12px;
+    padding: 8px 12px;
+    overflow-x: auto;
+  }
+  .model {
+    width: 100%;
+    min-width: 720px;
+    height: auto;
+    font-family: Arial, sans-serif;
+  }
+  .lb {
+    font-size: 12px;
+    fill: var(--ink);
+  }
+  .muted-lb {
+    fill: #6b6980;
+  }
+  .br {
+    font-size: 13px;
+    fill: var(--ink);
+    text-anchor: middle;
+  }
+  .sh {
+    stroke: #58c258;
+    transition: stroke var(--t-fast) var(--ease);
+  }
+  .hit {
+    fill: transparent;
+  }
+  .blk {
+    cursor: pointer;
+    outline: none;
+  }
+  .blk:hover .sh {
+    stroke: #3a9a3a;
+  }
+  .blk.on .sh {
+    stroke: var(--orange);
+  }
+  .blk.on .lb {
+    fill: var(--orange-ink);
+    font-weight: 700;
+  }
+  .blk:focus-visible .hit {
+    fill: rgb(237 94 2 / 0.08);
+    stroke: var(--orange);
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+  }
+  .it {
+    fill: var(--orange);
+  }
+  .it2,
+  .it3 {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .it {
+      animation: flow 9s linear infinite;
+    }
+    .it2 {
+      animation-delay: -3s;
+    }
+    .it3 {
+      animation-delay: -6s;
+    }
+    @keyframes flow {
+      0% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      96% {
+        transform: translateX(658px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(658px);
+        opacity: 0;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .it {
+      transform: translateX(286px);
+    }
+  }
+  .es-info {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 16px 18px;
+    border-top: 1px solid #c8d1db;
+    background: #f6f8fa;
+  }
+  .blk-type {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--r);
+    padding: 3px 8px;
+    text-align: center;
+  }
+  .blk-name {
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .es-stats {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 13px;
+    background: #fff;
+    border-top: 1px solid #c8d3dd;
+    color: var(--ink-2);
+  }
+  .es-stats span {
+    padding: 9px 16px;
+    border-right: 1px solid #e1e7ec;
+  }
+</style>

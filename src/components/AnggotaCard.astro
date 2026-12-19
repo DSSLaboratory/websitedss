@@ -1,0 +1,344 @@
+---
+/**
+ * Kartu profil anggota lab (dosen & aslab). Atributnya sama dengan poster perkenalan di Instagram:
+ * nama dengan panggilan ditebalkan, jabatan, lalu angkatan ("Decisioner 2024") atau periode.
+ * Ada foto tanpa background: berlapis, yaitu foto asli, logo DSS beranimasi, orangnya,
+ * lalu separuh bawah cincin logo. Semua lapis berkanvas sama, jadi orangnya seolah berdiri di dalam cincin.
+ * Blur dan bayangan sudah tercetak di gambarnya (scripts/lapisan-kartu.mjs): jangan pakai filter CSS di sini, HP jadi berat.
+ * Hanya foto asli: foto berbingkai. Belum ada foto: panel papan berisi nama panggilan.
+ */
+import { getImage } from 'astro:assets';
+import { fotoAnggota, lapisLogo } from '../foto-anggota';
+
+interface Props {
+  nama: string;
+  panggilan: string;
+  jabatan: string;
+  meta: string;
+  link?: { label: string; href: string };
+  /** Kartu pertama di halaman: gambarnya dimuat duluan, bukan menunggu di-scroll. */
+  awal?: boolean;
+}
+const { nama, panggilan, jabatan, meta, link, awal = false } = Astro.props;
+const muat = awal ? 'eager' : 'lazy';
+// "Jonar" ada di tengah "Widjonarko", jadi dicari tanpa melihat huruf besar/kecil.
+const i = nama.toLowerCase().indexOf(panggilan.toLowerCase());
+if (i < 0) throw new Error(`Panggilan "${panggilan}" tidak ada di nama "${nama}"`);
+const j = i + panggilan.length;
+const luar = link?.href.startsWith('http');
+
+const { orang, asli } = fotoAnggota(nama);
+const foto = asli && (await getImage({ src: asli, width: 720, format: 'webp', quality: 70 }));
+const lapisan = orang && [
+  ['logo kail', lapisLogo('kail')],
+  ['logo cincin', lapisLogo('cincin')],
+  ['logo bola', lapisLogo('bola')],
+  ['orang', orang],
+  ['logo cincin', lapisLogo('depan')],
+] as const;
+---
+
+<article class:list={['kartu', foto && 'ada-foto', foto && lapisan && 'berlapis']}>
+  <div class="pic">
+    {
+      foto && lapisan ? (
+        <div class="lapisan">
+          <img src={foto.src} alt={`Foto ${nama}`} width="720" height="900" loading={muat} fetchpriority={awal ? 'high' : undefined} />
+          {lapisan.map(([kelas, img]) => (
+            <img class={kelas} src={img.src} alt="" width="720" height="900" loading={muat} decoding="async" />
+          ))}
+        </div>
+      ) : foto ? (
+        <img src={foto.src} alt={`Foto ${nama}`} width="720" height="900" loading="lazy" />
+      ) : (
+        <span class="inisial holes" style={`--n:${panggilan.length}`} aria-hidden="true">
+          <img src="/images/logo-dss.svg" alt="" width="36" height="36" />
+          <b>{panggilan}</b>
+        </span>
+      )
+    }
+  </div>
+  <div class="isi">
+    <h3>{nama.slice(0, i)}<b>{nama.slice(i, j)}</b>{nama.slice(j)}</h3>
+    <p>{jabatan}</p>
+    <div class="kaki">
+      <span class="meta">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M2.5 14.5c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        {meta}
+      </span>
+      {link && <a href={link.href} aria-label={`${link.label}: ${nama}`} target={luar ? '_blank' : undefined} rel={luar ? 'noopener' : undefined} class:list={[luar && 'ikon']}>{luar ? <i aria-hidden="true" /> : link.label}</a>}
+    </div>
+  </div>
+</article>
+
+<script>
+  // Logo tergambar sekali di belakang orangnya, saat kartunya masuk layar.
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('tampil'), io.unobserve(e.target))),
+    { threshold: 0.35 },
+  );
+  document.querySelectorAll('.berlapis').forEach((k) => io.observe(k));
+</script>
+
+<style>
+  .kartu {
+    --b: 11.5rem; /* tinggi area teks */
+    content-visibility: auto; /* kartu di luar layar tidak digambar */
+    position: relative;
+    aspect-ratio: 0.56;
+    min-height: 27rem;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--white);
+    box-shadow: 0 14px 28px -16px rgb(28 27 34 / 0.5);
+  }
+  .pic {
+    position: absolute;
+    inset: 12px 12px var(--b);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  /* Foto selalu seukuran kartu; bingkainya dibuat dengan clip-path supaya bisa melebar mulus. */
+  .ada-foto .pic {
+    inset: 0;
+    border-radius: 0;
+    clip-path: inset(12px 12px var(--b) round 12px);
+    transition: clip-path 420ms var(--ease);
+  }
+  .ada-foto .pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  /* Tinggi ikut lebar foto, supaya foto 4:5 selalu menutup bingkainya */
+  .berlapis {
+    aspect-ratio: auto;
+    min-height: 0;
+    padding-top: calc(112% + var(--b));
+  }
+  .lapisan {
+    position: relative;
+    aspect-ratio: 4 / 5;
+  }
+  .lapisan > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Titik poros dalam persen kanvas: pangkal kail, pusat cincin, pusat bola */
+  .kail {
+    transform-origin: 64.4% 30.3%;
+  }
+  .cincin {
+    transform-origin: 43.9% 51.1%;
+  }
+  .bola {
+    transform-origin: 25.5% 26.6%;
+  }
+  .orang {
+    transform-origin: 50% 100%;
+    transition: transform 420ms var(--ease);
+  }
+  /* Hanya transform & opacity. "backwards" saja: setelah selesai, lapisan GPU-nya dilepas. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .berlapis:not(.tampil) .logo {
+      visibility: hidden;
+    }
+    .tampil .cincin {
+      animation: dl-pop 0.55s 0.15s cubic-bezier(0.34, 1.45, 0.5, 1) backwards;
+    }
+    .tampil .kail {
+      animation: mekar 0.6s 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    .tampil .bola {
+      animation: jatuh 0.6s 0.9s backwards;
+    }
+  }
+  @keyframes mekar {
+    from {
+      transform: rotate(-75deg) scale(0);
+    }
+  }
+  @keyframes mekar-ulang {
+    from {
+      transform: rotate(-28deg) scale(0.8);
+    }
+  }
+  @keyframes jatuh {
+    0% {
+      transform: translateY(-30%);
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+    }
+    55% {
+      transform: scale(1.08, 0.88);
+      opacity: 1;
+      animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+    }
+    75% {
+      transform: translateY(-3.5%) scale(0.97, 1.04);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+    }
+  }
+  @keyframes ayun {
+    50% {
+      transform: translateY(-2%);
+    }
+  }
+  .inisial {
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+    color: var(--ink);
+  }
+  .inisial img {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+  }
+  .inisial b {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    font-size: min(38cqi, calc(158cqi / var(--n)));
+    font-stretch: 75%;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+  .isi {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--b);
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ada-foto .isi::before {
+    content: '';
+    position: absolute;
+    inset: -5rem 0 0;
+    z-index: -1;
+    background: linear-gradient(transparent, var(--ink) 42%);
+    opacity: 0;
+    transition: opacity 420ms var(--ease);
+  }
+  .isi {
+    isolation: isolate;
+  }
+  h3 {
+    font-size: 1.16rem;
+    font-stretch: 100%;
+    font-weight: 450;
+    letter-spacing: 0;
+    line-height: 1.22;
+  }
+  h3 b {
+    font-weight: 850;
+  }
+  p {
+    font-size: 0.92rem;
+    line-height: 1.35;
+    color: #d6d4dd;
+  }
+  .kaki {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #d6d4dd;
+  }
+  .meta svg {
+    flex: none;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1.5px solid #6f6c7d;
+    color: var(--white);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease),
+      border-color var(--t-fast) var(--ease);
+  }
+  /* Tautan luar selalu Instagram: cukup ikonnya, namanya ada di aria-label */
+  .ikon {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .ikon i {
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask: url('/images/icons/instagram.svg') center / contain no-repeat;
+  }
+  /* Seluruh kartu bisa diklik */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: -40rem 0 0;
+  }
+  .kartu:hover a,
+  a:focus-visible {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--ink);
+  }
+  a:focus-visible {
+    outline-offset: 2px;
+  }
+  .ada-foto:focus-within .pic {
+    clip-path: inset(0 round 18px);
+  }
+  .ada-foto:focus-within .isi::before {
+    opacity: 1;
+  }
+  /* Efek hover hanya untuk perangkat berkursor; di HP sentuhan langsung membuka tautannya */
+  @media (hover: hover) {
+    .ada-foto:hover .pic {
+      clip-path: inset(0 round 18px);
+    }
+    .ada-foto:hover .isi::before {
+      opacity: 1;
+    }
+    .berlapis:hover .orang {
+      transform: scale(1.05);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tampil:hover .kail {
+      animation: mekar-ulang 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tampil:hover .bola {
+      animation: ayun 1.4s ease-in-out infinite;
+    }
+  }
+  @media (max-width: 640px) {
+    .kartu {
+      aspect-ratio: 0.72;
+    }
+    .berlapis {
+      aspect-ratio: auto;
+      padding-top: calc(104% + var(--b));
+    }
+  }
+</style>

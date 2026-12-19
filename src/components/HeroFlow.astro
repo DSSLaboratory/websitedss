@@ -1,0 +1,222 @@
+---
+import site from '../data/site.json';
+import { href, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const oprecLabel = site.oprec.buka ? (en ? 'Recruitment open' : 'Oprec dibuka') : en ? 'Recruitment closed' : 'Oprec belum dibuka';
+// Panah konektor: garis + ujung segitiga. pathLength=1 supaya animasi gambar-sekali seragam.
+const down = 'M8 0V34';
+const right = 'M0 8H92';
+---
+
+<!-- Flowchart jalur mahasiswa: keputusan biner Ya/Tidak. Hanya kotak tujuan yang berupa link. -->
+<nav class="flow" aria-label={en ? 'Where to start' : 'Mulai dari mana'}>
+  <p class="terminator start">{en ? 'Industrial Engineering student' : 'Mahasiswa Teknik Industri'}</p>
+  <svg class="v" width="16" height="40" viewBox="0 0 16 40" aria-hidden="true"><path d={down} pathLength="1" /><path class="tip" d="M3 34L8 40L13 34Z" /></svg>
+
+  <div class="step">
+    <p class="decision">{en ? 'Taking a practicum?' : 'Lagi ambil praktikum?'}</p>
+    <div class="yes">
+      <span class="lbl hot">{en ? 'Yes' : 'Ya'}</span>
+      <svg class="h hot" width="100" height="16" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d={right} pathLength="1" /><path class="tip" d="M92 3L100 8L92 13Z" /></svg>
+    </div>
+    <a class="node hot" href={href(lang, '/praktikum')}>
+      <h3>{en ? 'Practicum & modules' : 'Buka praktikum & modul'}</h3>
+      <p>{en ? 'Logpem, IoT, Computer Simulation, IE Project, VBA. Past modules to download.' : 'Logpem, IoT, Simulasi Komputer, Proyek TI, VBA. Modul tahun lalu bisa diunduh.'}</p>
+    </a>
+  </div>
+
+  <div class="no"><svg class="v" width="16" height="44" viewBox="0 0 16 44" aria-hidden="true"><path d="M8 0V38" pathLength="1" /><path class="tip" d="M3 38L8 44L13 38Z" /></svg><span class="lbl">{en ? 'No' : 'Tidak'}</span></div>
+
+  <div class="step">
+    <p class="decision">{en ? 'Want to be a lab assistant?' : 'Mau jadi asisten lab?'}</p>
+    <div class="yes">
+      <span class="lbl">{en ? 'Yes' : 'Ya'}</span>
+      <svg class="h" width="100" height="16" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d={right} pathLength="1" /><path class="tip" d="M92 3L100 8L92 13Z" /></svg>
+    </div>
+    <a class="node" href="/rekrutmen">
+      <h3>{en ? 'Assistant recruitment' : 'Lihat rekrutmen aslab'}</h3>
+      <p>{en ? 'Requirements, selection and the five divisions.' : 'Syarat, tahapan seleksi, dan lima divisi asisten.'}</p>
+      <span class="signal">{oprecLabel}</span>
+    </a>
+  </div>
+
+  <div class="no"><svg class="v" width="16" height="44" viewBox="0 0 16 44" aria-hidden="true"><path d="M8 0V38" pathLength="1" /><path class="tip" d="M3 38L8 44L13 38Z" /></svg><span class="lbl">{en ? 'No' : 'Tidak'}</span></div>
+
+  <div class="node wide">
+    <h3>{en ? 'Join a training or meet the lecturers' : 'Ikut pelatihan atau kenalan dengan dosennya'}</h3>
+    <p>
+      {en ? 'Programming, Arduino and Excel VBA training, open to participants outside IE. ' : 'Pelatihan pemrograman, Arduino, dan Excel VBA terbuka juga untuk peserta di luar TI. '}
+      <a class="link" href="/kegiatan">{en ? 'Activities' : 'Lihat kegiatan'}</a>
+      <a class="link" href={href(lang, '/dosen')}>{en ? 'Lecturers' : 'Lihat dosen'}</a>
+    </p>
+  </div>
+
+  <svg class="v" width="16" height="40" viewBox="0 0 16 40" aria-hidden="true"><path d={down} pathLength="1" /><path class="tip" d="M3 34L8 40L13 34Z" /></svg>
+  <p class="terminator terminator--outline">{en ? 'See you on the 4th floor' : 'Sampai di lantai 4'}</p>
+</nav>
+
+<style>
+  .flow {
+    --spine: 160px; /* lebar kolom belah ketupat; konektor vertikal ada di tengahnya */
+    display: grid;
+    justify-items: start;
+  }
+  .start,
+  .flow > .terminator--outline {
+    margin-left: calc(var(--spine) / 2 - 110px);
+    width: 220px;
+    justify-content: center;
+  }
+  .v {
+    margin-left: calc(var(--spine) / 2 - 8px);
+    overflow: visible;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: var(--spine) 100px 1fr;
+    align-items: center;
+    width: 100%;
+  }
+  /* Belah ketupat = kotak dengan clip-path, teks tidak ikut diputar */
+  .decision {
+    display: grid;
+    place-items: center;
+    width: var(--spine);
+    aspect-ratio: 1;
+    padding: 2.6rem;
+    background: var(--orange);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+  .yes {
+    position: relative;
+  }
+  .yes .lbl {
+    position: absolute;
+    left: 12px;
+    top: -22px;
+  }
+  .lbl {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .lbl.hot {
+    color: var(--orange-ink);
+  }
+  .no {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .tip {
+    fill: var(--ink);
+    stroke: none;
+  }
+  .hot path {
+    stroke: var(--orange);
+    stroke-width: 2.5;
+  }
+  .hot .tip {
+    fill: var(--orange);
+  }
+  .node.hot {
+    border-color: var(--orange);
+    border-width: 2.5px;
+  }
+  .node .signal {
+    margin-top: 0.6rem;
+  }
+  .wide {
+    width: 100%;
+  }
+  .wide p a {
+    margin-right: 1rem;
+  }
+
+  /* Satu gerakan khusus: konektor tergambar sekali, berurutan dari atas */
+  @media (prefers-reduced-motion: no-preference) {
+    path:not(.tip) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw 420ms var(--ease) forwards;
+    }
+    .tip {
+      opacity: 0;
+      animation: show 120ms linear forwards;
+    }
+    .flow > :nth-child(2) path,
+    .flow > :nth-child(2) .tip {
+      animation-delay: 300ms;
+    }
+    .step:nth-of-type(1) path,
+    .step:nth-of-type(1) .tip {
+      animation-delay: 650ms;
+    }
+    .no:nth-of-type(1) path,
+    .no:nth-of-type(1) .tip {
+      animation-delay: 900ms;
+    }
+    .step:nth-of-type(2) path,
+    .step:nth-of-type(2) .tip {
+      animation-delay: 1150ms;
+    }
+    .no:nth-of-type(2) path,
+    .no:nth-of-type(2) .tip {
+      animation-delay: 1400ms;
+    }
+    .flow > svg:last-of-type path,
+    .flow > svg:last-of-type .tip {
+      animation-delay: 1650ms;
+    }
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes show {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .flow {
+      --spine: 120px;
+    }
+    .step {
+      grid-template-columns: var(--spine) 36px 1fr;
+    }
+    .h {
+      width: 36px;
+    }
+    .decision {
+      padding: 1.9rem;
+      font-size: 0.8rem;
+    }
+    .start,
+    .flow > .terminator--outline {
+      margin-left: 0;
+    }
+    .node {
+      padding: 0.85rem 1rem;
+    }
+    .node h3 {
+      font-size: 1rem;
+    }
+  }
+</style>

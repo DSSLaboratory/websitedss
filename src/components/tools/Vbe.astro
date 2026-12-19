@@ -1,0 +1,50 @@
+---
+/** Jendela Visual Basic Editor: kode VBA pendek, diwarnai seperti VBE. */
+interface Props {
+  title: string;
+  code: string;
+}
+const { title, code } = Astro.props;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const lines = code.split('\n').map((raw) => {
+  const ci = raw.indexOf("'");
+  const body = esc(ci >= 0 ? raw.slice(0, ci) : raw)
+    .replace(/("[^"]*")/g, '<span class="s">$1</span>')
+    .replace(/\b(Sub|End|Function|Dim|As|String|Integer|For|Each|In|Next|If|Then|Else|With|Set|Call)\b/g, '<span class="k">$1</span>');
+  return body + (ci >= 0 ? `<span class="c">${esc(raw.slice(ci))}</span>` : '');
+});
+---
+
+<div class="win vbe">
+  <div class="win__bar">{title}</div>
+  <pre>{lines.map((l) => <span class="l" set:html={l || ' '} />)}</pre>
+</div>
+
+<style>
+  .vbe {
+    border: 1px solid #c8c6c4;
+  }
+  .vbe .win__bar {
+    background: #dfe6ee;
+    color: var(--ink);
+  }
+  pre {
+    margin: 0;
+    padding: 14px 18px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+  .l {
+    display: block;
+  }
+  pre :global(.k) {
+    color: #1f4fbf;
+  }
+  pre :global(.c) {
+    color: #2e7d32;
+  }
+  pre :global(.s) {
+    color: #8a1a1a;
+  }
+</style>

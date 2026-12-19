@@ -1,0 +1,102 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { Image } from 'astro:assets';
+import { fotoAnggota } from '../foto-anggota';
+import publikasi from '../data/publikasi.json';
+import { href, pick, type Lang } from '../i18n';
+
+interface Props {
+  d: CollectionEntry<'dosen'>;
+  lang: Lang;
+}
+const { d, lang } = Astro.props;
+const en = lang === 'en';
+const x = d.data;
+const foto = fotoAnggota(x.nama).asli;
+const bio = pick(lang, x.bio, x.bio_en);
+const pubs = (publikasi as { judul: string; tahun: number; venue: string; url?: string; dosen: string[] }[]).filter((p) => p.dosen.includes(d.id));
+const links = [
+  x.email && { label: 'Email', url: `mailto:${x.email}`, text: x.email },
+  x.scholar && { label: 'Google Scholar', url: x.scholar, text: 'Google Scholar' },
+  x.sinta && { label: 'SINTA', url: x.sinta, text: 'SINTA' },
+  x.scopus && { label: 'Scopus', url: x.scopus, text: 'Scopus' },
+].filter(Boolean) as { label: string; url: string; text: string }[];
+const none = en ? 'Not filled in yet' : 'Belum diisi';
+---
+
+<Base lang={lang} title={x.nama} alt={en ? `/dosen/${d.id}` : `/en/dosen/${d.id}`}>
+  <PageHead lang={lang} crumb={x.nama.split(',')[0]} parent={{ label: en ? 'Lecturers' : 'Dosen', href: href(lang, '/dosen') }} title={x.nama} lead={pick(lang, x.jabatan, x.jabatan_en)} />
+  <section class="page-sec">
+    <div class="wrap two">
+      <div class="win prof">
+        <div class="win__bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>{`profil_${d.id}`}</div>
+        <div class="body">
+          {foto && <Image class="photo" src={foto} alt={x.nama} width={480} />}
+          <h2>{en ? 'About' : 'Tentang'}</h2>
+          <p class:list={[!bio && 'empty-note']}>{bio || (en ? 'Biography not filled in yet.' : 'Biografi belum diisi.')}</p>
+          <h2>{en ? 'Publications' : 'Publikasi'}</h2>
+          {
+            pubs.length ? (
+              <ul>
+                {pubs.map((p) => (
+                  <li>
+                    {p.url ? <a class="link" href={p.url}>{p.judul}</a> : p.judul} <span class="muted">({p.venue}, {p.tahun})</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="empty-note">{en ? 'No publications listed yet.' : 'Belum ada publikasi yang dicantumkan.'}</p>
+            )
+          }
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b>{en ? 'Role' : 'Jabatan'}</b><span>{pick(lang, x.jabatan, x.jabatan_en)}</span></li>
+        <li><b>{en ? 'Expertise' : 'Keahlian'}</b><span class:list={[!x.keahlian.length && 'empty-note']}>{x.keahlian.length ? x.keahlian.join(', ') : none}</span></li>
+        {
+          links.length ? (
+            links.map((l) => (
+              <li>
+                <b>{l.label}</b>
+                <a class="link" href={l.url} rel="noopener">{l.text}</a>
+              </li>
+            ))
+          ) : (
+            <li><b>{en ? 'Links' : 'Tautan'}</b><span class="empty-note">{none}</span></li>
+          )
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .body {
+    display: grid;
+    gap: 14px;
+    padding: 24px 28px 32px;
+    max-width: 70ch;
+  }
+  .body :global(.photo) {
+    height: auto;
+    max-width: 24rem;
+  }
+  .prof .win__bar {
+    background: var(--ink);
+    color: #c9c6d1;
+    font-family: var(--mono);
+    font-weight: 400;
+  }
+  h2 {
+    font-size: 1.75rem;
+    margin-top: 10px;
+  }
+  ul:not(.facts) {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 8px;
+  }
+</style>

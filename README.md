@@ -1,0 +1,112 @@
+# Website Lab DSS
+
+Situs profil Laboratorium Decision Support System, Teknik Industri Undip. Situs ini statis: tidak ada login atau database. Semua isi ada di file dalam repo ini.
+
+Panduan ini untuk asisten lab yang memperbarui isi. Kamu tidak perlu bisa coding. Untuk penjelasan teknis, baca `setup.md`.
+
+## Melihat situs di laptop
+
+Butuh [Node.js](https://nodejs.org) versi 22.23 atau lebih baru.
+
+```bash
+npm install      # sekali saja, di awal
+npm run dev      # buka http://localhost:4321
+npm run build    # cek semua isi; jalankan sebelum mengirim perubahan
+```
+
+Kalau ada isi yang salah format, `npm run build` gagal dan menyebut nama file serta kolomnya. Perbaiki kolom itu, lalu ulangi.
+
+## Menambah kegiatan
+
+1. Buka folder `src/content/kegiatan/`.
+2. Salin salah satu file yang ada. Beri nama `tahun-bulan-tanggal-judul-singkat.md`, misalnya `2027-02-14-pelatihan-vba-feb.md`.
+3. Ubah isinya:
+
+```md
+---
+judul: Pelatihan VBA untuk FEB 2027
+tanggal: 2027-02-14
+kategori: Kelas VBA FEB
+ringkasan: Satu kalimat yang muncul di daftar kegiatan.
+instagram: https://www.instagram.com/p/XXXXXXXX/
+---
+
+Tulis ceritanya di sini. Kosongkan satu baris untuk paragraf baru.
+```
+
+- `kategori` harus salah satu dari: `Praktikum`, `Pelatihan`, `Kelas VBA FEB`, `Open Laboratory`, `Sidang & Seminar`, `Internal`, `Lainnya`.
+- `instagram` boleh dihapus kalau tidak ada.
+- Kalau judul atau ringkasan memuat titik dua (`:`), apit dengan tanda kutip.
+
+Kegiatan otomatis muncul di halaman Kegiatan, bagan per tahun, dan jendela Odoo di Beranda.
+
+## Menambah modul praktikum
+
+> Hanya modul final yang **sudah disetujui dosen pengampu**. Jangan unggah kunci jawaban, soal tes, nilai, atau data praktikan. File yang sudah online tidak bisa ditarik kembali sepenuhnya.
+
+1. Beri nama PDF `praktikum-tahun-modul-nomor.pdf`, misalnya `logpem-2026-modul-1.pdf`. Ukuran maksimal 20 MB.
+2. Taruh di `public/modul/`.
+3. Tambahkan datanya di `src/data/modul.json`:
+
+```json
+[
+  {
+    "id": "logpem-2026-modul-1",
+    "praktikum": "logika-pemrograman",
+    "tahun": "2026/2027",
+    "judul": "Modul 1: Pengenalan Logika Pemrograman",
+    "file": "/modul/logpem-2026-modul-1.pdf",
+    "disetujui_oleh": "Nama dosen yang menyetujui"
+  }
+]
+```
+
+`praktikum` diisi nama file di `src/content/praktikum/` tanpa `.md`.
+
+## Mengganti asisten lab
+
+Semua ada di `src/data/asisten.json`. Untuk periode baru, tambahkan satu blok dengan `"aktif": true` dan ubah blok lama menjadi `"aktif": false`.
+
+Tiap anggota:
+
+```json
+{
+  "nama": "Nama Lengkap",
+  "panggilan": "Nama",
+  "jabatan": "Staff of Human Resource",
+  "angkatan": "2025",
+  "instagram": "https://www.instagram.com/akun/"
+}
+```
+
+`panggilan` harus bagian dari `nama`, karena bagian itu yang ditebalkan. `instagram` boleh dihapus; kartunya lalu menuju post IG divisi.
+
+**Minta izin dulu** sebelum menampilkan nama, foto, dan akun seseorang. Jangan pernah mencantumkan NIM atau nomor HP.
+
+## Foto dosen dan asisten
+
+Tiap orang butuh dua file bernama sama, yaitu nama tanpa gelar, huruf kecil, spasi jadi tanda hubung (`m-alief-widjonarko`):
+
+| File | Folder |
+|---|---|
+| Foto asli `.jpg`, 1600 x 2000, puncak kepala sekitar 8% dari atas | `src/assets/anggota/` |
+| Foto tanpa background `.png`, kanvas sama persis | `src/assets/anggota/tanpa-bg/` |
+
+Logo dan bayangannya dibuat otomatis. Tanpa file `.png`, kartu menampilkan foto biasa. Tanpa keduanya, kartu menampilkan nama panggilan.
+
+## Isi lain
+
+| Yang diubah | File |
+|---|---|
+| Profil dosen: keahlian, bio, email, Scholar, SINTA | `src/content/dosen/` |
+| Materi praktikum | `src/content/praktikum/` |
+| Buka atau tutup rekrutmen, syarat, tahapan, link formulir | `src/data/site.json`, bagian `oprec` |
+| Email lab, media sosial, formulir peminjaman ruang | `src/data/site.json` |
+| Visi, misi, topik riset, fasilitas | `src/data/profil.json` |
+| Publikasi | `src/data/publikasi.json` |
+| Post Instagram di halaman Kegiatan | `src/data/instagram.json` |
+
+## Memasang di hosting
+
+- Perintah build: `npm run build`. Folder hasil: `dist`.
+- Isi variabel lingkungan `SITE_URL` dengan alamat situs, misalnya `https://dss.ti.undip.ac.id`. Tanpa ini, sitemap dan gambar preview saat link dibagikan tidak keluar.

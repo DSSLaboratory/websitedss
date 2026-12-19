@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+
+# Foto mentah (berisi data pribadi aslab) & keluaran graphify
+assets-src/
+graphify-out/
+
+# Dicetak ulang otomatis oleh scripts/lapisan-kartu.mjs
+src/assets/anggota/lapisan/
+
+# Alat & berkas sementara
+.impeccable/
+.vercel/
+.env*
+*.zip

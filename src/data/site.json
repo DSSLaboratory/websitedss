@@ -1,0 +1,43 @@
+{
+  "nama": "Laboratorium Decision Support System",
+  "nama_en": "Decision Support System Laboratory",
+  "singkat": "Lab DSS",
+  "departemen": "Departemen Teknik Industri, Universitas Diponegoro",
+  "departemen_en": "Department of Industrial Engineering, Diponegoro University",
+  "alamat": "Lantai 4, Gedung Departemen Teknik Industri, Fakultas Teknik, Universitas Diponegoro, Jl. Prof. Soedarto, S.H., Tembalang, Semarang 50275",
+  "alamat_en": "4th Floor, Industrial Engineering Building, Faculty of Engineering, Diponegoro University, Jl. Prof. Soedarto, S.H., Tembalang, Semarang 50275, Indonesia",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Teknik+Industri+Universitas+Diponegoro+Tembalang",
+  "email": "",
+  "sosmed": {
+    "instagram": {
+      "label": "labdss.undip",
+      "url": "https://www.instagram.com/labdss.undip/"
+    },
+    "tiktok": {
+      "label": "labdss.undip",
+      "url": "https://www.tiktok.com/@labdss.undip"
+    },
+    "youtube": {
+      "label": "DSS Laboratory",
+      "url": ""
+    },
+    "linkedin": {
+      "label": "Decision Support System Laboratory",
+      "url": ""
+    }
+  },
+  "form_peminjaman": "",
+  "oprec": {
+    "buka": false,
+    "periode": "",
+    "link_form": "",
+    "syarat": [],
+    "tahapan": [],
+    "faq": [
+      {
+        "q": "Kapan oprec aslab dibuka?",
+        "a": "Biasanya menjelang pergantian kepengurusan. Pantau Instagram @labdss.undip untuk pengumuman resmi."
+      }
+    ]
+  }
+}

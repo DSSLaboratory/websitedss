@@ -1,0 +1,198 @@
+[
+  {
+    "id": "2026-2027",
+    "periode": "2026/2027",
+    "aktif": true,
+    "divisi": [
+      {
+        "nama": "Steering Committee",
+        "tugas": "Mengarahkan, mengoordinasi, dan mengevaluasi kegiatan seluruh divisi.",
+        "anggota": [
+          {
+            "nama": "M. Dzaki Arkaan H",
+            "panggilan": "Dzaki",
+            "jabatan": "Coordinator Assistant",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/dzakiarkaanh/"
+          },
+          {
+            "nama": "Siti Afifah Syata",
+            "panggilan": "Afi",
+            "jabatan": "Secretary & Treasurer",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/afsyta/"
+          }
+        ],
+        "instagram": "https://www.instagram.com/p/Dd1TpWgFEh5/"
+      },
+      {
+        "nama": "Training & Resource",
+        "tugas": "Menyiapkan peralatan praktikum, pelatihan internal asisten, dan pelatihan terbuka untuk peserta eksternal.",
+        "anggota": [
+          {
+            "nama": "M. Dian Fajar S",
+            "panggilan": "Fajar",
+            "jabatan": "Head of Training & Resource",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/fajarstywn12_/"
+          },
+          {
+            "nama": "Zihan Sekar Naira A S",
+            "panggilan": "Zihan",
+            "jabatan": "Staff of Training & Resource",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/zihansekar_/"
+          },
+          {
+            "nama": "Khayru Valditya Putra",
+            "panggilan": "Valdi",
+            "jabatan": "Staff of Training & Resource",
+            "angkatan": "2024",
+            "instagram": "https://www.instagram.com/valdityaputra/"
+          },
+          {
+            "nama": "Faza Addinur Azza",
+            "panggilan": "Faza",
+            "jabatan": "Staff of Training & Resource",
+            "angkatan": "2024",
+            "instagram": "https://www.instagram.com/fazaa__aa/"
+          },
+          {
+            "nama": "Daffa Citraka Hadi",
+            "panggilan": "Daffa",
+            "jabatan": "Staff of Training & Resource",
+            "angkatan": "2024",
+            "instagram": "https://www.instagram.com/daffalmighty/"
+          },
+          {
+            "nama": "Dennise Bassam A",
+            "panggilan": "Dennise",
+            "jabatan": "Staff of Training & Resource",
+            "angkatan": "2024",
+            "instagram": "https://www.instagram.com/dba298/"
+          }
+        ],
+        "instagram": "https://www.instagram.com/p/Dd1TSTjlFqB/"
+      },
+      {
+        "nama": "Development & Practicum",
+        "tugas": "Mengelola praktikum Logika Pemrograman, Internet of Things, dan Simulasi Komputer, serta proyek lab.",
+        "anggota": [
+          {
+            "nama": "Irana Rizki M",
+            "panggilan": "Irana",
+            "jabatan": "Head of Development & Practicum",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/iranarizky/"
+          },
+          {
+            "nama": "M. Fikri Al Fathin",
+            "panggilan": "Fikri",
+            "jabatan": "Staff of Development & Practicum",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/alfthinnn/"
+          },
+          {
+            "nama": "Anisa Naila M",
+            "panggilan": "Ila",
+            "jabatan": "Staff of Development & Practicum",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/nailaamuth_/"
+          },
+          {
+            "nama": "Muhammad Akbar",
+            "panggilan": "Akbar",
+            "jabatan": "Staff of Development & Practicum",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/kbarrm_/"
+          },
+          {
+            "nama": "Aulia Syifauljannah",
+            "panggilan": "Aul",
+            "jabatan": "Staff of Development & Practicum",
+            "angkatan": "2024",
+            "instagram": "https://www.instagram.com/auliasyiifa_/"
+          },
+          {
+            "nama": "Alinda Intan R",
+            "panggilan": "Intan",
+            "jabatan": "Staff of Development & Practicum",
+            "angkatan": "2024",
+            "instagram": "https://www.instagram.com/alindaintnr/"
+          }
+        ],
+        "instagram": "https://www.instagram.com/p/Dd1LnHaARhs/"
+      },
+      {
+        "nama": "Human Resource",
+        "tugas": "Menjaga kekompakan dan pengembangan anggota.",
+        "anggota": [
+          {
+            "nama": "M. Rafi Krisna W",
+            "panggilan": "Rafi",
+            "jabatan": "Head of Human Resource",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/rafi_krisna/"
+          },
+          {
+            "nama": "M. Alief Widjonarko",
+            "panggilan": "Jonar",
+            "jabatan": "Staff of Human Resource",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/jonaaarr/"
+          },
+          {
+            "nama": "Mutiara Theresia H",
+            "panggilan": "Muti",
+            "jabatan": "Staff of Human Resource",
+            "angkatan": "2024",
+            "instagram": "https://www.instagram.com/mutiaratherh/"
+          },
+          {
+            "nama": "Jonathan Carlos I",
+            "panggilan": "Jonathan",
+            "jabatan": "Staff of Human Resource",
+            "angkatan": "2024",
+            "instagram": "https://www.instagram.com/jonathan.crls/"
+          }
+        ],
+        "instagram": "https://www.instagram.com/p/Dd1KCQeAXK2/"
+      },
+      {
+        "nama": "Media & Public Relation",
+        "tugas": "Mengelola media sosial dan komunikasi publik lab.",
+        "anggota": [
+          {
+            "nama": "Farah Nindya P",
+            "panggilan": "Farah",
+            "jabatan": "Head of Media & Public Relation",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/faraahnindya/"
+          },
+          {
+            "nama": "M. Fikri Ardani",
+            "panggilan": "Fikri",
+            "jabatan": "Staff of Media & Public Relation",
+            "angkatan": "2023",
+            "instagram": "https://www.instagram.com/mfikri_ardani/"
+          },
+          {
+            "nama": "Sekar Ayu Kinanti",
+            "panggilan": "Sekar",
+            "jabatan": "Staff of Media & Public Relation",
+            "angkatan": "2024",
+            "instagram": "https://www.instagram.com/sekkarayu_/"
+          },
+          {
+            "nama": "Muhammad Rafli",
+            "panggilan": "Rafli",
+            "jabatan": "Staff of Media & Public Relation",
+            "angkatan": "2024",
+            "instagram": "https://www.instagram.com/__rfli__/"
+          }
+        ],
+        "instagram": "https://www.instagram.com/p/Dd1JssHASqx/"
+      }
+    ]
+  }
+]

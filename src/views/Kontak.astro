@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SerialMonitor from '../components/tools/SerialMonitor.astro';
+import site from '../data/site.json';
+import { pick, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const sos = Object.entries(site.sosmed).filter(([, s]) => s.url);
+---
+
+<Base lang={lang} title={en ? 'Contact' : 'Kontak'} alt={en ? '/kontak' : '/en/kontak'}>
+  <PageHead lang={lang} crumb={en ? 'Contact' : 'Kontak'} title={en ? 'Reach the DSS Lab' : 'Hubungi Lab DSS'} lead={en ? 'The fastest way is a direct message on Instagram. Or come to the 4th floor of the Industrial Engineering building.' : 'Cara tercepat: DM Instagram. Atau datang langsung ke lantai 4 Gedung Teknik Industri.'} />
+  <section class="page-sec holes">
+    <div class="wrap two">
+      <SerialMonitor
+        title={en ? 'Serial Monitor: contact' : 'Serial Monitor: kontak'}
+        lines={[
+          ...sos.map(([k, s]) => ({ k, v: `@${s.label}`, href: s.url })),
+          { k: 'email', v: site.email || (en ? 'not available yet' : 'belum tersedia'), signal: !site.email, href: site.email ? `mailto:${site.email}` : undefined },
+        ]}
+        prompt={en ? 'Questions about practicum, training or recruitment?' : 'Pertanyaan soal praktikum, pelatihan, atau rekrutmen?'}
+        action={{ label: en ? 'Message on Instagram' : 'Kirim lewat Instagram', href: site.sosmed.instagram.url }}
+      />
+      <div class="addr">
+        <h2>{en ? 'Address' : 'Alamat'}</h2>
+        <p>{pick(lang, site.alamat, site.alamat_en)}</p>
+        <a class="cta cta--ink" href={site.maps} target="_blank" rel="noopener"><span class="led" aria-hidden="true"></span>{en ? 'Open in Google Maps' : 'Buka di Google Maps'}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .addr {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    background: var(--white);
+    padding: 24px 26px 28px;
+    border-radius: 6px;
+    box-shadow: 0 1px 0 rgb(28 27 34 / 0.08);
+  }
+</style>

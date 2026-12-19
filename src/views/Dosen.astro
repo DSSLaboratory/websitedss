@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import AnggotaCard from '../components/AnggotaCard.astro';
+import asisten from '../data/asisten.json';
+import { href, pick, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const dosen = (await getCollection('dosen')).sort((a, b) => a.data.urutan - b.data.urutan);
+const periode = asisten.find((a) => a.aktif)?.periode ?? '';
+---
+
+<Base lang={lang} title={en ? 'Lecturers' : 'Dosen'} alt={en ? '/dosen' : '/en/dosen'}>
+  <PageHead
+    lang={lang}
+    crumb={en ? 'Lecturers' : 'Dosen'}
+    title={en ? `${dosen.length} lecturers, one lab` : `${dosen.length} dosen, satu lab`}
+    lead={en ? 'The head of laboratory and the expert lecturers who guide practicum, training and research at the DSS Lab.' : 'Kepala laboratorium dan dosen ahli yang mendampingi praktikum, pelatihan, dan riset di Lab DSS.'}
+  />
+  <section class="page-sec holes">
+    <div class="wrap">
+      <h2 class="ttl">{t(lang).dosenLab} {periode}</h2>
+      <ul class="kartu-grid">
+        {
+          dosen.map((d, i) => (
+            <li>
+              <AnggotaCard
+                nama={d.data.nama}
+                panggilan={d.data.panggilan}
+                jabatan={pick(lang, d.data.jabatan, d.data.jabatan_en)}
+                meta={periode}
+                awal={i === 0}
+                link={{ label: en ? 'Profile' : 'Profil', href: href(lang, `/dosen/${d.id}`) }}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ttl {
+    width: fit-content;
+    margin-bottom: 26px;
+    padding-right: 8px;
+    background: var(--board);
+  }
+</style>

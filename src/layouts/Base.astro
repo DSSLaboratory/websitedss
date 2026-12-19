@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageLoader from '../components/PageLoader.astro';
+import site from '../data/site.json';
+import { pick, type Lang } from '../i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Lang;
+  /** Path versi bahasa lain. Kosongkan kalau halaman ini hanya ada dalam bahasa Indonesia. */
+  alt?: string;
+}
+const { title, description, lang = 'id', alt } = Astro.props;
+const siteName = pick(lang, site.nama, site.nama_en);
+const fullTitle = title ? `${title} · ${siteName}` : `${siteName} · Undip`;
+const desc = description ?? pick(lang, `${site.nama}, ${site.departemen}.`, `${site.nama_en}, ${site.departemen_en}.`);
+const switchTo = alt ?? (lang === 'en' ? '/' : '/en');
+const idPath = lang === 'id' ? Astro.url.pathname : alt;
+const enPath = lang === 'en' ? Astro.url.pathname : alt;
+// Canonical, hreflang, dan gambar preview wajib URL lengkap, jadi baru keluar kalau SITE_URL diisi (astro.config.mjs).
+const abs = (path: string) => new URL(path.replace(/\/?$/, '/'), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'} />
+    <meta property="og:site_name" content={siteName} />
+    {
+      Astro.site && (
+        <>
+          <link rel="canonical" href={abs(Astro.url.pathname)} />
+          <meta property="og:url" content={abs(Astro.url.pathname)} />
+          <meta property="og:image" content={new URL('/images/og.jpg', Astro.site).href} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta name="twitter:card" content="summary_large_image" />
+          {alt && idPath && <link rel="alternate" hreflang="id" href={abs(idPath)} />}
+          {alt && enPath && <link rel="alternate" hreflang="en" href={abs(enPath)} />}
+          {alt && idPath && <link rel="alternate" hreflang="x-default" href={abs(idPath)} />}
+        </>
+      )
+    }
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Loader logo hanya di halaman pertama tiap sesi. Hapus skrip ini kalau mau tampil di setiap halaman.
+      try {
+        if (sessionStorage.getItem('dss-loader-seen')) document.documentElement.classList.add('dss-loader-skip');
+        sessionStorage.setItem('dss-loader-seen', '1');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <PageLoader lang={lang} />
+    <a class="skip" href="#main">{lang === 'en' ? 'Skip to content' : 'Lewati ke konten'}</a>
+    <Header lang={lang} switchTo={switchTo} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      // Kabel jumper di tiap section alat tergambar sekali saat section masuk layar.
+      const secs = document.querySelectorAll<HTMLElement>('[data-jumper]');
+      secs.forEach((s) => {
+        s.querySelectorAll<SVGPathElement>('.jumper path').forEach((p) => p.style.setProperty('--len', String(Math.ceil(p.getTotalLength()))));
+      });
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-seen'), io.unobserve(e.target))),
+        { threshold: 0.25 },
+      );
+      secs.forEach((s) => io.observe(s));
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -999px;
+  }
+  .skip:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    background: var(--orange);
+    color: var(--ink);
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+  }
+</style>

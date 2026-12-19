@@ -1,0 +1,57 @@
+---
+/** Arsip modul sebagai sheet Excel. Kosong = satu baris jujur "Belum ada modul yang diunggah". */
+import Workbook from './tools/Workbook.astro';
+import modulData from '../data/modul.json';
+
+interface Modul {
+  praktikum: string;
+  tahun: string;
+  judul: string;
+  file: string;
+  disetujui_oleh: string;
+}
+interface Props {
+  names: Record<string, string>;
+  only?: string; // slug praktikum, untuk halaman detail
+  lang?: 'id' | 'en';
+}
+const { names, only, lang = 'id' } = Astro.props;
+const en = lang === 'en';
+const rows = (modulData as Modul[]).filter((m) => !only || m.praktikum === only).sort((a, b) => b.tahun.localeCompare(a.tahun));
+---
+
+<Workbook file={en ? 'module_archive.xlsx' : 'arsip_modul.xlsx'} lang={lang} ref="A1" fx={en ? 'Practicum' : 'Praktikum'} sheets={[{ id: 'arsip', label: en ? 'Module archive' : 'Arsip modul' }]}>
+  <table class="sheet" slot="arsip">
+    <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+    <tbody>
+      <tr class="hdr">
+        <td class="rn">1</td><td>Praktikum</td><td>{en ? 'Academic year' : 'Tahun ajaran'}</td><td>{en ? 'Title' : 'Judul'}</td><td>{en ? 'Approved by' : 'Disetujui'}</td><td>File</td>
+      </tr>
+      {
+        rows.length === 0 ? (
+          <tr>
+            <td class="rn">2</td>
+            <td colspan="5" class="void" data-c="A2">
+              {en ? 'No modules uploaded yet. Modules appear here once a lecturer has approved them.' : 'Belum ada modul yang diunggah. Modul muncul di sini setelah disetujui dosen.'}
+            </td>
+          </tr>
+        ) : (
+          rows.map((m, i) => (
+            <tr>
+              <td class="rn">{i + 2}</td>
+              <td data-c={`A${i + 2}`}>{names[m.praktikum] ?? m.praktikum}</td>
+              <td data-c={`B${i + 2}`}>{m.tahun}</td>
+              <td data-c={`C${i + 2}`}>{m.judul}</td>
+              <td data-c={`D${i + 2}`}>{m.disetujui_oleh}</td>
+              <td>
+                <a href={m.file} download>
+                  PDF
+                </a>
+              </td>
+            </tr>
+          ))
+        )
+      }
+    </tbody>
+  </table>
+</Workbook>

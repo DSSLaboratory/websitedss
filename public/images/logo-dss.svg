@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 110 860 860" role="img" aria-label="Logo Lab DSS">
+  <!-- Vektor logo Lab DSS, dibangun ulang dari lingkaran yang diukur dari logo asli 1080x1080. -->
+  <defs>
+    <clipPath id="dss-body"><circle cx="457" cy="650.5" r="300"/></clipPath>
+    <clipPath id="dss-hole-cut"><circle cx="399.5" cy="559.5" r="230.3"/></clipPath>
+    <mask id="dss-not-yellow" maskUnits="userSpaceOnUse" x="110" y="110" width="860" height="860">
+      <rect x="110" y="110" width="860" height="860" fill="#fff"/>
+      <circle cx="400" cy="556.5" r="230" fill="#000"/>
+    </mask>
+    <mask id="dss-head-gap" maskUnits="userSpaceOnUse" x="110" y="110" width="860" height="860">
+      <rect x="110" y="110" width="860" height="860" fill="#fff"/>
+      <circle cx="314" cy="413" r="83.8" fill="#000"/>
+    </mask>
+    <mask id="dss-hole" maskUnits="userSpaceOnUse" x="110" y="110" width="860" height="860">
+      <rect x="110" y="110" width="860" height="860" fill="#fff"/>
+      <circle cx="458" cy="652" r="176" fill="#000" clip-path="url(#dss-hole-cut)"/>
+    </mask>
+  </defs>
+  <g mask="url(#dss-hole)" fill="#ED5E02">
+    <g mask="url(#dss-not-yellow)">
+      <circle cx="457" cy="650.5" r="300"/>
+      <path d="M615.2 448.7A157.25 157.25 0 1 1 823 449.6" fill="none" stroke="#ED5E02" stroke-width="89.7"/>
+    </g>
+    <circle cx="821.4" cy="453.2" r="45.6"/>
+    <g clip-path="url(#dss-body)" mask="url(#dss-head-gap)">
+      <circle cx="400" cy="556.5" r="230" fill="#ECB705"/>
+    </g>
+    <circle cx="314" cy="413" r="65.5"/>
+  </g>
+</svg>

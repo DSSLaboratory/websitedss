@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SerialMonitor from '../components/tools/SerialMonitor.astro';
+import profil from '../data/profil.json';
+import site from '../data/site.json';
+import { pick, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const f = profil.fasilitas;
+const none = en ? 'not recorded yet' : 'belum dicatat';
+const ruang = profil.layanan.find((l) => l.nama.startsWith('Ruang'));
+---
+
+<Base lang={lang} title={en ? 'Facilities' : 'Fasilitas'} alt={en ? '/fasilitas' : '/en/fasilitas'}>
+  <PageHead lang={lang} crumb={en ? 'Facilities' : 'Fasilitas'} title={en ? 'Room & equipment' : 'Ruang & perangkat'} lead={pick(lang, f.lokasi, f.lokasi_en)}>
+    <div slot="aside">
+      <SerialMonitor
+        title="Serial Monitor"
+        lines={[
+          { k: en ? 'capacity' : 'kapasitas', v: f.kapasitas || none, signal: !f.kapasitas },
+          { k: 'PC', v: f.pc || none, signal: !f.pc },
+          { k: en ? 'hours' : 'jam', v: pick(lang, f.jam, f.jam_en) || none, signal: !f.jam },
+          { k: 'software', v: `${f.software.length}` },
+        ]}
+      />
+    </div>
+  </PageHead>
+  <section class="page-sec">
+    <div class="wrap two">
+      <div class="prose">
+        <h2>Software</h2>
+        <ul class="tags">{f.software.map((s) => <li>{s}</li>)}</ul>
+        {
+          ruang && (
+            <>
+              <h2>{pick(lang, ruang.nama, ruang.nama_en)}</h2>
+              <p>{pick(lang, ruang.deskripsi, ruang.deskripsi_en)}</p>
+            </>
+          )
+        }
+        {
+          site.form_peminjaman ? (
+            <a class="cta" href={site.form_peminjaman} target="_blank" rel="noopener">
+              <span class="led" aria-hidden="true" />
+              {en ? 'Request a room booking' : 'Ajukan peminjaman ruang'}
+            </a>
+          ) : (
+            <p class="empty-note">
+              {en ? 'The online booking form is not available yet; ask the lab through Instagram ' : 'Formulir peminjaman online belum tersedia; tanyakan ke lab lewat Instagram '}
+              <a class="link" href={site.sosmed.instagram.url} target="_blank" rel="noopener">@{site.sosmed.instagram.label}</a>.
+            </p>
+          )
+        }
+      </div>
+      <img class="photo" src="/images/foto/gedung-ti.webp" alt={en ? 'Industrial Engineering building, Diponegoro University' : 'Gedung Departemen Teknik Industri Universitas Diponegoro'} width="1600" height="1066" loading="lazy" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+  .prose .cta {
+    justify-self: start;
+  }
+</style>

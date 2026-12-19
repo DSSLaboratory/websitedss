@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  item: CollectionEntry<'kegiatan'>;
+}
+const { item } = Astro.props;
+const k = item.data;
+const tgl = k.tanggal.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<a class="log row" href={`/kegiatan/${item.id}`} data-kategori={k.kategori}>
+  <span class="meta">
+    <time datetime={k.tanggal.toISOString().slice(0, 10)}>{tgl}</time>
+    <span>{k.kategori}</span>
+  </span>
+  <span class="txt">
+    <strong>{k.judul}</strong>
+    <span class="muted">{k.ringkasan}</span>
+  </span>
+</a>
+
+<style>
+  .log {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 2rem;
+    text-decoration: none;
+    transition: transform var(--t-fast) var(--ease);
+  }
+  .log:hover strong {
+    color: var(--orange-ink);
+  }
+  .meta {
+    display: grid;
+    align-content: start;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .txt {
+    display: grid;
+    gap: 0.3rem;
+  }
+  strong {
+    font-weight: 800;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    transition: color var(--t-fast) var(--ease);
+  }
+  .muted {
+    font-size: 0.92rem;
+  }
+  @media (max-width: 640px) {
+    .log {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+    .meta {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .meta span::before {
+      content: ', ';
+      margin-left: -0.5rem;
+    }
+  }
+</style>

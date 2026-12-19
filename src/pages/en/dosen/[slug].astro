@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import DosenDetail from '../../../views/DosenDetail.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('dosen')).map((d) => ({ params: { slug: d.id }, props: { d } }));
+}
+const { d } = Astro.props;
+---
+
+<DosenDetail d={d} lang="en" />

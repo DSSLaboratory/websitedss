@@ -1,0 +1,157 @@
+---
+/**
+ * Loader halaman dengan logo DSS (loading in saat halaman dibuka, loading out setelah window "load").
+ * Hanya tampil di halaman pertama tiap sesi browser, supaya pindah halaman tidak tertahan ±1,7 detik.
+ * Aturan itu ada di skrip kecil di <head> Base.astro; hapus skrip itu kalau mau tampil di setiap halaman.
+ * Kontrol manual: window.DSSLoader.show() / window.DSSLoader.hide().
+ */
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'id' } = Astro.props;
+const label = lang === 'en' ? 'Loading page' : 'Memuat halaman';
+---
+
+<div class="dss-loader is-in" id="dss-loader" role="status" aria-live="polite" aria-label={label}>
+  <svg viewBox="110 110 860 860" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="dl-body-clip"><circle cx="457" cy="650.5" r="300"></circle></clipPath>
+      <clipPath id="dl-hole-cut"><circle cx="399.5" cy="559.5" r="230.3"></circle></clipPath>
+      <mask id="dl-not-yellow" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="1480">
+        <rect x="-200" y="-200" width="1480" height="1480" fill="#fff"></rect>
+        <circle cx="400" cy="556.5" r="230" fill="#000"></circle>
+      </mask>
+      <mask id="dl-head-gap" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="1480">
+        <rect x="-200" y="-200" width="1480" height="1480" fill="#fff"></rect>
+        <circle class="dl-head" cx="314" cy="413" r="83.8" fill="#000"></circle>
+      </mask>
+      <mask id="dl-hole" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="1480">
+        <rect x="-200" y="-200" width="1480" height="1480" fill="#fff"></rect>
+        <g clip-path="url(#dl-hole-cut)"><circle class="dl-hole" cx="458" cy="652" r="176" fill="#000"></circle></g>
+      </mask>
+    </defs>
+    <g mask="url(#dl-hole)" fill="#ED5E02">
+      <g mask="url(#dl-not-yellow)">
+        <circle class="dl-body" cx="457" cy="650.5" r="300"></circle>
+        <path
+          class="dl-hook"
+          d="M615.2 448.7A157.25 157.25 0 1 1 823 449.6"
+          pathLength="100"
+          fill="none"
+          stroke="#ED5E02"
+          stroke-width="89.7"
+          stroke-dasharray="100 100"></path>
+      </g>
+      <circle class="dl-cap" cx="821.4" cy="453.2" r="45.6"></circle>
+      <g clip-path="url(#dl-body-clip)" mask="url(#dl-head-gap)">
+        <circle class="dl-yellow" cx="400" cy="556.5" r="230" fill="#ECB705"></circle>
+      </g>
+      <circle class="dl-head" cx="314" cy="413" r="65.5"></circle>
+    </g>
+  </svg>
+</div>
+
+<script is:inline>
+  (function () {
+    var el = document.getElementById('dss-loader');
+    if (!el) return;
+    var MIN_MS = 1700; // biarkan animasi masuk selesai dulu
+    var shownAt = performance.now();
+    var timer;
+
+    function hide() {
+      if (el.hidden || el.classList.contains('is-out')) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        el.classList.remove('is-in');
+        el.classList.add('is-out');
+      }, Math.max(0, MIN_MS - (performance.now() - shownAt)));
+    }
+    function show() {
+      clearTimeout(timer);
+      document.documentElement.classList.remove('dss-loader-skip');
+      el.hidden = false;
+      el.classList.remove('is-out', 'is-in');
+      void el.getBoundingClientRect(); // restart animasi CSS
+      el.classList.add('is-in');
+      shownAt = performance.now();
+    }
+    el.addEventListener('animationend', function (e) {
+      if (e.target === el && el.classList.contains('is-out')) el.hidden = true;
+    });
+    window.DSSLoader = { show: show, hide: hide };
+
+    // Kelas ini dipasang skrip kecil di <head> Base.astro (sebelum halaman tergambar, jadi tidak berkedip).
+    if (document.documentElement.classList.contains('dss-loader-skip')) {
+      el.hidden = true;
+      return;
+    }
+    if (document.readyState === 'complete') hide();
+    else window.addEventListener('load', hide);
+  })();
+</script>
+
+<style is:global>
+  .dss-loader {
+    --dss-loader-bg: #fff;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background: var(--dss-loader-bg);
+  }
+  .dss-loader[hidden],
+  .dss-loader-skip .dss-loader { display: none; }
+  .dss-loader svg { width: clamp(88px, 16vmin, 150px); height: auto; overflow: visible; }
+  .dss-loader .dl-body,
+  .dss-loader .dl-hole,
+  .dss-loader .dl-yellow,
+  .dss-loader .dl-cap,
+  .dss-loader .dl-head {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Loading in */
+  .dss-loader.is-in .dl-body   { animation: dl-pop 0.55s cubic-bezier(0.34, 1.45, 0.5, 1) both; }
+  .dss-loader.is-in .dl-hole   { animation: dl-grow 0.5s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .dss-loader.is-in .dl-yellow { animation: dl-grow 0.5s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .dss-loader.is-in .dl-hook   { animation: dl-draw 0.65s 0.38s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .dss-loader.is-in .dl-cap    { animation: dl-pop 0.3s 0.96s cubic-bezier(0.34, 1.6, 0.5, 1) both; }
+  .dss-loader.is-in .dl-head   { animation: dl-drop 0.6s 1s both, dl-bob 1.8s 1.7s ease-in-out infinite; }
+
+  /* Loading out */
+  .dss-loader.is-out            { animation: dl-fade 0.35s 0.66s ease both; }
+  .dss-loader.is-out .dl-head   { animation: dl-lift 0.28s cubic-bezier(0.5, 0, 0.75, 0) both; }
+  .dss-loader.is-out .dl-cap    { animation: dl-shrink 0.2s 0.06s ease-in both; }
+  .dss-loader.is-out .dl-hook   { animation: dl-undraw 0.42s 0.08s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .dss-loader.is-out .dl-yellow { animation: dl-shrink 0.3s 0.3s cubic-bezier(0.5, 0, 0.75, 0) both; }
+  .dss-loader.is-out .dl-hole   { animation: dl-shrink 0.3s 0.34s cubic-bezier(0.5, 0, 0.75, 0) both; }
+  .dss-loader.is-out .dl-body   { animation: dl-out 0.4s 0.46s cubic-bezier(0.5, 0, 0.75, 0) both; }
+
+  @keyframes dl-pop    { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes dl-grow   { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes dl-shrink { from { transform: scale(1); } to { transform: scale(0); } }
+  @keyframes dl-draw   { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes dl-undraw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+  @keyframes dl-drop {
+    0%   { transform: translateY(-300px) scale(0.6); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+    55%  { transform: translateY(0) scale(1.08, 0.88); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+    75%  { transform: translateY(-34px) scale(0.97, 1.04); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+    100% { transform: none; }
+  }
+  @keyframes dl-bob  { 0%, 100% { transform: none; } 50% { transform: translateY(-16px); } }
+  @keyframes dl-lift { from { transform: none; } to { transform: translateY(-70px) scale(0); } }
+  @keyframes dl-out  { 0% { transform: scale(1); } 35% { transform: scale(1.08); } 100% { transform: scale(0); } }
+  @keyframes dl-fade { to { opacity: 0; visibility: hidden; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dss-loader *,
+    .dss-loader.is-in *,
+    .dss-loader.is-out * { animation: none !important; }
+    .dss-loader.is-out { animation: dl-fade 0.3s ease both; }
+  }
+</style>

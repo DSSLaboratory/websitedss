@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SerialMonitor from '../components/tools/SerialMonitor.astro';
+import site from '../data/site.json';
+
+const o = site.oprec;
+const kosong = 'Belum dicantumkan untuk periode berikutnya.';
+---
+
+<Base title="Rekrutmen asisten lab">
+  <PageHead crumb="Rekrutmen" title="Rekrutmen asisten lab" lead="Asisten Lab DSS mengelola praktikum, pelatihan, dan media lab. Pengumuman resmi selalu lewat Instagram @labdss.undip.">
+    <div slot="aside">
+      <SerialMonitor
+        title="Serial Monitor: oprec"
+        lines={[
+          { k: 'status', v: o.buka ? 'DIBUKA' : 'BELUM DIBUKA', signal: true },
+          { k: 'periode', v: o.periode || 'belum diumumkan' },
+          { k: 'formulir', v: o.link_form ? 'tersedia' : 'belum ada', href: o.link_form || undefined },
+        ]}
+        action={{ label: 'Pantau Instagram', href: site.sosmed.instagram.url }}
+      />
+    </div>
+  </PageHead>
+  <section class="page-sec">
+    <div class="wrap two">
+      <div class="prose">
+        <h2>Syarat</h2>
+        {o.syarat.length ? <ul>{(o.syarat as string[]).map((s) => <li>{s}</li>)}</ul> : <p class="empty-note">{kosong}</p>}
+        <h2>Tahapan</h2>
+        {o.tahapan.length ? <ol>{(o.tahapan as string[]).map((s) => <li>{s}</li>)}</ol> : <p class="empty-note">{kosong}</p>}
+        {o.buka && o.link_form && <a class="cta" href={o.link_form} target="_blank" rel="noopener"><span class="led" aria-hidden="true" />Daftar sekarang</a>}
+      </div>
+      <div>
+        <h2 class="h3">Pertanyaan umum</h2>
+        <ul class="facts faq">
+          {o.faq.map((f) => <li><b>{f.q}</b><span>{f.a}</span></li>)}
+        </ul>
+        <p class="more"><a class="link" href="/asisten">Kenali divisi asisten lab</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h3 {
+    font-size: 1.75rem;
+    margin-bottom: 16px;
+  }
+  .faq li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .faq b {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .more {
+    margin-top: 18px;
+  }
+</style>

@@ -1,0 +1,69 @@
+{
+  "tagline": "Belajar mengambil keputusan dengan data, logika, dan teknologi.",
+  "tagline_en": "Learning to make decisions with data, logic, and technology.",
+  "profil": "Laboratorium Decision Support System (DSS) adalah laboratorium di Departemen Teknik Industri Universitas Diponegoro yang mendukung pembelajaran pemrograman, Internet of Things, simulasi komputer, dan sistem pendukung keputusan. Lab DSS menyelenggarakan praktikum, pelatihan untuk mahasiswa dan peserta eksternal, serta mendukung riset dosen dan mahasiswa.",
+  "profil_en": "The Decision Support System (DSS) Laboratory is part of the Department of Industrial Engineering, Diponegoro University. It supports learning in programming, the Internet of Things, computer simulation, and decision support systems. The lab runs practicum courses, training for students and external participants, and supports research by lecturers and students.",
+  "visi": "",
+  "visi_en": "",
+  "misi": [],
+  "misi_en": [],
+  "bidang": [
+    {
+      "nama": "Sistem Pendukung Keputusan",
+      "nama_en": "Decision Support Systems"
+    },
+    {
+      "nama": "Logika & Pemrograman",
+      "nama_en": "Programming & Logic"
+    },
+    {
+      "nama": "Internet of Things",
+      "nama_en": "Internet of Things"
+    },
+    {
+      "nama": "Simulasi Komputer",
+      "nama_en": "Computer Simulation"
+    }
+  ],
+  "riset": [],
+  "fasilitas": {
+    "lokasi": "Lantai 4, Gedung Departemen Teknik Industri Undip",
+    "lokasi_en": "4th Floor, Industrial Engineering Building, Diponegoro University",
+    "kapasitas": "",
+    "jam": "",
+    "jam_en": "",
+    "pc": "",
+    "software": [
+      "Python",
+      "Microsoft Excel & VBA",
+      "Arduino IDE",
+      "Odoo"
+    ]
+  },
+  "layanan": [
+    {
+      "nama": "Praktikum",
+      "nama_en": "Practicum",
+      "deskripsi": "Praktikum Logika Pemrograman, Internet of Things, Simulasi Komputer, Proyek Teknik Industri, dan VBA.",
+      "deskripsi_en": "Practicum courses in Programming Logic, Internet of Things, Computer Simulation, Industrial Engineering Project, and VBA."
+    },
+    {
+      "nama": "Pelatihan",
+      "nama_en": "Training",
+      "deskripsi": "Pelatihan pemrograman, Arduino, dan Excel VBA untuk mahasiswa Teknik Industri maupun peserta eksternal, termasuk Kelas VBA untuk FEB.",
+      "deskripsi_en": "Training in programming, Arduino, and Excel VBA for Industrial Engineering students and external participants, including VBA classes for the Faculty of Economics and Business."
+    },
+    {
+      "nama": "Ruang Sidang & Seminar",
+      "nama_en": "Thesis Defense & Seminar Room",
+      "deskripsi": "Ruang lab dipakai untuk Sidang TA, Seminar Proposal, dan Seminar KP. Ajukan peminjaman melalui formulir.",
+      "deskripsi_en": "The lab room hosts thesis defenses, proposal seminars, and internship seminars. Booking is done through the form."
+    },
+    {
+      "nama": "Open Laboratory",
+      "nama_en": "Open Laboratory",
+      "deskripsi": "Hari terbuka untuk mengenal kegiatan, praktikum, dan asisten Lab DSS.",
+      "deskripsi_en": "An open day to get to know the DSS Lab's activities, practicum, and assistants."
+    }
+  ]
+}

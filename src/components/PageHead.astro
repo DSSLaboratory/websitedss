@@ -1,0 +1,100 @@
+---
+/** Kepala halaman di atas papan breadboard. Slot "aside" untuk chip atau alat kecil di kanan. */
+import { href, type Lang } from '../i18n';
+
+interface Props {
+  title: string;
+  lead?: string;
+  crumb: string;
+  parent?: { label: string; href: string };
+  lang?: Lang;
+}
+const { title, lead, crumb, parent, lang = 'id' } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<section class="page-head holes">
+  <div class:list={['wrap', 'ph', hasAside && 'ph--aside']}>
+    <div class="ph__main">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={href(lang, '/')}>{lang === 'en' ? 'Home' : 'Beranda'}</a>
+        <svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5H22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path><circle cx="24" cy="5" r="3" fill="var(--orange)"></circle></svg>
+        {
+          parent && (
+            <>
+              <a href={parent.href}>{parent.label}</a>
+              <svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true">
+                <path d="M1 5H22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="24" cy="5" r="3" fill="var(--orange)" />
+              </svg>
+            </>
+          )
+        }
+        <span aria-current="page">{crumb}</span>
+      </nav>
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {hasAside && <div class="ph__aside"><slot name="aside" /></div>}
+  </div>
+</section>
+<div class="rail" aria-hidden="true"></div>
+
+<style>
+  .page-head {
+    padding-block: 48px 64px;
+  }
+  .ph {
+    display: grid;
+    gap: 40px 64px;
+    align-items: end;
+  }
+  .ph--aside {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  }
+  .ph__main {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    background: var(--board);
+    padding: 4px 8px 4px 0;
+  }
+  .crumbs a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--orange-ink);
+    text-decoration: underline;
+  }
+  .crumbs span {
+    color: var(--ink);
+  }
+  h1 {
+    font-size: clamp(2.75rem, 6.5vw, 4.75rem);
+    max-width: 16ch;
+    background: var(--board);
+    padding: 0 10px 4px 0;
+  }
+  .lead {
+    background: var(--board);
+    padding: 4px 8px 4px 0;
+  }
+  @media (max-width: 900px) {
+    .ph--aside {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .page-head {
+      padding-block: 32px 44px;
+    }
+  }
+</style>

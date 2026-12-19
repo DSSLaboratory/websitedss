@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loader Lab DSS — demo</title>
+<style>
+  /* Halaman demo saja, bukan bagian loader */
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1e1e2a; background: #fff8e8; }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 24px; }
+  .demo-bar { position: fixed; z-index: 10000; left: 50%; bottom: 20px; transform: translateX(-50%);
+    display: flex; gap: 8px; padding: 8px; border-radius: 999px; background: #1e1e2a; }
+  .demo-bar button { font: inherit; font-size: 14px; border: 0; border-radius: 999px; padding: 8px 16px;
+    background: #fff; color: #1e1e2a; cursor: pointer; }
+  .demo-bar button:hover { background: #ecb705; }
+</style>
+
+<!-- ============ MULAI: CSS loader DSS (salin ke <head>) ============ -->
+<style>
+  .dss-loader {
+    --dss-loader-bg: #fff;
+    position: fixed; inset: 0; z-index: 9999;
+    display: grid; place-items: center;
+    background: var(--dss-loader-bg);
+  }
+  .dss-loader[hidden] { display: none; }
+  .dss-loader svg { width: clamp(88px, 16vmin, 150px); height: auto; overflow: visible; }
+  .dss-loader .dl-body, .dss-loader .dl-hole, .dss-loader .dl-yellow,
+  .dss-loader .dl-cap, .dss-loader .dl-head {
+    transform-box: fill-box; transform-origin: center;
+  }
+
+  /* ---- Loading in ---- */
+  .dss-loader.is-in .dl-body   { animation: dl-pop .55s cubic-bezier(.34,1.45,.5,1) both; }
+  .dss-loader.is-in .dl-hole   { animation: dl-grow .5s .12s cubic-bezier(.2,.8,.2,1) both; }
+  .dss-loader.is-in .dl-yellow { animation: dl-grow .5s .22s cubic-bezier(.2,.8,.2,1) both; }
+  .dss-loader.is-in .dl-hook   { animation: dl-draw .65s .38s cubic-bezier(.65,0,.35,1) both; }
+  .dss-loader.is-in .dl-cap    { animation: dl-pop .3s .96s cubic-bezier(.34,1.6,.5,1) both; }
+  .dss-loader.is-in .dl-head   { animation: dl-drop .6s 1s both, dl-bob 1.8s 1.7s ease-in-out infinite; }
+
+  /* ---- Loading out ---- */
+  .dss-loader.is-out           { animation: dl-fade .35s .66s ease both; }
+  .dss-loader.is-out .dl-head  { animation: dl-lift .28s cubic-bezier(.5,0,.75,0) both; }
+  .dss-loader.is-out .dl-cap   { animation: dl-shrink .2s .06s ease-in both; }
+  .dss-loader.is-out .dl-hook  { animation: dl-undraw .42s .08s cubic-bezier(.65,0,.35,1) both; }
+  .dss-loader.is-out .dl-yellow{ animation: dl-shrink .3s .3s cubic-bezier(.5,0,.75,0) both; }
+  .dss-loader.is-out .dl-hole  { animation: dl-shrink .3s .34s cubic-bezier(.5,0,.75,0) both; }
+  .dss-loader.is-out .dl-body  { animation: dl-out .4s .46s cubic-bezier(.5,0,.75,0) both; }
+
+  @keyframes dl-pop    { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes dl-grow   { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes dl-shrink { from { transform: scale(1); } to { transform: scale(0); } }
+  @keyframes dl-draw   { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes dl-undraw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+  @keyframes dl-drop {
+    0%   { transform: translateY(-300px) scale(.6); opacity: 0; animation-timing-function: cubic-bezier(.5,0,.9,.5); }
+    55%  { transform: translateY(0) scale(1.08, .88); opacity: 1; animation-timing-function: cubic-bezier(.2,.6,.4,1); }
+    75%  { transform: translateY(-34px) scale(.97, 1.04); animation-timing-function: cubic-bezier(.6,0,.9,.6); }
+    100% { transform: none; }
+  }
+  @keyframes dl-bob  { 0%, 100% { transform: none; } 50% { transform: translateY(-16px); } }
+  @keyframes dl-lift { from { transform: none; } to { transform: translateY(-70px) scale(0); } }
+  @keyframes dl-out  { 0% { transform: scale(1); } 35% { transform: scale(1.08); } 100% { transform: scale(0); } }
+  @keyframes dl-fade { to { opacity: 0; visibility: hidden; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dss-loader *, .dss-loader.is-in *, .dss-loader.is-out * { animation: none !important; }
+    .dss-loader.is-out { animation: dl-fade .3s ease both; }
+  }
+</style>
+<!-- ============ SELESAI: CSS loader DSS ============ -->
+</head>
+<body>
+
+<!-- ============ MULAI: markup loader DSS (salin tepat setelah <body>) ============ -->
+<div class="dss-loader is-in" id="dss-loader" role="status" aria-live="polite" aria-label="Memuat halaman">
+  <svg viewBox="110 110 860 860" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="dl-body-clip"><circle cx="457" cy="650.5" r="300"/></clipPath>
+      <clipPath id="dl-hole-cut"><circle cx="399.5" cy="559.5" r="230.3"/></clipPath>
+      <mask id="dl-not-yellow" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="1480">
+        <rect x="-200" y="-200" width="1480" height="1480" fill="#fff"/>
+        <circle cx="400" cy="556.5" r="230" fill="#000"/>
+      </mask>
+      <mask id="dl-head-gap" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="1480">
+        <rect x="-200" y="-200" width="1480" height="1480" fill="#fff"/>
+        <circle class="dl-head" cx="314" cy="413" r="83.8" fill="#000"/>
+      </mask>
+      <mask id="dl-hole" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="1480">
+        <rect x="-200" y="-200" width="1480" height="1480" fill="#fff"/>
+        <g clip-path="url(#dl-hole-cut)"><circle class="dl-hole" cx="458" cy="652" r="176" fill="#000"/></g>
+      </mask>
+    </defs>
+    <g mask="url(#dl-hole)" fill="#ED5E02">
+      <g mask="url(#dl-not-yellow)">
+        <circle class="dl-body" cx="457" cy="650.5" r="300"/>
+        <path class="dl-hook" d="M615.2 448.7A157.25 157.25 0 1 1 823 449.6" pathLength="100"
+              fill="none" stroke="#ED5E02" stroke-width="89.7" stroke-dasharray="100 100"/>
+      </g>
+      <circle class="dl-cap" cx="821.4" cy="453.2" r="45.6"/>
+      <g clip-path="url(#dl-body-clip)" mask="url(#dl-head-gap)">
+        <circle class="dl-yellow" cx="400" cy="556.5" r="230" fill="#ECB705"/>
+      </g>
+      <circle class="dl-head" cx="314" cy="413" r="65.5"/>
+    </g>
+  </svg>
+</div>
+<script>
+  /* Loader DSS: tampil saat halaman dibuka, keluar setelah window "load".
+     DSSLoader.show() / DSSLoader.hide() bisa dipanggil manual (mis. saat pindah halaman). */
+  (function () {
+    var el = document.getElementById('dss-loader');
+    if (!el) return;
+    var MIN_MS = 1700;            // biarkan animasi masuk selesai dulu
+    var shownAt = performance.now();
+    var timer;
+
+    function hide() {
+      if (el.hidden || el.classList.contains('is-out')) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        el.classList.remove('is-in');
+        el.classList.add('is-out');
+      }, Math.max(0, MIN_MS - (performance.now() - shownAt)));
+    }
+    function show() {
+      clearTimeout(timer);
+      el.hidden = false;
+      el.classList.remove('is-out', 'is-in');
+      void el.getBoundingClientRect();  // restart animasi CSS
+      el.classList.add('is-in');
+      shownAt = performance.now();
+    }
+    el.addEventListener('animationend', function (e) {
+      if (e.target === el && el.classList.contains('is-out')) el.hidden = true;
+    });
+
+    if (document.readyState === 'complete') hide();
+    else window.addEventListener('load', hide);
+    window.DSSLoader = { show: show, hide: hide };
+  })();
+</script>
+<!-- ============ SELESAI: markup loader DSS ============ -->
+
+<main>
+  <h1>Laboratorium Decision Support System</h1>
+  <p>Ini halaman contoh. Loader muncul saat halaman dibuka, lalu keluar sendiri setelah halaman selesai dimuat.</p>
+  <p>Pakai tombol di bawah untuk memutar ulang animasi masuk dan keluar.</p>
+</main>
+<div class="demo-bar">
+  <button type="button" onclick="DSSLoader.show()">Loading in</button>
+  <button type="button" onclick="DSSLoader.hide()">Loading out</button>
+  <button type="button" onclick="DSSLoader.show(); DSSLoader.hide()">Ulangi semua</button>
+</div>
+</body>
+</html>

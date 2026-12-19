@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import AnggotaCard from '../components/AnggotaCard.astro';
+import asisten from '../data/asisten.json';
+
+const aktif = asisten.find((a) => a.aktif) ?? asisten[0];
+const jumlah = aktif.divisi.reduce((n, d) => n + d.anggota.length, 0);
+---
+
+<Base title="Asisten lab">
+  <PageHead crumb="Asisten lab" title={`Asisten lab ${aktif.periode}`} lead={`${jumlah} asisten Lab DSS di ${aktif.divisi.length} divisi.`} />
+  <div class="holes">
+    {
+      aktif.divisi.map((d, di) => (
+        <section class="wrap divisi">
+          <header>
+            <h2>{d.nama}</h2>
+            <p>{d.tugas}</p>
+          </header>
+          {d.anggota.length ? (
+            <ul class="kartu-grid">
+              {d.anggota.map((a, i) => (
+                <li>
+                  <AnggotaCard awal={di + i === 0} nama={a.nama} panggilan={a.panggilan} jabatan={a.jabatan} meta={`Decisioner ${a.angkatan}`} link={{ label: 'Instagram', href: a.instagram ?? d.instagram }} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="empty-note">Daftar anggota belum dicantumkan.</p>
+          )}
+        </section>
+      ))
+    }
+    <p class="wrap more"><a class="cta" href="/rekrutmen"><span class="led" aria-hidden="true"></span>Rekrutmen asisten lab</a></p>
+  </div>
+</Base>
+
+<style>
+  .divisi {
+    padding-block: 64px 0;
+  }
+  .divisi header {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    margin-bottom: 26px;
+  }
+  .divisi header > * {
+    background: var(--board);
+    padding-right: 8px;
+  }
+  .divisi header p {
+    max-width: 62ch;
+    color: var(--ink-2);
+  }
+  .more {
+    padding-block: 64px 80px;
+  }
+</style>

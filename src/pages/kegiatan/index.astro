@@ -1,0 +1,214 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import GanttChart from '../../components/tools/GanttChart.astro';
+import InstagramGrid from '../../components/InstagramGrid.astro';
+import site from '../../data/site.json';
+
+const kegiatan = (await getCollection('kegiatan')).sort((a, b) => +b.data.tanggal - +a.data.tanggal);
+const years = [...new Set(kegiatan.map((k) => k.data.tanggal.getFullYear()))].sort((a, b) => b - a);
+const kategori = [...new Set(kegiatan.map((k) => k.data.kategori))].sort();
+const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base title="Kegiatan">
+  <PageHead crumb="Kegiatan" title="Kegiatan lab" lead="Praktikum, pelatihan, dan acara Lab DSS. Di bagan, belah ketupat adalah tanggal kegiatan yang tercatat; klik nama kegiatan untuk membaca artikelnya." />
+  <section class="page-sec holes">
+    <div class="wrap" data-years>
+      <div class="win gwin">
+        <div class="win__bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-gname>kegiatan_lab_{years[0]}</span>
+          <span class="yrs" role="tablist" aria-label="Tahun">
+            {years.map((y, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-y={y}>{y}</button>)}
+          </span>
+        </div>
+        {
+          years.map((y, i) => (
+            <div data-year={y} hidden={i !== 0}>
+              <GanttChart year={y} rows={kegiatan.filter((k) => k.data.tanggal.getFullYear() === y).reverse().map((k) => ({ label: k.data.judul, href: `/kegiatan/${k.id}`, date: k.data.tanggal }))} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <div class="rail" aria-hidden="true"></div>
+  <section class="page-sec">
+    <div class="wrap">
+      <div class="atas">
+        <h2>Semua artikel</h2>
+        <form class="saring" data-saring>
+          <label>Kategori<select name="kategori"><option value="">Semua</option>{kategori.map((k) => <option>{k}</option>)}</select></label>
+          <label>Tahun<select name="tahun"><option value="">Semua</option>{years.map((y) => <option>{y}</option>)}</select></label>
+        </form>
+      </div>
+      <p class="empty-note" data-kosong role="status" hidden>Belum ada artikel untuk pilihan ini.</p>
+      <ul class="arts">
+        {
+          kegiatan.map((k) => (
+            <li data-kategori={k.data.kategori} data-tahun={k.data.tanggal.getFullYear()}>
+              <a href={`/kegiatan/${k.id}`}>
+                <span class="meta">
+                  <time datetime={k.data.tanggal.toISOString().slice(0, 10)}>{fmt(k.data.tanggal)}</time>
+                  <span>{k.data.kategori}</span>
+                </span>
+                <span class="txt">
+                  <strong>{k.data.judul}</strong>
+                  <span>{k.data.ringkasan}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <div class="rail" aria-hidden="true"></div>
+  <section class="page-sec holes">
+    <div class="wrap">
+      <div class="atas">
+        <h2>Dari Instagram</h2>
+        <a class="cta" href={site.sosmed.instagram.url} target="_blank" rel="noopener"><span class="led" aria-hidden="true"></span>Ikuti @{site.sosmed.instagram.label}</a>
+      </div>
+      <InstagramGrid />
+    </div>
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-years]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-y]')];
+    tabs.forEach((t) =>
+      t.addEventListener('click', () => {
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+        root.querySelectorAll<HTMLElement>('[data-year]').forEach((p) => (p.hidden = p.dataset.year !== t.dataset.y));
+        root.querySelector('[data-gname]')!.textContent = `kegiatan_lab_${t.dataset.y}`;
+      }),
+    );
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-saring]');
+  form?.addEventListener('change', () => {
+    const pilih = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const artikel = [...document.querySelectorAll<HTMLElement>('.arts > li')];
+    artikel.forEach((a) => (a.hidden = Object.entries(pilih).some(([k, v]) => v && a.dataset[k] !== v)));
+    document.querySelector<HTMLElement>('[data-kosong]')!.hidden = artikel.some((a) => !a.hidden);
+  });
+</script>
+
+<style>
+  .gwin > .win__bar {
+    background: var(--ink);
+    color: #fff;
+  }
+  .yrs {
+    margin-left: auto;
+    display: flex;
+    gap: 4px;
+  }
+  .yrs button {
+    min-height: 30px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--r);
+    background: #34333d;
+    color: #e4e2ea;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .yrs button[aria-selected='true'] {
+    background: var(--orange);
+    color: var(--ink);
+  }
+  .atas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px 32px;
+    margin-bottom: 28px;
+  }
+  .holes .atas h2 {
+    background: var(--board);
+    padding-right: 8px;
+  }
+  .saring {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .saring label {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .saring select {
+    min-height: 44px;
+    min-width: 10rem;
+    padding: 0 12px;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .arts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .arts a {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 28px;
+    padding: 20px 22px;
+    background: var(--white);
+    border-radius: var(--r);
+    text-decoration: none;
+    box-shadow: 0 1px 0 rgb(28 27 34 / 0.08);
+    outline: 3px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color var(--t-fast) var(--ease);
+  }
+  .arts a:hover {
+    outline-color: var(--orange);
+  }
+  .meta {
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .meta time {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .txt {
+    display: grid;
+    gap: 4px;
+  }
+  .txt strong {
+    font-size: 1.25rem;
+    font-stretch: 90%;
+    font-weight: 850;
+  }
+  .txt span {
+    color: var(--ink-2);
+  }
+  @media (max-width: 700px) {
+    .arts a {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+</style>

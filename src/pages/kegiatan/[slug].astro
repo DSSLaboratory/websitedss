@@ -1,0 +1,59 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('kegiatan');
+  return all.map((k) => ({ params: { slug: k.id }, props: { k } }));
+}
+interface Props {
+  k: CollectionEntry<'kegiatan'>;
+}
+const { k } = Astro.props;
+const { Content } = await render(k);
+const tgl = k.data.tanggal.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base title={k.data.judul} description={k.data.ringkasan}>
+  <PageHead crumb={k.data.kategori} parent={{ label: 'Kegiatan', href: '/kegiatan' }} title={k.data.judul} lead={k.data.ringkasan}>
+    <p class="when"><span class="led" aria-hidden="true"></span><time datetime={k.data.tanggal.toISOString().slice(0, 10)}>{tgl}</time></p>
+  </PageHead>
+  <section class="page-sec">
+    <div class="wrap two">
+      <article class="prose">
+        {k.data.cover && <img class="photo" src={k.data.cover} alt="" />}
+        <Content />
+      </article>
+      <ul class="facts">
+        <li><b>Tanggal</b><span>{tgl}</span></li>
+        <li><b>Kategori</b><span>{k.data.kategori}</span></li>
+        {
+          k.data.instagram && (
+            <li>
+              <b>Sumber</b>
+              <a class="link" href={k.data.instagram} target="_blank" rel="noopener">Post Instagram</a>
+            </li>
+          )
+        }
+        <li><b>Lainnya</b><a class="link" href="/kegiatan">Semua kegiatan</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .when {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    padding: 8px 14px;
+    border-radius: var(--r);
+    font-weight: 700;
+  }
+  .when .led {
+    width: 11px;
+    height: 11px;
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  onlyHome?: boolean;
+  limit?: number;
+}
+const { onlyHome = false, limit } = Astro.props;
+const posts = (await getCollection('instagram', (p) => !onlyHome || p.data.beranda)).slice(0, limit);
+---
+
+{
+  posts.length > 0 && (
+    <div class="ig">
+      {posts.map((p) => (
+        <blockquote class="instagram-media" data-instgrm-permalink={p.data.url} data-instgrm-version="14">
+          {/* Fallback kalau embed Instagram tidak termuat */}
+          <a class="link" href={p.data.url} target="_blank" rel="noopener">
+            Lihat post di Instagram
+          </a>
+        </blockquote>
+      ))}
+    </div>
+  )
+}
+
+<script>
+  // Skrip Instagram berat, jadi baru dimuat saat bagiannya hampir terlihat.
+  const ig = document.querySelector('.ig');
+  if (ig) {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        document.body.append(Object.assign(document.createElement('script'), { src: 'https://www.instagram.com/embed.js', async: true }));
+      },
+      { rootMargin: '400px' },
+    );
+    io.observe(ig);
+  }
+</script>
+
+<style>
+  .ig {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    align-items: start;
+  }
+  .ig :global(.instagram-media) {
+    margin: 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  blockquote {
+    margin: 0;
+    padding: 3rem 1rem;
+    border-radius: var(--r);
+    background: var(--white);
+    text-align: center;
+    min-height: 30rem; /* ruang untuk embed, supaya halaman tidak melompat */
+  }
+</style>

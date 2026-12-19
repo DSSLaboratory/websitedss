@@ -1,0 +1,205 @@
+---
+import { t, href, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  switchTo: string; // URL halaman yang sama di bahasa lain
+}
+const { lang, switchTo } = Astro.props;
+const l = t(lang);
+const path = Astro.url.pathname.replace(/^\/en/, '').replace(/\/$/, '') || '/';
+const items = Object.entries(l.nav).map(([key, label]) => ({ url: href(lang, `/${key}`), label, key }));
+const isActive = (key: string) => path === `/${key}` || path.startsWith(`/${key}/`);
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <a class="brand" href={href(lang, '/')}>
+      <img src="/images/logo-dss.svg" alt="" width="40" height="40" />
+      <span>
+        <strong>Lab DSS</strong>
+        <small>{lang === 'en' ? 'Industrial Engineering, Undip' : 'Teknik Industri Undip'}</small>
+      </span>
+    </a>
+
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="nav">
+      <svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><path d="M0 1H16M0 7H16M0 13H16" stroke="currentColor" stroke-width="1.5" /></svg>
+      Menu
+    </button>
+
+    <nav id="nav" aria-label={lang === 'en' ? 'Main' : 'Utama'}>
+      <ul>
+        {
+          items.map((i) => (
+            <li>
+              <a href={i.url} aria-current={isActive(i.key) ? 'page' : undefined}>
+                {i.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="lang" href={switchTo} lang={lang === 'en' ? 'id' : 'en'}>{lang === 'en' ? 'ID' : 'EN'}</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.toggle');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    document.getElementById('nav')?.classList.toggle('open', open);
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--board);
+    border-bottom: 3px solid var(--rail-blue);
+    box-shadow: 0 -6px 0 -3px var(--rail-red) inset;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+  }
+  .brand img {
+    width: 38px;
+    height: 38px;
+  }
+  .brand span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .brand strong {
+    font-size: 1.25rem;
+    font-weight: 900;
+    font-stretch: 85%;
+  }
+  .brand small {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+  nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 66px;
+    text-decoration: none;
+    color: var(--ink-2);
+    font-weight: 650;
+    font-size: 0.97rem;
+    transition: color var(--t-fast) var(--ease);
+  }
+  nav a:hover {
+    color: var(--ink);
+  }
+  /* Halaman aktif: kabel oranye tercolok di bawah menu */
+  nav a[aria-current='page'] {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--orange);
+  }
+  nav .lang {
+    min-height: 34px;
+    padding: 0 0.7rem;
+    border-radius: var(--r);
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+  nav .lang:hover {
+    color: var(--white);
+    background: var(--ink-2);
+  }
+  .toggle {
+    display: none;
+  }
+
+  @media (max-width: 1023px) {
+    .bar {
+      min-height: 62px;
+    }
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0 1rem;
+      border: 0;
+      border-radius: var(--r);
+      background: var(--ink);
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--white);
+      cursor: pointer;
+    }
+    nav {
+      display: none;
+    }
+    nav.open {
+      display: block;
+      position: absolute;
+      inset: 65px 0 auto;
+      background: var(--board);
+      padding: 0.5rem 1.25rem 1.5rem;
+      box-shadow: 0 16px 24px -8px rgb(28 27 34 / 0.2);
+    }
+    ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    nav a {
+      min-height: 48px;
+      font-size: 1.1rem;
+    }
+    nav a[aria-current='page']::after {
+      top: 12px;
+      bottom: 12px;
+      left: -1.25rem;
+      right: auto;
+      width: 4px;
+      height: auto;
+    }
+    nav .lang {
+      margin-top: 0.75rem;
+      min-height: 44px;
+      justify-content: center;
+    }
+  }
+</style>

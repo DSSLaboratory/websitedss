@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Workbook from '../components/tools/Workbook.astro';
+import profil from '../data/profil.json';
+import publikasi from '../data/publikasi.json';
+import { pick, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const pubs = (publikasi as { judul: string; penulis: string; tahun: number; venue: string; url?: string }[]).sort((a, b) => b.tahun - a.tahun);
+const riset = profil.riset as string[];
+---
+
+<Base lang={lang} title={en ? 'Research' : 'Riset'} alt={en ? '/riset' : '/en/riset'}>
+  <PageHead lang={lang} crumb={en ? 'Research' : 'Riset'} title={en ? 'Research' : 'Riset'} lead={en ? 'The lab supports research by its lecturers and students in decision support, programming, IoT and simulation.' : 'Lab DSS mendukung riset dosen dan mahasiswa di bidang sistem pendukung keputusan, pemrograman, IoT, dan simulasi.'}>
+    <ul class="tags">{profil.bidang.map((b) => <li>{pick(lang, b.nama, b.nama_en)}</li>)}</ul>
+  </PageHead>
+  <section class="page-sec">
+    <div class="wrap two">
+      <div class="prose">
+        <h2>{en ? 'Research topics' : 'Topik riset'}</h2>
+        {riset.length ? <ul>{riset.map((r) => <li>{r}</li>)}</ul> : <p class="empty-note">{en ? 'Research topics have not been listed yet.' : 'Topik riset belum dicantumkan.'}</p>}
+      </div>
+    </div>
+  </section>
+  <div class="rail" aria-hidden="true"></div>
+  <section class="page-sec holes">
+    <div class="wrap">
+      <h2 class="ttl">{en ? 'Publications' : 'Publikasi'}</h2>
+      <Workbook file={en ? 'publications.xlsx' : 'publikasi.xlsx'} lang={lang} sheets={[{ id: 'pub', label: en ? 'Publications' : 'Publikasi' }]}>
+        <table class="sheet" slot="pub">
+          <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+          <tbody>
+            <tr class="hdr"><td class="rn">1</td><td>{en ? 'Year' : 'Tahun'}</td><td>{en ? 'Title' : 'Judul'}</td><td>{en ? 'Authors' : 'Penulis'}</td><td>Venue</td></tr>
+            {
+              pubs.length ? (
+                pubs.map((p, i) => (
+                  <tr>
+                    <td class="rn">{i + 2}</td>
+                    <td class="num" data-c={`A${i + 2}`}>{p.tahun}</td>
+                    <td data-c={`B${i + 2}`}>{p.url ? <a href={p.url}>{p.judul}</a> : p.judul}</td>
+                    <td data-c={`C${i + 2}`}>{p.penulis}</td>
+                    <td data-c={`D${i + 2}`}>{p.venue}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td class="rn">2</td>
+                  <td colspan="4" class="void" data-c="A2">{en ? 'No publications listed yet' : 'Belum ada publikasi yang dicantumkan'}</td>
+                </tr>
+              )
+            }
+          </tbody>
+        </table>
+      </Workbook>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ttl {
+    margin-bottom: 24px;
+    background: var(--board);
+    justify-self: start;
+    display: inline-block;
+    padding-right: 8px;
+  }
+</style>

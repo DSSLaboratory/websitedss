@@ -1,0 +1,213 @@
+---
+/** Bagan Gantt per bulan. Hanya tanggal yang benar-benar tercatat; di HP jadi daftar bulan. */
+interface Row {
+  label: string;
+  href?: string;
+  date?: Date;
+  note?: string; // untuk baris tanpa tanggal, mis. "belum dijadwalkan"
+}
+interface Props {
+  rows: Row[];
+  year: number;
+  lang?: 'id' | 'en';
+  tone?: 'odoo' | 'plain';
+}
+const { rows, year, lang = 'id', tone = 'plain' } = Astro.props;
+const loc = lang === 'en' ? 'en-GB' : 'id-ID';
+const months = Array.from({ length: 12 }, (_, m) => new Date(year, m, 1).toLocaleDateString(loc, { month: 'short' }).replace('.', ''));
+const pos = (d: Date) => {
+  const days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  return ((d.getDate() - 0.5) / days) * 100;
+};
+const fmt = (d: Date) => d.toLocaleDateString(loc, { day: 'numeric', month: 'short' });
+const byMonth = months.map((m, i) => ({ m, items: rows.filter((r) => r.date && r.date.getMonth() === i) })).filter((x) => x.items.length);
+const undated = rows.filter((r) => !r.date);
+---
+
+<div class:list={['gantt', `gantt--${tone}`]}>
+  <div class="gt" role="table" aria-label={lang === 'en' ? `Activities ${year} by month` : `Kegiatan ${year} per bulan`}>
+    <div class="gt__row gt__head" role="row">
+      <div role="columnheader" class="gt__name">{lang === 'en' ? 'Activity' : 'Kegiatan'}</div>
+      {months.map((m) => <div role="columnheader" class="gt__m">{m}</div>)}
+    </div>
+    {
+      rows.map((r) => (
+        <div class="gt__row" role="row">
+          <div role="rowheader" class="gt__name">
+            {r.href ? <a href={r.href}>{r.label}</a> : r.label}
+          </div>
+          <div role="cell" class="gt__track">
+            {r.date ? (
+              <span class="pill" style={`left: calc(${(r.date.getMonth() + pos(r.date) / 100) / 12} * 100%)`}>
+                <i aria-hidden="true" />
+                <time datetime={r.date.toISOString().slice(0, 10)}>{fmt(r.date)}</time>
+              </span>
+            ) : (
+              <span class="later">{r.note}</span>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <ol class="months">
+    {
+      byMonth.map((b) => (
+        <li>
+          <p class="mh">{b.m} {year}</p>
+          <ul>
+            {b.items.map((r) => (
+              <li>
+                <time datetime={r.date!.toISOString().slice(0, 10)}>{fmt(r.date!)}</time>
+                {r.href ? <a href={r.href}>{r.label}</a> : <span>{r.label}</span>}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+    {
+      undated.length > 0 && (
+        <li>
+          <p class="mh">{undated[0].note}</p>
+          <ul>
+            {undated.map((r) => (
+              <li>
+                <span class="later">—</span>
+                {r.href ? <a href={r.href}>{r.label}</a> : <span>{r.label}</span>}
+              </li>
+            ))}
+          </ul>
+        </li>
+      )
+    }
+  </ol>
+</div>
+
+<style>
+  .gantt {
+    --acc: var(--orange);
+    font-size: 14px;
+  }
+  .gantt--odoo {
+    --acc: var(--c-pti);
+  }
+  .gt__row {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    border-bottom: 1px solid #ecebe7;
+    min-height: 46px;
+  }
+  .gt__head {
+    display: grid;
+    grid-template-columns: 270px repeat(12, 1fr);
+    background: #f6f5f3;
+    font-weight: 700;
+    min-height: 38px;
+  }
+  .gantt--odoo .gt__head {
+    background: #f8f9fa;
+  }
+  .gt__m {
+    display: grid;
+    place-items: center;
+    border-left: 1px solid #e6e5e1;
+    font-size: 13px;
+    text-transform: capitalize;
+  }
+  .gt__name {
+    display: flex;
+    align-items: center;
+    padding: 8px 14px;
+    font-weight: 700;
+    border-right: 1px solid #e6e5e1;
+  }
+  .gt__name a {
+    text-decoration: none;
+  }
+  .gt__name a:hover {
+    color: var(--orange-ink);
+    text-decoration: underline;
+  }
+  .gt__track {
+    position: relative;
+    background-image: linear-gradient(90deg, #f0efec 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+  }
+  .pill {
+    position: absolute;
+    top: 50%;
+    transform: translate(-7px, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .pill i {
+    width: 14px;
+    height: 14px;
+    background: var(--acc);
+    transform: rotate(45deg);
+  }
+  .gantt--odoo .pill {
+    background: #e9dfe6;
+    color: #4a2f43;
+    padding: 4px 10px 4px 6px;
+    border-radius: var(--r);
+  }
+  .gantt--odoo .pill i {
+    width: 10px;
+    height: 10px;
+  }
+  .later {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    padding-right: 14px;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+  }
+  .months {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 6px 16px 16px;
+  }
+  .months ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+  }
+  .mh {
+    font-weight: 800;
+    padding: 12px 0 6px;
+    text-transform: capitalize;
+  }
+  .months li li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid #ecebe7;
+  }
+  .months time {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .months a {
+    font-weight: 700;
+  }
+  @media (max-width: 760px) {
+    .gt {
+      display: none;
+    }
+    .months {
+      display: block;
+    }
+  }
+</style>

@@ -1,0 +1,199 @@
+---
+/**
+ * Workbook Excel. Tiap sheet = slot bernama sesuai id. Isi sheet berupa <table class="sheet">.
+ * Tab bawah berpindah sheet; klik sel mengisi kotak nama & formula bar.
+ */
+interface Props {
+  file: string;
+  sheets: { id: string; label: string }[];
+  ref?: string;
+  fx?: string;
+  lang?: 'id' | 'en';
+}
+const { file, sheets, ref = 'A1', fx = '', lang = 'id' } = Astro.props;
+const en = lang === 'en';
+const rendered = await Promise.all(sheets.map(async (s) => ({ ...s, html: await Astro.slots.render(s.id) })));
+---
+
+<div class="win xl" data-wb>
+  <div class="win__bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    {file}
+  </div>
+  <div class="ribbon" aria-hidden="true">
+    <b>{en ? 'Home' : 'Beranda'}</b><span>{en ? 'Insert' : 'Sisip'}</span><span>Data</span><span>Developer</span>
+  </div>
+  <div class="fx">
+    <span class="ref" data-ref>{ref}</span>
+    <span class="fxi" aria-hidden="true">fx</span>
+    <span class="fxv" data-fx>{fx}</span>
+  </div>
+  {rendered.map((s, i) => <div class="pane" data-sheet={s.id} hidden={i !== 0} set:html={s.html} />)}
+  {
+    sheets.length > 1 && (
+      <div class="tabs" role="tablist" aria-label={en ? 'Sheets' : 'Sheet'}>
+        {sheets.map((s, i) => (
+          <button type="button" role="tab" data-tab={s.id} aria-selected={i === 0 ? 'true' : 'false'}>
+            {s.label}
+          </button>
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wb]').forEach((wb) => {
+    const ref = wb.querySelector<HTMLElement>('[data-ref]')!;
+    const fx = wb.querySelector<HTMLElement>('[data-fx]')!;
+    const tabs = [...wb.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    tabs.forEach((t) =>
+      t.addEventListener('click', () => {
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+        wb.querySelectorAll<HTMLElement>('[data-sheet]').forEach((p) => (p.hidden = p.dataset.sheet !== t.dataset.tab));
+        wb.querySelectorAll('.sel').forEach((c) => c.classList.remove('sel'));
+        ref.textContent = 'A1';
+        fx.textContent = '';
+      }),
+    );
+    wb.addEventListener('click', (e) => {
+      const td = (e.target as HTMLElement).closest<HTMLElement>('td[data-c]');
+      if (!td) return;
+      wb.querySelectorAll('.sel').forEach((c) => c.classList.remove('sel'));
+      td.classList.add('sel');
+      ref.textContent = td.dataset.c!;
+      fx.textContent = td.dataset.v ?? td.textContent?.trim() ?? '';
+    });
+  });
+</script>
+
+<style>
+  .xl {
+    font-family: var(--sheet);
+  }
+  .xl > .win__bar {
+    background: var(--c-vba);
+    color: #fff;
+    font-family: var(--font);
+  }
+  .ribbon {
+    display: flex;
+    gap: 18px;
+    padding: 8px 14px;
+    background: #f3f2f1;
+    font-size: 14px;
+    border-bottom: 1px solid #e1dfdd;
+  }
+  .ribbon b {
+    color: var(--c-vba);
+  }
+  .fx {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 15px;
+    border-bottom: 1px solid #e1dfdd;
+  }
+  .ref {
+    min-width: 54px;
+    color: #605e5c;
+    border-right: 1px solid #e1dfdd;
+    padding-right: 10px;
+  }
+  .fxi {
+    font-style: italic;
+    color: #605e5c;
+  }
+  .fxv {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pane {
+    overflow-x: auto;
+  }
+  .xl :global(table.sheet) {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+  .xl :global(.sheet th),
+  .xl :global(.sheet td) {
+    border: 1px solid #e1dfdd;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .xl :global(.sheet thead th) {
+    background: #f3f2f1;
+    font-weight: 400;
+    color: #605e5c;
+    text-align: center;
+    font-size: 13px;
+    padding: 4px;
+  }
+  .xl :global(.sheet .hdr td) {
+    font-weight: 700;
+    background: #f7fbf8;
+  }
+  .xl :global(.sheet .rn) {
+    width: 40px;
+    background: #f3f2f1;
+    color: #605e5c;
+    text-align: center;
+    font-size: 13px;
+  }
+  .xl :global(.sheet td[data-c]) {
+    cursor: cell;
+  }
+  .xl :global(.sheet .sel) {
+    outline: 2px solid var(--c-vba);
+    outline-offset: -2px;
+  }
+  .xl :global(.sheet a) {
+    color: var(--c-vba);
+    font-weight: 700;
+  }
+  .xl :global(.sheet a:hover) {
+    color: var(--ink);
+  }
+  .xl :global(.sheet .void) {
+    color: #605e5c;
+    font-style: italic;
+  }
+  .xl :global(.sheet .num) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .tabs {
+    display: flex;
+    gap: 2px;
+    padding: 0 14px;
+    background: #f3f2f1;
+    font-size: 14px;
+    overflow-x: auto;
+  }
+  .tabs button {
+    min-height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    font: inherit;
+    color: #3b3a44;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tabs button:hover {
+    background: #e9e8e6;
+  }
+  .tabs button[aria-selected='true'] {
+    background: #fff;
+    color: var(--c-vba);
+    font-weight: 700;
+    border-bottom-color: var(--c-vba);
+  }
+</style>

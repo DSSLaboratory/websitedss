@@ -1,0 +1,224 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BoardHero from '../components/BoardHero.astro';
+import ToolSection from '../components/ToolSection.astro';
+import PyWindow from '../components/tools/PyWindow.astro';
+import SerialMonitor from '../components/tools/SerialMonitor.astro';
+import SimWorksheet from '../components/tools/SimWorksheet.astro';
+import OdooProject from '../components/tools/OdooProject.astro';
+import Workbook from '../components/tools/Workbook.astro';
+import Vbe from '../components/tools/Vbe.astro';
+import site from '../data/site.json';
+import modul from '../data/modul.json';
+import { chipOf } from '../data/alat';
+import { href, pick, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+
+const praktikum = (await getCollection('praktikum')).sort((a, b) => a.data.urutan - b.data.urutan);
+const chips = praktikum.map((p) => {
+  const c = chipOf(p.id);
+  return { slug: p.id, nama: pick(lang, c.pendek, c.pendek_en), alat: pick(lang, c.alat, c.alat_en), warna: c.warna, data: p.data };
+});
+const by = Object.fromEntries(chips.map((c) => [c.slug, c]));
+const pendek = (slug: string) => praktikum.find((p) => p.id === slug)?.data.singkatan ?? by[slug].nama;
+
+const kegiatan = (await getCollection('kegiatan')).sort((a, b) => +a.data.tanggal - +b.data.tanggal);
+const year = Math.max(...kegiatan.map((k) => k.data.tanggal.getFullYear()));
+const odooItems = [
+  ...kegiatan.filter((k) => k.data.tanggal.getFullYear() === year).map((k) => ({ judul: k.data.judul, kategori: k.data.kategori, href: `/kegiatan/${k.id}`, tanggal: k.data.tanggal })),
+  ...(site.oprec.buka ? [] : [{ judul: en ? 'Lab assistant recruitment' : 'Rekrutmen asisten lab', kategori: 'Internal', href: '/rekrutmen' }]),
+];
+const pelatihan = kegiatan.filter((k) => k.data.kategori === 'Pelatihan').reverse();
+
+const dosen = (await getCollection('dosen')).sort((a, b) => a.data.urutan - b.data.urutan);
+
+// ---- Python: fakta lab sebagai kode ----
+const names = chips.map((c) => pendek(c.slug));
+const w = Math.max(...names.map((n) => n.length));
+const pyCode = en
+  ? `# Decision Support System Laboratory
+lab = "DSS Lab, Industrial Engineering, Undip"
+location = "4th floor, Industrial Engineering building"
+tools = {
+${chips.map((c) => `    "${pendek(c.slug)}": "${c.alat}",`).join('\n')}
+}
+
+for practicum, tool in tools.items():
+    print(f"{practicum:<${w}}  ->  {tool}")`
+  : `# Laboratorium Decision Support System
+lab = "Lab DSS, Teknik Industri Undip"
+lokasi = "Lantai 4, Gedung Teknik Industri"
+alat = {
+${chips.map((c) => `    "${pendek(c.slug)}": "${c.alat}",`).join('\n')}
+}
+
+for praktikum, tool in alat.items():
+    print(f"{praktikum:<${w}}  ->  {tool}")`;
+const pyOut = [
+  ...chips.map((c) => ({ text: `${pendek(c.slug).padEnd(w, ' ')}  ->  ${c.alat}` })),
+  { text: en ? 'See practicum & modules' : 'Lihat praktikum & modul', href: href(lang, '/praktikum') },
+];
+---
+
+<Base lang={lang} alt={en ? '/' : '/en'}>
+  <BoardHero chips={chips} lang={lang} />
+  <div class="rail" aria-hidden="true"></div>
+
+  <ToolSection
+    id="logika-pemrograman"
+    title={en ? ['Meet the lab,', 'in Python'] : ['Kenalan dengan lab,', 'dalam Python']}
+    intro={en ? 'Programming Logic is taught in Python, so the short introduction is written as code too. Press Run to print it again.' : 'Praktikum Logika Pemrograman memakai Python, jadi kenalan singkatnya juga ditulis sebagai kode. Tekan Run untuk mencetaknya lagi.'}
+    warna={by['logika-pemrograman'].warna}
+    more={{ label: en ? 'Programming Logic practicum' : 'Praktikum Logika Pemrograman', href: '/praktikum/logika-pemrograman' }}
+  >
+    <PyWindow file={en ? 'meet_dss_lab.py' : 'kenalan_lab_dss.py'} code={pyCode} cmd={en ? 'python meet_dss_lab.py' : 'python kenalan_lab_dss.py'} output={pyOut} lang={lang} />
+  </ToolSection>
+
+  <ToolSection
+    id="internet-of-things"
+    tone="plain"
+    title={en ? ['Lab status,', 'over the serial monitor'] : ['Status lab,', 'lewat serial monitor']}
+    intro={en ? 'IoT runs on Arduino. What changes over the year (recruitment, where to find us, how to reach us) is read here like a log from the board.' : 'Praktikum IoT memakai Arduino. Info yang berubah sepanjang tahun (rekrutmen, lokasi, kontak) dibaca di sini seperti log dari papan.'}
+    warna={by['internet-of-things'].warna}
+    more={{ label: en ? 'Internet of Things practicum' : 'Praktikum Internet of Things', href: '/praktikum/internet-of-things' }}
+  >
+    <SerialMonitor
+      title={en ? 'Serial Monitor: DSS Lab' : 'Serial Monitor: Lab DSS'}
+      lines={[
+        { k: en ? 'location' : 'lokasi', v: en ? '4th floor, Industrial Engineering building, Tembalang' : 'Lantai 4, Gedung Teknik Industri, Tembalang' },
+        { k: 'praktikum', v: `${chips.length} (${names.join(', ')})` },
+        { k: en ? 'recruitment' : 'rekrutmen', v: site.oprec.buka ? (en ? 'OPEN' : 'DIBUKA') : en ? 'NOT OPEN YET' : 'BELUM DIBUKA', signal: true },
+        { k: en ? 'lab room' : 'ruang lab', v: en ? 'also used for thesis defenses and seminars' : 'dipakai juga untuk Sidang TA, Sempro, Seminar KP' },
+        { k: 'instagram', v: `@${site.sosmed.instagram.label}`, href: site.sosmed.instagram.url },
+      ]}
+      prompt={en ? 'Questions for the DSS Lab? Send them as an Instagram DM.' : 'Ada pertanyaan untuk Lab DSS? Kirim lewat DM Instagram.'}
+      action={{ label: en ? 'Message on Instagram' : 'Kirim lewat Instagram', href: site.sosmed.instagram.url }}
+    />
+  </ToolSection>
+
+  <ToolSection
+    id="simulasi-komputer"
+    title={en ? ['One module,', 'simulated'] : ['Satu modul,', 'disimulasikan']}
+    intro={en ? 'Computer Simulation models systems as connected blocks. Here the model is the flow every practicum module follows. Select a block to read the stage.' : 'Praktikum Simulasi Komputer memodelkan sistem sebagai blok yang tersambung. Modelnya di sini adalah alur yang dilalui setiap modul praktikum. Pilih blok untuk membaca tahapnya.'}
+    warna={by['simulasi-komputer'].warna}
+    more={{ label: en ? 'Computer Simulation practicum' : 'Praktikum Simulasi Komputer', href: '/praktikum/simulasi-komputer' }}
+  >
+    <SimWorksheet lang={lang} />
+  </ToolSection>
+
+  <ToolSection
+    id="proyek-teknik-industri"
+    tone="plain"
+    title={en ? [`Activities ${year},`, 'as a project in Odoo'] : [`Kegiatan ${year},`, 'sebagai proyek di Odoo']}
+    intro={en ? 'The IE Project practicum works one integrated case in the Odoo ERP. Here, this year’s lab activities sit in its Project app: switch between Gantt, Kanban and List.' : 'Praktikum Proyek Teknik Industri mengerjakan satu kasus terpadu di ERP Odoo. Di sini, kegiatan lab tahun ini dicatat di aplikasi Proyek-nya: pindah antara Gantt, Kanban, dan Daftar.'}
+    warna={by['proyek-teknik-industri'].warna}
+    more={{ label: en ? 'IE Project practicum' : 'Praktikum Proyek Teknik Industri', href: '/praktikum/proyek-teknik-industri' }}
+  >
+    <OdooProject items={odooItems} year={year} lang={lang} />
+  </ToolSection>
+
+  <ToolSection
+    id="vba"
+    title={en ? ['Lecturers & modules,', 'in one workbook'] : ['Dosen & arsip modul,', 'dalam satu workbook']}
+    intro={en ? 'VBA lives inside Excel, so the lab’s tables are sheets. Switch tabs at the bottom; select a cell to read it in the formula bar.' : 'VBA hidup di dalam Excel, jadi data lab yang berbentuk tabel tampil sebagai sheet. Pindah tab di bawah; pilih sel untuk membacanya di formula bar.'}
+    warna={by['vba'].warna}
+    more={{ label: en ? 'VBA practicum' : 'Praktikum VBA', href: '/praktikum/vba' }}
+  >
+    <Workbook
+      file="lab_dss.xlsm"
+      lang={lang}
+      ref="B2"
+      fx={dosen[0]?.data.nama}
+      sheets={[
+        { id: 'dosen', label: en ? 'Lecturers' : 'Dosen' },
+        { id: 'modul', label: en ? 'Module archive' : 'Arsip modul' },
+        { id: 'pelatihan', label: en ? 'Training' : 'Pelatihan' },
+      ]}
+    >
+      <table class="sheet" slot="dosen">
+        <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+        <tbody>
+          <tr class="hdr"><td class="rn">1</td><td>No</td><td>{en ? 'Name' : 'Nama'}</td><td>{en ? 'Role' : 'Peran'}</td><td>{en ? 'Profile' : 'Profil'}</td></tr>
+          {
+            dosen.map((d, i) => (
+              <tr>
+                <td class="rn">{i + 2}</td>
+                <td class="num" data-c={`A${i + 2}`}>{i + 1}</td>
+                <td data-c={`B${i + 2}`} class:list={[i === 0 && 'sel']}>{d.data.nama}</td>
+                <td data-c={`C${i + 2}`}>{pick(lang, d.data.jabatan, d.data.jabatan_en)}</td>
+                <td><a href={href(lang, `/dosen/${d.id}`)}>{en ? 'Open' : 'Buka'}</a></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <table class="sheet" slot="modul">
+        <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+        <tbody>
+          <tr class="hdr"><td class="rn">1</td><td>Praktikum</td><td>{en ? 'Academic year' : 'Tahun ajaran'}</td><td>{en ? 'Title' : 'Judul'}</td><td>File</td></tr>
+          {
+            modul.length === 0 ? (
+              <tr>
+                <td class="rn">2</td>
+                <td colspan="4" class="void" data-c="A2">{en ? 'No modules uploaded yet' : 'Belum ada modul yang diunggah'}</td>
+              </tr>
+            ) : (
+              (modul as { praktikum: string; tahun: string; judul: string; file: string }[]).map((m, i) => (
+                <tr>
+                  <td class="rn">{i + 2}</td>
+                  <td data-c={`A${i + 2}`}>{by[m.praktikum]?.nama ?? m.praktikum}</td>
+                  <td data-c={`B${i + 2}`}>{m.tahun}</td>
+                  <td data-c={`C${i + 2}`}>{m.judul}</td>
+                  <td><a href={m.file}>PDF</a></td>
+                </tr>
+              ))
+            )
+          }
+        </tbody>
+      </table>
+      <table class="sheet" slot="pelatihan">
+        <thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead>
+        <tbody>
+          <tr class="hdr"><td class="rn">1</td><td>{en ? 'Date' : 'Tanggal'}</td><td>{en ? 'Training' : 'Pelatihan'}</td><td>{en ? 'Article' : 'Artikel'}</td></tr>
+          {
+            pelatihan.map((k, i) => (
+              <tr>
+                <td class="rn">{i + 2}</td>
+                <td class="num" data-c={`A${i + 2}`}>{k.data.tanggal.toLocaleDateString(en ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+                <td data-c={`B${i + 2}`}>{k.data.judul}</td>
+                <td><a href={`/kegiatan/${k.id}`}>{en ? 'Read (ID)' : 'Baca'}</a></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </Workbook>
+    <div class="vbe-wrap">
+      <Vbe
+        title="Microsoft Visual Basic: Module1"
+        code={en
+          ? `Sub OpenLecturerProfile()
+    ' Go to the profile of the selected lecturer
+    Page.Open "/en/dosen/" & Selection.Value
+End Sub`
+          : `Sub BukaProfilDosen()
+    ' Pindah ke halaman profil dosen yang dipilih
+    Halaman.Buka "/dosen/" & Selection.Value
+End Sub`}
+      />
+    </div>
+  </ToolSection>
+</Base>
+
+<style>
+  .vbe-wrap {
+    margin-top: 16px;
+    max-width: 640px;
+  }
+</style>

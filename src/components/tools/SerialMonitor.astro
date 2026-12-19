@@ -1,0 +1,200 @@
+---
+/** Serial monitor Arduino. Info yang "berubah" (status, lokasi, kontak) dibaca seperti log. */
+interface Line {
+  k: string;
+  v: string;
+  signal?: boolean; // nilai ditandai LED kuning
+  href?: string;
+}
+interface Props {
+  title: string;
+  lines: Line[];
+  prompt?: string;
+  action?: { label: string; href: string };
+  sketch?: { file: string; code: string };
+  baud?: string;
+}
+const { title, lines, prompt, action, sketch, baud = '9600 baud' } = Astro.props;
+const pad = Math.max(...lines.map((l) => l.k.length));
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const ino = sketch?.code.split('\n').map((raw) => {
+  const ci = raw.indexOf('//');
+  const body = esc(ci >= 0 ? raw.slice(0, ci) : raw)
+    .replace(/(&quot;|"[^"]*")/g, '<span class="s">$1</span>')
+    .replace(/\b(void|int|const|char|float|bool|if|else|for|return)\b/g, '<span class="k">$1</span>')
+    .replace(/\b(setup|loop|Serial|println|print|begin|delay|pinMode|digitalWrite|analogRead)\b/g, '<span class="f">$1</span>');
+  return body + (ci >= 0 ? `<span class="c">${esc(raw.slice(ci))}</span>` : '');
+});
+---
+
+<div class="win serial">
+  {
+    sketch && (
+      <div class="ide">
+        <div class="win__bar ide__bar">
+          <span class="dots" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          {sketch.file}
+          <span class="board">Arduino Uno</span>
+        </div>
+        <pre class="ino">{ino?.map((l) => <span class="l" set:html={l || ' '} />)}</pre>
+      </div>
+    )
+  }
+  <div class="win__bar">
+    {!sketch && <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>}
+    {title}
+    <span class="baud">{baud}</span>
+  </div>
+  <pre class="log">{lines.map((l) => <span class="ln"><span class="p">&gt; </span>{`${l.k.padEnd(pad, ' ')} : `}{l.href ? <a href={l.href}>{l.v}</a> : l.signal ? <mark>{l.v}</mark> : l.v}</span>)}<span class="ln cursor" aria-hidden="true">&gt; <i></i></span></pre>
+  {
+    (prompt || action) && (
+      <div class="in">
+        {prompt && <span class="field">{prompt}</span>}
+        {action && (
+          <a class="send" href={action.href} target={action.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+            {action.label}
+          </a>
+        )}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .serial > .win__bar {
+    background: var(--c-iot);
+    color: #fff;
+  }
+  .baud {
+    margin-left: auto;
+    font-weight: 500;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .log {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.85;
+    padding: 18px 22px;
+    background: #fbfbfa;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .ln {
+    display: block;
+  }
+  .p {
+    color: var(--c-iot);
+    font-weight: 600;
+  }
+  mark {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0 6px;
+    font-weight: 600;
+  }
+  .log a {
+    color: var(--orange-ink);
+    font-weight: 600;
+  }
+  .cursor i {
+    display: inline-block;
+    width: 9px;
+    height: 17px;
+    vertical-align: -3px;
+    background: var(--c-iot);
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .in {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    border-top: 1px solid #e6e5e1;
+    font-size: 15px;
+  }
+  .field {
+    flex: 1 1 220px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .send {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    background: var(--c-iot);
+    color: #fff;
+    font-weight: 700;
+    padding: 0 16px;
+    border-radius: var(--r);
+    text-decoration: none;
+  }
+  .send:hover {
+    background: #006a70;
+  }
+  .ide__bar {
+    background: #00686f;
+    color: #fff;
+  }
+  .board {
+    margin-left: auto;
+    background: rgb(0 0 0 / 0.22);
+    padding: 3px 10px;
+    border-radius: var(--r);
+  }
+  .ino {
+    margin: 0;
+    padding: 16px 22px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    background: #fff;
+    counter-reset: ln;
+    overflow-x: auto;
+    border-bottom: 1px solid #dfe3e3;
+  }
+  .ino .l {
+    display: block;
+  }
+  .ino .l::before {
+    counter-increment: ln;
+    content: counter(ln);
+    display: inline-block;
+    width: 2ch;
+    margin-right: 18px;
+    text-align: right;
+    color: #6b7075;
+  }
+  .ino :global(.k) {
+    color: #007a82;
+  }
+  .ino :global(.f) {
+    color: #b84800;
+  }
+  .ino :global(.s) {
+    color: #005c5f;
+  }
+  .ino :global(.c) {
+    color: #5c696a;
+  }
+  @media (max-width: 640px) {
+    .log,
+    .ino {
+      font-size: 13px;
+      padding: 14px;
+      white-space: pre-wrap;
+    }
+  }
+</style>
