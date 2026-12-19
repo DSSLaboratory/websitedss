@@ -142,7 +142,7 @@ Semua konten divalidasi Zod saat `astro build`:
 
 ## 7. Hal yang Masih Terbuka / Belum Diputuskan
 
-- Domain & hosting. Pratinjau terkunci: https://lab-dss-pratinjau.vercel.app (Vercel Authentication, noindex; unggahan `dist/` manual). Setelah domain ada, isi variabel lingkungan `SITE_URL` di hosting (lihat README).
+- Domain & hosting. Pratinjau terkunci: https://lab-dss.vercel.app di akun Vercel lab (tim `dss`, proyek `lab-dss`; Vercel Authentication untuk semua alamat, noindex; unggahan `dist/` manual). Saat dibuka untuk umum: matikan Vercel Authentication dan jangan bawa header `X-Robots-Tag: noindex`. Setelah domain ada, isi variabel lingkungan `SITE_URL` di hosting (lihat README).
 - Email resmi lab, URL YouTube & LinkedIn, link Google Form peminjaman ruang & oprec (`src/data/site.json`).
 - Visi-misi resmi, kapasitas lab, spesifikasi PC, jam operasional, topik riset (`src/data/profil.json`).
 - Data lengkap profil 8 dosen (keahlian, bio, email, Scholar/SINTA/Scopus).
