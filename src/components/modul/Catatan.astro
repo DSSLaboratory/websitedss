@@ -1,0 +1,30 @@
+---
+/** Kotak catatan di modul: <Catatan judul="Ingat">isi</Catatan> */
+interface Props {
+  judul?: string;
+}
+const { judul = 'Catatan' } = Astro.props;
+---
+
+<aside class="catatan">
+  <p class="jd">{judul}</p>
+  <div><slot /></div>
+</aside>
+
+<style>
+  .catatan {
+    display: grid;
+    gap: 6px;
+    padding: 20px 24px;
+    border-radius: 6px;
+    background: #fbe9a9;
+  }
+  .jd {
+    font-weight: 850;
+    font-stretch: 88%;
+    font-size: 1.2rem;
+  }
+  div :global(p + p) {
+    margin-top: 0.7rem;
+  }
+</style>

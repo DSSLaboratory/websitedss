@@ -1,25 +1,72 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
+import KegiatanCard from '../../components/KegiatanCard.astro';
 import GanttChart from '../../components/tools/GanttChart.astro';
 import InstagramGrid from '../../components/InstagramGrid.astro';
+import profil from '../../data/profil.json';
 import site from '../../data/site.json';
 
 const kegiatan = (await getCollection('kegiatan')).sort((a, b) => +b.data.tanggal - +a.data.tanggal);
 const years = [...new Set(kegiatan.map((k) => k.data.tanggal.getFullYear()))].sort((a, b) => b - a);
 const kategori = [...new Set(kegiatan.map((k) => k.data.kategori))].sort();
-const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+// Empat jenis kegiatan = layanan lab di profil.json, urutannya sama.
+const pelengkap = [
+  { gambar: 'penutupan', tautan: { label: 'Lihat alur praktikum', href: '/praktikum#alur' } },
+  { gambar: 'kelas', tautan: { label: 'Lihat dokumentasi pelatihan', href: '#dokumentasi', pilih: 'Pelatihan' } },
+  { gambar: 'sidang', tautan: { label: 'Lihat ruang dan fasilitas', href: '/fasilitas' } },
+  { gambar: 'openlab', tautan: { label: 'Lihat dokumentasi open laboratory', href: '#dokumentasi', pilih: 'Open Laboratory' } },
+];
+const jenis = profil.layanan.map((l, i) => ({ ...l, ...(pelengkap[i] ?? { gambar: 'kelas', tautan: undefined }) }));
 ---
 
-<Base title="Kegiatan">
-  <PageHead crumb="Kegiatan" title="Kegiatan lab" lead="Praktikum, pelatihan, dan acara Lab DSS. Di bagan, belah ketupat adalah tanggal kegiatan yang tercatat; klik nama kegiatan untuk membaca artikelnya." />
+<Base title="Kegiatan" description="Praktikum, pelatihan, sidang dan seminar, serta open laboratory di Lab DSS Teknik Industri Undip, dengan dokumentasinya.">
+  <section class="atas">
+    <div class="wrap">
+      <h1>Kegiatan lab</h1>
+      <p class="lead">Yang dikerjakan di Lab DSS sepanjang tahun, beserta dokumentasinya.</p>
+    </div>
+  </section>
+
+  <section class="jenis" aria-label="Jenis kegiatan">
+    {
+      jenis.map((j) => (
+        <article data-jenis>
+          <div class="pic"><img src={`/images/ilustrasi/${j.gambar}.webp`} alt="" width="1600" height="1000" loading="lazy" /></div>
+          <div class="txt">
+            <h2>{j.nama}</h2>
+            <p>{j.deskripsi}</p>
+            {j.tautan && <a class="link" href={j.tautan.href} data-pilih={j.tautan.pilih}>{j.tautan.label}</a>}
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="page-sec" id="dokumentasi">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Dokumentasi</h2>
+        <form class="saring" data-saring>
+          <label>Kategori<select name="kategori"><option value="">Semua</option>{kategori.map((k) => <option>{k}</option>)}</select></label>
+          <label>Tahun<select name="tahun"><option value="">Semua</option>{years.map((y) => <option>{y}</option>)}</select></label>
+        </form>
+      </div>
+      <p class="empty-note" data-kosong role="status" hidden>Belum ada artikel untuk pilihan ini.</p>
+      <div class="arts" data-arts>{kegiatan.map((k) => <KegiatanCard item={k} />)}</div>
+    </div>
+  </section>
+  <div class="rail" aria-hidden="true"></div>
+
   <section class="page-sec holes">
     <div class="wrap" data-years>
+      <div class="sec__head">
+        <h2>Kalender kegiatan</h2>
+        <p>Belah ketupat menandai tanggal kegiatan yang tercatat.</p>
+      </div>
       <div class="win gwin">
         <div class="win__bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span data-gname>kegiatan_lab_{years[0]}</span>
+          <span data-gname>{years[0]}</span>
           <span class="yrs" role="tablist" aria-label="Tahun">
             {years.map((y, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-y={y}>{y}</button>)}
           </span>
@@ -35,42 +82,12 @@ const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 
     </div>
   </section>
   <div class="rail" aria-hidden="true"></div>
+
   <section class="page-sec">
     <div class="wrap">
-      <div class="atas">
-        <h2>Semua artikel</h2>
-        <form class="saring" data-saring>
-          <label>Kategori<select name="kategori"><option value="">Semua</option>{kategori.map((k) => <option>{k}</option>)}</select></label>
-          <label>Tahun<select name="tahun"><option value="">Semua</option>{years.map((y) => <option>{y}</option>)}</select></label>
-        </form>
-      </div>
-      <p class="empty-note" data-kosong role="status" hidden>Belum ada artikel untuk pilihan ini.</p>
-      <ul class="arts">
-        {
-          kegiatan.map((k) => (
-            <li data-kategori={k.data.kategori} data-tahun={k.data.tanggal.getFullYear()}>
-              <a href={`/kegiatan/${k.id}`}>
-                <span class="meta">
-                  <time datetime={k.data.tanggal.toISOString().slice(0, 10)}>{fmt(k.data.tanggal)}</time>
-                  <span>{k.data.kategori}</span>
-                </span>
-                <span class="txt">
-                  <strong>{k.data.judul}</strong>
-                  <span>{k.data.ringkasan}</span>
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-  <div class="rail" aria-hidden="true"></div>
-  <section class="page-sec holes">
-    <div class="wrap">
-      <div class="atas">
+      <div class="sec__head">
         <h2>Dari Instagram</h2>
-        <a class="cta" href={site.sosmed.instagram.url} target="_blank" rel="noopener"><span class="led" aria-hidden="true"></span>Ikuti @{site.sosmed.instagram.label}</a>
+        <a class="cta" href={site.sosmed.instagram.url} target="_blank" rel="noopener">Ikuti @{site.sosmed.instagram.label}</a>
       </div>
       <InstagramGrid />
     </div>
@@ -78,6 +95,9 @@ const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 
 </Base>
 
 <script>
+  import { Flip } from 'gsap/Flip';
+  import { gsap, ScrollTrigger, tenang } from '../../scripts/gerak';
+
   const root = document.querySelector<HTMLElement>('[data-years]');
   if (root) {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-y]')];
@@ -85,21 +105,94 @@ const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 
       t.addEventListener('click', () => {
         tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
         root.querySelectorAll<HTMLElement>('[data-year]').forEach((p) => (p.hidden = p.dataset.year !== t.dataset.y));
-        root.querySelector('[data-gname]')!.textContent = `kegiatan_lab_${t.dataset.y}`;
+        root.querySelector('[data-gname]')!.textContent = t.dataset.y!;
       }),
     );
   }
 
+  gsap.registerPlugin(Flip);
   const form = document.querySelector<HTMLFormElement>('[data-saring]');
+  const kartu = gsap.utils.toArray<HTMLElement>('[data-arts] > [data-keg]');
+  // Tautan jenis kegiatan langsung menyaring dokumentasinya.
+  document.querySelectorAll<HTMLElement>('[data-pilih]').forEach((a) =>
+    a.addEventListener('click', () => {
+      form!.reset();
+      (form!.elements.namedItem('kategori') as HTMLSelectElement).value = a.dataset.pilih!;
+      form!.dispatchEvent(new Event('change'));
+    }),
+  );
   form?.addEventListener('change', () => {
     const pilih = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    const artikel = [...document.querySelectorAll<HTMLElement>('.arts > li')];
-    artikel.forEach((a) => (a.hidden = Object.entries(pilih).some(([k, v]) => v && a.dataset[k] !== v)));
-    document.querySelector<HTMLElement>('[data-kosong]')!.hidden = artikel.some((a) => !a.hidden);
+    const dari = Flip.getState(kartu);
+    kartu.forEach((a) => (a.hidden = Object.entries(pilih).some(([k, v]) => v && a.dataset[k] !== v)));
+    document.querySelector<HTMLElement>('[data-kosong]')!.hidden = kartu.some((a) => !a.hidden);
+    if (tenang) return;
+    // Kartu yang bertahan bergeser ke tempat barunya.
+    Flip.from(dari, {
+      duration: 0.5,
+      ease: 'power3.inOut',
+      onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, delay: 0.15 }),
+      onComplete: () => void ScrollTrigger.refresh(),
+    });
   });
+
+  if (!tenang)
+    gsap.utils.toArray<HTMLElement>('[data-jenis]').forEach((j) => {
+      gsap.fromTo(j.querySelector('img'), { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: j, scrub: true } });
+      gsap.from(j.querySelectorAll('.txt > *'), { y: 36, autoAlpha: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: j, start: 'top 65%', once: true } });
+    });
 </script>
 
 <style>
+  .atas {
+    background: var(--orange);
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+  .atas .wrap {
+    display: grid;
+    gap: 16px;
+  }
+  .atas .lead {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .jenis article {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    background: var(--board);
+  }
+  .jenis article:nth-child(even) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .jenis article:nth-child(even) .pic {
+    order: 2;
+  }
+  .pic {
+    overflow: hidden;
+    height: clamp(300px, 38vw, 560px);
+  }
+  .pic img {
+    width: 100%;
+    height: 116%;
+    margin-top: -5%;
+    object-fit: cover;
+  }
+  .txt {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 14px;
+    padding: 40px clamp(24px, 5vw, 80px);
+  }
+  .txt p {
+    max-width: 40ch;
+    color: var(--ink-2);
+  }
+  .arts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 48px 28px;
+  }
   .gwin > .win__bar {
     background: var(--ink);
     color: #fff;
@@ -110,8 +203,8 @@ const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 
     gap: 4px;
   }
   .yrs button {
-    min-height: 30px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 14px;
     border: 0;
     border-radius: var(--r);
     background: #34333d;
@@ -124,15 +217,7 @@ const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 
     background: var(--orange);
     color: var(--ink);
   }
-  .atas {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
-    gap: 16px 32px;
-    margin-bottom: 28px;
-  }
-  .holes .atas h2 {
+  .holes .sec__head > * {
     background: var(--board);
     padding-right: 8px;
   }
@@ -159,56 +244,18 @@ const fmt = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 
     font-size: 16px;
     font-weight: 500;
   }
-  .arts {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 8px;
-  }
-  .arts a {
-    display: grid;
-    grid-template-columns: 12rem 1fr;
-    gap: 28px;
-    padding: 20px 22px;
-    background: var(--white);
-    border-radius: var(--r);
-    text-decoration: none;
-    box-shadow: 0 1px 0 rgb(28 27 34 / 0.08);
-    outline: 3px solid transparent;
-    outline-offset: 2px;
-    transition: outline-color var(--t-fast) var(--ease);
-  }
-  .arts a:hover {
-    outline-color: var(--orange);
-  }
-  .meta {
-    display: grid;
-    gap: 2px;
-    font-size: 14px;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .meta time {
-    color: var(--ink);
-    font-weight: 800;
-  }
-  .txt {
-    display: grid;
-    gap: 4px;
-  }
-  .txt strong {
-    font-size: 1.25rem;
-    font-stretch: 90%;
-    font-weight: 850;
-  }
-  .txt span {
-    color: var(--ink-2);
-  }
-  @media (max-width: 700px) {
-    .arts a {
-      grid-template-columns: 1fr;
-      gap: 8px;
+  @media (max-width: 760px) {
+    .jenis article:nth-child(n) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .jenis article:nth-child(even) .pic {
+      order: 0;
+    }
+    .pic {
+      height: 62vw;
+    }
+    .txt {
+      padding: 28px 1.25rem 48px;
     }
   }
 </style>

@@ -4,18 +4,20 @@ import { getCollection } from 'astro:content';
 interface Props {
   onlyHome?: boolean;
   limit?: number;
+  /** Tampilkan post ini saja, mis. dokumentasi satu kegiatan. */
+  urls?: string[];
 }
-const { onlyHome = false, limit } = Astro.props;
-const posts = (await getCollection('instagram', (p) => !onlyHome || p.data.beranda)).slice(0, limit);
+const { onlyHome = false, limit, urls } = Astro.props;
+const posts = urls ?? (await getCollection('instagram', (p) => !onlyHome || p.data.beranda)).slice(0, limit).map((p) => p.data.url);
 ---
 
 {
   posts.length > 0 && (
     <div class="ig">
-      {posts.map((p) => (
-        <blockquote class="instagram-media" data-instgrm-permalink={p.data.url} data-instgrm-version="14">
+      {posts.map((url) => (
+        <blockquote class="instagram-media" data-instgrm-permalink={url} data-instgrm-version="14">
           {/* Fallback kalau embed Instagram tidak termuat */}
-          <a class="link" href={p.data.url} target="_blank" rel="noopener">
+          <a class="link" href={url} target="_blank" rel="noopener">
             Lihat post di Instagram
           </a>
         </blockquote>
@@ -46,6 +48,7 @@ const posts = (await getCollection('instagram', (p) => !onlyHome || p.data.beran
     gap: 1.25rem;
     grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
     align-items: start;
+    overflow-x: clip; /* embed sempat lebih lebar dari layar HP saat dimuat */
   }
   .ig :global(.instagram-media) {
     margin: 0 !important;

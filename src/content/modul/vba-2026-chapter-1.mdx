@@ -1,0 +1,205 @@
+---
+judul: "Overview & Scale"
+praktikum: vba
+pdf: vba-2026
+nomor: 1
+ringkasan: "Mengenal VBA dan menyiapkan Excel: Developer Tab, Trust Center, dan jenis file macro."
+halaman: 8
+---
+
+## 1.1 Pengantar VBA
+
+<em>Visual Basic for Applications</em> adalah bahasa pemrograman yang tergabung dalam Microsoft Excel, Access, PowerPoint, dan bahkan Word, yang memungkinkan kita untuk melakukan semua hal (Raharjo, 2021). VBA membantu kita untuk membuat makro, baik <em>script</em> atau <em>code</em> untuk otomatisasi tugas, pemrosesan data, dan proses analisis data lainnya yang dilakukan dalam Excel menjadi lebih singkat dengan single-command (Feby, 2023).
+
+## 1.2 Setup Information
+
+Berikut merupakan setup compatible untuk excel di <em>Window</em>s tahun 2026 (dan versi lebih lama)
+
+### A. <em>Developer Tab</em>
+
+Tahapan untuk memunculkan atau mengaktifkan <em>developer Tab</em> adalah terdiri dari
+
+<ol>
+
+<li>
+
+Memilih <em>Tab</em> “<em>File</em>” selanjutnya tekan bagian “More”
+
+</li>
+
+<li>
+
+Arahkan kursor dan klik “Customize Ribbon”
+
+</li>
+
+<li>
+
+Pada main <em>Tab</em>s, centang kotak <em>developer</em> lalu klik ok
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g001.webp" w={1039} h={492} lebar={400} alt="Gambar 1 Home Screen pada Excel">Gambar 1 <em>Home Screen</em> pada Excel</Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g002.webp" w={845} h={138} lebar={325} alt="Gambar 2 Menu Tab Bar “File”">Gambar 2 Menu <em>Tab Bar</em> “<em>File</em>”</Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g003.webp" w={772} h={536} lebar={297} alt="Gambar 3 Menu File">Gambar 3 Menu <em>File</em></Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g004.webp" w={496} h={175} lebar={191} alt="Gambar 4 Opsi More">Gambar 4 Opsi More</Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g005.webp" w={945} h={778} lebar={363} alt="Gambar 5 Macro Settings">Gambar 5 <em>Macro Settings</em></Gambar>
+
+</li>
+
+</ol>
+
+### B. <em>Macro</em>
+
+Berikutnya adalah tahapan untuk memunculkan atau mengaktifkan makros yakni terdiri dari
+
+<ol>
+
+<li>
+
+Arahkan kursor ke <em>Tab</em> “<em>Developer</em>”
+
+</li>
+
+<li>
+
+Ulangi step seperti <em>developer Tab</em> di atas
+
+</li>
+
+</ol>
+
+<ol start={4}>
+
+<li>
+
+Pilih <em>Trust Center Settings</em>
+
+</li>
+
+<li>
+
+Pilih <em>Macro Settings</em>, kemudian centang yang ada poada foto
+
+</li>
+
+<li>
+
+Klik OK
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g006.webp" w={1101} h={124} lebar={423} alt="Gambar 6 Microsoft Excel Trust Center">Gambar 6 Microsoft Excel <em>Trust Center</em></Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g007.webp" w={1100} h={905} lebar={423} alt="Gambar 7 Macro Settings">Gambar 7 <em>Macro Settings</em></Gambar>
+
+</li>
+
+</ol>
+
+Pada <em>Macro Settings</em>, ada beberapa opsi yaitu
+
+<div class="tabel">
+<table>
+<caption><em>Tab</em>el 1 Pilihan <em>Macro Settings</em></caption>
+<tbody>
+<tr><td>Pilihan</td><td>Keterangan</td></tr>
+<tr><td>Disable all <em>Macro</em>s without notification</td><td><em>File</em> yang berisi <em>Macro</em> akan dinonaktifkan otomatis dan tidak dapat dijalankan</td></tr>
+<tr><td>Disable all <em>Macro</em>s with notification</td><td>Ketika <em>file</em> terbuka, <em>Macro</em>s otomatis nonaktif dan akan berjalan jika diaktifkan terlebih dahulu</td></tr>
+<tr><td>Disable all <em>Macro</em>s except digitally signed <em>Macro</em>s</td><td><em>Macro</em>s akan otomatis jalan jika ada <em>file</em> excel yang berisi <em>Macro</em> dengan digitally signed oleh <em>Trust</em>ed publisher</td></tr>
+<tr><td>Enable all <em>Macro</em>s (not recommended, potentially dangerous <em>code</em> can run)</td><td><em>Macro</em>s otomatis akan jalan ketika <em>file</em> dibuka namun pilihan ini tidak direkomendasikan karena rawan</td></tr>
+</tbody>
+</table>
+</div>
+
+Disarankan untuk memilih ” Disable all <em>Macro</em>s with notification”
+
+### C. Custom Save Folder
+
+Folder tertentu juga dapat didedikasikan khusus sebagai lokasi yang terpercaya untuk <em>Macro</em>s sehingga <em>workbook</em>s di dalam folder tersebut akan otomatis menjalankan <em>Macro</em>s, berikut langkahnya:
+
+<ol>
+
+<li>
+
+Buka menu <em>Trust Center</em>, kemudian <em>Trust Center Settings</em>, kemudian, <em>Trust</em>ed Locations
+
+</li>
+
+<li>
+
+Pada <em>Trust</em>ed location, pilih <strong>add new location</strong>
+
+</li>
+
+<li>
+
+Klik browse lalu pilih lokasi yang diinginkan
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g008.webp" w={894} h={737} lebar={344} alt="Gambar 8 Trusted Locations">Gambar 8 <em>Trusted Locations</em></Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g009.webp" w={1057} h={695} lebar={407} alt="Gambar 9 Bar New Location">Gambar 9 <em>Bar New Location</em></Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g010.webp" w={1122} h={801} lebar={432} alt="Gambar 10 Folder Save File">Gambar 10 Folder Save <em>File</em></Gambar>
+
+</li>
+
+</ol>
+
+### D. Save <em>File</em>
+
+Berikut ketentuan menyimpan <em>file Macro</em>
+
+<ol>
+
+<li>
+
+Pilih menu <em>File</em>, kemudian Save As
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g011.webp" w={845} h={139} lebar={325} alt="Gambar 11 Bar Menu File">Gambar 11 <em>Bar</em> Menu <em>File</em></Gambar>
+
+</li>
+
+<li>
+
+Simpan <em>file</em> dengan memilih “Excel <em>Macro</em>-enabled <em>workbook</em>” dari <em>dropdown</em> ‘Save as type’
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g012.webp" w={997} h={759} lebar={383} alt="Gambar 12 Task Bar Save As">Gambar 12 <em>Task Bar Save As</em></Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g013.webp" w={997} h={813} lebar={383} alt="Gambar 13 Save As Type">Gambar 13 <em>Save As Type</em></Gambar>
+
+</li>
+
+</ol>
+
+### E. <em>Open File</em>
+
+Dalam membuka <em>file</em> hasil simpan, dapat membuka <em>folder</em> tempat kita simpan.
+
+<ol>
+
+<li>
+
+Arahkan kursor ke <em>file</em> excel dengan <em>Macro</em> yang ingin dibuka, kemudian klik kanan
+
+</li>
+
+<li>
+
+Pilih <em>Properties</em>
+
+</li>
+
+<li>
+
+Centang kotak <em>Unblock</em> lalu Ok (Ketika menerima <em>file</em> dari laptop lain)
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g014.webp" w={862} h={598} lebar={332} alt="Gambar 14 Open File from Folder">Gambar 14 Open <em>File from</em> Folder</Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g015.webp" w={466} h={632} lebar={179} alt="Gambar 15 Task Bar File Properties">Gambar 15 <em>Task Bar File Properties</em></Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-1/g016.webp" w={1117} h={367} lebar={430} alt="Gambar 16 Bar Security">Gambar 16 <em>Bar Security</em></Gambar>
+
+</li>
+
+</ol>

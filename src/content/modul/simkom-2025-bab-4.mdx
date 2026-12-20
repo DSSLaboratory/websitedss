@@ -1,0 +1,966 @@
+---
+judul: "Studi Kasus"
+praktikum: simulasi-komputer
+pdf: simkom-2025
+nomor: 4
+ringkasan: "Delapan kasus: pencucian mobil, bank, lini produksi, kanban, salon, fotokopi, dan roller coaster."
+halaman: 56
+---
+
+## 4.1 Kasus 1 : Pencucian Mobil 1 <em>Server</em>
+
+Kasus pencucian mobil ini melibatkan 1 buah <em>server</em>. Durasi dalam model ini adalah 480 satuan waktu. Model ini menggunakan aturan antrian FIFO dengan waktu antar kedatangan mengikuti distribusi eksponensial dengan rataan sebesar 4 satuan waktu. Lama waktu pencucian adalah berdistribusi normal dengan rataan 6 satuan waktu dan standar deviasi 1 satuan waktu. Model simulasi kemudian akan dirunning sebanyak 3 kali replikasi.
+
+<strong>Penyelesaian</strong>:
+
+Berikut merupakan hasil rancangan dari model simulasi kasus 1.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g001.webp" w={966} h={446} lebar={372} alt="Gambar 4. 1 Model Simulasi Kasus 1">Gambar 4. 1 Model Simulasi Kasus 1 <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Langkah – langkah dalam membuat model simulasi ini adalah sebagai berikut:
+
+<ol>
+
+<li>
+
+Buka model baru ( <strong>File \> New Model</strong> atau gunakan CTRL+N).
+
+</li>
+
+<li>
+
+Pastikan blok <em>executive</em> ada pada sisi kiri atas <em>worksheet</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>create</em> pada <em>library</em> item untuk membangkitkan waktu kedatangan, kemudian klik dua kali, pada dialog pilihan distribusi, pilih distribusi eksponensial, kemudian isikan 4 pada isian <em>mean</em>.
+
+</li>
+
+<li>
+
+Ambil Blok <em>Queue</em> pada <em>library</em> item, biarkan dalam kondisi <em>default</em>. Dalam kondisi <em>default</em>, blok <em>queue</em> memiliki disiplin antrian FIFO.
+
+</li>
+
+<li>
+
+Hubungkan blok <em>create</em> dengan blok <em>queue</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> pada <em>library</em> item sebagai <em>server</em> pencucian.
+
+</li>
+
+<li>
+
+Ambil blok <em>random number</em> pada <em>library value</em>, klik dua kali, pada kotak dialog pilih distribusi normal dengan mean 6 dan Std Dev 1. Setelah itu, hubungkan <em>random number</em> pada konektor <em>value</em> “D” pada blok <em>activity</em>.
+
+</li>
+
+<li>
+
+Hubungkan antara blok <em>queue</em> dengan blok <em>activity</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> dan klik dua kali, isikan 0 (nol) pada isian <em>Delay</em>(D). Setelah itu, ambil blok <em>Exit</em> dan letakan setelah <em>activity</em> dengan <em>Delay</em> 0. Hubungkan blok- blok tersebut. Blok <em>activity</em> dengan <em>Delay</em> nol berguna untuk mencatat (membuat <em>report</em>) jumlah item yang akan melalui blok <em>Exit</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>report manager</em> pada <em>library report</em>. Klik dua kali blok tersebut, kemudian ikuti langkah-langkah sesuai gambar berikut (<strong>Lihat kembali subbab 3.3</strong>).
+
+</li>
+
+<li>
+
+Buka menu bar <strong>Run \> Simulation Setup</strong>. Isikan 480 pada <em>End Time</em>. Jumlah <em>Run</em> isikan 3.
+
+</li>
+
+<li>
+
+Kemudian jalankan simulasi. Untuk melihat <em>report</em>, klik menu bar <strong>Database \></strong> <strong><em>Report</em></strong>. Salin <em>report</em> (<em>activities</em> dan <em>queues</em>) ke Excel untuk kemudian dianalisis.
+
+</li>
+
+<li>
+
+Simpan model simulasi tersebut.
+
+</li>
+
+</ol>
+
+<strong>Catatan</strong>: Anda dapat menambahkan label / nama blok pada setiap blok untuk mempermudah dalam memahami model. <strong>Lihat kembali subbab 2.4</strong>.
+
+## 4.2 Kasus 2 : Pencucian Mobil 2 <em>Server</em>
+
+Model ini pada prinsipnya hampir sama dengan model kasus 1, namun kita akan menambahkan 1 <em>server</em> tambahan. Aturan antrian tetap FIFO, dan antrian mobil akan memilih <em>server</em> yang <em>idle</em>. Sehingga, dari model kasus 1 terdapat penambahan blok <em>activity</em> sebagai <em>server</em> pencucian 2. Hubungkan random number ke <em>activity server</em> 2.
+
+Berikut merupakan hasil rancangan dari model simulasi kasus 2.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g002.webp" w={898} h={474} lebar={345} alt="Gambar 4. 2 Model Simulasi Kasus 2">Gambar 4. 2 Model Simulasi Kasus 2 <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Kasus 2 ini merupakan model alternatif dari kasus 1. Dalam analisisnya, dapat dibandingkan <em>report</em> model kasus 1 dan model kasus 2.
+
+## 4.3 Kasus 3 : Antrian Bank
+
+Pada contoh kasus ini, kita akan belajar penggunaan atribut dalam model simulasi. Kasus antrian bank melibatkan 2 jenis pelayanan, yaitu transfer dan pembukaan rekening. Pelayanan transfer memiliki 3 <em>teller</em>, sedangkan pembukaan rekening hanya satu. Kedatangan nasabah berdistribusi eksponensial dengan rataan 60 detik. Probabilitas nasabah melakukan transfer adalah 0,75, sedangkan probabilitas nasabah melakukan pembukaan rekening adalah 0,25. Waktu pelayanan transfer berdistribusi uniform (300, 600) detik. Waktu pelayanan pembukaan rekening berdistribusi normal dengan rataan 900 detik dan standar deviasi 150 detik. Urutan pelayanan mengikuti aturan FIFO. Simulasikan sistem antrian bank tersebut selama 4 jam dan running sebanyak 3 kali replikasi.
+
+<strong>Penyelesaian</strong>:
+
+Berikut merupakan hasil rancangan dari model simulasi kasus 3.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g003.webp" w={810} h={416} lebar={312} alt="Gambar 4. 3 Model Simulasi Kasus 3">Gambar 4. 3 Model Simulasi Kasus 3 <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Langkah – langkah dalam membuat model simulasi ini adalah sebagai berikut:
+
+<ol>
+
+<li>
+
+Buka model baru ( <strong>File \> New Model</strong> atau gunakan CTRL+N).
+
+</li>
+
+<li>
+
+Pastikan blok <em>executive</em> ada pada sisi kiri atas <em>worksheet</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>create</em> pada <em>library</em> item untuk membangkitkan waktu kedatangan, kemudian klik dua kali, pada dialog pilihan distribusi, pilih distribusi eksponensial, kemudian isikan 60 pada isian mean.
+
+</li>
+
+<li>
+
+Ambil blok set pada <em>library</em> item untuk memberikan atribut pada item (nasabah).
+
+</li>
+
+<li>
+
+Buat atribut baru dengan cara klik dua kali blok <strong><em>set</em></strong> <strong>\></strong> klik <strong>Property Name “None” \> New String Attribute.</strong>
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g004.webp" w={559} h={454} lebar={215} alt="Gambar 4. 4 Pembuatan Atribut Baru">Gambar 4. 4 Pembuatan Atribut Baru <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Isikan nama atribut.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g005.webp" w={486} h={200} lebar={187} alt="Gambar 4. 5 Pembuatan Nama Atribut">Gambar 4. 5 Pembuatan Nama Atribut <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Kemudian, klik blok <em>executive</em> dan pilih tab <strong>Item Atributtes</strong> (Biasanya kotak dialog sudah otomatis terbuka setelah menambahkan atribut). Isikan nilai atribut seperti pada gambar.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g006.webp" w={630} h={500} lebar={242} alt="Gambar 4. 6 Daftar Atribut">Gambar 4. 6 Daftar Atribut <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>random number</em> (<em>library value</em>), hubungkan blok <em>create</em> dan <em>set</em> serta blok <em>random number</em> dan <em>set</em>.
+
+</li>
+
+<li>
+
+Klik dua kali blok <em>random number</em> \> pilih Distribusi dengan <strong>Empirical Table</strong> dan isikan 2 (karena ada dua jenis nasabah).
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g007.webp" w={430} h={224} lebar={165} alt="Gambar 4. 7 Pengaturan Empirical Table">Gambar 4. 7 Pengaturan <em>Empirical Table</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Isikan <em>probability</em> transfer adalah 0,75 dan buka rekening 0,25.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g008.webp" w={657} h={536} lebar={253} alt="Gambar 4. 8 Pengaturan Empirical Table (2)">Gambar 4. 8 Pengaturan <em>Empirical Table</em> (2) <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <strong>Select item out</strong> untuk membedakan jalur nasabah transfer dan buka rekening. Hubungkan blok <em>set</em> dan blok <em>select item out</em>. Klik dua kali pada blok <strong>select item out \></strong> pilih <strong>select output based on property</strong> dan pilih <strong>JenisNasabah</strong>. Isikan seperti gambar berikut.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g009.webp" w={656} h={646} lebar={252} alt="Gambar 4. 9 Pengaturan Select Item Out">Gambar 4. 9 Pengaturan <em>Select Item Out</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>queue</em> untuk antrian transfer dan antrian buka rekening. Hubungkan <em>select item out</em> ke masing-masing blok <em>queue</em>.
+
+</li>
+
+<li>
+
+Ambil 3 blok <em>activity</em> untuk <em>server</em> transfer kemudian hubungkan <em>queue</em> transfer ke masing-masing blok <em>activity</em> transfer.
+
+</li>
+
+<li>
+
+Ambil blok <em>random number</em>, pilih distribusi uniform real dan isikan nilai minimum 300 dan maksimum 600. Hubungkan blok <em>random number</em> ke masing- masing blok <em>activity</em> transfer.
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> untuk <em>server</em> buka rekening kemudian hubungkan <em>queue</em> buka rekening ke blok <em>activity</em> tersebut.
+
+</li>
+
+<li>
+
+Ambil blok <em>random number</em>, pilih distribusi normal dan isikan nilai mean 900 dan Std Dev 150. Hubungkan blok random number ke blok <em>activity</em> buka rekening.
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> dan klik dua kali, isikan 0 (nol) pada isian <em>Delay</em>(D). Setelah itu, ambil blok <em>Exit</em> dan letakan setelah <em>activity</em> dengan <em>Delay</em> 0. Hubungkan blok- blok tersebut. Blok <em>activity</em> dengan <em>Delay</em> nol berguna untuk mencatat (membuat <em>report</em>) jumlah item yang akan melalui blok <em>Exit</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>report</em> manager pada <em>library report</em>.
+
+</li>
+
+<li>
+
+Buka menu bar <strong>Run \> Simulation Setup</strong>. Isikan 14400 (4 jam dalam satuan detik) pada <em>End Time</em>. Jumlah Run isikan 3.
+
+</li>
+
+<li>
+
+Kemudian jalankan simulasi. Untuk melihat <em>report</em>, klik menu bar <strong>Database \></strong> <strong><em>Report</em></strong>. Salin <em>report</em> (<em>activities</em> dan <em>queue</em>s) ke Excel untuk kemudian dianalisis.
+
+</li>
+
+<li>
+
+Simpan model simulasi tersebut.
+
+</li>
+
+</ol>
+
+<strong>Catatan</strong>: Model alternatif pada kasus seperti ini biasanya dapat berupa pengurangan atau penambahan <em>teller</em> pada suatu layanan.
+
+## 4.4 Kasus 4 : Lini Produksi
+
+Kasus lini produksi melibatkan proses produksi dan perakitan sebuah produk. Sebuah perusahaan memproduksi produk X, yang mana produk X ini terdiri dari 2 <em>part</em> A dan 1 <em>part</em> B. <em>Part</em> A diproses di lini 1 melalui mesin 1 dan mesin 2. <em>Part</em> B diproses di lini 2 melalui mesin 3 dan mesin 4. Kedatangan bahan baku A yaitu konstan setiap 100 detik, sedangkan bahan baku B setiap 200 detik. Waktu proses tiap mesin dan biayanya yaitu:
+
+<ul>
+
+<li>
+
+Mesin 1: Normal(150, 25), biaya $2 per unit
+
+</li>
+
+<li>
+
+Mesin 2: Normal(200, 50), biaya $3 per unit
+
+</li>
+
+<li>
+
+Mesin 3: Normal(250, 50), biaya $0,02 per detik
+
+</li>
+
+<li>
+
+Mesin 4: Normal(215, 25), biaya $0,02 per detik
+
+</li>
+
+<li>
+
+<em>Assembly</em>: Uniform(250, 350), biaya $4 per unit
+
+</li>
+
+</ul>
+
+Setelah part A dan part B selesai diproses, masing-masing <em>part</em> akan dibawa ke proses <em>assembly</em> menggunakan troli dengan ketentuan berikut:
+
+<ul>
+
+<li>
+
+<em>Part</em> A dapat ditampung 20 part dalam 1 troli
+
+</li>
+
+<li>
+
+<em>Part</em> B dapat ditampung 30 part dalam 1 troli
+
+</li>
+
+<li>
+
+Waktu tempuh troli dari lini 1 atau lini 2 ke <em>assembly</em> yaitu sama-sama 60 detik. Setelah selesai dirakit, maka produk jadi keluar dari sistem. Simulasikan sistem produksi tersebut selama 8 jam dan running sebanyak 3 kali.
+
+<strong>Penyelesaian</strong>:
+
+Berikut merupakan hasil rancangan model simulasi kasus 4.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g010.webp" w={1104} h={470} lebar={425} alt="Gambar 4. 10 Model Simulasi Kasus 4">Gambar 4. 10 Model Simulasi Kasus 4 <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+</ul>
+
+Secara prinsip, perancangan model simulasi kasus 4 sama dengan kasus – kasus sebelumnya. Blok <em>activity</em> akan mewakili mesin atau proses tertentu sedangkan blok <em>queue</em> akan mewakili <em>buffer</em>. Langkah – langkah dalam membuat model simulasi ini adalah sebagai berikut:
+
+<ol>
+
+<li>
+
+Buka model baru ( <strong>File \> New Model</strong> atau gunakan CTRL+N) dan pastikan blok <em>executive</em> ada pada sisi kiri atas <em>worksheet</em>.
+
+</li>
+
+<li>
+
+Pertama, kita akan rancang lini 1. Ambil blok <em>create</em>, 2 <em>queue</em> (antrian M1 dan M2), 2 <em>activity</em> (M1 dan M2), dan 2 <em>random number</em>. Hubungkan blok-blok tersebut sesuai gambar.
+
+</li>
+
+<li>
+
+Isikan data-data seperti waktu kedatangan bahan dan waktu proses mesin 1 dan mesin 2. Untuk data biaya, biaya proses di<em>input</em>kan pada blok <strong><em>activity</em></strong> <strong>\> tab Cost \></strong> centang <strong><em>Define Processing costs</em></strong>. <strong><em>Processing cost</em></strong> adalah biaya per satuan waktu sedangkan <strong><em>cost per item</em></strong> merupakan biaya per unit atau <em>part</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g011.webp" w={636} h={328} lebar={245} alt="Gambar 4. 11 Aktifkan Define Processing Costs">Gambar 4. 11 Aktifkan <em>Define Processing Costs</em></Gambar>
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g012.webp" w={640} h={359} lebar={246} alt="Gambar 4. 12 Pengaturan Processing Cost">Gambar 4. 12 Pengaturan <em>Processing Cost</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>queue</em> dan <em>batch</em> (<em>library</em> item). Hubungkan blok-blok ini. Blok ini digunakan saat mengumpulkan <em>part</em> A sebanyak 20 unit sebelum kemudian diangkut oleh troli. Logikanya, dari 20 <em>part</em> A unit akan digabung menjadi 1 <em>part</em> A untuk kemudian diangkut oleh troli. Isikan <em>quantity needed</em> sebanyak 20.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g013.webp" w={723} h={568} lebar={278} alt="Gambar 4. 13 Pengaturan Batch">Gambar 4. 13 Pengaturan <em>Batch</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>transport</em> (<em>library</em> item). Blok ini digunakan untuk mengangkut <em>part</em> A dan <em>part</em> B ke tempat <em>assembly</em>. Isikan <em>move time</em> 60 detik (sesuai skenario) dan <em>capacity</em> = 1. Hubungkan blok <em>transport</em> dengan blok <em>batch</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g014.webp" w={678} h={475} lebar={261} alt="Gambar 4. 14 Pengaturan Transport">Gambar 4. 14 Pengaturan <em>Transport</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>unbatch</em> dan <em>queue</em> (<em>library</em> item). Blok ini digunakan untuk memecah item setelah diangkut oleh troli. Logikanya, dari 1 <em>part</em> A akan diurai kembali menjadi 20 <em>part</em> A. Isikan <em>quantity</em> sama dengan 20. Hubungkan blok <em>transport</em>, <em>unbatch</em>, dan <em>queue</em>. Blok <em>queue</em> digunakan sebagai antrian <em>part</em> A sebelum masuk ke <em>assembly</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g015.webp" w={620} h={456} lebar={238} alt="Gambar 4. 15 Pengaturan Unbatch">Gambar 4. 15 Pengaturan <em>Unbatch</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ulangi langkah (2) – (6) untuk merancang lini 2 (rangkaian blok dapat dicopas). Sesuaikan input dengan data-data lini 2.
+
+</li>
+
+<li>
+
+Ambil blok <em>batch</em> untuk merakit <em>part</em> A dan <em>part</em> B menjadi produk X. Blok <em>batch</em> ini digunakan sebelum masuk ke proses <em>assembly</em> untuk merakit <em>part</em> A dan <em>part</em> B. Hubungkan 2 konektor input blok <em>batch</em> ke konektor <em>output queue</em> masing-masing part. <em>Quantity needed</em> diisikan 2 dan 1 karena 1 produk X terdiri dari 2 <em>part</em> A dan 1 <em>part</em> B.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g016.webp" w={625} h={471} lebar={240} alt="Gambar 4. 16 Pengaturan Batch">Gambar 4. 16 Pengaturan <em>Batch</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> dan <em>random number</em> sebagai proses <em>assembly</em>. Isikan <em>input</em> sesuai data distribusi waktu <em>assembly</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> dan klik dua kali, isikan 0 (nol) pada isian <em>Delay</em>(D). Setelah itu, ambil blok <em>Exit</em> dan letakan setelah <em>activity</em> dengan <em>Delay</em> 0. Hubungkan blok-blok tersebut. Blok <em>activity</em> dengan <em>Delay</em> nol berguna untuk mencatat (membuat <em>report</em>) jumlah item yang akan melalui blok <em>Exit</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>report</em> manager pada <em>library report</em>.
+
+</li>
+
+<li>
+
+Buka menu bar <strong>Run \> Simulation Setup</strong>. Isikan 28800 (8 jam dalam satuan detik) pada <em>End Time</em>. Jumlah <em>Run</em> isikan 3.
+
+</li>
+
+<li>
+
+Kemudian jalankan simulasi. Untuk melihat <em>report</em>, klik menu bar <strong>Database \></strong> <strong><em>Report</em></strong>. Salin <em>report</em> (<em>activities</em> dan <em>queue</em>s) ke <em>Excel</em> untuk kemudian dianalisis.
+
+</li>
+
+<li>
+
+Simpan model simulasi tersebut.
+
+</li>
+
+</ol>
+
+<strong>Catatan</strong>: Model alternatif pada kasus lini produksi ini biasanya dapat berupa penambahan mesin, penambahan/ pengurangan kapasitas troli, dan lain-lain.
+
+## 4.5 Kasus 5 : Sistem Kanban
+
+Model ini merupakan simulasi dari mekanisme kanban. Kanban merupakan <em>tools</em> pada Sistem Produksi Toyota yang berbasis pada sistem tarik (<em>pull system</em>). Konsep sistem tarik mensyaratkan bahwa produksi dijalankan berdasarkan permintaan konsumen, sehingga dapat meminimasi <em>waste</em> berupa inventori. Pada model ini, permintaan atau pesanan konsumen akan dibangkitkan dengan mengikuti distribusi eksponensial dengan nilai rataan sebesar 300 detik. Kemudian permintaan akan menunggu untuk dipenuhi.
+
+Setelah permintaan datang, maka selanjutnya akan dilakukan proses produksi melalui dua mesin. Pada tahap pertama, proses permesinan memakan waktu 100 detik, sedangkan tahap kedua memakan waktu 150 detik. Setelah proses mesin 2 selesai, produk akan dikategorikan cacat (probabilitas 0,1) atau tidak cacat. Jika cacat, produk akan dibuang. Jika tidak cacat, produk akan dilanjutkan ke proses berikutnya. Tiap mesin memiliki <em>buffer</em> (antrian), di mana kapasitas maksimal tiap <em>buffer</em> adalah 3. Bila kapasitas <em>buffer</em> penuh maka proses produksi akan berhenti.
+
+Sebelum produk keluar dari sistem, produk akan melalui proses packing terlebih dahulu dengan waktu proses berdistribusi normal (60, 15). Pada mesin 1, terdapat penyimpanan bahan baku yang dengan <em>initial number</em> 50 unit. Jika bahan baku telah tersisa 35 unit, <em>warehouse</em> akan mendatangkan bahan baku sebanyak 20 unit ke penyimpanan tersebut. Simulasikan sistem produksi ini selama 8 jam dan 3 kali replikasi.
+
+<strong>Penyelesaian</strong>:
+
+Berikut merupakan hasil rancangan model simulasi kasus 5.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g017.webp" w={1099} h={366} lebar={423} alt="Gambar 4. 17 Model Simulasi Kasus 5">Gambar 4. 17 Model Simulasi Kasus 5 <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Pada kasus ini, perbedaannya terdapat pada aliran prosesnya di mana produk hanya akan di<em>packing</em> setelah ada pesanan. Sehingga aliran produk (<em>item</em>) dimulai dari depan (sistem tarik). Langkah – langkah dalam membuat model simulasi ini adalah sebagai berikut:
+
+<ol>
+
+<li>
+
+Buka model baru ( <strong>File \> New Model</strong> atau gunakan CTRL+N) dan pastikan blok <em>executive</em> ada pada sisi kiri atas <em>worksheet</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>create</em> dan <em>queue</em> sebagai kedatangan dan antrian <em>order</em>. Hubungkan blok tersebut. Isikan eksponensial dengan mean 300.
+
+</li>
+
+<li>
+
+Ambil blok <em>create</em> sebagai kedatangan bahan baku.
+
+</li>
+
+<li>
+
+Ambil <em>resource item</em>, <em>decision</em>, <em>activity</em> (Mesin 1), <em>random number</em>, dan <em>queue</em> (antrian/ <em>buffer</em> M1). Hubungkan blok-blok tersebut sesuai gambar.
+
+</li>
+
+<li>
+
+Isikan blok <em>random number</em> <strong>constant 100 detik</strong>.
+
+</li>
+
+<li>
+
+Panjang antrian pada blok <em>queue</em> diatur hanya maksimum 3 unit. Ini diatur pada blok <strong><em>queue</em></strong> <strong>\> Tab Options \> Maximum</strong> <strong><em>queue</em></strong> <strong>length</strong>.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g018.webp" w={706} h={534} lebar={272} alt="Gambar 4. 18 Pengaturan Queue">Gambar 4. 18 Pengaturan <em>Queue</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Klik dua kali blok <em>resource item</em>. Blok ini digunakan untuk menyimpan bahan baku, isikan <strong><em>initial number</em></strong> yaitu 50 unit.
+
+</li>
+
+<li>
+
+Blok <em>create</em> diatur sebagai <strong><em>create items by schedule</em></strong> dan blok <em>decision</em> digunakan untuk memberitahu sisa item pada blok <em>resource item</em> (membuat keputusan berdasarkan logika). Jika sisa item pada blok <em>resource</em> 35 unit, blok <em>create</em> akan mendatangkan 20 item. Isikan blok <em>decision</em> dan blok <em>create</em> sesuai gambar.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g019.webp" w={428} h={355} lebar={165} alt="Gambar 4. 19 Pengaturan Decision">Gambar 4. 19 Pengaturan <em>Decision</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g020.webp" w={727} h={460} lebar={280} alt="Gambar 4. 20 Pengaturan Create">Gambar 4. 20 Pengaturan <em>Create</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> (Mesin 2), <em>random number</em>, <em>set</em>, <em>select item out</em>, dan <em>queue</em> (antrian/ <em>buffer</em> M2). Hubungkan blok-blok tersebut sesuai gambar.
+
+</li>
+
+<li>
+
+Isikan blok <em>random number</em> <strong>constant 150 detik</strong> dan isikan <strong>Maximum</strong> <strong><em>queue</em></strong> <strong>length 3 pada blok</strong> <strong><em>queue</em></strong>.
+
+</li>
+
+<li>
+
+Pada blok <em>set</em>, buat atribut baru untuk mengkategorikan produk cacat dan tidak cacat. Pada <em>random number</em>, isikan sesuai dengan persentase cacat dan tidak cacat (Pahami kembali cara pemberian antribut pada kasus 3).
+
+</li>
+
+<li>
+
+Blok <em>select item out</em> digunakan untuk memisahkan produk cacat dan produk tidak cacat. Pada blok <em>select item out</em>, isikan seperti berikut.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g021.webp" w={570} h={518} lebar={219} alt="Gambar 4. 21 Pengaturan Select Item Out">Gambar 4. 21 Pengaturan <em>Select Item Out</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> (isikan <em>delay</em> nol) dan <em>exit</em> sebagai jalan keluar untuk produk cacat. Hubungkan <em>select item out</em> (<em>output</em> 1), <em>activity</em>, dan <em>exit</em> (produk cacat).
+
+</li>
+
+<li>
+
+Ambil blok <em>batch</em> untuk menggabungkan item pesanan dengan item produk. Artinya, produk baru akan dipacking setelah ada pesanan datang. Hubungkan sesuai gambar.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g022.webp" w={612} h={400} lebar={235} alt="Gambar 4. 22 Pengaturan Batch">Gambar 4. 22 Pengaturan <em>Batch</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> dan <em>random number</em> sebagai proses <em>packing</em>. Isikan <em>input</em> normal (60, 15).
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> dan klik dua kali, isikan 0 (nol) pada isian <em>Delay</em>(D). Setelah itu, ambil blok <em>Exit</em> dan letakan setelah <em>activity</em> dengan <em>Delay</em> 0. Hubungkan blok-blok tersebut. Blok <em>activity</em> dengan <em>Delay</em> nol berguna untuk mencatat (membuat <em>report</em>) jumlah item yang akan melalui blok <em>Exit</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>report manager</em> pada <em>library report</em>.
+
+</li>
+
+<li>
+
+Buka menu bar <strong>Run \> Simulation Setup</strong>. Isikan 28800 (8 jam dalam satuan detik) pada <em>End Time</em>. Jumlah <em>Run</em> isikan 3.
+
+</li>
+
+<li>
+
+Kemudian jalankan simulasi. Untuk melihat <em>report</em>, klik menu bar <strong>Database \></strong> <strong><em>Report</em></strong>. Salin <em>report</em> (activities dan <em>queue</em>s) ke Excel untuk kemudian dianalisis.
+
+</li>
+
+<li>
+
+Simpan model simulasi tersebut.
+
+</li>
+
+</ol>
+
+## 4.6 Kasus 6 : Salon
+
+Kasus salon melibatkan penggunaan sumber daya (<em>resource</em>) yaitu kapster (pemangkas dan penata rambut). Kasus serupa juga berlaku pada kasus bengkel dengan <em>resource</em> montir, restoran dengan <em>resource</em> meja dan kursi, dan lain-lain. Pada kasus 6 ini, pelanggan memiliki perilaku <em>balking</em> dan <em>reneging</em>.
+
+Waktu kedatangan pelanggan berdistribusi uniform (600, 1800). Sebelum masuk ke antrian, pelanggan akan batal mengantri jika panjang antrian melebihi batas tertentu (<em>balking</em>). Batas tersebut berdistribusi uniform (5, 10). Jika kurang dari batas, pelanggan akan masuk ke antrian. Saat pelanggan menunggu di antrian, jika pelanggan tersebut sudah menunggu selama batas waktu tertentu, pelanggan tersebut akan keluar dari sistem tanpa mendapatkan pelayanan (<em>reneging</em>). Batas waktu tersebut berdistribusi uniform (900, 1800). Pelanggan akan mendapatkan pelayanan dengan disiplin antrian FIFO. Salon memiliki 3 kapster. Waktu pelayanan berdistribusi normal (1800, 500). Setelah mendapatkan pelayanan, pelanggan akan keluar dari sistem. Simulasikan sistem salon ini selama 8 jam dan 3 kali replikasi.
+
+<strong>Penyelesaian</strong>:
+
+Berikut merupakan hasil rancangan model simulasi kasus 6.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g023.webp" w={1089} h={657} lebar={419} alt="Gambar 4. 23 Model Simulasi Kasus 6">Gambar 4. 23 Model Simulasi Kasus 6 <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Secara prinsip, kasus ini hanya memiliki 1 <em>server activity</em>. Namun ada beberapa penambahan perilaku dan settingan pada beberapa blok-blok. Langkah – langkah dalam membuat model simulasi ini adalah sebagai berikut:
+
+<ol>
+
+<li>
+
+Buka model baru ( <strong>File \> New Model</strong> atau gunakan CTRL+N) dan pastikan blok <em>executive</em> ada pada sisi kiri atas <em>worksheet</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>create</em> sebagai kedatangan pelanggan. Isikan uniform real(100, 600).
+
+</li>
+
+<li>
+
+Ambil blok <em>select item out</em> untuk memisahkan pelanggan yang masuk ke antrian dan yang batal masuk ke antrian (<em>balking</em>). Atur <strong>Select output based on</strong> menjadi <strong>select connector</strong>.
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> (isikan <em>delay</em> nol) dan <em>exit</em> sebagai jalan keluar pelanggan yang batal (<em>balking</em>). Hubungkan sesuai gambar.
+
+</li>
+
+<li>
+
+Ambil blok <em>decision</em>. Blok <em>decision</em> digunakan untuk membuat keputusan berdasarkan logika apakah pelanggan akan masuk ke antrian atau batal. Jika panjang antrian \> batas antrian, pelanggan batal masuk ke antrian (<em>balking</em>).
+
+</li>
+
+<li>
+
+Ambil blok <em>random number</em> untuk merandom batas panjang antrian. Isikan uniform integer (5, 10). Hubungkan blok-blok sesuai gambar.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g024.webp" w={539} h={471} lebar={207} alt="Gambar 4. 24 Pengaturan Random Number">Gambar 4. 24 Pengaturan <em>Random Number</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>queue</em>. Pada tab <strong>Options</strong>, centang <strong>Renege items</strong>. Ini digunakan untuk mengatur perilaku <em>reneging</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g025.webp" w={628} h={456} lebar={242} alt="Gambar 4. 25 Pengaturan Options pada Blok Activity">Gambar 4. 25 Pengaturan <em>Options</em> pada Blok <em>Activity</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>random number</em>, hubungkan pada konektor R. Ini digunakan untuk merandom batas waktu di mana pelanggan mampu mengantri. Jika pelanggan dalam antrian melebihi batas waktu tertentu, pelanggan tersebut keluar dari sistem (<em>reneging</em>). Isikan <em>random number</em> uniform real (1800, 3600).
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g026.webp" w={522} h={445} lebar={201} alt="Gambar 4. 26 Pengisian Random Number">Gambar 4. 26 Pengisian <em>Random Number</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> (isikan <em>delay</em> nol) dan <em>exit</em> sebagai jalan keluar pelanggan yang keluar dari antrian (<em>reneging</em>). Hubungkan sesuai gambar.
+
+</li>
+
+<li>
+
+Ambil blok <em>resource item</em> sebagai sumber daya, dalam hal ini kapster. Oleh karena itu, isikan 3 pada isian <strong>initial number of items</strong> pada kotak dialognya.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g027.webp" w={636} h={467} lebar={245} alt="Gambar 4. 27 Pengaturan Resource Item">Gambar 4. 27 Pengaturan <em>Resource Item</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>batch</em> untuk menggabungkan pelanggan dan kapster yang tersedia menjadi 1 entitas / item. Hubungkan sesuai gambar.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g028.webp" w={552} h={396} lebar={212} alt="Gambar 4. 28 Pengaturan Batch">Gambar 4. 28 Pengaturan <em>Batch</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> sebagai <em>server</em> pelayanan. Karena jumlah kapster ada 3, maka isikan <em>maximum activity</em> sama dengan 3. Hubungkan dengan blok <em>batch</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>unbatch</em> dan hubungkan dengan blok <em>activity</em>. Setelah pelanggan dilayani, entitas/ item tersebut akan dipecah kembali menjadi entitas pelanggan yang menuju keluar sistem, sedangkan entitas kapster akan menuju ke <em>resource item</em> untuk kemudian akan melayani pelanggan berikutnya. Untuk menghubungkan blok unbatch dengan <em>resource item</em>, dapat menggunakan garis koneksi atau koneksi bernama (<em>named connection</em>). Pada contoh di modul ini, digunakan <em>named connection</em>. Untuk membuatnya, klik dua kali pada lembar kerja yang kosong, kemudian ketik nama koneksinya.
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> dan klik dua kali, isikan 0 (nol) pada isian <em>Delay</em>(D). Setelah itu, ambil blok <em>Exit</em> dan letakan setelah <em>activity</em> dengan <em>Delay</em> 0. Hubungkan blok- blok tersebut. Blok <em>activity</em> dengan <em>Delay</em> nol berguna untuk mencatat (membuat <em>report</em>) jumlah item yang akan melalui blok <em>Exit</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>report</em> manager pada <em>library report</em>.
+
+</li>
+
+<li>
+
+Buka menu bar <strong>Run \> Simulation Setup</strong>. Isikan 28800 (8 jam dalam satuan detik) pada <em>End Time</em>. Jumlah Run isikan 3.
+
+</li>
+
+<li>
+
+Kemudian jalankan simulasi. Untuk melihat <em>report</em>, klik menu bar <strong>Database \></strong> <strong><em>Report</em></strong>. Salin <em>report</em> (<em>activities</em> dan <em>queue</em>s) ke Excel untuk kemudian dianalisis.
+
+</li>
+
+<li>
+
+Simpan model simulasi tersebut.
+
+</li>
+
+</ol>
+
+## 4.7 Kasus 7 : Tukang Fotokopi
+
+Kasus tukang fotokopi melibatkan <em>shutdown</em> sementara pada <em>server</em> karena adanya suatu gangguan. Kasus <em>shutdown server</em> juga dapat terjadi pada <em>maintenance</em> mesin dan jam istirahat. Tukang fotokopi beroperasi pada suatu perusahaan percetakan yang ramai. Tukang fotokopi beroperasi dari jam 8 pagi hingga jam 7 sore. Tukang fotokopi memiliki waktu istirahat dari jam 12 siang hingga jam 1 siang.
+
+Waktu kedatangan tugas fotokopi berdistribusi uniform (1200, 2400) detik. Satu tugas fotokopi menghabiskan banyak kertas dan banyak waktu. Lama pengerjaan tugas fotokopi mengikuti distribusi normal (1800, 100). Sayangnya hidup tidak semulus itu. Mesin fotokopi dapat mengalami gangguan berupa kehabisan kertas, tinta atau <em>error</em>. Jarak antar gangguan memiliki distribusi normal (18000, 2000). Tukang fotokopi memerlukan waktu untuk mengatasi gangguan ini. Waktu yang diperlukan untuk mengatasi gangguan berdistribusi normal (1800, 150). Simulasikan sistem ini selama 9 jam dan 3 kali replikasi.
+
+<strong>Penyelesaian</strong>:
+
+Berikut merupakan hasil rancangan model simulasi kasus 7.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g029.webp" w={783} h={435} lebar={301} alt="Gambar 4. 29 Model Simulasi Kasus 7">Gambar 4. 29 Model Simulasi Kasus 7 <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Langkah – langkah dalam membuat model simulasi ini adalah sebagai berikut:
+
+<ol>
+
+<li>
+
+Buka model baru ( <strong>File \> New Model</strong> atau gunakan CTRL+N).
+
+</li>
+
+<li>
+
+Pastikan blok <em>executive</em> ada pada sisi kiri atas <em>worksheet</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>create</em> pada <em>library</em> item untuk membangkitkan waktu kedatangan, kemudian klik dua kali, pada dialog pilihan distribusi, pilih distribusi uniform real dengan minimum 1200 dan maksimum 2400.
+
+</li>
+
+<li>
+
+Ambil blok <em>shift</em> pada <em>library</em> item dan buat <em>shift</em> bernama jam kerja. Atur jumlah baris pada tabel menjadi 3 dengan tombol +/-. Atur pada waktu 14400 (jam ke-4 atau jam 12 siang) akan terjadi <em>offshift</em> karena jam istirahat. Atur juga pada waktu 18000 akan terjadi <em>onshift</em> karena jam istirahat telah selesai.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g030.webp" w={408} h={476} lebar={157} alt="Gambar 4. 30 Pengaturan Shift">Gambar 4. 30 Pengaturan <em>Shift</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>Queue</em> dan beri nama AntrianTugas, pilih <em>Sort method</em> ke <em>Last in, First out</em>, untuk menyimulasikan antrian tumpukan kertas yang akan difotokopi.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g031.webp" w={632} h={382} lebar={243} alt="Gambar 4. 31 Pengaturan Queue">Gambar 4. 31 Pengaturan <em>Queue</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>Activity</em> pada <em>library</em> item dan beri nama Mesin fotokopi, pilih <em>processing time</em> atau <em>delay</em> menjadi <em>specified by a distribution</em>. Pilih distribusi normal dan isikan mean 1800 serta Std Dev 100. Pada tab <em>shutdown</em> di blok <em>activity</em>, centang <em>enable shutdown</em>, dan pilih SD <em>input from value connection</em>. Isikan <em>resume process after shutdown</em> pada kolom <em>when activity shutdown</em> untuk menggambarkan mesin fotokopi mampu melanjutkan tugas yang tertunda akibat <em>shutdown</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g032.webp" w={624} h={370} lebar={240} alt="Gambar 4. 32 Aktifkan Shutdown">Gambar 4. 32 Aktifkan <em>Shutdown</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>Shutdown</em> pada <em>library</em> item. Isikan <em>time between failure</em> dengan distribusi normal (18000, 2000) dan <em>time to repair</em> dengan distribusi normal (1800, 150). Hubungkan konektor <em>output</em> blok <em>Shutdown</em> dengan konektor SD pada blok Mesin fotokopi.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g033.webp" w={738} h={636} lebar={284} alt="Gambar 4. 33 Pengaturan Shutdown">Gambar 4. 33 Pengaturan <em>Shutdown</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> dan klik dua kali, isikan 0 (nol) pada isian <em>Delay</em>(D). Setelah itu, ambil blok <em>Exit</em> dan letakan setelah <em>activity</em> dengan <em>Delay</em> 0. Hubungkan blok-blok tersebut. Blok <em>activity</em> dengan <em>Delay</em> nol berguna untuk mencatat (membuat <em>report</em>) jumlah item yang akan melalui blok <em>Exit</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>report</em> manager pada <em>library report</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>Line chart</em> pada <em>library report</em> dan hubungkan ke konektor status SD pada mesinfotokopi. <em>Line chart</em> digunakan untuk memantau waktu <em>shutdown activity</em>.
+
+</li>
+
+<li>
+
+Buka menu bar <strong>Run \> Simulation Setup</strong>. Isikan 32400 (9 jam dalam satuan detik) pada <em>End Time</em>. Jumlah <em>Run</em> isikan 3.
+
+</li>
+
+<li>
+
+Kemudian jalankan simulasi. Untuk melihat <em>report</em>, klik menu bar <strong>Database \></strong> <strong><em>Report</em></strong>. Salin <em>report</em> (<em>activities</em> dan <em>queue</em>s) ke Excel untuk kemudian dianalisis.
+
+</li>
+
+<li>
+
+Simpan model simulasi tersebut.
+
+</li>
+
+</ol>
+
+<strong>Catatan</strong> : Anda dapat melihat <em>line chart</em> dengan mengklik 2 kali pada blok <em>line chart</em> setelah simulasi selesai.
+
+## 4.8 Kasus 8 : <em>Roller Coaster</em>
+
+Kasus <em>roller coaster</em> melibatkan adanya <em>gate</em> dan <em>server</em> yang dapat melayani berberapa pelanggan sekaligus. <em>Gate</em> bertujuan untuk menghentikan aliran item pada sebuah model sampai kondisi tertentu terpenuhi. Kasus ini juga dapat dijumpai pada mesin atau wahana atau <em>server</em> yang dapat memproses berberapa item sekaligus dan tidak dapat diganggu gugat saat sedang melakukan pemrosesan.
+
+Waktu kedatangan pengunjung berdistribusi uniform real (30, 120). Pengunjung yang datang akan mengantri. Jumlah minimal orang untuk <em>roller coaster</em> beroperasi adalah 5 orang penumpang. Jika jumlah antrian belum mencapai 5, maka pengunjung harus menunggu hingga jumlah minimal orang terpenuhi. Kapasitas maksimal <em>roller coaster</em> adalah 10 orang. Waktu yang dibutuhkan <em>roller coaster</em> untuk berputar adalah 12,5 menit. Selama <em>roller coaster</em> berputar pengunjung tidak bisa naik ke wahana. Simulasikan sistem ini selama 8 jam dan 3 replikasi.
+
+<strong>Penyelesaian</strong>:
+
+Berikut merupakan hasil rancangan model simulasi kasus 8.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g034.webp" w={960} h={474} lebar={369} alt="Gambar 4. 34 Model Simulasi Kasus 8">Gambar 4. 34 Model Simulasi Kasus 8 <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Langkah – langkah dalam membuat model simulasi ini adalah sebagai berikut:
+
+<ol>
+
+<li>
+
+Buka model baru (<strong>File \> New Model</strong> atau gunakan CTRL+N).
+
+</li>
+
+<li>
+
+Pastikan blok <em>executive</em> ada pada sisi kiri atas <em>worksheet</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>create</em> pada <em>library</em> item untuk membangkitkan waktu kedatangan, kemudian klik dua kali, pada dialog pilihan distribusi, pilih distribusi uniform real dengan minimum 30 dan maksimum 120.
+
+</li>
+
+<li>
+
+Ambil blok <em>queue</em> pada <em>library</em> item dan hubungkan ke blok <em>create</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>math</em> pada <em>library value</em> dan atur kategori ke logical dengan fungsi and.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g035.webp" w={493} h={407} lebar={190} alt="Gambar 4. 35 Pengaturan Math">Gambar 4. 35 Pengaturan <em>Math</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>decision</em> pada <em>library</em> value dan hubungkan ke konektor L pada blok <em>queue</em>. Atur blok <em>decision</em> sehingga kondisi A \>= B dengan B adalah 5. Hubungkan ke konektor <em>input</em> pada blok <em>math</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g036.webp" w={441} h={370} lebar={170} alt="Gambar 4. 36 Pengaturan Decision">Gambar 4. 36 Pengaturan <em>Decision</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>gate</em> pada <em>library</em> item dan atur sehingga tipe <em>gate</em> menjadi <em>conditional gate with values</em>, kemudian centang <em>check demand at each event</em>, dan atur ketika <em>gate</em> terbuka maka teruskan item sebanyak mungkin.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g037.webp" w={616} h={408} lebar={237} alt="Gambar 4. 37 Pengaturan Gate">Gambar 4. 37 Pengaturan <em>Gate</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> pada <em>library</em> item dan atur waktu <em>delay</em> adalah konstan dengan nilai 750 (12,5 menit). Atur kapasitas maksimum menjadi 10. Hubungkan ke blok <em>gate</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-4/g038.webp" w={737} h={372} lebar={283} alt="Gambar 4. 38 Pengaturan Activity">Gambar 4. 38 Pengaturan <em>Activity</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Ambil blok <em>decision</em> pada <em>library value</em> dan hubungkan ke konektor L pada blok <em>activity</em>. Atur blok <em>decision</em> sehingga kondisi A == B dengan B adalah 0. Hubungkan ke konektor <em>input</em> pada blok <em>math</em>.
+
+</li>
+
+<li>
+
+Hubungkan konektor <em>output</em> pada blok <em>math</em> ke konektor <em>demand</em> pada blok <em>gate</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>activity</em> dan klik dua kali, isikan 0 (nol) pada isian <em>Delay</em>(D). Setelah itu, ambil blok <em>Exit</em> dan letakan setelah <em>activity</em> dengan <em>Delay</em> 0. Hubungkan blok-blok tersebut. Blok <em>activity</em> dengan <em>Delay</em> nol berguna untuk mencatat (membuat <em>report</em>) jumlah item yang akan melalui blok <em>Exit</em>.
+
+</li>
+
+<li>
+
+Ambil blok <em>report</em> manager pada <em>library report</em>.
+
+</li>
+
+<li>
+
+Buka menu bar <strong>Run \> Simulation Setup</strong>. Isikan 28800 (8 jam dalam satuan detik) pada <em>End Time</em>. Jumlah <em>Run</em> isikan 3.
+
+</li>
+
+<li>
+
+Kemudian jalankan simulasi. Untuk melihat <em>report</em>, klik menu bar <strong>Database \></strong> <strong><em>Report</em></strong>. Salin <em>report</em> (<em>activities</em> dan <em>queue</em>s) ke Excel untuk kemudian dianalisis.
+
+</li>
+
+<li>
+
+Simpan model simulasi tersebut.
+
+</li>
+
+</ol>
+
+## Daftar pustaka
+
+Bell, S., Berg, T., & Morse, S. (2019). Towards an Understanding of Rich Picture Interpretation. <em>Systemic Practice and Action Research</em>, <em>32</em>(6), 601–614. https://doi.org/10.1007/s11213-018-9476-5
+
+Bunge, M. (1963). A General Black Box Theory. <em>Philosophy of Science</em>, <em>30</em>(4), 346–358. https://doi.org/10.1086/287954
+
+Daellenbach, H. G. ., & McNickle, D. C. . (2005). <em>Management science : decision making through systems thinking</em>. Palgrave Macmillan.
+
+Gross, Donald. (2008). <em>Fundamentals of queueing theory</em>. Wiley.
+
+Ingalls, R. G., & White, Jr. , K. P. (2009). <em>Proceedings of the 2009 Winter Simulation Conference</em>. I E E E.
+
+Law, A. M. . (2015). <em>Simulation modeling and analysis</em>. McGraw-Hill Education.
+
+Sterman, J. D. (2002). <em>System Dynamics: Systems Thinking and Modeling For A Complex World</em>.

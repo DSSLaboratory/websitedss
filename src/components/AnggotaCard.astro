@@ -16,10 +16,12 @@ interface Props {
   jabatan: string;
   meta: string;
   link?: { label: string; href: string };
+  email?: string;
+  line?: string; // ID LINE
   /** Kartu pertama di halaman: gambarnya dimuat duluan, bukan menunggu di-scroll. */
   awal?: boolean;
 }
-const { nama, panggilan, jabatan, meta, link, awal = false } = Astro.props;
+const { nama, panggilan, jabatan, meta, link, email, line, awal = false } = Astro.props;
 const muat = awal ? 'eager' : 'lazy';
 // "Jonar" ada di tengah "Widjonarko", jadi dicari tanpa melihat huruf besar/kecil.
 const i = nama.toLowerCase().indexOf(panggilan.toLowerCase());
@@ -38,7 +40,7 @@ const lapisan = orang && [
 ] as const;
 ---
 
-<article class:list={['kartu', foto && 'ada-foto', foto && lapisan && 'berlapis']}>
+<article class:list={['kartu', foto && 'ada-foto', foto && lapisan && 'berlapis', (email || line) && 'berkontak']}>
   <div class="pic">
     {
       foto && lapisan ? (
@@ -66,7 +68,13 @@ const lapisan = orang && [
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M2.5 14.5c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
         {meta}
       </span>
-      {link && <a href={link.href} aria-label={`${link.label}: ${nama}`} target={luar ? '_blank' : undefined} rel={luar ? 'noopener' : undefined} class:list={[luar && 'ikon']}>{luar ? <i aria-hidden="true" /> : link.label}</a>}
+      {(email || line) && (
+        <span class="kontak">
+          {email && <a class="ikon" href={`mailto:${email}`} aria-label={`Email ${nama}`} title={email}><i style="--i:url('/images/icons/email.svg')" aria-hidden="true" /></a>}
+          {line && <a class="ikon" href={`https://line.me/ti/p/~${line}`} target="_blank" rel="noopener" aria-label={`LINE ${nama}`} title={`LINE: ${line}`}><i style="--i:url('/images/icons/line.svg')" aria-hidden="true" /></a>}
+        </span>
+      )}
+      {link && <a href={link.href} aria-label={`${link.label}: ${nama}`} target={luar ? '_blank' : undefined} rel={luar ? 'noopener' : undefined} class:list={['utama', luar && 'ikon']}>{luar ? <i aria-hidden="true" /> : link.label}</a>}
     </div>
   </div>
 </article>
@@ -279,7 +287,7 @@ const lapisan = orang && [
       color var(--t-fast) var(--ease),
       border-color var(--t-fast) var(--ease);
   }
-  /* Tautan luar selalu Instagram: cukup ikonnya, namanya ada di aria-label */
+  /* Tautan luar cukup ikonnya, namanya ada di aria-label. Tautan utama selalu Instagram. */
   .ikon {
     width: 44px;
     padding: 0;
@@ -289,15 +297,33 @@ const lapisan = orang && [
     width: 20px;
     height: 20px;
     background: currentColor;
-    mask: url('/images/icons/instagram.svg') center / contain no-repeat;
+    mask: var(--i, url('/images/icons/instagram.svg')) center / contain no-repeat;
+  }
+  /* Email & LINE berdiri di atas area klik kartu. Angkatan pindah ke barisnya sendiri supaya tiga tombol 44px muat. */
+  .berkontak {
+    --b: 12.5rem;
+  }
+  .berkontak .kaki {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .berkontak .meta {
+    width: 100%;
+  }
+  .kontak {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 8px;
   }
   /* Seluruh kartu bisa diklik */
-  a::after {
+  .utama::after {
     content: '';
     position: absolute;
     inset: -40rem 0 0;
   }
-  .kartu:hover a,
+  .kartu:hover:not(:has(.kontak a:hover)) .utama,
+  .kontak a:hover,
   a:focus-visible {
     background: var(--white);
     border-color: var(--white);

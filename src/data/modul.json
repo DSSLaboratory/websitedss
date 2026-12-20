@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "id": "logpem-2025",
+    "praktikum": "logika-pemrograman",
+    "tahun": "2025/2026",
+    "judul": "Modul Pembelajaran Logika Pemrograman 2025/2026",
+    "file": "/modul/logpem-2025.pdf",
+    "disetujui_oleh": "Dikonfirmasi pengelola lab"
+  },
+  {
+    "id": "iot-2025",
+    "praktikum": "internet-of-things",
+    "tahun": "2025/2026",
+    "judul": "Modul Pembelajaran Internet of Things 2025/2026",
+    "file": "/modul/iot-2025.pdf",
+    "disetujui_oleh": "Dikonfirmasi pengelola lab"
+  },
+  {
+    "id": "simkom-2025",
+    "praktikum": "simulasi-komputer",
+    "tahun": "2025/2026",
+    "judul": "Modul Pembelajaran Simulasi Komputer 2025/2026",
+    "file": "/modul/simkom-2025.pdf",
+    "disetujui_oleh": "Dikonfirmasi pengelola lab"
+  },
+  {
+    "id": "vba-2026",
+    "praktikum": "vba",
+    "tahun": "2026",
+    "judul": "Modul Macro VBA Excel",
+    "file": "/modul/vba-2026.pdf",
+    "disetujui_oleh": "Dikonfirmasi pengelola lab"
+  },
+  {
+    "id": "pti-2025",
+    "praktikum": "proyek-teknik-industri",
+    "tahun": "2025/2026",
+    "judul": "Modul Praktikum Proyek Teknik Industri: Enterprise Resource Planning 2025/2026",
+    "file": "/modul/pti-2025.pdf",
+    "disetujui_oleh": "Dikonfirmasi pengelola lab"
+  }
+]

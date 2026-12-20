@@ -1,0 +1,814 @@
+---
+judul: "Enterprise Resource Planning"
+praktikum: proyek-teknik-industri
+pdf: pti-2025
+nomor: 10
+ringkasan: "Konsep ERP dan praktik proses bisnis di Odoo."
+halaman: 1
+---
+
+<Gambar src="/images/modul/pti-2025-modul-10/g001.webp" w={928} h={532} lebar={357} />
+
+## Tujuan praktikum modul 10
+
+<ol>
+
+<li>
+
+Praktikan dapat merancang desain dan kebutuhan sistem informasi berdasarkan proses bisnis menggunakan ERP.
+
+</li>
+
+<li>
+
+Praktikan mampu mengimplementasikan penggunaan ERP dalam proses bisnis perusahaan menggunakan <em>software</em> Odoo.
+
+</li>
+
+<li>
+
+Praktikan mampu memahami hubungan antar komponen proses bisnis dan pengaruhnya pada penerapan modul software Odoo.
+
+</li>
+
+<li>
+
+Praktikan mampu memahami E-<em>Business</em> dan E-<em>Commerce</em> serta penerapannya dalam perusahaan.
+
+</li>
+
+<li>
+
+Praktikan mampu memahami penggunaan modul E-<em>Commerce</em> pada <em>software</em> Odoo serta manfaatnya dalam pemasaran produk.
+
+</li>
+
+</ol>
+
+## <em>Input</em> dan <em>output</em>
+
+Berikut merupakan <em>input</em> dan <em>output</em> dari Praktikum PTI Modul 10:
+
+<Gambar src="/images/modul/pti-2025-modul-10/g002.webp" w={1033} h={1020} lebar={397} alt="Gambar 1. Input dan Output Modul 10">Gambar 1. <em>Input</em> dan <em>Output</em> Modul 10</Gambar>
+
+## Dasar teori
+
+### A. <em>Enterprise Resource Planning</em> (ERP)
+
+<em>Enterprise Resource Planning</em> (ERP) merupakan singkatan dari tiga elemen kata, yaitu <em>Enterprise</em> (Perusahaan/Organisasi), <em>Resource</em> (Sumber daya) dan <em>Planning</em> (Perencanaan). <em>Enterprise Resource Planning</em> (ERP) menurut James A. Hall (2011) adalah suatu model sistem informasi yang memungkinkan organisasi untuk mengotomatisasi dan mengintegrasikan proses bisnis utamanya. Definisi lain ERP yaitu <em>software</em> lintas fungsi terpadu yang merekayasa ulang proses manufaktur, distribusi, keuangan, sumber daya manusia dan proses bisnis dasar lainnya dari suatu perusahaan untuk memperbaiki efisiensi, kelincahan, dan profitabilitasnya (Ram & Corkindale, 2014).
+
+<Ilustrasi nama="erp">Data penjualan masuk sekali, lalu terbaca oleh modul lain lewat satu database.</Ilustrasi>
+
+<Gambar src="/images/modul/pti-2025-modul-10/g003.webp" w={538} h={513} lebar={207} alt="Gambar 2. Enterprise Resource Planning">Gambar 2. <em>Enterprise Resource Planning</em></Gambar>
+
+Sistem ERP mengintegrasikan informasi dan proses-proses yang berbasis informasi pada sebuah bagian atau antar bagian dalam suatu organisasi atau perusahaan. Sistem ERP terdiri atas beberapa sub sistem (modul) contohnya sistem finansial, sistem distribusi, sistem manufaktur, sistem <em>inventory</em>, sistem <em>human</em> resource, dll. Masing-masing sub sistem terhubung dengan sebuah <em>database</em> terpusat yang menyimpan berbagai informasi yang dibutuhkan oleh masing-masing sub sistem.
+
+<Gambar src="/images/modul/pti-2025-modul-10/g004.webp" w={889} h={384} lebar={342} alt="Gambar 3. Karakteristik ERP">Gambar 3. Karakteristik ERP</Gambar>
+
+Beberapa karakteristik dari ERP yang dimaksud dalam definisi ERP oleh Daniel E. O’Leary (2000) meliputi hal – hal sebagai berikut:
+
+<ul>
+
+<li>
+
+Sistem ERP adalah suatu paket perangkat lunak yang di desain untuk lingkungan pelanggan pengguna server, baik secara tradisional atau berbasis jaringan (web).
+
+</li>
+
+<li>
+
+Sistem ERP memadukan/mengintegrasikan sebagian besar dari proses bisnis yang ada.
+
+</li>
+
+<li>
+
+Sistem ERP menggunakan <em>database</em> yang secara terpusat menyimpan setiap data.
+
+</li>
+
+<li>
+
+Sistem ERP memungkinkan mengakses data secara <em>real time</em>.
+
+</li>
+
+<li>
+
+Dalam beberapa hal sistem ERP memungkinkan perpaduan proses transaksi dan kegiatan perencanaan.
+
+</li>
+
+<li>
+
+Sistem ERP menunjang sistem multi (beberapa) mata uang dan bahasa, yang sangat diperlukan oleh perusahaan multinasional.
+
+</li>
+
+</ul>
+
+Menurut O’Brien, J. A., & Marakas, G. M. (2010), sistem ERP memberikan nilai bisnis yang signifikan bagi perusahaan. Nilai bisnis tersebut adalah sebagai berikut:
+
+<ol>
+
+<li>
+
+Mengurangi Biaya
+
+</li>
+
+<li>
+
+Kualitas dan Efisiensi
+
+</li>
+
+<li>
+
+<p><em>Enterprise Agility</em></p>
+
+</li>
+
+<li>
+
+Pengambilan Keputusan
+
+</li>
+
+</ol>
+
+#### Proses Bisnis <em>Enterprise Resource Planning</em> (ERP)
+
+Proses bisnis dalam <em>Enterprise Resource Planning</em> (ERP) adalah serangkaian kegiatan yang terstruktur dan terintegrasi yang dijalankan oleh perusahaan untuk mencapai tujuan operasional tertentu. Tujuan tersebut mencakup pengelolaan finansial, produksi, penjualan, atau sumber daya manusia. Proses bisnis dalam <em>Enterprise Resource Planning</em> (ERP) diotomatisasi dan diintegrasikan melalui sistem perangkat lunak yang menghubungkan berbagai departemen dalam perusahaan.
+
+Beberapa proses bisnis dalam ERP menurut Monk & Wagner (2012) meliputi proses-proses bisnis sebagai berikut:
+
+<ul>
+
+<li>
+
+<em>Order-to-Cash</em> (O2C) merupakan proses bisnis yang mencakup proses dari penerimaan pesanan pelanggan hingga penerimaan pembayaran dan meliputi penjualan, pengiriman, serta pengelolaan tagihan.
+
+</li>
+
+<li>
+
+<em>Procure-to-Pay</em> (P2P) merupakan proses bisnis yang mengelola proses pengadaan kebutuhan yang diperlukan. Berawal dari identifikasi kebutuhan, pembuatan <em>purchase order</em>, penerimaan barang, dan pembayaran kepada <em>supplier</em>.
+
+</li>
+
+<li>
+
+<em>Integrated Production</em> merupakan proses bisnis yang mengatur proses manufaktur seperti perencanaan, penjadwalan, produksi, dan pengendalian kualitas dalam suatu sistem yang terintegrasi.
+
+</li>
+
+<li>
+
+<em>Financial Management</em> merupakan proses bisnis yang meliputi aktivitas keuangan atau finansial seperti pencatatan transaksi dan pengelolaan finansial.
+
+</li>
+
+<li>
+
+<em>Human Capital Management</em> (HCM) merupakan proses bisnis yang mengelola sumber daya manusia yang terdapat dalam perusahaan seperti pendataan dan perekrutan.
+
+</li>
+
+<li>
+
+<em>Customer Relationship Management</em> (CRM) merupakan proses bisnis yang memastikan hubungan dengan pelanggan terjalin dengan baik dan mendatangkan prospek calon pelanggan.
+
+</li>
+
+<li>
+
+<em>Supply Chain Management</em> (SCM) merupakan proses bisnis yang mengatur rantai pasok seperti perencanaan dan pengadaan bahan baku serta distribusi barang.
+
+</li>
+
+</ul>
+
+#### Modul <em>Enterprise Resource Planning</em> (ERP)
+
+Modul ERP dirancang untuk mendukung proses bisnis perusahaan dengan cara mengintegrasikan data pada setiap tahapan proses bisnis. Modul–modul paket sistem ERP dirancang untuk terintegrasi satu sama lain, meskipun pada implementasinya perusahaan boleh memilih mengimplementasikan beberapa modul saja sesuai dengan keperluan perusahaan.
+
+Secara modular, <em>software</em> ERP biasanya terbagi atas modul utama, yakni Operasi serta modul pendukung yaitu Finansial dan Akuntansi serta Sumber Daya Manusia:
+
+<ol>
+
+<li>
+
+Modul Operasi
+
+<em>General Logistics, Sales and Distribution, Materials Management, Logistics Execution, Quality Management, Plant Maintenance, Customer Service, Production Planning and Control, Project System,</em> dan <em>Environment Management.</em>
+
+</li>
+
+<li>
+
+Modul Finansial dan Akuntansi
+
+<em>General Accounting, Financial Accounting, Controlling, Investment Management, Treasury,</em> dan <em>Enterprise Controlling.</em>
+
+</li>
+
+<li>
+
+Modul Sumber Daya Manusia
+
+<em>Personnel Management, Personnel Time Management, Payroll, Training and Event Management, Organizational Management,</em> dan <em>Travel Management.</em>
+
+</li>
+
+</ol>
+
+#### Contoh Penerapan ERP
+
+Beberapa <em>software</em> ERP yang saat ini beredar di pasaran:
+
+<ol>
+
+<li>
+
+Odoo ERP
+
+</li>
+
+<li>
+
+SAP S/4HANA
+
+</li>
+
+<li>
+
+Oracle ERP
+
+</li>
+
+<li>
+
+NetSuite ERP
+
+</li>
+
+<li>
+
+Sage Inttact
+
+</li>
+
+<li>
+
+Microsoft Dynamics 365
+
+</li>
+
+<li>
+
+FinancialForce ERP
+
+</li>
+
+<li>
+
+Zoho ERP
+
+</li>
+
+<li>
+
+Compiere
+
+</li>
+
+<li>
+
+Ecount ERP
+
+</li>
+
+</ol>
+
+#### Kelebihan, Kekurangan, dan Kegagalan ERP
+
+Berikut merupakan kelebihan, kekurangan, dan kegagalan pada ERP:
+
+<ul>
+
+<li>
+
+<p><strong>Kelebihan ERP</strong></p>
+
+<ol>
+
+<li>
+
+ERP menawarkan sistem terintegrasi di dalam perusahaan, sehingga proses dan pengambilan keputusan dapat dilakukan secara lebih efektif dan efisien.
+
+</li>
+
+<li>
+
+ERP memungkinkan adanya integrasi secara global. Halangan yang tadinya berupa perbedaan valuta mata uang, perbedaan bahasa, dan perbedaan budaya, dapat dijembatani secara otomatis, sehingga data dapat diintegrasikan.
+
+</li>
+
+<li>
+
+ERP tidak hanya memadukan data dan orang, tetapi juga menghilangkan kebutuhan pemutakhiran dan koreksi data pada banyak sistem komputer yang terpisah.
+
+</li>
+
+<li>
+
+ERP memungkinkan manajemen mengelola operasi, tidak hanya sekedar memonitor saja.
+
+</li>
+
+<li>
+
+ERP membantu melancarkan pelaksanaan manajemen <em>supply chain</em> dengan kemampuan memadukannya.
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+<p><strong>Kekurangan ERP</strong></p>
+
+<ol>
+
+<li>
+
+Sistem ERP yang relatif mahal.
+
+</li>
+
+<li>
+
+Terbatasnya kustomisasi dari perangkat lunak ERP.
+
+</li>
+
+<li>
+
+Sistem dapat terlalu kompleks jika dibandingkan dengan kebutuhan pelanggan.
+
+</li>
+
+<li>
+
+ERP sering terlihat terlalu sulit untuk beradaptasi dengan alur kerja dan proses bisnis tertentu dalam beberapa organisasi.
+
+</li>
+
+<li>
+
+Perekayasaan kembali proses bisnis untuk menyesuaikan dengan standar industri yang telah dideskripsikan oleh sistem ERP dapat menyebabkan hilangnya keuntungan kompetitif.
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+<p><strong>Kegagalan ERP</strong></p>
+
+<ol>
+
+<li>
+
+<em>Pre–implementation</em> tidak dilakukan dengan baik.
+
+</li>
+
+<li>
+
+Waktu dan biaya implementasi yang melebihi anggaran.
+
+</li>
+
+<li>
+
+Strategi operasi tidak sejalan dengan rancangan proses bisnis dan pengembangannya.
+
+</li>
+
+<li>
+
+Sumber daya manusia yang ada tidak disiapkan untuk menerima dan beroperasi dengan sistem (ERP) yang baru.
+
+</li>
+
+</ol>
+
+</li>
+
+</ul>
+
+### B. <em>Data Flow Diagram</em> (DFD)
+
+<em>Data Flow Diagram</em> (DFD) adalah diagram yang menggunakan notasi simbol untuk menggambarkan arus data sistem (Hartono, 2005). <em>Data Flow Diagram</em> (DFD) adalah pengunaan simbol untuk mengambarkan entitas, proses, alur data dan penyimpanan data yang berkaitan dengan sistem (Hall, 2011). DFD merupakan alat pembuatan model yang memungkinkan seseorang menggambarkan sistem sebagai suatu jaringan proses fungsional yang dihubungkan satu sama lain dengan alur data, baik secara manual maupun komputerisasi. Berikut ini merupakan simbol yang digunakan untuk DFD (Zefriyenni & Santoso, 2015).
+
+<Gambar src="/images/modul/pti-2025-modul-10/g005.webp" w={530} h={663} lebar={204} alt="Gambar 4. Simbol DFD">Gambar 4. Simbol DFD</Gambar>
+
+Fungsi dari DFD dalam modul 10 ini adalah untuk membuat desain aliran sistem dan hubungan antar komponen berdasarkan proses bisnis perusahaan sebagai acuan pembuatan desain ERP.
+
+### C. Pengenalan Odoo ERP
+
+Odoo ERP merupakan salah satu jenis perangkat lunak ERP modern dan lengkap yang didalamnya terdapat banyak modul yang dapat digunakan oleh perusahaan dalam proses bisnisnya. Odoo menawarkan berbagai macam modul atau aplikasi dalam berbagai kategori seperti <em>Sales, Website, Human Resources, Marketing, Manufacturing, Imventory, Accounting,</em> dan lain sebagainya dengan setiap kategori memiliki berbagai macam modul. Odoo merupakan perangkat lunak ERP yang didistribusikan secara <em>open source</em> dengan dukungan komunitas <em>developer</em> Odoo di seluruh dunia. Odoo merupakan web aplikasi yang dibangun menggunakan bahasa pemograman python, XML, dan JavaScript dan menggunakan <em>database management system</em> PostgreeSQL. Odoo hanya membutuhkan <em>browser</em> modern di sisi <em>client</em> untuk menjalankannya, sementara di sisi server membutuhkan server Linux atau Windows tanpa perlu peralatan di luar standar. Odoo dapat disesuaikan dengan bisnis proses pada sebuah perusahaan atau organisasi yang telah berjalan. Odoo tersedia dalam dua edisi yaitu Odoo <em>Community</em> yang gratis dan Odoo <em>Enterprise</em> yang berbayar dengan tambahan aplikasi, infrastruktur, serta layanan profesional. Odoo dapat disesuaikan dengan prosedur yang telah berlaku sepanjang sesuai dengan standar ERP. Selengkapnya mengenai Odoo dapat dilihat pada laman situs resmi Odoo (www.odoo.com).
+
+<Gambar src="/images/modul/pti-2025-modul-10/g006.webp" w={787} h={529} lebar={303} alt="Gambar 5. Tampilan Website Odoo">Gambar 5. Tampilan <em>Website</em> Odoo</Gambar>
+
+### D. Modul Odoo ERP
+
+Modul ERP yang terdapat dalam Odoo memiliki fungsi yang sama dengan modul ERP pada umumnya yang disesuaikan dengan kebutuhan dari proses bisnis perusahaan. Modul-modul dalam Odoo ERP dirancang untuk terintegrasi berdasarkan kategori masing-masing dan perusahaan dapat menggunakan modul-modul tersebut sesuai dengan proses bisnis perusahaan dan kebutuhan yang diperlukan. Walaupun modul Odoo ERP dibagi ke dalam beberapa kategori, modul-modul yang berbeda kategori masih saling berkaitan karena modul tersebut telah terintegrasi dalam suatu sistem dari <em>software</em> Odoo. Odoo ERP membagi modul-modul ke dalam beberapa kategori seperti <em>Website, Sales, Finance, Supply Chain, Marketing</em>, dan kategori-kategori lainnya:
+
+<ul>
+
+<li>
+
+<em>Website</em> meliputi modul yang memfasilitasi pembuatan dan publikasi website serta mendukung pelaksanaan E-Commerce.
+
+Contoh Modul: <em>Website, eCommerce, Blog</em>
+
+</li>
+
+<li>
+
+<em>Sales</em> meliputi modul yang mengintegrasikan proses bisnis pembayaran termasuk O2C dan P2P serta mengelola penjualan.
+
+Contoh Modul: CRM<em>, Sales, Point of Sale</em>
+
+</li>
+
+<li>
+
+<em>Finance</em> meliputi modul yang mengelola keuangan dan finansial perusahaan dan terintegrasi dengan Sales untuk mengelola pengeluaran dan pemasukan.
+
+Contoh Modul: <em>Invoicing, Accounting, Expenses</em>
+
+</li>
+
+<li>
+
+<em>Services</em> meliputi modul yang digunakan untuk mengelola internal keberjalanan perusahaan seperti proses bisnis dan proyek serta memonitor aktivitas yang dilakukan.
+
+Contoh Modul: <em>Project, Timesheets, Planning</em>
+
+</li>
+
+<li>
+
+<em>Productivity</em> meliputi modul yang dapat mendorong produktivitas perusahaan dengan membantu perencanaan dan keberjalanan proses bisnis perusahaan.
+
+Contoh Modul: <em>Documents, Approvals, Knowledge</em>
+
+</li>
+
+<li>
+
+<em>Supply Chain</em> meliputi modul yang mengelola produksi, distribusi, dan pengadaan barang atau material yang diperlukan.
+
+Contoh Modul: <em>Inventory, Manufacturing, Purchase</em>
+
+</li>
+
+<li>
+
+<em>Marketing</em> meliputi modul yang mengintegrasikan proses bisnis promosi perusahaan dan membantu dalam mempromosikan perusahaan.
+
+Contoh Modul: <em>Email Marketing, Social Marketing, Survey</em>
+
+</li>
+
+<li>
+
+<em>Human Resources</em> meliputi modul yang mengintegrasikan pengelolaan sumber daya manusia dalam perusahaan.
+
+Contoh Modul: <em>Employees, Attendances, Recruitment</em>
+
+</li>
+
+</ul>
+
+### E. <em>E-Business</em>
+
+<em>E-Business</em> dan sistem informasi mempunyai makna yang saling beririsan. Hal inilah yang dapat menimbulkan kerancuan dan kesalahan dalam penggunaan istilah-istilah tersebut. Sistem informasi dan <em>E-Business</em> mempunyai kesamaan makna yaitu sebagai aplikasi yang mendukung proses bisnis suatu organisasi. Tetapi <em>E-Business</em> mempunyai batasan yang lebih spesifik karena <em>E-Business</em> terkait dengan penggunaan jaringan komputer (internet) dan biasanya menghubungkan kepada konsumen, rekan kerja, dan <em>supplier</em>.
+
+<p><strong>Definisi</strong> <strong><em>E-Business</em></strong></p>
+
+Pengertian <em>E-Business</em> menurut Shurety (1999) adalah mengenai penggunaan teknologi internet untuk melakukan transformasi proses bisnis yang dilakukan. Sedangkan menurut Alter (2002), <em>E-Business</em> adalah praktik pelaksanaan dan pengelolaan proses bisnis utama melalui penggunaan teknologi komunikasi, komputer, dan data yang telah terkomputerisasi.
+
+<p><strong>Sudut Pandang</strong> <strong><em>E-Business</em></strong></p>
+
+Berikut merupakan sudut pandang dari <em>E-Business</em> antara lain:
+
+<ol>
+
+<li>
+
+Pelaku <em>E-Business</em>: Organisasi, konsumen, perusahaan, <em>supplier</em>, pekerja, rekan bisnis.
+
+</li>
+
+<li>
+
+Alat/Media/Sumber Daya yang digunakan: Teknologi informasi dan komunikasi, komputer, data yang telah terkomputerisasi, internet.
+
+</li>
+
+<li>
+
+Kegiatan sasaran: Kegiatan bisnis, proses bisnis, pembelian, penjualan, pelayanan, transaksi, operasi bisnis utama.
+
+</li>
+
+<li>
+
+Tujuan: Koordinasi, komunikasi, pengelolaan organisasi, transformasi proses bisnis, dan membagikan informasi.
+
+</li>
+
+<li>
+
+Keuntungan: Pendekatan yang aman, fleksibel, dan terintegrasi, memberikan nilai bisnis yang berbeda, efisien, peningkatan produktivitas dan keuntungan.
+
+<p><strong>Kelebihan dan Kekurangan</strong> <strong><em>E-Business</em></strong></p>
+
+Berikut merupakan kelebihan dan kekurangan <em>E-Business</em> yaitu:
+
+<ul>
+
+<li>
+
+<p><strong>Kelebihan</strong> <strong><em>E-Business</em></strong></p>
+
+<ol>
+
+<li>
+
+Meningkatkan <em>customer loyality</em>.
+
+</li>
+
+<li>
+
+Memperluas jangkauan hingga global.
+
+</li>
+
+<li>
+
+Menekan biaya pengelolaan informasi berbasis kertas.
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+<p><strong>Kekurangan</strong> <strong><em>E-Business</em></strong></p>
+
+<ol>
+
+<li>
+
+Kehilangan kesempatan bisnis akibat gangguan non teknis seperti mati listrik atau gangguan jaringan.
+
+</li>
+
+<li>
+
+Pencurian informasi yang berharga oleh pihak yang tidak berhak sehingga merugikan pelanggan.
+
+</li>
+
+</ol>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+### F. <em>E-Commerce</em>
+
+Perbedaan <em>E-Business</em> dan <em>E-Commerce</em>, yakni <em>E-Business</em> adalah penggunaan internet dan teknologi digital untuk membantu proses perusahaan, seperti <em>E-Commerce</em>, kolaborasi dan komunikasi perusahaan, serta kolaborasi dengan perusahaan lain. Sementara, <em>E-Commerce</em> adalah penggunaan jaringan internet untuk melakukan promosi dan transaksi dengan konsumen. Dengan kata lain <em>E-Business</em> memiliki <em>scope</em> atau jangkauan yang lebih luas dibandingkan dengan <em>E-Commerce</em>.
+
+<p><strong>Definisi</strong> <strong><em>E-Commerce</em></strong></p>
+
+<em>E-Commerce</em> dapat diartikan sebagai suatu cara berbelanja atau berdagang secara <em>online</em> atau <em>direct selling</em> yang memanfaatkan fasilitas internet dimana terdapat situs web yang menyediakan layanan “<em>get and deliver</em>”.
+
+<p><strong>Ciri-Ciri Utama</strong> <strong><em>E-Commerce</em></strong></p>
+
+Berikut merupakan ciri-ciri utama dari <em>E-Commerce</em>:
+
+<ol>
+
+<li>
+
+Terjadinya transaksi antara dua pihak
+
+</li>
+
+<li>
+
+Adanya pertukaran barang, jasa, atau informasi
+
+</li>
+
+<li>
+
+Internet sebagai media utama dalam proses perdagangan (transaksi) tersebut.
+
+<p><strong>Jenis-Jenis</strong> <strong><em>E-Commerce</em></strong></p>
+
+Berikut merupakan Jenis-jenis <em>E-Commerce</em> yang sering digunakan (Choi &
+
+</li>
+
+</ol>
+
+Whinston, 1997):
+
+<ol>
+
+<li>
+
+<em>Business to Business</em> (B2B)
+
+Merupakan model <em>E-Commerce</em> dimana pelaku bisnisnya adalah perusahaan, sehingga proses transaksi dan interaksinya adalah antara satu perusahaan dengan perusahaan lainnya. Contoh: situs <em>e-banking</em> yang melayani transaksi antar perusahaan.
+
+</li>
+
+<li>
+
+<em>Business to Consumer</em> (B2C)
+
+Merupakan model <em>E-Commerce</em> dimana pelaku bisnisnya melibatkan langsung antara penjual (penyedia jasa <em>E-Commerce</em>) dengan individual <em>buyer</em> atau pembeli. Contoh: Amazon.com.
+
+</li>
+
+<li>
+
+<em>Consumer to Business</em> (C2B)
+
+Merupakan <em>E-Commerce</em> dimana pelaku bisnisnya perorangan atau individual melakukan transaksi atau interaksi dengan suatu atau beberapa perusahaan. Jenis <em>E-Commerce</em> seperti ini sangat jarang dilakukan di Indonesia. Contoh: priceline.com.
+
+</li>
+
+<li>
+
+<em>Consumer to Consumer</em> (C2C)
+
+Merupakan model <em>E-Commerce</em> dimana perorangan atau individu sebagai penjual berinteraksi dan bertransaksi langsung dengan individu lain sebagai pembeli. Konsep <em>E-Commerce</em> jenis ini banyak digunakan dalam situs online <em>auction</em> atau lelang secara online. Contoh: e-bay.com.
+
+<p><strong>Manfaat</strong> <strong><em>E-Commerce</em></strong></p>
+
+</li>
+
+</ol>
+
+Berikut merupakan manfaat yang dapat dirasakan oleh perusahaan dalam penggunaan <em>E-Commerce</em> adalah:
+
+<ol>
+
+<li>
+
+Meningkatkan mutu layanan yang memungkinkan perusahaan dapat meningkatkan layanan dengan melakukan interkasi yang lebih personal sehingga dapat memberikan informasinya sesuai dengan apa yang diinginkan oleh konsumen.
+
+</li>
+
+<li>
+
+Meningkatkan <em>customer loyalty</em>. Sistem <em>E-Commerce</em> menyediakan informasi secara lengkap dan pembelian yang dapat diakses setiap waktu sehingga membuat konsumen tetap bertahan dengan produk dan pelayanan yang diberikan perusahaan.
+
+</li>
+
+<li>
+
+Melayani konsumen tanpa batas waktu. Pelanggan dapat melakukan transaksi dan memanfaatkan layanan suatu perusahaan tanpa harus terikat dengan waktu tutup ataupun buka dari suatu perusahaan tersebut.
+
+</li>
+
+<li>
+
+Mendapatkan pelanggan baru yang memungkinkan perusahaan tersebut mendapatkan pelanggan baru baik itu yang berasal dari pasar domestik maupun pasar luar negeri.
+
+</li>
+
+</ol>
+
+## Metodologi praktikum
+
+Berikut merupakan metodologi praktikum dari Praktikum PTI Modul 10:
+
+<Gambar src="/images/modul/pti-2025-modul-10/g007.webp" w={767} h={1519} lebar={295} alt="Gambar 6. Metodologi Praktikum Modul Enterprise Resource Planning">Gambar 6. Metodologi Praktikum Modul <em>Enterprise Resource Planning</em></Gambar>
+
+## Format laporan
+
+Berikut merupakan format laporan Praktikum PTI Modul 10:
+
+<strong>KATA PENGANTAR</strong>
+
+<strong>DAFTAR ISI</strong>
+
+<strong>DAFTAR GAMBAR</strong>
+
+<strong>DAFTAR TABEL</strong>
+
+<strong>BAB I METODOLOGI PRAKTIKUM</strong>
+
+1.1 Metodologi Praktikum
+
+1.2 Penjelasan Metodologi Praktikum
+
+<strong>BAB II PENGUMPULAN DAN ANALISIS DATA</strong>
+
+2.1 Data <em>Distribution Center</em> dan Pembelian
+
+2.2 <em>Data Flow Diagram</em> (DFD) Perusahaan dengan Odoo
+
+2.3 Implementasi Sistem Informasi Internal Odoo
+
+2.3.1 Pemilihan Modul
+
+2.3.2 Profil Perusahaan
+
+2.3.3 Input Data Profil <em>Supplier</em>
+
+2.3.4 Input Data Profil Distribution Center
+
+2.3.5 Struktur Organisasi
+
+2.3.6 Input Data Material dan Produk
+
+2.3.7 BOM Produk
+
+2.3.8 Stasiun Kerja dan Operasi Kerja
+
+2.4 Implementasi Sistem Informasi Eksternal Odoo
+
+2.4.1 Proses Pembelian Material
+
+2.4.2 Proses Perpindahan Material
+
+2.4.3 Proses Produksi
+
+2.4.4 Proses Penjualan
+
+2.4.5 Proses Pengiriman Produk
+
+2.4.6 Prosess <em>Accounting</em>
+
+2.5 Implementasi dan Analisis Modul E-<em>Commerce</em> Odoo
+
+2.5.1 Implementasi Modul E-<em>Commerce</em> Odoo
+
+2.5.2 Simulasi dan Analisis Penggunaan Modul E-<em>Commerce</em> Odoo
+
+2.6 Analisis Proses Bisnis pada Odoo
+
+<strong>BAB III KESIMPULAN</strong>
+
+3.1 Kesimpulan
+
+3.2 Saran
+
+<strong>DAFTAR PUSTAKA</strong>
+
+<strong>LAMPIRAN</strong>
+
+## Daftar pustaka
+
+Alter, S. (2001). <em>Information systems: Foundation of e-business.</em> Prentice Hall.
+
+Choi, S.-y., & Whinston, A. (1997). <em>Economics of Electronic Commerce.</em> \`: Macmillan Technical Publishing.
+
+Hall, J. A. (2011). <em>Accounting information systems.</em> Cengage Learning.
+
+Hartono, J. (2005). <em>Analisis dan Desain Sistem Informasi, Edisi III.</em> Yogyakarta: ANDI.
+
+O'Brien, J. A., & Marakas, G. M. (2010). <em>Management System Information.</em> New York: McGraw Hill/Irwin.
+
+O'Leary, D. E. (2000). <em>O’Leary, D. E. (2000). Enterprise Resource Planning Systems: Systems, Life Cycle, Electronic Commerce, and Risk. Cambridge University Press.</em> Cambridge university press.
+
+Ram, J., & Corkindale, D. (2014). How “critical” are the critical success factors (CSFs)? Examining the role of CSFs for ERP. <em>Business Process Management Journal, 20</em>(1), 151-174.
+
+Shurety, S. (1999). <em>Shurety, S. (1998). e-business with Net. Commerce.</em> Prentice Hall.
+
+Zefriyenni, Z., & Santoso, B. (2015). Zefriyenni, Z., & Santoso, B. (2015). Sistem informasi penjualan dan pengendalian persediaan barang menggunakan metode economic order quantity (eoq) menggunakan bahasa pemrograman java dan database mysql pada toko kansa elpiji. <em>Jurnal KomTekInfo, 2(2)</em>.
+
+Monk, E., & Wagner, B. (2012). <em>Concepts in Enterprise Resource Planning</em>. Cengage Learning.

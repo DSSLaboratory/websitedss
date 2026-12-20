@@ -34,34 +34,78 @@ instagram: https://www.instagram.com/p/XXXXXXXX/
 Tulis ceritanya di sini. Kosongkan satu baris untuk paragraf baru.
 ```
 
+- `cover` boleh dikosongkan. Selama kosong, kartu memakai ilustrasi sesuai kategorinya dan diberi label "Ilustrasi".
 - `kategori` harus salah satu dari: `Praktikum`, `Pelatihan`, `Kelas VBA FEB`, `Open Laboratory`, `Sidang & Seminar`, `Internal`, `Lainnya`.
 - `instagram` boleh dihapus kalau tidak ada.
 - Kalau judul atau ringkasan memuat titik dua (`:`), apit dengan tanda kutip.
 
-Kegiatan otomatis muncul di halaman Kegiatan, bagan per tahun, dan jendela Odoo di Beranda.
+### Menambah foto dokumentasi
 
-## Menambah modul praktikum
+1. Pastikan orang di foto setuju fotonya tampil di situs.
+2. Kecilkan foto (lebar sekitar 1600 px) dan taruh di `public/images/kegiatan/`.
+3. Tambahkan alamatnya di file kegiatan:
+
+```md
+cover: /images/kegiatan/pelatihan-vba-1.jpg
+galeri:
+  - /images/kegiatan/pelatihan-vba-2.jpg
+  - /images/kegiatan/pelatihan-vba-3.jpg
+```
+
+`cover` jadi gambar utama. `galeri` tampil di bagian Dokumentasi, bersama post Instagram-nya.
+
+Empat kegiatan terbaru otomatis muncul di Beranda. Semua kegiatan muncul di halaman Kegiatan dan kalendernya.
+
+## Menerbitkan dan menambah modul
 
 > Hanya modul final yang **sudah disetujui dosen pengampu**. Jangan unggah kunci jawaban, soal tes, nilai, atau data praktikan. File yang sudah online tidak bisa ditarik kembali sepenuhnya.
 
-1. Beri nama PDF `praktikum-tahun-modul-nomor.pdf`, misalnya `logpem-2026-modul-1.pdf`. Ukuran maksimal 20 MB.
-2. Taruh di `public/modul/`.
-3. Tambahkan datanya di `src/data/modul.json`:
+### Menerbitkan atau menarik modul
+
+Modul tampil di situs kalau `disetujui_oleh` di `src/data/modul.json` terisi. Isi dengan nama dosen yang menyetujui:
 
 ```json
-[
-  {
-    "id": "logpem-2026-modul-1",
-    "praktikum": "logika-pemrograman",
-    "tahun": "2026/2027",
-    "judul": "Modul 1: Pengenalan Logika Pemrograman",
-    "file": "/modul/logpem-2026-modul-1.pdf",
-    "disetujui_oleh": "Nama dosen yang menyetujui"
-  }
-]
+"disetujui_oleh": "Nama dosen yang menyetujui"
 ```
 
-`praktikum` diisi nama file di `src/content/praktikum/` tanpa `.md`.
+Kosongkan untuk menarik modul itu dari situs: halaman, gambar, dan PDF-nya tidak ikut terpasang. Tetapi semua file yang di-commit tetap terbaca di GitHub, karena repo ini publik. Jadi commit PDF dan isi modul hanya setelah disetujui.
+
+### Data pribadi di PDF
+
+Beberapa PDF asli memuat NIM, email, dan ID Line asisten atau daftar kelompok praktikan. PDF asli disimpan di `modul-praktikum/`, yang tidak ikut ke GitHub. File yang diunduh pengunjung ada di `public/modul/`, yaitu salinan tanpa halaman tersebut.
+
+### Menambah modul baru dari PDF
+
+Butuh Python dengan `pip install pymupdf pillow`.
+
+1. Taruh PDF di `modul-praktikum/`.
+2. Tambah satu entri di `scripts/modul_pdf.json`. Contoh paling dekat: salin entri praktikum yang sama, lalu ganti nama file, `id`, dan nomor halaman tiap modul. Isi `pribadi` dengan nomor halaman yang memuat data pribadi. Kalau hanya sebagian PDF yang milik lab, isi `ambil` dengan halaman awal dan akhirnya, seperti pada entri `pti`.
+3. Tambah datanya di `src/data/modul.json`, dengan `id` yang sama.
+4. Jalankan:
+
+```bash
+python scripts/modul_pdf.py <nama entri>         # buat halaman web dan gambarnya
+python scripts/modul_pdf.py --cek <nama entri>   # hitung kata yang belum pindah
+python scripts/modul_pdf.py --unduhan            # buat salinan PDF untuk diunduh
+```
+
+`--unduhan` berhenti kalau masih menemukan NIM, email, atau ID Line di salinannya.
+
+### Memperbaiki isi halaman modul
+
+Edit langsung file di `src/content/modul/`. `##` adalah bab dan `###` subbab; daftar isi dibuat dari keduanya. Kalau modul itu dibuat ulang dari PDF, suntingan tangan akan tertimpa.
+
+Yang bisa disisipkan di antara paragraf:
+
+```mdx
+<Catatan judul="Ingat">Hal yang perlu ditonjolkan.</Catatan>
+
+<Ilustrasi nama="percabangan">Keterangan gambar.</Ilustrasi>
+```
+
+Nama ilustrasi yang tersedia: `variabel`, `percabangan`, `perulangan`, `fungsi`, `setuploop`, `ultrasonik`, `bluetooth`, `antrian`, `blok`, `makro`, `userform`, `objek`, `erp`.
+
+Di teks biasa, tanda `{` dan `<` ditulis `\{` dan `\<`. Di dalam blok kode tidak perlu.
 
 ## Mengganti asisten lab
 
@@ -75,13 +119,15 @@ Tiap anggota:
   "panggilan": "Nama",
   "jabatan": "Staff of Human Resource",
   "angkatan": "2025",
+  "email": "nama@gmail.com",
+  "line": "id_line",
   "instagram": "https://www.instagram.com/akun/"
 }
 ```
 
-`panggilan` harus bagian dari `nama`, karena bagian itu yang ditebalkan. `instagram` boleh dihapus; kartunya lalu menuju post IG divisi.
+`panggilan` harus bagian dari `nama`, karena bagian itu yang ditebalkan. `instagram` boleh dihapus; kartunya lalu menuju post IG divisi. `email` dan `line` (ID-nya saja) juga boleh dihapus; ikonnya ikut hilang.
 
-**Minta izin dulu** sebelum menampilkan nama, foto, dan akun seseorang. Jangan pernah mencantumkan NIM atau nomor HP.
+**Minta izin dulu** sebelum menampilkan nama, foto, email, ID LINE, dan akun seseorang. Jangan pernah mencantumkan NIM atau nomor HP.
 
 ## Foto dosen dan asisten
 

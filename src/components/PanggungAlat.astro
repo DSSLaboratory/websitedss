@@ -1,0 +1,231 @@
+---
+/**
+ * Panggung lima praktikum: pilih praktikum di deretan atas, jendela alatnya terbuka di bawah dan latar berganti ke warna alat itu.
+ * Isi jendela = slot bernama sesuai slug. Tanpa JS semua panel tampil berurutan.
+ */
+import { pick, type Lang } from '../i18n';
+
+interface Item {
+  slug: string;
+  nama: string;
+  alat: string;
+  warna: string;
+  data: { nama: string; nama_en: string; deskripsi: string; deskripsi_en: string; materi: string[] };
+  jendela: string; // kalimat pendek: apa yang tampil di jendela ini
+}
+interface Props {
+  items: Item[];
+  lang: Lang;
+}
+const { items, lang } = Astro.props;
+const en = lang === 'en';
+const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
+---
+
+<section class="panggung" data-panggung style={`--c:${items[0].warna}`} aria-labelledby="alat-h">
+  <div class="wrap">
+    <h2 id="alat-h">{en ? 'Five practicums, opened in their own tools' : 'Lima praktikum, dibuka di alatnya sendiri'}</h2>
+    <div class="deret" role="tablist" aria-label={en ? 'Practicum' : 'Praktikum'}>
+      {
+        items.map((p, i) => (
+          <button type="button" role="tab" id={`tab-${p.slug}`} aria-controls={p.slug} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-warna={p.warna}>
+            <img src={`/images/ilustrasi/praktikum-${p.slug}.webp`} alt="" width="1000" height="860" loading="lazy" />
+            <b>{p.nama}</b>
+            <span>{p.alat}</span>
+          </button>
+        ))
+      }
+    </div>
+    {
+      items.map((p, i) => (
+        <div class:list={['panel', i === 0 && 'is-on']} role="tabpanel" id={p.slug} aria-labelledby={`tab-${p.slug}`} tabindex="-1">
+          <div class="teks">
+            <h3>{pick(lang, p.data.nama, p.data.nama_en)}</h3>
+            <p>{pick(lang, p.data.deskripsi, p.data.deskripsi_en)}</p>
+            <p class="ket">{p.jendela}</p>
+            <a href={`/praktikum/${p.slug}`}>{en ? 'Practicum page' : 'Buka halaman praktikum'}</a>
+          </div>
+          <div class="jendela" set:html={isi[i]} />
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { animate } from 'motion';
+  import { ScrollTrigger, tenang } from '../scripts/gerak';
+
+  const sec = document.querySelector<HTMLElement>('[data-panggung]');
+  if (sec) {
+    const tabs = [...sec.querySelectorAll<HTMLButtonElement>('.deret [role="tab"]')];
+    const panels = [...sec.querySelectorAll<HTMLElement>('.panel')];
+    const kini = () => tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+
+    const pilih = (i: number, fokus = false) => {
+      const dari = kini();
+      if (fokus) tabs[i].focus();
+      if (i === dari) return;
+      tabs.forEach((t, n) => {
+        t.setAttribute('aria-selected', String(n === i));
+        t.tabIndex = n === i ? 0 : -1;
+      });
+      panels.forEach((p, n) => p.classList.toggle('is-on', n === i));
+      sec.style.setProperty('--c', tabs[i].dataset.warna!);
+      ScrollTrigger.refresh();
+      if (tenang) return;
+      const arah = i > dari ? 1 : -1;
+      animate(tabs[i].querySelector('img')!, { y: [-26, 0] }, { type: 'spring', stiffness: 420, damping: 16 });
+      animate(panels[i].querySelector('.teks')!, { opacity: [0, 1], y: [14, 0] }, { duration: 0.28, ease: 'easeOut' });
+      animate(panels[i].querySelector('.jendela')!, { opacity: [0, 1], x: [60 * arah, 0] }, { type: 'spring', stiffness: 240, damping: 28 });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pilih(i));
+      t.addEventListener('keydown', (e) => {
+        const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault();
+        pilih((n + tabs.length) % tabs.length, true);
+      });
+    });
+
+    // Tautan #slug (label di papan hero, atau dari halaman lain) membuka panelnya.
+    const dariHash = () => {
+      const i = panels.findIndex((p) => `#${p.id}` === location.hash);
+      if (i < 0) return;
+      pilih(i);
+      requestAnimationFrame(() => sec.scrollIntoView({ behavior: tenang ? 'auto' : 'smooth' }));
+    };
+    addEventListener('hashchange', dariHash);
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+      if (panels.some((p) => a.hash === `#${p.id}`)) a.addEventListener('click', () => a.hash === location.hash && dariHash());
+    });
+    if (document.readyState === 'complete') dariHash();
+    else addEventListener('load', dariHash);
+  }
+</script>
+
+<style>
+  .panggung {
+    background: var(--c);
+    color: var(--white);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(4rem, 8vw, 6rem);
+    transition: background-color 0.45s var(--ease);
+  }
+  h2 {
+    max-width: 18ch;
+  }
+  .deret {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 28px 0 36px;
+  }
+  .deret button {
+    display: grid;
+    justify-items: start;
+    gap: 2px;
+    padding: 8px 14px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 0.1);
+    color: var(--white);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease);
+  }
+  .deret button:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .deret button[aria-selected='true'] {
+    background: var(--white);
+    color: var(--ink);
+  }
+  .deret img {
+    width: min(150px, 100%);
+    height: auto;
+    justify-self: center;
+  }
+  .deret b {
+    font-weight: 850;
+    font-stretch: 88%;
+    font-size: 1.12rem;
+    line-height: 1.1;
+  }
+  .deret span {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+    color: var(--white);
+  }
+  .panel + .panel {
+    margin-top: 48px;
+  }
+  :global(.js) .panel {
+    margin-top: 0;
+  }
+  :global(.js) .panel:not(.is-on) {
+    display: none;
+  }
+  .teks {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+  .teks h3 {
+    font-size: 2rem;
+  }
+  .teks .ket {
+    font-size: 15px;
+  }
+  .teks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: var(--r);
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .teks a:hover {
+    background: var(--board-2);
+  }
+  .panggung :focus-visible {
+    outline-color: var(--white);
+  }
+  .jendela {
+    color: var(--ink);
+    min-width: 0;
+  }
+  @media (max-width: 900px) {
+    .panel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .deret {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+      scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
+    }
+    .deret button {
+      flex: 0 0 152px;
+      scroll-snap-align: start;
+      align-content: start;
+    }
+    .deret img {
+      width: 116px;
+    }
+  }
+</style>

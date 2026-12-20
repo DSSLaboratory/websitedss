@@ -1,0 +1,443 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ilustrasi from '../../components/modul/Ilustrasi.astro';
+import Catatan from '../../components/modul/Catatan.astro';
+import Gambar from '../../components/modul/Gambar.astro';
+import { sampulModul, semuaBacaan, sebutan, type Bacaan } from '../../modul';
+import { chipOf } from '../../data/alat';
+
+export async function getStaticPaths() {
+  const semua = await semuaBacaan();
+  return semua.map((b) => {
+    const serumpun = semua.filter((x) => x.data.pdf === b.data.pdf);
+    const i = serumpun.indexOf(b);
+    return { params: { slug: b.id }, props: { b, prev: serumpun[i - 1], next: serumpun[i + 1] } };
+  });
+}
+interface Props {
+  b: Bacaan;
+  prev?: Bacaan;
+  next?: Bacaan;
+}
+const { b, prev, next } = Astro.props;
+const { Content, headings } = await render(b);
+const c = chipOf(b.data.praktikum);
+// Daftar isi: ## = bab, ### = subbab di bawahnya.
+const bab = headings.reduce<{ slug: string; text: string; sub: typeof headings }[]>((r, h) => {
+  if (h.depth === 2) r.push({ ...h, sub: [] });
+  else if (h.depth === 3) r.at(-1)?.sub.push(h);
+  return r;
+}, []);
+---
+
+<Base title={`${sebutan(b)}: ${b.data.judul}`} description={b.data.ringkasan}>
+  <div class="baca" style={`--c:${c.warna}`}>
+    <header class="kepala">
+      <div class="wrap">
+        <div class="judul">
+          <nav aria-label="Breadcrumb"><a href="/modul">Modul</a><span aria-hidden="true">/</span><a href={`/praktikum/${b.data.praktikum}`}>{c.pendek}</a></nav>
+          {!b.asli.disetujui_oleh && <p class="draf">Belum terbit. Menunggu nama dosen penyetuju di src/data/modul.json.</p>}
+          <h1>{b.data.judul}</h1>
+          <p class="lead">{b.data.ringkasan}</p>
+          <div class="tombol">
+            <a class="cta" href={b.asli.file} download>Unduh PDF</a>
+            <span class="info">{sebutan(b)}, {b.asli.judul}</span>
+          </div>
+        </div>
+        <img src={sampulModul(b)} alt="" width="1000" height="860" fetchpriority="high" />
+      </div>
+    </header>
+
+    <div class="wrap badan">
+      <aside class="isi" data-isi>
+        <details open>
+          <summary>Daftar isi</summary>
+          <div class="kabel" aria-hidden="true"><i data-maju></i></div>
+          <ol>
+            {
+              bab.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                  {h.sub.length > 0 && (
+                    <ol>
+                      {h.sub.map((s) => (
+                        <li>
+                          <a href={`#${s.slug}`}>{s.text}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </li>
+              ))
+            }
+          </ol>
+        </details>
+      </aside>
+
+      <article class="artikel" data-artikel>
+        <div class="isian"><Content components={{ Ilustrasi, Catatan, Gambar }} /></div>
+        <footer class="akhir">
+          <div class="unduh">
+            <p>Halaman ini dipindahkan dari PDF {b.asli.judul}, mulai halaman {b.data.halaman}. Kalau ada yang berbeda, ikuti PDF-nya.</p>
+            <a class="cta" href={b.asli.file} download>Unduh PDF</a>
+          </div>
+          <nav aria-label="Modul lain">
+            {prev && <a class="link" href={`/modul/${prev.id}`}>Sebelumnya: {sebutan(prev)}, {prev.data.judul}</a>}
+            {next && <a class="link" href={`/modul/${next.id}`}>Berikutnya: {sebutan(next)}, {next.data.judul}</a>}
+            <a class="link" href="/modul">Semua modul</a>
+          </nav>
+        </footer>
+      </article>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { animate, inView, scroll } from 'motion';
+  import { tenang } from '../../scripts/gerak';
+
+  const artikel = document.querySelector<HTMLElement>('[data-artikel]')!;
+  const isi = document.querySelector<HTMLElement>('[data-isi]')!;
+  const lipat = isi.querySelector('details')!;
+  const sempit = matchMedia('(max-width: 1000px)');
+
+  // Kabel di daftar isi terisi sejauh halaman terbaca.
+  scroll(animate(isi.querySelector('[data-maju]')!, { transform: ['scaleY(0)', 'scaleY(1)'] }, { ease: 'linear' }), { target: artikel, offset: ['start 0.3', 'end 0.9'] });
+
+  // Bab yang sedang dibaca = judul terakhir yang sudah lewat sepertiga atas layar.
+  const judul = [...artikel.querySelectorAll<HTMLElement>('h2[id], h3[id]')];
+  const tandai = () => {
+    const kini = judul.filter((h) => h.getBoundingClientRect().top < innerHeight / 3).at(-1) ?? judul[0];
+    isi.querySelectorAll('a').forEach((a) => (a.hash === `#${kini?.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', tandai, { passive: true });
+  tandai();
+
+  // Di layar sempit daftar isi jadi laci di bawah header: tertutup dulu, menutup lagi setelah dipilih.
+  const atur = () => void (lipat.open = !sempit.matches);
+  atur();
+  sempit.addEventListener('change', atur);
+  isi.addEventListener('click', (e) => {
+    if (sempit.matches && (e.target as Element).closest('a')) lipat.open = false;
+  });
+
+  if (!tenang)
+    inView(
+      artikel.querySelectorAll('h2'),
+      (h) => {
+        animate(h, { opacity: [0, 1], y: [28, 0] }, { type: 'spring', stiffness: 200, damping: 24 });
+      },
+      { margin: '0px 0px -8% 0px' },
+    );
+</script>
+
+<style>
+  .kepala {
+    background: var(--c);
+    color: var(--white);
+  }
+  .kepala .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px;
+    align-items: center;
+    padding-block: 48px;
+  }
+  .kepala img {
+    width: 100%;
+    height: auto;
+  }
+  .judul {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+  }
+  .judul nav {
+    display: flex;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+  }
+  .lead {
+    color: inherit;
+  }
+  .draf {
+    padding: 8px 14px;
+    border-radius: var(--r);
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .tombol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+  .kepala :focus-visible {
+    outline-color: var(--white);
+  }
+
+  .badan {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 720px);
+    justify-content: space-between;
+    gap: 64px;
+    padding-block: 64px 96px;
+  }
+  .isi details {
+    position: sticky;
+    top: 104px;
+    max-height: calc(100svh - 130px);
+    overflow-y: auto;
+    padding-left: 22px;
+  }
+  .isi summary {
+    font-weight: 850;
+    font-stretch: 88%;
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .isi summary::-webkit-details-marker {
+    display: none;
+  }
+  .kabel {
+    position: absolute;
+    left: 2px;
+    top: 4px;
+    bottom: 4px;
+    width: 6px;
+    border-radius: 3px;
+    background: #dcd9d1;
+    overflow: hidden;
+  }
+  .kabel i {
+    display: block;
+    height: 100%;
+    background: var(--orange);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .isi ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .isi ol ol {
+    padding-left: 14px;
+    font-size: 15px;
+  }
+  .isi li a {
+    display: block;
+    padding: 6px 0;
+    line-height: 1.3;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .isi li a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .isi li a[aria-current] {
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  /* ---------- Isi modul (Markdown) ---------- */
+  .artikel {
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  .isian {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .artikel :global(h2) {
+    margin-top: 72px;
+    padding-top: 28px;
+    font-size: clamp(2.2rem, 4.4vw, 3.1rem);
+    background:
+      linear-gradient(var(--rail-red), var(--rail-red)) 0 0 / 100% 3px no-repeat,
+      linear-gradient(var(--rail-blue), var(--rail-blue)) 0 10px / 100% 3px no-repeat;
+  }
+  .isian > :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .artikel :global(h3) {
+    margin-top: 24px;
+    font-size: 1.65rem;
+  }
+  .artikel :global(h4) {
+    margin-top: 12px;
+    font-size: 1.25rem;
+  }
+  .isian :global(:is(ul, ol)) {
+    margin: 0;
+    padding-left: 1.7rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .isian :global(li > * + *) {
+    margin-top: 10px;
+  }
+  .isian :global(.kep) {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+  .isian :global(p) {
+    overflow-wrap: break-word;
+  }
+  /* Baris teks dibatasi supaya enak dibaca; gambar, tabel, dan kode tetap selebar kolom */
+  .isian > :global(:is(p, ul, ol)) {
+    max-width: 66ch;
+  }
+  .artikel :global(li::marker) {
+    color: var(--orange-ink);
+    font-weight: 800;
+  }
+  .artikel :global(pre) {
+    margin: 0;
+    padding: 20px 22px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+  .artikel :global(:not(pre) > code) {
+    padding: 2px 6px;
+    border-radius: var(--r);
+    background: rgb(28 27 34 / 0.08);
+    font-size: 0.9em;
+  }
+  .artikel :global(img) {
+    height: auto;
+    border-radius: 6px;
+  }
+  .isian :global(.tabel) {
+    overflow-x: auto;
+    background: var(--white);
+    border-radius: 6px;
+    padding: 4px 18px 10px;
+  }
+  .isian :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .isian :global(caption) {
+    padding: 12px 0 8px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+  .isian :global(:is(th, td)) {
+    padding: 10px 20px 10px 0;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid #dcd9d1;
+  }
+  .akhir {
+    display: grid;
+    gap: 32px;
+    margin-top: 56px;
+  }
+  .unduh {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    padding: 28px;
+    border-radius: 6px;
+    background: var(--board-2);
+  }
+  .akhir nav {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+
+  @media (max-width: 1000px) {
+    .badan {
+      grid-template-columns: minmax(0, 720px);
+      justify-content: center;
+      gap: 32px;
+      padding-top: 0;
+    }
+    .isi {
+      position: sticky;
+      top: 65px;
+      z-index: 10;
+      margin-inline: -1.25rem;
+      background: var(--board);
+      box-shadow: 0 8px 16px -12px rgb(28 27 34 / 0.4);
+    }
+    .isi details {
+      position: relative;
+      top: 0;
+      max-height: 70svh;
+      padding: 0 1.25rem 0 2.6rem;
+    }
+    .isi details[open] {
+      padding-bottom: 16px;
+    }
+    .kabel {
+      left: 1.25rem;
+      top: 12px;
+      bottom: 12px;
+    }
+    .isi summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      margin: 0;
+    }
+    .isi summary::after {
+      content: 'Buka';
+      font-size: 15px;
+      font-stretch: 100%;
+      color: var(--muted);
+    }
+    .isi details[open] summary::after {
+      content: 'Tutup';
+    }
+    .isi li a {
+      padding: 10px 0;
+    }
+    .artikel :global(:is(h2, h3)) {
+      scroll-margin-top: 56px;
+    }
+  }
+  @media (max-width: 760px) {
+    .kepala .wrap {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      padding-block: 24px 36px;
+    }
+    .kepala img {
+      order: -1;
+      width: 62%;
+    }
+    .artikel {
+      font-size: 17px;
+    }
+  }
+  @media print {
+    .isi,
+    .tombol {
+      display: none;
+    }
+  }
+</style>

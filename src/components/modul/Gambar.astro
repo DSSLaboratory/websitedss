@@ -1,0 +1,81 @@
+---
+/**
+ * Gambar dari PDF modul: <Gambar src w h lebar alt>keterangan</Gambar>. `lebar` = lebar aslinya di PDF (pt).
+ * Klik membuka gambar ukuran penuh. `rumus` = potongan rumus, tampil polos di tengah; alt-nya teks rumus.
+ */
+interface Props {
+  src: string;
+  w: number;
+  h: number;
+  lebar: number;
+  alt?: string;
+  rumus?: boolean;
+}
+const { src, w, h, lebar, alt = '', rumus = false } = Astro.props;
+const px = Math.round(lebar * (rumus ? 1.35 : 1.55));
+---
+
+{
+  rumus ? (
+    <p class="rumus">
+      <img src={src} alt={alt} width={w} height={h} style={`width:${px}px`} loading="lazy" decoding="async" />
+    </p>
+  ) : (
+    <figure>
+      <a href={src} target="_blank" rel="noopener" aria-label={`Buka ukuran penuh${alt ? `: ${alt}` : ''}`}>
+        <img src={src} alt={alt} width={w} height={h} style={`width:${px}px`} loading="lazy" decoding="async" />
+      </a>
+      {Astro.slots.has('default') && (
+        <figcaption>
+          <slot />
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+<style>
+  figure {
+    margin: 8px 0;
+    padding: 20px;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    border-radius: 6px;
+    background: var(--board-2);
+  }
+  a {
+    display: block;
+    max-width: 100%;
+    cursor: zoom-in;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    background: var(--white);
+  }
+  figcaption {
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  figcaption :global(small) {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .rumus {
+    display: grid;
+    justify-items: center;
+    padding: 16px;
+    overflow-x: auto;
+    background: var(--white);
+    border-radius: 6px;
+  }
+</style>

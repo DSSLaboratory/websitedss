@@ -14,3 +14,6 @@ src/assets/anggota/lapisan/
 .vercel/
 .env*
 *.zip
+
+# PDF modul asli dari lab: beberapa memuat NIM, email, dan ID Line. Salinan bersihnya ada di public/modul/
+modul-praktikum/

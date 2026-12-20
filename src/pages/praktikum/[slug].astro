@@ -3,13 +3,14 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ModulSheet from '../../components/ModulSheet.astro';
+import AlurPraktikum from '../../components/AlurPraktikum.astro';
 import PyWindow from '../../components/tools/PyWindow.astro';
 import SerialMonitor from '../../components/tools/SerialMonitor.astro';
 import SimWorksheet from '../../components/tools/SimWorksheet.astro';
 import OdooWindow from '../../components/tools/OdooWindow.astro';
 import Workbook from '../../components/tools/Workbook.astro';
 import Vbe from '../../components/tools/Vbe.astro';
-import modulData from '../../data/modul.json';
+import { arsipModul } from '../../modul';
 import asisten from '../../data/asisten.json';
 import { chipOf } from '../../data/alat';
 
@@ -25,7 +26,7 @@ const { p, all } = Astro.props;
 const d = p.data;
 const c = chipOf(p.id);
 const names = Object.fromEntries(all.map((x) => [x.id, x.data.nama]));
-const nModul = (modulData as { praktikum: string }[]).filter((m) => m.praktikum === p.id).length;
+const nModul = arsipModul.filter((m) => m.praktikum === p.id).length;
 
 // Pengelola menurut data kepengurusan aktif; yang tidak disebut ditulis apa adanya.
 const aktif = asisten.find((a) => a.aktif);
@@ -57,11 +58,7 @@ const next = all[(idx + 1) % all.length];
 <Base title={d.nama} description={d.deskripsi}>
   <PageHead crumb={d.singkatan ?? d.nama} parent={{ label: 'Praktikum', href: '/praktikum' }} title={d.nama} lead={d.deskripsi}>
     <div slot="aside" class="spec">
-      <span class="ic big" style={`--c:${c.warna}`}>
-        <span class="notch" aria-hidden="true"></span>
-        {c.pendek}
-        <small>{c.alat}</small>
-      </span>
+      <img class="ikon" src={`/images/ilustrasi/praktikum-${p.id}.webp`} alt="" width="1000" height="860" fetchpriority="high" />
       <dl>
         <div><dt>Alat</dt><dd>{tools}</dd></div>
         {d.singkatan && <div><dt>Singkatan</dt><dd>{d.singkatan}</dd></div>}
@@ -211,6 +208,9 @@ End Sub`}
   </section>
   <div class="rail" aria-hidden="true"></div>
 
+  <AlurPraktikum />
+  <div class="rail" aria-hidden="true"></div>
+
   <section class="sec sec--plain" id="arsip">
     <div class="wrap">
       <div class="sec__head">
@@ -218,6 +218,7 @@ End Sub`}
         <p>Modul {d.nama} dari tahun-tahun sebelumnya. Modul dicantumkan setelah disetujui dosen.</p>
       </div>
       <ModulSheet names={names} only={p.id} />
+      <p class="rak"><a class="cta cta--ink" href="/modul">Baca modul di web</a></p>
       <nav class="sib" aria-label="Praktikum lain">
         <a class="ic" href={`/praktikum/${prev.id}`} style={`--c:${chipOf(prev.id).warna}`}><small>Sebelumnya</small>{chipOf(prev.id).pendek}</a>
         <a class="ic" href={`/praktikum/${next.id}`} style={`--c:${chipOf(next.id).warna}`}><small>Berikutnya</small>{chipOf(next.id).pendek}</a>
@@ -241,12 +242,14 @@ End Sub`}
 <style>
   .spec {
     display: grid;
-    gap: 28px;
-    padding-top: 9px;
+    gap: 12px;
   }
-  .ic.big {
-    min-height: 120px;
-    font-size: 22px;
+  .ikon {
+    width: 100%;
+    height: auto;
+  }
+  .rak {
+    margin-top: 28px;
   }
   dl {
     margin: 0;

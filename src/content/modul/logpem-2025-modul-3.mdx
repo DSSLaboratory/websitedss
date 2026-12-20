@@ -1,0 +1,620 @@
+---
+judul: "Penerapan Pola Logika dan Fungsi Dasar"
+praktikum: logika-pemrograman
+pdf: logpem-2025
+nomor: 3
+ringkasan: "Pola pencarian, seleksi, validasi, fungsi, ekspor Excel, grafik, statistik, dan file ZIP."
+halaman: 49
+---
+
+## Tujuan praktikum modul 2
+
+Dari pelaksanaan praktikum Modul 3 yang berjudul “Peerapan Pola Logika dan Fungsi Dasar”, diharapkan :
+
+<ol>
+
+<li>
+
+Praktikan dapat memahami pola logika seperti pencarian, seleksi, dan validasi input
+
+</li>
+
+<li>
+
+Praktikan dapat memahami pentingnya membuat fungsi sederhana
+
+</li>
+
+<li>
+
+Praktikan dapat menyusun program dengan rapi dan terstruktur
+
+</li>
+
+<li>
+
+Praktikan dapat mengaplikasikan konsep logika pemrograman untuk menyelesaikan permasalahan dalam kehidupan sehari-hari
+
+</li>
+
+</ol>
+
+## 1\. Dasar Teori
+
+### 1.1 Pola Logika
+
+Menurut (Pebriadi, 2021), pola logika merupakan proses berpikir untuk mengambil keputusan menggunakan prinsip-prinsip penalaran atau logis yang benar untuk mencapai kesimpulan. Pola ini mengatur bagaimana input diproses melalui serangkaian instruksi atau kondisi agar menghasilkan output yang diinginkan secara tepat dan efisien. Beikut merupakan langkah-langkah dari pola logika untuk menghasilkan output:
+
+<ol>
+
+<li>
+
+Pencarian
+
+Pencarian ini merujuk pada proses menemukan solusi atau data yang diinginkan dengan mengikuti lengkah-langkah logis dan sistematis dalam ruang pencarian tertentu. Pencarian dilakukan dengan cara menelusuri ruang solusi menggunakan teknik seperti <em>backtracking</em> di mana program mencoba satu persatu kemungkinan solusi hingga menemukan yang cocok.
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g001.webp" w={858} h={462} lebar={330} alt="Gambar 50 Input Logika Pencarian">Gambar 50 <em>Input</em> Logika Pencarian <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g002.webp" w={728} h={206} lebar={280} alt="Gambar 51 Ouput Logika Pencarian">Gambar 51 <em>Ouput</em> Logika Pencarian <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Seleksi
+
+Seleksi dalam pola logika adalah proses pengambilan keputusan berdasarkan kondisi atau kriteria tertentu yang menentukan jalannya eksekusi program atau langkah berikutnya dalam algoritma. Seleksi memungkinkan program untuk memilih satu dari beberapa kemungkinan aksi sesuai dengan hasil evaluasi kondisi. Dalam pemrograman, seleksi biasanya diwujudkan dengan struktur kontrol seperti if, if-else, atau if-elif-else.
+
+<ol type="a">
+
+<li>
+
+Penerapan IF
+
+Penerapan if dalam metode seleksi ini digunakan untuk menyeleksi data dalam bentuk tunggal. Berikut merupakan contoh penerapannya:
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g003.webp" w={834} h={278} lebar={321} alt="Gambar 52 Input Penerapan IF Logika Seleksi">Gambar 52 <em>Input</em> Penerapan IF Logika Seleksi <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g004.webp" w={762} h={271} lebar={293} alt="Gambar 53 Output Penerapan IF Logika Seleksi">Gambar 53 <em>Output</em> Penerapan IF Logika Seleksi <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+<ol type="a" start={2}>
+
+<li>
+
+Penerapan IF- ELSE
+
+Penerapan if-else dalam metode seleksi ini digunakan untuk menyeleksi data dalam bentuk ganda yang dimana terdapat dua kemungkinan. Berikut merupakan contoh penerapannya:
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g005.webp" w={879} h={342} lebar={338} alt="Gambar 54 Input Perenerapan IF ELSE Logika Seleksi">Gambar 54 <em>Input</em> Perenerapan IF ELSE Logika Seleksi <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g006.webp" w={758} h={279} lebar={292} alt="Gambar 55 Output Penerapan IF ELSE Logika Seleksi">Gambar 55 <em>Output</em> Penerapan IF ELSE Logika Seleksi <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Penerapan IF-ELIF-ELSE
+
+Penerapan if-elif-else dalam metode seleksi ini digunakan untuk mengevaluasi data dalam beberapa kondisi. Berikut merupakan contoh penerapannya:
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g007.webp" w={702} h={333} lebar={270} alt="Gambar 56 Input Penerapan IF ELIF Logika Seleksi">Gambar 56 <em>Input</em> Penerapan IF ELIF Logika Seleksi <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g008.webp" w={774} h={274} lebar={298} alt="Gambar 57 Output Penerapan IF ELIF Logika Seleksi">Gambar 57 Output Penerapan IF ELIF Logika Seleksi <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+Pengolahan Data
+
+Pengolahan data dalam pola logika merupakan proses mengolah data yang masuk (<em>input</em>) melalui serangkaian langkah berpikir logis dan sistematis sehingga menghasilkan informasi atau output yang diinginkan. Pengolahan data dalam pola logika melibatkan penggunaan tipe data dan operator untuk melakukan operasi matematis, perbandingan, dan logika (AND, OR, NOT) pada data yang diolah, struktur data yang efisien untuk menyimpan dan mengorganisasi data selama proses pengolahan, dan algoritma pemrograman yang mengatur urutan langkah pengolahan data secara <em>sequential</em>, selektif, dan <em>iterative</em> agar hasilnya tepat dan optimal.
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g009.webp" w={896} h={679} lebar={345} alt="Gambar 58 Input Logika Pengolahan Data">Gambar 58 <em>Input</em> Logika Pengolahan Data <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g010.webp" w={909} h={404} lebar={350} alt="Gambar 59 Output Logika Pengolahan Data">Gambar 59 Output Logika Pengolahan Data <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Validasi Input
+
+Validasi input adalah proses memeriksa dan memastikan bahwa data yang masuk memenuhi aturan, kriteria, dan logika tertentu agar data tersebut akurat, konsisten, dan dapat dipercaya sebelum diproses lebih lanjut. Validasi ini dilakukan menggunakan aturan logika atau kondisi dalam program yang akan menolak data yang tidak memenuhi kriteria sehingga mencegah kesalahan dalam pengolahan data dan meningkatkan kualitas hasil akhir.
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g011.webp" w={898} h={643} lebar={345} alt="Gambar 60 Output Logika Validasi Input">Gambar 60 <em>Output</em> Logika Validasi <em>Input</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g012.webp" w={871} h={279} lebar={335} alt="Gambar 61 Output Logika Validasi Input">Gambar 61 Output Logika Validasi Input <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+### 1.2 Fungsi (<em>Function)</em>
+
+<em>Function</em> atau fungsi merupakan salah satu operator yang digunakan untuk mempermudah penulisan yang menggunakan kode yang berulang-ulang dengan nilai yang berbeda-beda. Tujuan operator ini adalah untuk mendefinisikan penulisan suatu program dan mempermudah melakukan pengembangan pada suatu program. Dengan fungsi ini dapat mendefinisikan sekali dan digunakan untuk berkali-kali untuk menghindari penulisan kode program yang panjang. Berikut merupakan kelebihan menggunakan <em>function</em> atau fungsi:
+
+<Ilustrasi nama="fungsi">Masukan diolah di dalam fungsi, lalu hasilnya dikembalikan dengan `return`.</Ilustrasi>
+
+<ol type="a">
+
+<li>
+
+Dapat memisahkan program besar menjadi program kecil
+
+</li>
+
+<li>
+
+Dapat mencari kesalahan
+
+</li>
+
+<li>
+
+Dapat memperbaiki atau memodifikasi program tanpa menganggu keseluruhan program
+
+</li>
+
+<li>
+
+Dapat digunakan kembali oleh fungsi lain
+
+</li>
+
+<li>
+
+Meminimalkan penulisan kode program
+
+</li>
+
+</ol>
+
+### 1.3 Cara Membuat Fungsi Pada Python
+
+Fungsi pada Python dapat dibuat dengan kata kunci def kemudian diikuti dengan nama fungsinya. Berikut struktur dari penulisan fungsinya:
+
+```python
+def nama_fungsi():
+   print ("ini adalah fungsi di python")
+```
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g013.webp" w={896} h={341} lebar={345} alt="Gambar 62 Input Implementasi Fungsi">Gambar 62 <em>Input</em> Implementasi Fungsi <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g014.webp" w={658} h={278} lebar={253} alt="Gambar 63 Output Implementasi Fungsi">Gambar 63 <em>Output</em> Implementasi Fungsi <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+Berikut merupakan cara memanggil atau menuliskan fungsi pada Python :
+
+<ol>
+
+<li>
+
+Fungsi dengan argument (parameter)
+
+Fungsi argument adalah memberikan nilai pada fungsi ketika diberi perintah dan dapat digunakan berulang dalam sebuah fungsi. Untuk memberi argument pada sebuah fungsi, fungsi tersebut harus mempunyai variable yang dapat menerimanya dan variable tersbeut adalah parameter. Cara pemanggilan fungsi yang memiliki parameter adalah seperti berikut:
+
+```python
+def fungsi (parameter):
+   print (parameter)
+```
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g015.webp" w={856} h={312} lebar={329} alt="Gambar 64 Input Pemanggilan Fungsi dengan Argumen">Gambar 64 <em>Input</em> Pemanggilan Fungsi dengan Argumen <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g016.webp" w={812} h={215} lebar={312} alt="Gambar 65 Output Pemanggilan Fungsi dengan Argumen">Gambar 65 <em>Output</em> Pemanggilan Fungsi dengan Argumen <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Fungsi dengan lebih dari satu argument (parameter)
+
+Suatu fungsi dengan lebih dari satu argument atau parameter dengan memisahkan setiap parameter dengan tanda (,). Berikut merupakan contoh pemanggilan fungsinya:
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g017.webp" w={761} h={341} lebar={293} alt="Gambar 66 Input Pemanggilan Fungsi Lebih Dari Satu Argumen">Gambar 66 <em>Input</em> Pemanggilan Fungsi Lebih Dari Satu Argumen <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g018.webp" w={669} h={182} lebar={257} alt="Gambar 67 Output Pemanggilan Fungsi Lebih Dari Satu Argumen">Gambar 67 <em>Output</em> Pemanggilan Fungsi Lebih Dari Satu Argumen <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Fungsi dengan jumlah argument yang tidak teratur
+
+Fungsi ini bisa diisi dengan satu, dua atau lebih argument oleh pengguna dengan menambahkan (\*) sebelum parameter dalam fungsi didefinisikan.
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g019.webp" w={915} h={490} lebar={352} alt="Gambar 68 Input Pemanggilan Fungsi Argumen Tidak Teratur">Gambar 68 <em>Input</em> Pemanggilan Fungsi Argumen Tidak Teratur <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g020.webp" w={903} h={432} lebar={347} alt="Gambar 69 Output Pemanggilan Fungsi Argumen Tidak Teratur">Gambar 69 <em>Output</em> Pemanggilan Fungsi Argumen Tidak Teratur <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Fungsi return
+
+Fungsi yang tidak mengembalikan nilai biasanya disebut dengan prosedur. Namun kadang butuh hasil proses dari fungsi untuk digunakan pada proses berikutnya. Maka fungsi harus mengembalikan nilai dari hasil pemrosesannya. Cara mengembalikan nilai adalah menggunakan kata kunci return dan diikuti dengan nilai atau variable yang akan dikembalikan. Berikut merupakan contoh programnya:
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g021.webp" w={856} h={513} lebar={329} alt="Gambar 70 Input Fungsi Return">Gambar 70 <em>Input</em> Fungsi <em>Return</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g022.webp" w={672} h={291} lebar={258} alt="Gambar 71 Output Fungsi Return">Gambar 71 <em>Output</em> Fungsi <em>Return</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+### 1.4 Syntax Python
+
+#### 1.4.1 Export File Excel
+
+Ekspor file menjadi Excel dalam Python adalah proses menyimpan atau mengeluarkan data yang diolah di python ke dalam format file excel. Dengan cara ini, hasil pengolahan data yang dilakukan menggunakan Python bisa disimpan dalam bentuk <em>spreadsheet</em> yang mudah dibaca dan diproses lebih menggunakan apliaksi Microsoft Excel. Tujuannya adalah menyimpan hasil analisis, mempermudah berbagai data, mendukung dokumentasi, introperabilitas, serta otomatisasi laporan. Berikut merupakan <em>input</em> dan <em>output</em>:
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g023.webp" w={673} h={544} lebar={259} alt="Gambar 72 Input Export File Excel">Gambar 72 <em>Input</em> Export File Excel <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<em>Output</em> Folder
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g024.webp" w={445} h={148} lebar={171} alt="Gambar 73 Output Folder File Excel">Gambar 73 <em>Output</em> Folder File Excel <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+Tampilan Terminal
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g025.webp" w={1019} h={383} lebar={392} alt="Gambar 74 Tampilan Terminal Output Excel">Gambar 74 Tampilan Terminal <em>Output</em> Excel <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<em>Output</em> Microsoft Excel
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g026.webp" w={953} h={519} lebar={367} alt="Gambar 75 Output File Microsoft Excel">Gambar 75 <em>Output</em> File Microsoft Excel <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+#### 1.4.2 Grafik
+
+Membuat grafik sederhana dalam Python berarti mengubah data numerik atau kategorikal menjadi bentuk visual yang mudah dipahami, sepeti grafik garis, batang, ataupun <em>pie chart</em>. Tujuannya adalah menjadikan data agar mudah dianalisis, membantu menemukan pola tren atau perbandingan antar data, serta memberikan tampilan yang lebih komunikatif dibanding tabel angka. Berikut merupakan <em>input</em> dan <em>output</em> :
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g027.webp" w={734} h={399} lebar={282} alt="Gambar 76 Input Grafik">Gambar 76 <em>Input</em> Grafik <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g028.webp" w={702} h={607} lebar={270} alt="Gambar 77 Output Grafik">Gambar 77 <em>Output</em> Grafik <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+#### 1.4.3 Menghitung Statistik Dasar
+
+Menghitung statistik dasar dalam Python adalah proses memperoleh ukuran-ukuran numerik sederhana seperti mean, median, modus, serta standar devisiasi dari suatu kumpulan data dengan bantuan Python. Tujuannya adalah meringkas data, memahami karakteristik data, membandingkan data, mendukung pengambilan keputusan, serta otomatisasi analisis. Berikut merupakan <em>input</em> dan <em>output</em>:
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g029.webp" w={757} h={324} lebar={291} alt="Gambar 78 Input Statistik Dasar">Gambar 78 <em>Input</em> Statistik Dasar <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g030.webp" w={1017} h={288} lebar={391} alt="Gambar 79 Output Statistik Dasar">Gambar 79 <em>Output</em> Statistik Dasar <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+#### 1.4.4 Membuat File Zip Atau Unzip
+
+Membuat file menjadi zip (kompresi) adalah proses meggabungkan satu atau beberapa file ke dalam satu arsip berukuran lebih kecil dengan format (.zip) sehingga lebih ringkas dan mudah disimpan maupun dibagikan. Sedangkan unzip adalah proses mengekstrak kembali file yang telah dikompresi agar bisa digunnakan dalam bentuk aslinya. Tujuannya adalah menghemat ruang penyimpanan, mempermudah distribusi, menjaga kerapian data, keamanan, dan otomatisasi.
+
+<ol type="a">
+
+<li>
+
+Membuat file menjadi zip
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g031.webp" w={767} h={628} lebar={295} alt="Gambar 80 Input Zip File">Gambar 80 <em>Input</em> Zip File <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+Tampilan terminal
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g032.webp" w={691} h={164} lebar={266} alt="Gambar 81 Output Terminal Zip File">Gambar 81 <em>Output</em> Terminal Zip File <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g033.webp" w={689} h={324} lebar={265} alt="Gambar 82 Output Zip File">Gambar 82 <em>Output</em> Zip File <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Melakukan unzip pada file zip
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g034.webp" w={805} h={441} lebar={310} alt="Gambar 83 Input Unzip File Zip">Gambar 83 <em>Input</em> Unzip File Zip <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-3/g035.webp" w={647} h={142} lebar={249} alt="Gambar 84 Output Unzip File Zip">Gambar 84 <em>Output</em> Unzip File Zip <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+## Daftar pustaka
+
+Aisyah, S. (2023). <em>Dasar-Dasar Algoritma dan Pemrograman.</em> Bandung: Widina Bhakti Persada.
+
+Downey, A. (2015). <em>Think Python: How to think like a computer scientist (2nd ed.).</em> Needham: Green Tea Press.
+
+Fuadi, W. (2021). <em>Dasar-Dasar Algoritma dan Pemrograman.</em> Medan: Yayasan Kita Menulis.
+
+Gabor, T. (2021). Difficulties in Understanding Variables in Programming Education. <em>Acta Didactica Napocensia</em>, 45-58.
+
+Isroqmi, A. (2017). Kemampuan Mahasiswa Memahami Logika Pemrograman Komputer Melalui Algoritma. <em>Nabla Dewantara: Jurnal Pendidikan Matematika</em>, 59-74.
+
+Juldial, T. U., & Haryadi, R. (2024). Analisis Keterampilan Berpikir Komputasional dalam Proses Pembelajaran. <em>Jurnal Basicedu</em>, 136-144.
+
+Julianti, N. H., Darmawan, P., & Mutimmah, D. (2022). Computational Thinking dalam Memecahkan Masalah High Order Thinking Skill Siswa. <em>Prosiding Seminar Nasional MIPA UNIBA 2022</em> (pp. 1-7). Banyuwangi: FKIP Universitas PGRI Banyuwangi.
+
+Kadir, A. (2020). <em>Logika Pemrograman Java.</em> Jakarta: Elex Media Komputindo.
+
+Malabay. (2016). Pemanfaatan flowchart untuk kebutuhan deskripsi proses bisnis. <em>Jurnal Ilmu Komputer</em>, 21-26.
+
+Maulana, R. (2024). <em>Pemrograman Python untuk Pemula.</em> Bandung: Informatika.
+
+Munir, R. (2016). <em>Algoritma dan Pemrograman dalam Bahasa Pascal dan C.</em> Bandung: Informatika.
+
+Nabila Nurasyifa1, J. A. (2024). <em>ANALISIS INPUT/OUTPUT: PERANGKAT DAN INTERFACE PADA ORGANISASI ARSITEKTUR KOMPUTER</em>.
+
+Pebriadi, M. S. (2021). <em>Struktur Data Pada Logika & Algoritma Pemrograman.</em>
+
+Schneider, G. M., & Gersting, J. L. (2018). <em>Invitation to Computer Science (8th ed.).</em> Boston: Cengage Learning.
+
+Setiawan, D. (2023). Penerapan Dasar Operator dalam Bahasa Pemrograman. <em>Jurnal Teknologi Informasi dan Komputer</em>, 55–62.
+
+Sitorus, L. (2015). <em>Algoritma dan Pemrograman.</em> Yogyakarta: ANDI.
+
+Supiarmo, M. G. (2021). Analisis kemampuan berpikir komputasional mahasiswa dalam menyelesaikan masalah matematika. <em>HEXAGON: Jurnal Ilmu dan Pendidikan Matematika</em>, 55-65.

@@ -1,0 +1,158 @@
+---
+/** Bagian modul di Beranda: lembar modul mengipas mengikuti scroll. Isinya dari praktikum pertama yang daftar modulnya sudah dicatat. */
+import { rakModul, sampulModul, sebutan } from '../../modul';
+import { pick, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const rak = await rakModul();
+// Sampai modulnya terbit, judul dari daftar materi praktikum pertama yang tercatat.
+const buku = rak.flatMap((r) => r.buku.map((b) => ({ ...b, r }))).find((b) => b.bab.length);
+const tercatat = rak.find((r) => r.data.materi.length);
+const asal = buku?.r ?? tercatat;
+const lembar = buku
+  ? buku.bab.map((b) => ({ no: sebutan(b), judul: b.data.judul, gambar: sampulModul(b) }))
+  : (tercatat?.data.materi ?? []).map((m) => ({ no: m.split(':')[0], judul: m.split(/:\s*/)[1] ?? m, gambar: `/images/ilustrasi/praktikum-${tercatat!.id}.webp` }));
+---
+
+{
+  asal && (
+    <section class="teaser" data-teaser aria-labelledby="modul-h">
+      <div class="wrap">
+        <div class="teks">
+          <h2 id="modul-h">{en ? 'Modules you can read right here' : 'Modul yang bisa dibaca di sini'}</h2>
+          <p>
+            {en
+              ? 'Each module becomes one web page: split into chapters, with moving illustrations, and the original PDF one click away.'
+              : 'Tiap modul jadi satu halaman web: dibagi per bab, diberi ilustrasi bergerak, dan PDF aslinya tetap bisa diunduh.'}
+          </p>
+          <a class="cta cta--ink" href="/modul">
+            {en ? 'Open the modules (Indonesian)' : 'Buka rak modul'}
+          </a>
+        </div>
+        <ul class="kipas">
+          {lembar.slice(0, 3).map((m) => (
+            <li data-lembar>
+              <img src={m.gambar} alt="" width="1000" height="860" loading="lazy" />
+              <p>{m.no}</p>
+              <h3>{m.judul}</h3>
+              <span>{pick(lang, asal.data.nama, asal.data.nama_en)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import { gsap, tenang } from '../../scripts/gerak';
+
+  const lembar = gsap.utils.toArray<HTMLElement>('[data-teaser] [data-lembar]');
+  if (!tenang && lembar.length) {
+    gsap.matchMedia().add('(min-width: 901px)', () => {
+      // Dari satu tumpukan menjadi kipas.
+      gsap.from(lembar, {
+        xPercent: (i) => -92 * (i - 1),
+        rotation: (i) => [-2, 1, 3][i] ?? 0,
+        y: (i) => 60 + i * 8,
+        ease: 'none',
+        scrollTrigger: { trigger: '[data-teaser]', start: 'top 70%', end: 'center 55%', scrub: 0.5 },
+      });
+    });
+  }
+</script>
+
+<style>
+  .teaser {
+    background: var(--yellow);
+    overflow: hidden;
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .teks {
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+  }
+  .teks p {
+    max-width: 36ch;
+    font-weight: 500;
+  }
+  .kipas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .kipas li {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    aspect-ratio: 1 / 1.4;
+    padding: 18px;
+    background: var(--white);
+    border-radius: 6px;
+    box-shadow: 0 16px 32px -18px rgb(60 44 0 / 0.55);
+  }
+  .kipas li:nth-child(1) {
+    transform: rotate(-5deg) translateY(10px);
+  }
+  .kipas li:nth-child(2) {
+    z-index: 1;
+    transform: translateY(-14px);
+  }
+  .kipas li:nth-child(3) {
+    transform: rotate(5deg) translateY(10px);
+  }
+  .kipas img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    background: var(--board-2);
+  }
+  .kipas p {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--orange-ink);
+  }
+  .kipas h3 {
+    font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  }
+  .kipas span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .teaser :focus-visible {
+    outline-color: var(--ink);
+  }
+  @media (max-width: 900px) {
+    .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kipas {
+      gap: 14px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kipas li:nth-child(n) {
+      aspect-ratio: auto;
+      transform: none;
+      grid-template-columns: 96px 1fr;
+      column-gap: 14px;
+      align-content: center;
+    }
+    .kipas img {
+      grid-row: 1 / 4;
+    }
+  }
+</style>

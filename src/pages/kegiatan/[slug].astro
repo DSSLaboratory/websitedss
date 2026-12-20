@@ -1,59 +1,177 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
+import KegiatanCard from '../../components/KegiatanCard.astro';
+import InstagramGrid from '../../components/InstagramGrid.astro';
+import { sampul } from '../../sampul';
 
 export async function getStaticPaths() {
-  const all = await getCollection('kegiatan');
-  return all.map((k) => ({ params: { slug: k.id }, props: { k } }));
+  const all = (await getCollection('kegiatan')).sort((a, b) => +b.data.tanggal - +a.data.tanggal);
+  return all.map((k) => ({ params: { slug: k.id }, props: { k, lain: all.filter((x) => x !== k).slice(0, 3) } }));
 }
 interface Props {
   k: CollectionEntry<'kegiatan'>;
+  lain: CollectionEntry<'kegiatan'>[];
 }
-const { k } = Astro.props;
+const { k, lain } = Astro.props;
 const { Content } = await render(k);
+const { src, ilustrasi } = sampul(k.data);
 const tgl = k.data.tanggal.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
 <Base title={k.data.judul} description={k.data.ringkasan}>
-  <PageHead crumb={k.data.kategori} parent={{ label: 'Kegiatan', href: '/kegiatan' }} title={k.data.judul} lead={k.data.ringkasan}>
-    <p class="when"><span class="led" aria-hidden="true"></span><time datetime={k.data.tanggal.toISOString().slice(0, 10)}>{tgl}</time></p>
-  </PageHead>
+  <header class="kepala">
+    <div class="pic">
+      <img src={src} alt="" width="1600" height="1000" fetchpriority="high" />
+      {ilustrasi && <span>Ilustrasi</span>}
+    </div>
+    <div class="txt">
+      <a class="link" href="/kegiatan">Semua kegiatan</a>
+      <h1>{k.data.judul}</h1>
+      <p class="kapan"><time datetime={k.data.tanggal.toISOString().slice(0, 10)}>{tgl}</time><span>{k.data.kategori}</span></p>
+    </div>
+  </header>
+
   <section class="page-sec">
-    <div class="wrap two">
-      <article class="prose">
-        {k.data.cover && <img class="photo" src={k.data.cover} alt="" />}
-        <Content />
-      </article>
-      <ul class="facts">
-        <li><b>Tanggal</b><span>{tgl}</span></li>
-        <li><b>Kategori</b><span>{k.data.kategori}</span></li>
-        {
-          k.data.instagram && (
-            <li>
-              <b>Sumber</b>
-              <a class="link" href={k.data.instagram} target="_blank" rel="noopener">Post Instagram</a>
-            </li>
-          )
-        }
-        <li><b>Lainnya</b><a class="link" href="/kegiatan">Semua kegiatan</a></li>
-      </ul>
+    <div class="wrap cerita">
+      <p class="ringkas">{k.data.ringkasan}</p>
+      <article class="prose"><Content /></article>
+    </div>
+  </section>
+
+  {
+    (k.data.galeri.length > 0 || k.data.instagram) && (
+      <section class="page-sec dok">
+        <div class="wrap">
+          <h2>Dokumentasi</h2>
+          {k.data.galeri.length > 0 && (
+            <ul class="galeri">
+              {k.data.galeri.map((g, i) => (
+                <li>
+                  <a href={g} target="_blank" rel="noopener">
+                    <img src={g} alt={`${k.data.judul}, foto ${i + 1}`} loading="lazy" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {k.data.instagram && (
+            <div class="ig1">
+              <InstagramGrid urls={[k.data.instagram]} />
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="page-sec">
+    <div class="wrap">
+      <div class="sec__head"><h2>Kegiatan lain</h2></div>
+      <div class="lain">{lain.map((x) => <KegiatanCard item={x} />)}</div>
     </div>
   </section>
 </Base>
 
 <style>
-  .when {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--white);
-    padding: 8px 14px;
+  .kepala {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    background: var(--board-2);
+  }
+  .pic {
+    position: relative;
+    height: clamp(380px, 44vw, 620px);
+  }
+  .pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pic span {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    padding: 2px 8px;
     border-radius: var(--r);
+    background: var(--white);
+    font-size: 12px;
     font-weight: 700;
   }
-  .when .led {
-    width: 11px;
-    height: 11px;
+  .txt {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 20px;
+    padding: 40px clamp(24px, 4vw, 64px);
+  }
+  h1 {
+    font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+  }
+  .kapan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    font-weight: 700;
+  }
+  .kapan span {
+    color: var(--muted);
+  }
+  .cerita {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px 64px;
+  }
+  .ringkas {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 700;
+    font-stretch: 92%;
+    max-width: 26ch;
+  }
+  .dok {
+    background: var(--yellow);
+  }
+  .dok h2 {
+    margin-bottom: 28px;
+  }
+  .galeri {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    columns: 3 280px;
+    column-gap: 16px;
+  }
+  .galeri li {
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+  .galeri a {
+    display: block;
+  }
+  .galeri img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  .ig1 {
+    max-width: 480px;
+  }
+  .lain {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 40px 28px;
+  }
+  @media (max-width: 760px) {
+    .kepala,
+    .cerita {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pic {
+      height: 66vw;
+    }
+    .txt {
+      padding: 28px 1.25rem 40px;
+    }
   }
 </style>

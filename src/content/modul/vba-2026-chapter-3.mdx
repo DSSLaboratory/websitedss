@@ -1,0 +1,312 @@
+---
+judul: "Object Reference Library"
+praktikum: vba
+pdf: vba-2026
+nomor: 3
+ringkasan: "Pustaka objek, model objek VBA, properti, dan metode."
+halaman: 36
+---
+
+## 3.1 Pustaka Objek untuk Acuan Kode (<em>Object Library for Code Reference</em>)
+
+Berikut merupakan cara membuat pustaka objek untuk menjadi acuan kode:
+
+<ul>
+
+<li>
+
+Menulis kode VBA (makro) berarti memanipulasi berbagai objek yang tampil di layar.
+
+</li>
+
+<li>
+
+Setiap objek memiliki kata sandi atau kode tertentu yang dapat digunakan sebagai rujukan saat Anda sedang membuat atau mengembangkan sebuah program. Kata-kata kode ini dapat ditinjau melalui pustaka referensi (<em>reference library</em>).
+
+</li>
+
+<li>
+
+Untuk membuka pustaka referensi tersebut, Anda cukup menekan tombol <strong>F2</strong> (atau <strong>Fn + F2</strong> pada beberapa jenis laptop). Berikut adalah tampilan dari pustaka referensi tersebut:
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g001.webp" w={1120} h={529} lebar={431} alt="Gambar 38 Tampilan Pustaka Referensi">Gambar 38 Tampilan Pustaka Referensi</Gambar>
+
+Pada bagian sudut kiri atas, pengguna dapat melihat daftar aplikasi yang telah disediakan.Berikut adalah contoh tampilannya:
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g002.webp" w={693} h={434} lebar={267} alt="Gambar 39 Daftar Aplikasi pada Pustaka Referensi">Gambar 39 Daftar Aplikasi pada Pustaka Referensi</Gambar>
+
+Selain aplikasi yang telah tersedia, pengguna juga dapat menambahkan aplikasi lainnya dengan cara mengklik menu <strong>Tools</strong>, lalu memilih opsi <strong><em>References</em></strong>.
+
+</li>
+
+</ul>
+
+Berikut adalah tampilan dari menu tersebut:
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g003.webp" w={917} h={782} lebar={353} alt="Gambar 40 Windows View References">Gambar 40 <em>Window</em>s <em>View References</em></Gambar>
+
+Kembali ke pustaka referensi (<em>reference library</em>), setelah pengguna menemukan objek yang sedang dicari, mereka dapat mencari tahu sintaks atau struktur kode dari objek tersebut dengan cara menyalin (<em>copy</em>) nama objeknya dan mencarinya melalui internet. Berikut adalah contoh hasil pencarian dari internet:
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g004.webp" w={1122} h={537} lebar={432} alt="Gambar 41 Range Borders Property">Gambar 41 <em>Range</em> Borders Property</Gambar>
+
+## 3.2 Panduan Warna dan Tombol Pintas
+
+Pada bagian ini, akan dijelaskan mengenai arti warna dari kode-kode yang ada di dalam <em>Visual Basic</em> serta berbagai tombol pintas (<em>keyboard shortcut</em>) untuk mengakses menu atau jendela tertentu secara cepat. Sebelumnya, ada beberapa hal dasar mengenai modul VBA yang perlu Anda ketahui. Pertama, modul VBA terdiri dari <em>Sub Procedure</em>, yaitu jenis prosedur VBA yang paling sering digunakan. <em>Sub Procedure</em> memuat kumpulan perintah yang wajib dijalankan oleh kode hasil rekaman dari <em>Macro recorder</em>. Selain itu, sebagian besar kode yang ditulis secara mandiri juga nantinya akan berada di dalam <em>Sub Procedure</em>.
+
+Kedua, terdapat pula istilah <em>Function Procedure</em>, yaitu prosedur yang memuat perintah untuk membuat rumus (<em>formula</em>). Selain itu, prosedur ini juga dapat dimanfaatkan untuk mengembalikan nilai (<em>return value</em>) atau sekumpulan nilai ke dalam <em>Sub Procedure</em>. <em>Function Procedure</em> ini bisa digunakan layaknya rumus "normal" di dalam Excel ataupun dipanggil di dalam prosedur lainnya. Penjelasan secara lebih mendalam akan diuraikan pada bagian berikutnya.
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g005.webp" w={711} h={168} lebar={273} alt="Gambar 42 Function Procedure">Gambar 42 <em>Function Procedure</em></Gambar>
+
+Terdapat beberapa variasi warna pada <em>Visual Basic Editor</em> yang mungkin sudah Anda amati. Warna biru diaplikasikan pada kata kunci (<em>keyword</em>) guna membantu membaca <em>Bar</em>is kode dengan lebih mudah dan jelas. Fitur lain dari VBA yang sangat membantu adalah kemampuannya dalam menyesuaikan huruf kapital pada referensi kode secara otomatis. Anda dapat mengetikkan kode seperti biasa tanpa harus repot menggunakan huruf besar. Apabila kode tersebut benar dan dikenali oleh sistem, huruf depannya akan otomatis dikapitalisasi sebagai bentuk konfirmasi bahwa Anda telah menuliskan kode dengan tepat. Sebaliknya, jika kode berubah menjadi warna merah, hal itu menandakan adanya kesalahan (<em>error</em>) yang harus diperbaiki. Sementara itu, bagian komentar (<em>comment</em>) ditandai dengan warna hijau dan wajib diawali menggunakan tanda kutip tunggal (<em>single quotation mark</em>) agar VBA dapat mengenalinya sebagai sebuah komentar.
+
+Berikut adalah daftar tombol pintas (<em>keyboard shortcut</em>) yang dapat digunakan di dalam <em>Visual Basic Editor</em>:
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g006.webp" w={744} h={573} lebar={286} alt="Gambar 43 Shortcut VBE">Gambar 43 <em>Shortcut</em> VBE</Gambar>
+
+<ol type="a">
+
+<li>
+
+<p><strong>Merapikan</strong> <strong><em>Bar</em></strong><strong>is Kode (</strong><strong><em>Indentation</em></strong><strong>)</strong></p>
+
+</li>
+
+</ol>
+
+Indentasi pada <em>Bar</em>is kode VBA sangat penting untuk menjaga kerapian struktur program dan mempermudah proses pembacaan logika kode. Berikut adalah panduan penggunaannya:
+
+<ul>
+
+<li>
+
+Menambah Indentasi: Sorot (<em>highlight</em>) <em>Bar</em>is kode yang ingin diatur, kemudian tekan tombol <em>Tab</em> pada papan ketik.
+
+</li>
+
+<li>
+
+Menghapus Indentasi: Sorot <em>Bar</em>is kode yang ingin ditarik kembali, lalu tekan kombinasi tombol <em>Shift</em> + <em>Tab</em>.
+
+</li>
+
+<li>
+
+Melengkapi Kata Secara Otomatis: Tekan kombinasi Ctrl + Space apabila Anda lupa ejaan kata tertentu. VBA akan memunculkan daftar pilihan kata, dan Anda cukup melakukan klik ganda (<em>double click</em>) atau menekan tombol <em>Tab</em> untuk memilihnya.
+
+</li>
+
+</ul>
+
+## 3.3 Model Objek VBA (<em>VBA Object Model</em>)
+
+VBA merupakan bahasa pemrograman yang berorientasi pada objek, atau yang biasa dikenal sebagai <em>Object Oriented Programming</em> (OOP). Tujuan utama dari konsep OOP ini adalah untuk memudahkan pengguna atau pengembang dalam merancang dan mengembangkan suatu program dengan cara mengacu pada model yang sudah tersedia. Objek di dalam Excel ini dapat dianalogikan sebagai suatu benda yang memuat kumpulan data tertentu, di mana benda tersebut mencerminkan atau merepresentasikan sesuatu serta mempunyai kemampuan untuk menjalankan dan merespon suatu aksi.
+
+<Ilustrasi nama="objek">Objek Excel bersarang: untuk sampai ke satu sel, kode menyebut induknya dari luar ke dalam.</Ilustrasi>
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g007.webp" w={695} h={395} lebar={267} alt="Gambar 44 Objek Hierarki pada Excel">Gambar 44 Objek Hierarki pada Excel</Gambar>
+
+Objek-objek di dalam Excel tersusun secara berjenjang atau hierarkis, mulai dari tingkatan objek yang paling besar hingga yang paling kecil. Tingkatan yang paling tinggi di dalam Microsoft Excel adalah <em>Application</em> (atau aplikasi Microsoft Excel itu sendiri). Berikut adalah susunan hierarki objek yang terdapat di dalam Microsoft Excel:
+
+Seperti yang dapat dilihat, sebuah <em>workbook</em> memiliki beberapa <em>worksheet</em> sebagai objek di bawahnya, dan di dalam <em>worksheet</em> tersebut terdapat <em>Range</em> sebagai objek yang berada di bawahnya lagi. Berikut adalah contoh penulisan sintaksnya:
+
+```vb
+Application.Workbooks("Name").Worksheets("WSName").Range("A1")
+Application.ThisWorkbook.Worksheets("WSName").Range("A1")
+```
+
+<code>Worksheets("WSName").Range("A1")</code> -\> Mengasumsikan bahwa <em>workbook</em> tersebut sedang aktif. <code>Range("A1")</code> Mengasumsikan bahwa <em>worksheet</em> tersebut sedang aktif. <em>Active cell</em> Sel yang sedang ditandai atau disorot pada <em>worksheet</em> yang aktif. Memahami alur hierarki objek ini sangat penting karena susunan berjenjang inilah yang menentukan bagaimana suatu <em>Bar</em>is kode VBA akan dirancang.
+
+## 3.4 Properti Objek (<em>Object Properties</em>)
+
+Pada bagian ini, kita akan membahas mengenai properti (<em>properties</em>) di dalam VBA. Properti merepresentasikan atribut yang melekat pada suatu objek, sedangkan metode (<em>methods</em>) mengGambarkan tindakan atau aksi yang dilakukan oleh atau terhadap objek tersebut. Singkatnya, properti adalah sesuatu yang dimiliki oleh sebuah objek, sementara metode adalah sesuatu yang dapat dikerjakan oleh objek itu sendiri maupun dikenakan padanya. Sebagai ilustrasi, mari gunakan analogi mobil dan sepatu. Sebuah mobil tentu memiliki karakteristik atau properti yang jauh berbeda jika dibandingkan dengan sepatu, seperti berikut ini:
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g008.webp" w={365} h={300} lebar={140} alt="Gambar 45 Object Properties">Gambar 45 <em>Object Properties</em></Gambar>
+
+Keduanya sama-sama memiliki seperangkat properti yang telah ditetapkan sebelumnya, begitu pula penerapannya pada objek-objek di dalam Excel. Satu hal penting yang perlu diingat adalah bahwa penulisan properti selalu diletakkan setelah objek di dalam hierarki dan dipisahkan oleh tanda titik (<em>dot</em>). Sebagai contoh, pada penulisan <code>Car.Color</code>, properti ini mungkin terlampau umum karena bisa merujuk pada warna bagian interior ataupun eksterior mobil. Oleh karena itu, bagian tersebut dapat diperinci lebih spesifik menjadi <code>Car.Interior.Color = Black</code>.
+
+Namun, tidak semua properti di dalam Excel memerlukan rincian tambahan. Sebagai contoh, pada <em>Bar</em>is kode <code>Range("A1").Address</code> atau <code>Range("A1").Value</code>, informasi yang dihasilkan hanyalah sebatas alamat (<em>address</em>) atau nilai (<em>value</em>) dari sel yang bersangkutan. Adapun properti yang memiliki rincian lanjutan biasa dikenal sebagai istilah <em>"properties return an object"</em>. Istilah ini terkadang kerap membingungkan karena sebagian orang mungkin belum memahami maksudnya secara utuh. Sebagai perumpamaan pada sepatu, dapat dituliskan sebagai <code>Shoe.Heel.Material</code>. Sepatu bisa saja memiliki hak sepatu (<em>heel</em>) ataupun tidak, sehingga hak sepatu tersebut diposisikan sebagai properti dari sepatu. Namun di sisi lain, hak sepatu itu sendiri juga merupakan sebuah objek yang dapat memiliki propertinya tersendiri, contohnya seperti bahan atau materialnya. Contoh serupa juga dapat kita temui pada ekspresi seperti <code>Range("A2").Interior.Color</code> atau <code>Range("A2").Font.Color</code>. Di sini, <code>Color</code> merupakan properti dari interior atau <em>font</em>, sementara interior maupun <em>font</em> itu sendiri merupakan properti dari sel A2.
+
+Selain itu, jenis-jenis properti dapat dikelompokkan menjadi dua kategori, yaitu hanya baca (<em>Read-only</em>) atau baca-tulis (<em>Read & Write</em>). Berikut adalah contoh penerapan dari kedua jenis properti tersebut:
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g009.webp" w={737} h={164} lebar={283} alt="Gambar 46 Function Read Only dan Read Write">Gambar 46 <em>Function Read Only</em> dan <em>Read Write</em></Gambar>
+
+Properti Address bersifat <em>read-only</em> karena nilainya tidak dapat diubah dan hanya berfungsi untuk membaca alamat suatu sel. Sebaliknya, properti seperti Value atau Font.Color dapat dibaca sekaligus dimodifikasi nilai maupun warnanya. Contoh penerapannya di dalam Excel adalah sebagai berikut:
+
+```vb
+Range("A1").Value = ActiveCell.Address
+Range("A1").Font.Color = vbRed
+```
+
+Pada contoh pertama, properti <code>Address</code> dimanfaatkan untuk membaca alamat dari sel aktif, lalu alamat tersebut dimasukkan sebagai nilai (<em>value</em>) ke dalam sel A1. Sementara itu, pada contoh kedua, warna huruf (<em>font color</em>) pada sel A1 langsung diubah dari warna aslinya menjadi warna merah.
+
+## 3.5 Metode Objek (<em>Object Method</em>)
+
+Jika properti merepresentasikan atribut dari suatu objek, maka metode (<em>methods</em>) adalah tindakan atau aksi yang dapat dilakukan oleh objek tersebut. Apabila menggunakan analogi mobil dan sepatu, terdapat beberapa metode yang dapat dijalankan oleh objek mobil maupun sepatu seperti yang tercantum pada <em>Tab</em>el berikut:
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g010.webp" w={379} h={220} lebar={146} alt="Gambar 47 Object Method">Gambar 47 <em>Object</em> Method</Gambar>
+
+<ol>
+
+<li>
+
+Sebuah metode dapat memuat informasi tambahan (<em>argument</em>).
+
+Contoh:
+
+<ul>
+
+<li>
+
+<code>Mobil.Mulai(DenganCepat)</code> (Artinya objek mobil mulai dijalankan dengan cepat, di mana keterangan "DenganCepat" merupakan salah satu argumen dari metode <code>Mulai</code>).
+
+</li>
+
+<li>
+
+<code>Mobil.Mulai(StyleMulai:=DenganCepat)</code> (Cara penulisan lain untuk menyertakan informasi tambahan adalah dengan menuliskan nama argumennya terlebih dahulu, diikuti dengan tanda titik dua dan sama dengan <code>:=</code>, lalu diakhiri dengan penjelasan keterangannya, yaitu <code>DenganCepat</code>).
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Metode juga dapat digunakan untuk mengubah nilai suatu properti.
+
+Contoh:
+
+<ul>
+
+<li>
+
+Apabila terjadi metode Tabrakan, maka <em>Size</em> sebagai properti dari mobil dapat mengalami perubahan.
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Metode dapat memiliki argumen tambahan, namun tidak selalu diharuskan. Keberadaan argumen ini bergantung pada jenis metode yang digunakan:
+
+<ul>
+
+<li>
+
+<code>Range("A2").Clear</code>, Tidak memerlukan argumen tambahan.
+
+</li>
+
+<li>
+
+<code>Range("A2").Delete</code>, Memiliki 1 argumen opsional (misalnya pergeseran sel ke kiri atau ke atas setelah penghapusan).
+
+</li>
+
+<li>
+
+<code>Sheet1.Copy</code>, Memiliki 2 argumen opsional (misalnya menyalin sebelum lem<em>Bar</em> kerja tertentu atau setelah lem<em>Bar</em> kerja tertentu).
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Oleh karena itu, untuk menentukan argumen secara spesifik pada sebuah metode, kodenya dapat dituliskan sebagai berikut:
+
+<ul>
+
+<li>
+
+<code>Range("A2").Delete xlShiftToLeft</code>, Menghapus sel A2 dengan menggeser sel di sebelahnya ke arah kiri.
+
+</li>
+
+<li>
+
+<code>Range("A3").Copy Destination:=Range("B3",</code> Menyalin isi sel A3 lalu menempatkannya langsung di sel B3.
+
+</li>
+
+<li>
+
+<code>Sheet1.Copy After:=Sheet3</code>, Menyalin <em>Sheet</em>1 dan meletakkannya tepat setelah <em>Sheet</em>3.
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g011.webp" w={1027} h={360} lebar={395} alt="Gambar 48 Argumen Spesifik Method">Gambar 48 Argumen Spesifik Method</Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+## 3.6 Cara Menemukan Objek, Properti, dan Metode
+
+Sangat tidak mungkin bagi seseorang untuk menghafal seluruh properti dan metode dengan sempurna. Oleh karena itu, Anda dapat memanfaatkan beberapa cara berikut:
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g012.webp" w={176} h={51} lebar={68} />
+
+<ul>
+
+<li>
+
+<strong>Rekam Makro (</strong><strong><em>Record Macro</em></strong><strong>):</strong> Menggunakan fitur perekam makro untuk mencatat nama objek, properti, dan metode secara otomatis dalam bentuk sintaks kode.
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g013.webp" w={64} h={59} lebar={25} />
+
+</li>
+
+<li>
+
+<strong>Pustaka Objek (</strong><strong><em>Object Library</em></strong><strong>):</strong> Menjelajahi pustaka objek dengan menekan tombol <strong>F2</strong> guna mencari informasi serta melihat daftar fungsi yang tersedia.
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g014.webp" w={62} h={51} lebar={24} />
+
+</li>
+
+<li>
+
+<strong>Bantuan Daring (</strong><strong><em>F1 Help</em></strong><strong>):</strong> Menekan tombol <strong>F1</strong> untuk mencari panduan atau bantuan mengenai objek, properti, maupun metode yang sedang aktif melalui situs bantuan Microsoft MSDN.
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g015.webp" w={192} h={71} lebar={74} />
+
+</li>
+
+<li>
+
+<p><strong>Fitur IntelliSense (</strong><strong><em>Auto List Members & Auto Quick Info</em></strong><strong>):</strong></p>
+
+</li>
+
+</ul>
+
+Memanfaatkan fitur cerdas dari VBA yang secara otomatis menyarankan properti dan metode yang sesuai. Anda juga dapat memeriksa opsi pengaturannya melalui menu <strong>Tools</strong>, <strong><em>Options</em></strong>.
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g016.webp" w={72} h={54} lebar={28} />
+
+<ul>
+
+<li>
+
+<strong>Saran Otomatis (</strong><strong><em>Ctrl + Space</em></strong><strong>):</strong> Menekan kombinasi tombol <strong>Ctrl + Space</strong> untuk memunculkan menu juntai (<em>dropdown</em>) yang berisi saran kata guna membantu melengkapi penulisan kode.
+
+<Gambar src="/images/modul/vba-2026-chapter-3/g017.webp" w={153} h={58} lebar={59} />
+
+</li>
+
+<li>
+
+<strong>Jendela Langsung (</strong><strong><em>Immediate Window</em></strong><strong>):</strong> Menggunakan jendela <em>immediate</em> untuk menguji cuplikan kode secara langsung atau melakukan kueri terhadap properti tertentu.
+
+</li>
+
+</ul>

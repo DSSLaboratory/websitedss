@@ -1,0 +1,1010 @@
+---
+judul: "Pengenalan Arduino dan Fungsi Output Arduino"
+praktikum: internet-of-things
+pdf: iot-2025
+nomor: 1
+ringkasan: "Struktur program Arduino, pin GPIO, LED, buzzer, seven segment, LCD, motor, dan simulasi di Tinkercad."
+halaman: 7
+---
+
+## 1.1 Tujuan Praktikum
+
+Berikut ini merupakan tujuan praktikum <em>Internet of Things</em> Modul 1.
+
+<ol>
+
+<li>
+
+Praktikan mampu menyusun dan menyimulasikan pin (GPIO) Arduino Uno menggunakan platform Tinkercad.
+
+</li>
+
+<li>
+
+Praktikan mampu melakukan transisi logika pemrograman dari Python ke sintaksis C++ Arduino (Struktur void, Tipe Data Statis, dan Library).
+
+</li>
+
+<li>
+
+Praktikan mampu merancang rangkaian dan program kendali untuk perangkat output visual (LED, Seven Segment, LCD), audio (Buzzer), dan gerak (Servo, Motor).
+
+</li>
+
+</ol>
+
+## 1.2 Dasar Teori
+
+### 1.2.1 Pengenalan Arduino
+
+Arduino didefinisikan sebagai platform elektronik <em>open-source</em> yang berbasis pada perangkat keras (<em>hardware</em>) dan perangkat lunak (<em>software</em>) yang fleksibel serta mudah digunakan, dirancang untuk mempermudah perancang dan pengembang dalam membuat objek atau lingkungan interaktif (Arduino Team, 2023). Arduino merupakan sebuah platform komputasi fisik (<em>physical computing</em>) yang terdiri dari papan sirkuit mikrokontroler sederhana dan <em>Integrated Development Environment</em> (IDE) untuk menulis dan mengunggah kode komputer ke papan fisik tersebut (Louis, 2016). Komponen pada arduino meliputi mikrokontroller, input, dan <em>output.</em>
+
+### 1.2.2 Struktur Dasar Program Arduino
+
+Ketika pertama kali membuka Arduino IDE, maka secara otomatis akan muncul <em>Sketch</em> seperti berikut:
+
+<Gambar src="/images/modul/iot-2025-modul-1/g001.webp" w={455} h={427} lebar={175} alt="Gambar 1. 1 Arduino IDE">Gambar 1. 1 Arduino IDE <small>Sumber: Arduino IDE</small></Gambar>
+
+Fungsi setup() dan fungsi loop() merupakan fungsi wajib dan harus ada. Fungsi setup() digunakan untuk inisialisasi program, fungsi ini hanya dijalankan sekali yaitu ketika program pertama kali dijalankan (ketika arduino pertama kali dihidupkan). Sedangkan fungsi loop() akan dijalankan terus-menerus (looping forever) hingga Arduino dimatikan.
+
+Contoh <em>Sketch</em> adalah sebagai berikut:
+
+<p class="kep">Tabel 1. 1 <em>Sketch</em> Awal Arduino</p>
+
+```cpp
+// Panduan Praktikum
+// Internet of Things
+// Koder DSS
+
+Const int pinLED = 8;
+
+void setup() {
+pinMode(pinLED,OUTPUT);
+}
+
+void loop() {
+digitalWrite(pinLED,HIGH);
+delay(500);
+digitalWrite(pinLED,LOW);
+delay(500);
+}
+```
+
+Nama-nama pin pada Arduino sama seperti yang tertera di <em>board</em>. Pada salah satu sisi <em>board</em>, nama-nama pinnya adalah 0 hingga 13, kemudian di sisi lain nama-nama pinnya A0 hingga A5, dan seterusnya. Perintah pada baris 5 artinya: variabel pinLED merupakan konstanta dalam bentuk integer yang merujuk pada pin 8 <em>board</em> Arduino. Fungsi pinMode() memberi tahu bahwa pinLED adalah OUTPUT. Fungsi ini menentukan arah aliran data pada pin, yaitu sebagai OUTPUT (mengirim sinyal) atau INPUT (menerima sinyal), bukan membatasi kemampuan mikrokontroler secara absolut untuk membaca atau menulis. Dengan kata lain, jika pengguna ingin mendefinisikan bahwa pin ini adalah input, maka tinggal mengubah OUTPUT menjadi INPUT. Baris 11 sampai 16 adalah inti dari program yang akan dieksekusi selama Arduino tersambung dengan listrik atau selama Arduino tidak di-<em>reset</em>. Saat pinLED diset HIGH, pin akan memberikan tegangan mendekati 5V, sedangkan LOW berarti pin memberikan tegangan 0V. Namun, tegangan yang benar-benar jatuh pada LED bergantung pada karakteristik LED dan resistor dalam rangkaian. Oleh sebab itu, rangkaian LED di atas akan menyala ketika diberi logika HIGH dan akan mati ketika diberi logika LOW.
+
+Fungsi delay() digunakan untuk memberi jeda selama sekian milidetik. Karena 1 detik = 1000 milidetik, maka pemberian nilai 500 berarti Arduino akan jeda selama 1⁄2 detik ketika LED menyala dan 1⁄2 detik ketika LED padam. Ada beberapa hal yang perlu diperhatikan dalam menulis <em>Sketch</em> ketika memprogram:
+
+<ul>
+
+<li>
+
+Penulisan <em>Sketch</em> itu case sensitive, artinya, tulisan “pinLED” tidak sama dengan “PinLED”.
+
+</li>
+
+<li>
+
+Jika <em>Sketch</em> di <em>copy-paste</em> dari file PDF ke arduino IDE, maka kemungkinan akan ada perubahan <em>whitespace</em> (spasi, tab, <em>blank line</em>). Jika spasi tergantikan denan karakter tab atau blank line, maka <em>Sketch</em> akan <em>error</em>.
+
+</li>
+
+<li>
+
+Setiap blok kode harus diapit dengan kurung kurawal “\{‟ dan “\}‟.
+
+</li>
+
+<li>
+
+Setiap ada kurung buka “(‟, harus ada kurung tutup “)‟. Jika kurungnya kurang, itu bisa menyebabkan <em>error</em>.
+
+</li>
+
+<li>
+
+Penulisan angka dalam Arduino tidak menggunakan tanda pemisah ribuan (seperti koma), dan desimal menggunakan titik (.) sesuai standar bahasa C++
+
+</li>
+
+<li>
+
+Setiap baris kode akan ditutup dengan titik koma (semicolon) “;‟, kecuali di akhir blok kode yang ditutup dengan kurung kurawal “\}‟.
+
+</li>
+
+</ul>
+
+### 1.2.3 Mikrokontroller
+
+Mikrokontroler merupakan perangkat semikonduktor yang dirancang khusus untuk menjalankan tugas kontrol tertentu dalam sistem tertanam, di mana efisiensi daya dan integrasi komponen lebih diutamakan daripada kecepatan pemrosesan murni (Crisp, 2004). Komponen pada mikrokontroler ini hampir mirip dengan sebuah perangkat komputer (PC) biasa. Dalam diskusi sehari-hari dan di forum internet, mikrokontroller sering dikenal dengan sebut μC, uC, atau MCU. Dari pengertian tersebut, bisa dikatakan bahwa mikrokontroller adalah komputer yang berukuran mikro dalam satu chip IC (integrated circuit) yang terdiri dari processor, memory, dan antarmuka yang bisa diprogram. Jadi disebut komputer mikro karena dalam IC atau chip mikrokontroller terdiri dari CPU, memory, dan I/O yang bisa dikontrol dengan memprogramnya. I/O juga sering disebut dengan GPIO (General Purpose Input Output Pins) yang berarti pin yang bisa diprogram sebagai input atau output sesuai kebutuhan.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g002.webp" w={765} h={709} lebar={294} alt="Gambar 1. 2 Mikrokontroler Arduino">Gambar 1. 2 Mikrokontroler Arduino <small>Sumber: tokopedia.com</small></Gambar>
+
+Arduino Uno <em>Board</em> Arduino terdiri dari <em>hardware</em> / modul mikrokontroller yang siap pakai dan <em>software</em> IDE yang digunakan untuk memprogram sehingga bisa dipelajari dengan mudah. Kelebihan dari arduino yaitu pengguna tidak direpotkan dengan rangkaian minimum sistem dan programmer karena sudah <em>built in</em> dalam satu <em>board</em>. Oleh sebab itu pengguna bisa fokus kepada pengembangan sistem.
+
+### 1.2.4 Dasar Kelistrikan Arduino
+
+Dalam penerapannya, untuk memudahkan pemasangan <em>input-output</em> di arduino dibutuhkan adanya alat alat, antara lain <em>breadbroad</em> dan kabel <em>jumper</em>, begitupun juga komponen-komponen lain seperti <em>resistor</em>, <em>potentiometer</em>, dan lain sebagainya.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g003.webp" w={671} h={184} lebar={258} alt="Gambar 1. 3 Komponen Kelistrikan Arduino">Gambar 1. 3 Komponen Kelistrikan Arduino <small>Sumber: Tokopedia.com</small></Gambar>
+
+Pada praktikum ini, salah satu alat yang akan digunakan yaitu <em>Project board</em> (ada yang menyebutnya dengan istilah <em>breadboard</em>) dan beberapa kabel <em>jumper</em> untuk menghubungkan antara komponen dan arduino. Dengan <em>Project board</em> pengguna tidak perlu menyolder rangkaian sehingga relatif mudah dan cepat dalam merangkai. <em>Project board</em> memungkinkan pengguna untuk membangun dan membongkar rangkaian dengan cepat sehingga sangat cocok untuk eksperimen. Tapi jika ingin membuat rangkaian yang permanen, maka pengguna harus menggunakan PCB. Yang terpenting adalah, pengguna harus memahami jalur-jalur pada <em>Project board</em>. <em>Project board</em> terdiri dari jalur vertikal dan jalur horizontal. Jalur vertikal ada di bagian tengah yang terdiri dari 2 x 64 jalur. Masing-masing jalur terdiri dari 5 titik vertikal, misal jalur 1A-1B-1C-1D-1E dan jalur 1F-1G-1H-1I-1J yang kedua tidak saling tersambung. Jalur horizontal sebanyak 8 jalur, 4 jalur ada di bagian atas dan 4 jalur lagi di bagian bawah. Jalur ini bisa digunakan untuk <em>power supply</em> (VCC dan GND) untuk rangkaian.
+
+### 1.2.5 Struktur Dasar Pemrograman Arduino
+
+Pemrograman Arduino berbasis pada bahasa C++ yang telah disederhanakan. Setiap sketsa (sebutan untuk file kode Arduino) secara wajib harus memiliki struktur minimum agar dapat dikompilasi dan dijalankan oleh mikrokontroler (Monk, 2022). Struktur ini dirancang untuk memisahkan antara konfigurasi perangkat keras dan alur logika utama.
+
+<Ilustrasi nama="setuploop">`setup()` berjalan sekali. `loop()` berputar terus, di sini membuat LED berkedip.</Ilustrasi>
+
+<ol type="a">
+
+<li>
+
+Inisialisasi dan Variabel Global
+
+Sebelum masuk ke fungsi utama, bagian paling atas kode digunakan untuk mengenalkan komponen atau mendefinisikan variabel. Tahap untuk memesan tempat di memori mikrokontroler. Di sini kita menentukan nama pin yang akan digunakan. Nama variabel bersifat bebas (user-defined), sehingga Anda bisa menamainya sesuai keinginan (misal: pinLampu, sensor\_jarak, atau tombol1) asalkan konsisten di seluruh kode (Monk, 2022).
+
+</li>
+
+<li>
+
+Fungsi void setup()
+
+Fungsi ini hanya dijalankan satu kali tepat setelah Arduino mendapatkan daya atau ditekan tombol resetnya. Fungsi ini digunakan untuk menentukan arah aliran data pada pin (apakah menjadi INPUT atau OUTPUT) serta memulai komunikasi serial jika diperlukan (McRoberts, 2013).
+
+</li>
+
+<li>
+
+Fungsi void loop()
+
+Setelah fungsi setup() selesai, program akan masuk ke fungsi loop() dan menjalankannya secara terus-menerus (berulang) selama Arduino menyala. Segala instruksi yang diletakkan di sini akan dieksekusi dari baris atas ke bawah, lalu kembali lagi ke atas (Duarte, 2013).
+
+</li>
+
+</ol>
+
+### 1.2.6 Aturan Penulisan (Sintaksis) Wajib
+
+Dalam menulis kode, terdapat beberapa aturan tanda baca yang tidak boleh dilupakan agar tidak terjadi <em>error</em> saat kompilasi:
+
+<ol>
+
+<li>
+
+Kurung Kurawal \{ \}: Digunakan untuk menandai awal dan akhir dari sebuah blok fungsi (seperti setup dan loop). Pastikan jumlah kurung buka dan tutup selalu berpasangan.
+
+</li>
+
+<li>
+
+Semicolon ; (Titik Koma): Setiap akhir baris instruksi/perintah wajib ditutup dengan titik koma. Ini berfungsi sebagai penanda akhir sebuah perintah bagi kompiler.
+
+</li>
+
+<li>
+
+Case Sensitivity: Bahasa Arduino membedakan huruf besar dan kecil. Perintah digitalWrite tidak akan berfungsi jika ditulis digitalwrite.
+
+</li>
+
+<li>
+
+Komentar // atau /\* \*/: Digunakan untuk memberi penjelasan pada kode. Tulisan di dalam komentar tidak akan diproses oleh Arduino.
+
+Berikut ini merupakan contoh penulisan sintaks wajib:
+
+<p class="kep">Tabel 1. 2 Sintaks Wajib Arduino</p>
+
+```cpp
+1. // 1. Bagian Inisialisasi (Global Scope)
+const int ledPin = 13; // Nama variabel 'ledPin' bisa diubah sesuai keinginan
+
+void setup() {
+ // 2. Bagian Konfigurasi (Dijalankan 1x)
+ pinMode(ledPin, OUTPUT); // Mengatur pin 13 sebagai output
+}
+
+void loop() {
+ // 3. Bagian Logika Utama (Dijalankan Berulang)
+ digitalWrite(ledPin, HIGH); // Menyalakan LED
+ delay(1000); // Menunggu 1 detik
+ digitalWrite(ledPin, LOW); // Mematikan LED
+ delay(1000); // Menunggu 1 detik
+}
+```
+
+</li>
+
+</ol>
+
+### 1.2.7 <em>General Purpose Input Output</em> (GPIO)
+
+GPIO didefinisikan sebagai titik kontak fisik pada sirkuit terpadu atau papan mikrokontroler yang tidak memiliki fungsi khusus yang ditentukan secara permanen, sehingga perilakunya dapat dikonfigurasi sepenuhnya oleh pengguna melalui perangkat lunak untuk bertindak sebagai input atau output (Noergaard, 2012). GPIO merupakan kanal komunikasi biner yang memungkinkan unit pemrosesan pusat (CPU) untuk berinteraksi dengan lingkungan eksternal melalui manipulasi level tegangan listrik yang merepresentasikan status logika tinggi (<em>High</em>) atau rendah (<em>Low</em>) (Balasubramanian, 2018). Contoh penerapan GPIO dalam dunia nyata adalah penggunaan pin digital sebagai <em>Input</em> untuk menerima sinyal dari sensor gerak (PIR) dan sebagai <em>Output</em> untuk mengaktifkan sirine alarm. Berikut ini merupakan klasifikasi fungsional dari GPIO:
+
+<ol>
+
+<li>
+
+Digital Input/<em>Output</em>: Ini adalah fungsi paling dasar dari GPIO di mana pin hanya mengenali dua status: ada tegangan (Logika 1) atau tidak ada tegangan (Logika 0) (Duarte, 2013). Contohnya adalah sensor <em>magnetic switch</em> pada pintu yang mengirimkan sinyal digital ke GPIO untuk mendeteksi apakah pintu terbuka atau tertutup.
+
+</li>
+
+<li>
+
+Analog Input: Meskipun GPIO secara alami bersifat digital, beberapa pin dilengkapi dengan konverter untuk menerjemahkan besaran tegangan kontinu menjadi angka digital. Analog input adalah kemampuan pin untuk membaca variasi tegangan antara 0V hingga tegangan referensi (misalnya 5V) dan mengubahnya menjadi nilai numerik yang dapat diproses oleh algoritma (Storey, 2017). Contohnya adalah Membaca nilai dari potensiometer atau sensor suhu analog (seperti LM35) untuk memantau perubahan panas secara presisi.
+
+</li>
+
+<li>
+
+<em>Pulse Width Modulation</em> (PWM) <em>Output</em>: PWM merupakan teknik modulasi di mana lebar pulsa (<em>duty cycle</em>) divariasikan untuk mengontrol jumlah daya rata-rata yang dikirimkan ke perangkat elektronik. Fungsi ini memungkinkan pin digital "meniru" sinyal analog dengan cara menghidup-matikan sinyal secara sangat cepat (Hughes, 2016). Contohnya adalah mengontrol kecepatan putaran kipas pendingin pada komputer berdasarkan suhu CPU.
+
+</li>
+
+<li>
+
+<em>Serial Communication Pins</em>: Protokol komunikasi khusus yang menggunakan pin GPIO tertentu untuk mengirimkan paket data yang kompleks secara sekuensial atau paralel ke sensor pintar atau layar LCD. Beberapa pin GPIO memiliki fungsi ganda sebagai jalur komunikasi data serial antar perangkat keras (Wilmshurst, 2007). Contohnya adalah menampilkan data pembacaan sensor pada layar LCD menggunakan protokol I2C yang hanya membutuhkan dua kabel GPIO (SDA dan SCL).
+
+</li>
+
+</ol>
+
+### 1.2.8 Perangkat Output
+
+<em>Output</em> pada sebuah sistem komputer merupakan sebuah hasil keluaran berupa tindakan memberikan aksi dari perintah yang sudah dibuat. Perangkat <em>output</em> merupakan sebuah perangkat yang memiliki fungsi untuk melakukan aksi atau hasil yang diperintahkan oleh sistem. Pada arduino terdapat beberapa perangkat <em>output</em> yang digunakan dalam melakukan aksi dari sistem yang sudah deprogram sebelumnya. Contoh dari <em>output</em> proram arduino adalah lampu LED yang hidup ataupun berkedip selama waktu tertentu sesuai dengan fungsi yang sudah diprogram sebelumnya. Ada banyak prangkat <em>output</em> yang ada di arduino, berikut adalah beberapa penjelasan mengenai perangkat <em>output</em> yang ada di arduino.
+
+<ol>
+
+<li>
+
+<p><strong>LED</strong></p>
+
+LED merupakan singkatan dari <em>Light Emiting Diode</em>, yaitu diode yang mampu mengubah listrik menjadi cahaya. Sebagaimana sifat diode, lampu LED memiliki kaki positif dan negatif. Sehingga pemasangannya tidak boleh terbalik, jika dipasang terbalik maka arus tidak akan mengalir dan LED pun tidak akan menyala. Arduino memiliki kemampuan arus yang terbatas pada tiap pin, sehingga penggunaan resistor diperlukan untuk mencegah kerusakan LED akibat arus berlebih, <em>resistor</em> berguna sebagai pembatas arus yang masuk ke LED. LED memiliki tegangan kerja yang disebut dengan <em>forward voltage</em> (vf) yang mana tegangan ini adalah tegangan yang dibutuhkan LED untuk bisa menyala dengan baik. Ukuran <em>resistor</em> yang bisa dipakai adalah 100Ω hingga 1KΩ (Ω dibaca ohm, satuan dari resistansi/hambatan), makin besar nilai <em>resistor</em> maka nyala LED akan semakin redup. Pada Arduino, tegangan yang keluar dari pin-pinnya adalah 0-5 volt. Sementara catu daya untuk Arduino antara 5-12 volt. Oleh sebab itu, pemilihan <em>resistor</em> tergantung tegangan mana yang akan digunakan.
+
+Pada umumnya LED dibuat beraneka ragam warna, ada led yang hanya bisa menampilkan satu warna, namun ada juga LED yang bisa menampilkan banyak warna. Untuk penjalasan yang akan dicontohkan LED yang digunakan hanya bisa menampilkan satu warna. Berikut adalah gambar dari LED.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g004.webp" w={75} h={236} lebar={29} alt="Gambar 1. 4LED">Gambar 1. 4LED <small>Sumber: Tokopedia.com</small></Gambar>
+
+LED memiliki 2 kaki, kaki yang pendek berarus <em>negative</em>, sedangkan kaki yang panjang memiliki arus positif. Arus <em>negative</em> tersambung dengan pin <em>ground</em> pada mikrocotroller, sedangkan pin positif tersambung pada digital pin. Ada dua perintah untuk mengoperasikan LED yaitu perintah “HIGH” untuk menghidupkan LED dan perintah “LOW” untuk mematikan LED. Berikut adalah contoh rangkaian.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g005.webp" w={715} h={463} lebar={275} alt="Gambar 1. 5 Rangkaian LED">Gambar 1. 5 Rangkaian LED <small>Sumber: tinkercad.com</small></Gambar>
+
+Berikut adalah contoh codingnya.
+
+<p class="kep">Tabel 1. 3 <em>Sketch</em> LED</p>
+
+```cpp
+void setup()
+{
+  pinMode(8, OUTPUT);
+
+}
+
+void loop()
+{
+  digitalWrite(8, HIGH);
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(8, LOW);
+  delay(1000); // Wait for 1000 millisecond(s)
+}
+```
+
+</li>
+
+<li>
+
+<p><strong><em>Buzzer</em></strong><strong>/</strong><strong><em>Piezzo</em></strong></p>
+
+<em>Buzzer</em> atau <em>Piezzo</em> merupakan sebuah perangkat <em>output</em> pada arduino yang memiliki fungsi untuk memberikan <em>output</em> berupa suara. <em>Buzzer</em> mengubah aliran lisrtik yang dialirkan oleh mikrokontroler dan mengubahnya menjadi getaran pada perangkat mekanis yang ada di dalamnya untuk menghasilkan suara. Ada dua jenis <em>Buzzer</em> yaitu <em>active Buzzer</em> yang sudah memiliki suara sendiri saat diberi aliran listrik dan <em>passive Buzzer</em> yang belum memiliki suara sendiri. <em>Buzzer</em> yang sering digunakan dalam Arduino adalah <em>Buzzer Piezzoelectric</em>. Berikut adalah gambar dari <em>Buzzer</em>.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g006.webp" w={173} h={203} lebar={67} alt="Gambar 1. 6 Buzzer">Gambar 1. 6 <em>Buzzer</em> <small>Sumber: shopee.com</small></Gambar>
+
+<em>Piezzo</em> memiiki tiga bagian, bagian pertama adalah tubuh utama yang berfungsi menghasilkan suara, bagian kedua adalah kaki pin <em>negative</em> yang terhubung ke pin GND, dan kaki positif yang terhubung ke arus positif. Berikut adalah contoh rangkaian <em>Buzzer</em>.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g007.webp" w={772} h={229} lebar={297} alt="Gambar 1. 7 Rangkaian Buzzer">Gambar 1. 7 Rangkaian <em>Buzzer</em> <small>Sumber: tinkercad.com</small></Gambar>
+
+Berikut adalah kode yang digunakan untuk menjalankan <em>Piezzo</em>:
+
+<p class="kep">Tabel 1. 4 <em>Sketch</em> Buzzer</p>
+
+```cpp
+// --- Inisialisasi Variabel Global ---
+int timeDelay = 1000; // Mengatur jeda waktu sebesar 1000 milisekon (1 detik)
+
+void setup(){
+ // Mengatur pin 2 sebagai OUTPUT untuk menyuplai daya ke Buzzer
+ pinMode(2, OUTPUT);
+}
+
+void loop() {
+ int hitung = 0; // Variabel pembantu untuk kondisi perulangan
+
+ // --- Perulangan 'while' ---
+ // Kode di bawah akan diulang selama nilai 'hitung' kurang dari 3
+ while (hitung < 3) {
+  // Fungsi tone(pin, frekuensi)
+  // (2, 1000) berarti: Mengeluarkan sinyal suara pada Pin 2 dengan frekuensi 1000
+Hertz
+  // Output: Buzzer akan berbunyi dengan nada sedang yang konstan
+  tone(2, 1000);
+
+  delay(timeDelay); // Menunggu selama 1 detik (suara menyala)
+
+  // Mematikan pengiriman sinyal suara pada Pin 2
+  noTone(2);
+
+  delay(timeDelay); // Menunggu selama 1 detik (suara mati)
+
+  hitung++; // Menambah nilai hitung agar perulangan tidak berjalan selamanya
+ }
+
+ // Jeda 5 detik sebelum masuk ke siklus loop berikutnya
+ delay(5000);
+}
+```
+
+</li>
+
+<li>
+
+<p><strong>Seven Segment</strong></p>
+
+<em>Seven segment</em> adalah sebuah display LED yang terdiri dari 7 segmen led yang tersusun sehingga dapat menampilkan objek berupa angka dari 0 hingga 9 atau objek serupa yang dapat terbentuk dari ketujuh garis tersebut. Berikut adalah gambar dari seven segment.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g008.webp" w={536} h={257} lebar={206} alt="Gambar 1. 8 Seven Segment">Gambar 1. 8 <em>Seven Segment</em> <small>Sumber: elektronikahendry.com</small></Gambar>
+
+<em>Seven segment</em> memiliki 7 katoda dan 10 kaki seperti gambar diatas. tujuh kaki memiliki fungsi untuk menghidupkan sebuah segmen dan sisasnya sebagai sumber arus. Berikut adalah contoh rangkaian dan kode untuk mengoperasikan seven segmen.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g009.webp" w={685} h={312} lebar={263} alt="Gambar 1. 9 Rangkaian Seven Segment">Gambar 1. 9 Rangkaian <em>Seven Segment</em> <small>Sumber: tinkercad.com</small></Gambar>
+
+Berikut adalah kode untuk rangkaian:
+
+<p class="kep">Tabel 1. 5 <em>Sketch Seven Segment</em></p>
+
+```cpp
+// --- Inisialisasi Variabel Global ---
+// Kita mendefinisikan pin 6 sampai 13 sebagai variabel A sampai DP
+// Nama variabel ini bisa diubah (misal: segA, segB) agar lebih informatif
+const int A=6;
+const int B=7;
+const int C=8;
+const int D=9;
+const int E=10;
+const int F=11;
+const int G=12;
+const int DP=13;
+
+int timeDelay = 1000; // Jeda waktu 1 detik
+
+void setup() {
+ // Melakukan inisialisasi semua pin sebagai OUTPUT
+ pinMode(A, OUTPUT);
+ pinMode(B, OUTPUT);
+ pinMode(C, OUTPUT);
+ pinMode(D, OUTPUT);
+ pinMode(E, OUTPUT);
+ pinMode(F, OUTPUT);
+ pinMode(G, OUTPUT);
+ pinMode(DP, OUTPUT);
+}
+
+void loop() {
+ // Menampilkan angka "1" pada Common Anode
+ // Untuk angka 1, segmen B dan C harus menyala.
+ // Karena Common Anode bersifat ACTIVE LOW, maka menyala = LOW
+ digitalWrite(A, HIGH); // Mati
+ digitalWrite(B, LOW); // Menyala
+ digitalWrite(C, LOW); // Menyala
+ digitalWrite(D, HIGH); // Mati
+ digitalWrite(E, HIGH); // Mati
+ digitalWrite(F, HIGH); // Mati
+ digitalWrite(G, HIGH); // Mati
+ digitalWrite(DP, HIGH);// Mati
+
+ delay(timeDelay); // Menunggu selama 1 detik
+}
+```
+
+</li>
+
+<li>
+
+<p><strong>LCD</strong></p>
+
+LCD merupakan singkatan dari <em>Liquid Crystal Display</em>, atau umumnya disebut dengan LCD atau display saja. Di pasaran beragam jenis LCD dan berbagai ukuran yang bisa digunakan. LCD bisa untuk menampilkan huruf dan angka, bahkan ada yang bisa untuk menampilkan gambar. LCD ini berukuran 16x2 (2 baris 16 kolom) yang cukup untuk menampilkan informasi jarak atau informasi yang tidak terlalu panjang. LCD ini dikenal juga dengan LCD 1602 dengan beberapa varian seperti 1602A, dll. LCD ini bisa bekerja pada 5 volt, sehingga bisa disambungkan secara langsung ke pin VCC pada <em>board</em> Arduino. Jika menggunakan LCD jenis lainnya, ada juga LCD yang bekerja pada voltase yang berbeda. Sehingga kesalahan pemasangan sumber tegangan bisa membuat LCD rusak. Berikut merupakan contoh gambar dari LCD.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g010.webp" w={824} h={386} lebar={317} alt="Gambar 1. 10 LCD">Gambar 1. 10 LCD</Gambar>
+
+<p><em>Sumber Blibli.com</em></p>
+
+LCD 1602 memiliki 16 pin dengan fungsi-fungsi sebagai berikut:
+
+<div class="tabel">
+<table>
+<caption>Tabel 1. 6 Pin LCD</caption>
+<thead><tr><th>Simbol</th><th>Value</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td>VSS</td><td>0V</td><td>Ground</td></tr>
+<tr><td>VDD</td><td>\+5V</td><td>Power Supply / VCC</td></tr>
+<tr><td>V0</td><td>\-</td><td>Pengaturan kontras backlight</td></tr>
+<tr><td>RS</td><td>H/L</td><td>H = data, L = command</td></tr>
+<tr><td>R/W</td><td>H/L</td><td>H = read, L = write</td></tr>
+<tr><td>E</td><td>H.H - L</td><td>Enable Signal</td></tr>
+<tr><td>D0-D7</td><td>H/L</td><td>Jalur untuk transfer 8 bit data</td></tr>
+<tr><td>D4-D7</td><td>H/L</td><td>Jalur untuk transfer 4 bit data</td></tr>
+<tr><td>A</td><td>\+5V</td><td>VCC untuk backlight</td></tr>
+<tr><td>K</td><td>0V</td><td>GND untuk backlight</td></tr>
+</tbody>
+</table>
+</div>
+
+Berdasarkan karakteristik tersebut, maka semua pin akan digunakan kecuali pin D1 – D3 sebab akan menggunakan jalur data untuk transfer 4 bit atau 8 bit. Penjelasan singkat tentang RS, R/W, dan E:
+
+<ul>
+
+<li>
+
+RS merupakan kependekan dari <em>Register Selector</em>, pin ini berfungsi untuk memilih register control atau register data. <em>Register control</em> digunakan untuk mengkonfigurasi LCD, sedangkan <em>register data</em> digunakan untuk menuliskan data berupa karakter untuk ditampilkan di LCD.
+
+</li>
+
+<li>
+
+R/W atau <em>Read/Write</em>, digunakan untuk memilih aliran data mikrokontroller akan membaca data yang ada di LCD atau menuliskan data ke LCD. Jika
+
+LCD hanya digunakan untuk menulis / menampilkan data, maka pin ini bisa
+
+langsung disambungkan ke GND sehingga logika bisa diset menjadi L
+
+(Low).
+
+</li>
+
+<li>
+
+E atau <em>Enable</em>, digunakan untuk mengaktifkan LCD ketika proses penulisan data ke register control dan register data.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g011.webp" w={627} h={347} lebar={241} alt="Gambar 1. 11 Rangkaian LCD">Gambar 1. 11 Rangkaian LCD <small>Sumber: tinkercad.com</small></Gambar>
+
+</li>
+
+</ul>
+
+Untuk merangkai LCD, yang dibutuhkan adalah beberapa kabel <em>jumper</em> dan sebuah potensiometer. Potensiometer ini berfungsi untuk mengatur kontras karakter pada layar LCD melalui pin V0.
+
+<ol>
+
+<li>
+
+Pin V0 pada LCD disambungkan ke kaki tengah potensiometer, sementara masing-masing kaki potensiometer yang ada di pinggir disambungkan ke
+
+VCC dan GND. Jika nanti tampilan tulisannya kurang jelas, silakan putar-putar potensiometernya.
+
+</li>
+
+<li>
+
+Pin R/W pada LCD disambungkan ke GND
+
+</li>
+
+<li>
+
+Pin RS pada LCD disambungkan ke pin 6 pada Arduino
+
+</li>
+
+<li>
+
+Pin E pada LCD disambungkan ke pin 7 pada Arduino
+
+</li>
+
+<li>
+
+Pin untuk data (D4 – D7) pada LCD disambungkan ke pin 9 – 12 pada Arduino
+
+</li>
+
+<li>
+
+VDD dan A pada LCD disambungkan ke +5v
+
+</li>
+
+<li>
+
+VSS dan K pada LCD disambungkan ke GND
+
+</li>
+
+</ol>
+
+Berikut merupakan <em>Sketch</em> untuk program dasar LCD.
+
+<p class="kep">Tabel 1. 7 <em>Sketch</em> LCD</p>
+
+```cpp
+ // Panduan Praktikum
+ // Internet of Things
+ // koder DSS
+
+ #include <LiquidCrystal.h>
+
+ //Setting LCD RS E D4 D5 D6 D7
+ LiquidCrystal lcd(6,7,9,10,11,12);
+
+void setup(){
+  //pilih LCD 16x2
+  lcd.begin(16,2);
+  lcd.print("DSS Jaya");
+}
+
+int hitung = 0;
+void loop(){
+  //pindah ke baris kolom 1 baris ke 2
+  //array selalu dimulai dari 0
+  lcd.setCursor(0,1);
+  lcd.print ( hitung++ );
+  // Menampilkan nilai variabel 'hitung' ke layar, lalu nilainya ditambah 1
+  // Contoh: Jika saat ini 0, maka angka 0 muncul di LCD, lalu di memori
+  berubah jadi 1
+  delay(1000); // Jeda selama 1000 milisekon atau 1 detik
+}
+```
+
+Pada arduino bisa menggunakan library untuk menulis LCD. <em>Library</em> tersebut adalah <em>LiquidCrystal.h</em>. Untuk menggunakan <em>library</em> tersebut caranya bisa dengan meng-<em>include</em>-nya seperti pada baris ke-8. Perintah pada baris 8 adalah untuk melakukan <em>setting</em> LCD sesuai dengan library yang dipakai. Fungsi <em>lcd()</em> adalah instansiasi dari <em>class LiquidCrystal</em> yang dipanggila pada baris ke- 8 memiliki parameter berturut-turut pin RS, E, D4, D5, D6, dan D7. Jika ingin menggunakan format lainnya, maka bisa menggunakan beberapa pilihan parameter seperti di bawah ini:
+
+<p class="kep">Tabel 1. 8 Parameter LCD</p>
+
+LiquidCrystal(RS, E, D0, D1, D2, D3);
+
+LiquidCrystal(RS, RW, E, D0, D1, D2, D3);
+
+LiquidCrystal(RS, E, D0, D1, D2, D3, D4, D5,
+
+D6, D7);
+
+LiquidCrystal(RS, RW, E, D0, D1, D2, D3, D4, D5, D6, D7);
+
+Fungsi <em>begin(kolom, baris, charsize)</em> memiliki 2 parameter wajib dan 1 parameter tambahan. Parameter wajibnya adalah informasi kolom dan informasi baris pada LCD. Sedangkan informasi tambahannya adalah <em>charsize</em> untuk masing-masing karakter yang akan digunakan. Standarnya, <em>charsize</em> berukuran 5x8 pixel untuk setiap karakter, jika memiliki LCD dengan pixel yang berbeda, silakan disesuaikan. Fungsi <em>begin()</em> juga digunakan untuk inisialisasi jenis LCD yang akan digunakan. Mungkin ini agak mirip dengan <em>Serial.begin()</em> yang berfungsi untuk inisialisasi komunikasi serial dengan parameter berupa <em>baud rate</em> yang akan digunakan. Fungsi <em>setCursor(kolom, baris)</em> berfungsi untuk memindah kursor aktif sesuai kolom dan baris yang ditentukan. Kolom ke-0 berarti kolom ke 1 pada LCD (ingat, angka pertama dalam array adalah 0, bukan 1), sedangkan baris ke-1 berarti adalah baris ke 2 pada LCD. Pada baris ke-21, LCD berbasis controller seperti HD44780 tidak mendukung karakter newline (CR/LF), sehingga penggunaan <em>println()</em> dapat menghasilkan tampilan yang tidak sesuai.
+
+</li>
+
+<li>
+
+<p><strong>LCD I2C (</strong><strong><em>Liquid Crystal Display I2C</em></strong><strong>)</strong></p>
+
+<Gambar src="/images/modul/iot-2025-modul-1/g012.webp" w={473} h={387} lebar={182} alt="Gambar 1. 12 LCD I2C">Gambar 1. 12 LCD I2C <small>Sumber: Tokopedia.com</small></Gambar>
+
+LCD I2C adalah modul penampil kristal cair yang telah dilengkapi dengan modul konverter serial I2C (biasanya menggunakan chip PCF8574). Penambahan modul ini bertujuan untuk meminimalkan penggunaan pin pada Arduino (Molloy, 2018). Jika LCD 1602 konvensional memerlukan setidaknya 6 hingga 10 pin digital, LCD jenis I2C ini hanya memerlukan 2 pin data (SDA dan SCL) serta 2 pin daya (VCC dan GND) (Margolis, 2012).
+
+Di pasaran, modul I2C ini sering kali sudah terpasang di bagian belakang LCD 1602 atau 2004. Keunggulan utamanya adalah efisiensi kabel dan kemudahan dalam pengkabelan, terutama pada proyek yang menggunakan banyak sensor. LCD ini bekerja pada tegangan 5V, namun sangat bergantung pada alamat I2C (<em>address</em>) yang unik, biasanya berada pada alamat <code>0x27</code> atau <code>0x3F</code>. Jika alamat yang dimasukkan dalam kode salah, maka LCD tidak akan menampilkan karakter meskipun lampu latar menyala.
+
+<div class="tabel">
+<table>
+<caption>Tabel 1. 9 Pin LCD I2C</caption>
+<thead><tr><th>Simbol</th><th>Value</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td>GND</td><td>0V</td><td>Ground</td></tr>
+<tr><td>VCC</td><td>\+5V</td><td>Power Supply</td></tr>
+<tr><td>SDA</td><td>H/L</td><td><em>Serial Data</em> (Jalur data komunikasi serial)</td></tr>
+<tr><td>SCL</td><td>H/L</td><td><em>Serial Clock</em> (Jalur detak sinkronisasi)</td></tr>
+</tbody>
+</table>
+</div>
+
+Berdasarkan karakteristik tersebut, pemasangan LCD I2C jauh lebih sederhana. Penjelasan singkat mengenai pin komunikasinya adalah sebagai berikut:
+
+<ul>
+
+<li>
+
+SDA (Serial Data): Jalur untuk mengirim dan menerima data antara Arduino dan LCD. Pada Arduino Uno, pin ini berada di A4.
+
+</li>
+
+<li>
+
+SCL (Serial Clock): Jalur sinyal detak yang digunakan untuk mensinkronisasi pengiriman data. Pada Arduino Uno, pin ini berada di A5.
+
+</li>
+
+<li>
+
+Potensiometer Biru: Terletak di modul I2C bagian belakang, berfungsi untuk mengatur kontras karakter (sama seperti pin V0 pada LCD biasa).
+
+</li>
+
+</ul>
+
+Untuk merangkai LCD I2C, Anda hanya membutuhkan 4 kabel jumper dengan konfigurasi sebagai berikut:
+
+<ul>
+
+<li>
+
+Pin GND pada LCD disambungkan ke GND Arduino (Kabel Hitam).
+
+</li>
+
+<li>
+
+Pin VCC pada LCD disambungkan ke 5V Arduino (Kabel Merah).
+
+</li>
+
+<li>
+
+Pin SDA pada LCD disambungkan ke Pin A4 atau pin SDA khusus pada Arduino (Kabel Hijau).
+
+</li>
+
+<li>
+
+Pin SCL pada LCD disambungkan ke Pin A5 atau pin SCL khusus pada Arduino (Kabel Kuning).
+
+</li>
+
+</ul>
+
+Berikut ini merupakan bentuk rangkaian simulasi dari LCD I2C
+
+<Gambar src="/images/modul/iot-2025-modul-1/g013.webp" w={947} h={384} lebar={364} alt="Gambar 1. 13 Rangkaian LCD I2C">Gambar 1. 13 Rangkaian LCD I2C <small>Sumber: tinkercad.com</small></Gambar>
+
+Berikut merupakan Sketch untuk program dasar LCD I2C.
+
+```cpp
+// C++ code
+//
+#include <Adafruit_LiquidCrystal.h> //Biasanya hanya digunakan untuk simulasi, jika
+ingin digunakan untuk rangkaian nyata menggunakan library LiquidCrystal_I2C
+
+int seconds = 0;
+
+Adafruit_LiquidCrystal lcd_1(0);
+
+void setup()
+{
+  lcd_1.begin(16, 2);
+
+
+}
+
+void loop()
+{
+  lcd_1.setCursor(0, 0);
+  lcd_1.print("Hello World");
+  lcd_1.setCursor(0,1);
+  lcd_1.print("Praktikum IoT");
+
+
+}
+```
+
+Pada Arduino, pengendalian LCD I2C memerlukan <em>library</em> tambahan. Dalam <em>sketch</em> ini digunakan pustaka Adafruit\_LiquidCrystal.h. Untuk menggunakan library tersebut, caranya adalah dengan menyertakannya seperti pada baris ke-4. Perintah pada baris ke-8 adalah untuk melakukan instansiasi dari class Adafruit\_LiquidCrystal dengan nama objek lcd\_1. Parameter (0) yang dimasukkan merujuk pada alamat interface I2C yang digunakan pada simulator. Fungsi begin(16, 2) pada baris ke-12 berfungsi untuk memulai komunikasi antara Arduino dan modul I2C serta menentukan dimensi LCD (16 kolom dan 2 baris). Ini adalah langkah wajib sebelum menjalankan perintah lainnya. Pada bagian void loop(), fungsi setCursor(kolom, baris) digunakan untuk menentukan posisi awal teks, di mana indeks dimulai dari 0. Penggunaan print() digunakan untuk menampilkan karakter ke layar, seperti pada baris ke-19 dan 21 yang menampilkan teks "Hello World" dan "Praktikum IoT". Penggunaan print() tetap lebih disarankan daripada println() untuk menghindari munculnya karakter aneh akibat line break yang tidak didukung oleh memori LCD.
+
+</li>
+
+<li>
+
+<p><strong>Stepper Motor 28BYJ-48</strong></p>
+
+Stepper motor 28BYJ-48 didefinisikan sebagai motor sinkron fase-4 unipolar yang menggunakan mekanisme pengurangan gigi (<em>gear reduction</em>) internal untuk menghasilkan torsi yang lebih tinggi dan resolusi langkah yang lebih halus dibandingkan motor stepper standar tanpa gigi (Kurniawan, 2021). Motor ini memiliki perbandingan gigi internal sebesar 1:64, yang berarti motor internal harus berputar 64 kali untuk menghasilkan satu putaran penuh pada poros luar. Hal ini meningkatkan presisi langkah menjadi sekitar 2048 langkah per putaran penuh (Monk, 2022). Karena mikrokontroler tidak dapat menyuplai arus yang cukup untuk menggerakkan koil motor, 28BYJ-48 biasanya dipasangkan dengan IC ULN2003 yang berfungsi sebagai penguat arus dan sakelar untuk mengaktifkan fase koil secara berurutan.
+
+Berikut adalah kode program (<em>sketch</em>) yang menggunakan library standar <code>Stepper.h</code>. Kode ini dirancang untuk memutar motor 180 derajat searah jarum jam, lalu kembali ke posisi awal.
+
+<p class="kep">Tabel 1. 10 <em>Sketch</em> Stepper Motor</p>
+
+```cpp
+// Panduan Praktikum: Stepper Motor 28BYJ-48
+// Pengembang: koder DSS
+
+#include <Stepper.h>
+// Mendefinisikan jumlah langkah per putaran (setelah gear reduction 1:64)
+// Untuk 28BYJ-48, standarnya adalah 2048 langkah untuk satu putaran penuh (360
+derajat)
+const int stepsPerRevolution = 2048;
+
+// Inisialisasi library pada pin 8, 10, 9, 11
+// Urutan pin untuk motor 28BYJ-48 dengan driver ULN2003 adalah 1-3-2-4
+Stepper myStepper(stepsPerRevolution, 8, 10, 9, 11);
+
+void setup() {
+ // Mengatur kecepatan motor dalam RPM (revolutions per minute)
+ // Catatan: 28BYJ-48 bekerja optimal pada kecepatan 5 - 15 RPM
+ myStepper.setSpeed(10);
+
+ // Memulai komunikasi serial untuk monitoring
+ Serial.begin(9600);
+}
+void loop() {
+ // Memutar searah jarum jam (180 derajat = 1024 langkah)
+ Serial.println("Berputar searah jarum jam (180 derajat)");
+ myStepper.step(1024);
+ delay(1000);
+
+ // Memutar berlawanan arah jarum jam (180 derajat)
+ Serial.println("Berputar berlawanan arah jarum jam (180 derajat)");
+ myStepper.step(-1024);
+ delay(1000);
+}
+```
+
+Panduan Koneksi Simulasi (Tinkercad/Wokwi):
+
+<ul>
+
+<li>
+
+Pin 8 Arduino → IN1 (ULN2003)
+
+</li>
+
+<li>
+
+Pin 9 Arduino → IN3 (ULN2003)
+
+</li>
+
+<li>
+
+Pin 10 Arduino → IN2 (ULN2003)
+
+</li>
+
+<li>
+
+Pin 11 Arduino → IN4 (ULN2003)
+
+</li>
+
+<li>
+
+VCC Driver → 5V Arduino
+
+</li>
+
+<li>
+
+GND Driver → GND Arduino
+
+</li>
+
+</ul>
+
+Motor ini merupakan motor unipolar dengan tegangan kerja 5V DC dan memiliki mekanisme <em>gear reduction</em> 1:64 di dalamnya. Hal ini berarti torsi yang dihasilkan cukup besar untuk ukuran sekecil itu, namun kecepatannya terbatas. Motor ini biasanya dipaketkan dengan modul driver ULN2003 untuk memperkuat sinyal dari Arduino. Berikut merupakan konfigurasi pin pada modul driver ULN2003:
+
+<div class="tabel">
+<table>
+<caption>Tabel 1. 11 Fungsi Pin Driver ULN2003</caption>
+<thead><tr><th>Simbol</th><th>Value</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td>IN1 - IN4</td><td>H/L</td><td>Input sinyal kontrol dari Arduino (Pin 8-11)</td></tr>
+<tr><td>VCC</td><td>\+5V</td><td>Catu daya positif motor</td></tr>
+<tr><td>GND</td><td>0V</td><td>Ground</td></tr>
+<tr><td>Motor Connector</td><td>5-Pin</td><td>Soket khusus untuk kabel motor 28BYJ-48</td></tr>
+</tbody>
+</table>
+</div>
+
+Berdasarkan karakteristik tersebut, motor ini memerlukan urutan fase yang tepat agar dapat berputar dengan halus. Penjelasan mengenai penggunaan library dan fungsinya adalah sebagai berikut:
+
+Pada Arduino bisa menggunakan library untuk mengendalikan Stepper. Library tersebut adalah <strong>Stepper.h</strong>. Untuk menggunakan library tersebut caranya bisa dengan meng-<em>include</em>-nya seperti pada baris ke-5. Perintah pada baris 8 adalah untuk melakukan inisiasi jumlah langkah per putaran dan menentukan pin kontrol yang digunakan. Fungsi Stepper() adalah instansiasi dari class Stepper yang dipanggil pada baris ke-8 memiliki parameter berturut-turut jumlah langkah (<em>steps per revolution</em>), pin 1, pin 3, pin 2, dan pin 4.
+
+Catatan Penting: Khusus untuk motor 28BYJ-48, urutan pin pada library harus ditulis (8, 10, 9, 11). Urutan 1-3-2-4 ini diperlukan karena library Stepper.h memiliki urutan fase yang berbeda dengan urutan fisik pada driver ULN2003. Jika ditulis berurutan 8, 9, 10, 11, maka motor hanya akan bergetar dan tidak berputar.
+
+Fungsi setSpeed(rpm) memiliki 1 parameter wajib yaitu informasi kecepatan putaran motor dalam satuan RPM (Revolutions Per Minute). Standarnya, motor 28BYJ-48 bekerja optimal pada rentang 5 hingga 15 RPM. Jika diatur terlalu tinggi (misalnya di atas 20 RPM), motor akan kehilangan torsi dan berhenti berputar karena keterbatasan fisik <em>gearbox</em> di dalamnya. Fungsi ini mirip dengan Serial.begin() yang menentukan kecepatan komunikasi, namun dalam hal ini yang ditentukan adalah kecepatan gerak mekanis.
+
+Fungsi step(langkah) berfungsi untuk menggerakkan motor sebanyak jumlah langkah yang ditentukan. Karena motor ini memiliki <em>gear reduction</em> 1:64, maka untuk melakukan satu putaran penuh (360 derajat), Anda perlu memberikan nilai 2048 pada parameter langkah ini. Jika ingin memutar berlawanan arah jarum jam, cukup berikan nilai negatif (misal: -1024 untuk setengah putaran balik). Penggunaan nilai yang sangat kecil (misal: 1) akan membuat pergerakan sangat halus, hampir tidak terlihat, namun sangat presisi.
+
+</li>
+
+<li>
+
+<p><strong>Servo</strong></p>
+
+Motor servo adalah perangkat aktuator yang dirancang untuk dapat berputar dan berhenti pada posisi sudut tertentu dengan tingkat akurasi yang tinggi (Molloy, Derek, 2018). Berbeda dengan motor DC biasa yang berputar tanpa henti, servo memiliki sistem kontrol <em>closed-loop</em> internal yang memungkinkannya mempertahankan posisi porosnya agar tetap stabil pada sudut yang diinginkan (Monk, 2022). Di pasaran terdapat berbagai jenis servo, mulai dari ukuran mikro seperti SG90 hingga servo metal gear yang lebih kuat seperti MG996R. Umumnya, motor servo yang digunakan untuk praktikum dasar memiliki jangkauan sudut 0 hingga 180 derajat. Servo ini bekerja pada tegangan 5 volt, sehingga sangat praktis karena bisa disambungkan secara langsung ke pin 5V pada board Arduino. Jika menggunakan servo dengan torsi besar, disarankan menggunakan sumber daya tambahan agar tidak membebani regulator Arduino.
+
+Motor servo umumnya memiliki 3 kabel dengan fungsi yang dibedakan melalui warnanya sebagai berikut:
+
+<div class="tabel">
+<table>
+<caption>Tabel 1. 12 Fungsi Pin Motor Servo</caption>
+<thead><tr><th>Warna Kabel</th><th>Simbol</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td>Cokelat / Hitam</td><td>GND</td><td>Ground (0V)</td></tr>
+<tr><td>Merah</td><td>VCC</td><td>Power Supply (+5V)</td></tr>
+<tr><td>Oranye / Kuning</td><td>Signal</td><td>Input Sinyal PWM (Control)</td></tr>
+</tbody>
+</table>
+</div>
+
+Berdasarkan karakteristik tersebut, semua kabel harus terhubung ke Arduino. Kabel sinyal wajib disambungkan ke pin yang mendukung PWM (simbol \~) agar Arduino bisa mengirimkan lebar pulsa yang diterjemahkan menjadi sudut oleh rangkaian kontrol servo. Penjelasan singkat mengenai komponen pendukungnya:
+
+<ul>
+
+<li>
+
+Potensiometer Internal: Berfungsi sebagai sensor posisi yang memberikan umpan balik ke rangkaian kontrol di dalam servo.
+
+</li>
+
+<li>
+
+Gearbox: Rangkaian roda gigi yang berfungsi memperlambat putaran motor namun meningkatkan kekuatan (torsi) poros output.
+
+</li>
+
+<li>
+
+Sinyal PWM: Pulsa kontrol yang biasanya memiliki periode 20ms, di mana lebar pulsa antara 1ms hingga 2ms menentukan posisi sudut servo.
+
+</li>
+
+</ul>
+
+Untuk merangkai Servo, yang dibutuhkan hanya kabel jumper untuk menghubungkan ketiga pin tersebut ke board Arduino:
+
+<ul>
+
+<li>
+
+Pin Cokelat/Hitam pada servo disambungkan ke GND Arduino.
+
+</li>
+
+<li>
+
+Pin Merah pada servo disambungkan ke 5V Arduino.
+
+</li>
+
+<li>
+
+Pin Oranye/Kuning pada servo disambungkan ke Pin 9 Arduino (atau pin PWM lainnya).
+
+</li>
+
+</ul>
+
+Berikut merupakan Sketch untuk program dasar pergerakan motor servo.
+
+<p class="kep">Tabel 1. 13 <em>Sketch Servo</em></p>
+
+```cpp
+// Panduan Praktikum
+// Internet of Things
+// koder DSS
+
+#include <Servo.h>
+
+// Instansiasi objek servo
+Servo myservo;
+
+void setup() {
+// Menyambungkan objek servo ke pin 9
+myservo.attach(9);
+int kondisi=0;
+}
+
+void loop() {
+if (kondisi == 0) {
+// Gerak ke posisi 0 derajat
+myservo.write(0);
+}
+else if (kondisi == 1) {
+// Gerak ke posisi 90 derajat (Tengah)
+myservo.write(90);
+}
+else {
+// Gerak ke posisi 180 derajat
+myservo.write(180);
+}
+
+// Delay 1 detik sebelum pindah posisi
+delay(1000);
+
+// Perpindahan kondisi
+kondisi++;
+
+// Reset kondisi ke awal
+if (kondisi > 2) {
+kondisi = 0;
+}
+}
+```
+
+Pada Arduino bisa menggunakan library untuk mengendalikan pergerakan servo. Library tersebut adalah Servo.h. Untuk menggunakan library tersebut caranya bisa dengan meng-include-nya seperti pada baris ke-5. Perintah pada baris ke-8 adalah untuk melakukan instansiasi dari <em>class</em> Servo dengan nama objek myservo. Objek inilah yang nantinya digunakan untuk memanggil fungsi-fungsi kontrol servo.
+
+Fungsi attach(pin) memiliki 1 parameter wajib yaitu nomor pin digital pada Arduino tempat kabel sinyal servo dihubungkan. Fungsi attach() ini digunakan untuk inisialisasi awal agar Arduino tahu pin mana yang akan mengirimkan sinyal PWM ke servo. Mungkin ini agak mirip dengan pinMode() atau lcd.begin() yang berfungsi untuk menyiapkan jalur komunikasi perangkat.
+
+Fungsi write(derajat) berfungsi untuk mengatur posisi sudut poros servo sesuai dengan nilai yang diberikan pada program. Nilai derajat yang dimasukkan akan menentukan posisi akhir servo, di mana 0 derajat menunjukkan posisi awal, 90 derajat menunjukkan posisi tengah, dan 180 derajat menunjukkan posisi akhir jangkauan servo. Pada program di atas, fungsi write() digunakan di dalam percabangan if/else sehingga setiap kondisi akan menghasilkan pergerakan sudut yang berbeda. Ketika kondisi bernilai 0, servo bergerak ke 0 derajat, ketika kondisi bernilai 1 servo bergerak ke 90 derajat, dan selain itu servo bergerak ke 180 derajat. Dengan demikian, perubahan nilai kondisi akan secara langsung mempengaruhi posisi servo yang dihasilkan oleh fungsi write().
+
+</li>
+
+</ol>
+
+### 1.2.9 <em>Virtual Prototyping</em> dengan Tinkercad
+
+<em>Virtual prototyping</em> didefinisikan sebagai proses penggunaan model digital berbasis perangkat lunak untuk meniru perilaku fungsional dari sirkuit elektronik fisik, yang memungkinkan validasi desain tanpa memerlukan komponen perangkat keras yang sebenarnya (Millan, 2021). Tinkercad adalah simulator perakitan untuk elektronika. Ini adalah laboratorium virtual di mana Anda bisa merakit komponen (seperti Arduino, LED, Sensor) dan memprogramnya tanpa perlu takut komponen terbakar, meledak, atau rusak karena kesalahan pemasangan kabel (<em>wiring</em>).
+
+Sebelum melakukan perakitan fisik, validasi rangkaian mutlak diperlukan. Tinkercad didefinisikan sebagai platform berbasis <em>cloud</em> yang menyediakan lingkungan simulasi sirkuit elektronik interaktif, memungkinkan pengguna untuk merancang dan menguji prototipe virtual secara <em>real-time</em> tanpa risiko kerusakan perangkat keras fisik (Autodesk, 2022). Dalam konteks teknik, Tinkercad berfungsi sebagai alat desain bantu komputer (<em>Computer Aided Design</em> / CAD) yang memfasilitasi abstraksi perangkat keras melalui simulasi berbasis web, yang terbukti meningkatkan efisiensi tahap validasi awal dalam pengembangan sistem tertanam (Sari & Wijaya, 2020). Berikut ini merupakan langkah-langkah <em>prototyping</em> menggunakan tinkercad:
+
+<ol>
+
+<li>
+
+<p><strong>Membuat Proyek Sirkuit Baru:</strong></p>
+
+</li>
+
+</ol>
+
+<ul>
+
+<li>
+
+Masuk (<em>Log in</em>) ke akun Autodesk Tinkercad Anda.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g014.webp" w={613} h={775} lebar={236} alt="Gambar 1. 14 Halaman Sign In Tinkercad">Gambar 1. 14 Halaman <em>Sign In</em> Tinkercad <small>Sumber: Dokumentasi Pribadi Penulis</small></Gambar>
+
+</li>
+
+<li>
+
+Pada <em>Dashboard</em> utama di sebelah kiri, pilih menu "Designs" lalu klik "Create" dan pilih "Circuit".
+
+<Gambar src="/images/modul/iot-2025-modul-1/g015.webp" w={880} h={457} lebar={338} alt="Gambar 1. 15 Dashboard Utama Tinkercad">Gambar 1. 15 <em>Dashboard</em> Utama Tinkercad <small>Sumber: Dokumentasi Pribadi Penulis</small></Gambar>
+
+</li>
+
+<li>
+
+Anda akan diarahkan ke <em>Workspace</em> (ruang kerja) kosong.
+
+<Gambar src="/images/modul/iot-2025-modul-1/g016.webp" w={810} h={418} lebar={312} alt="Gambar 1. 16 Workspace Circuit Tinkercad">Gambar 1. 16 <em>Workspace Circuit</em> Tinkercad <small>Sumber: Dokumentasi Pribadi Penulis</small></Gambar>
+
+</li>
+
+</ul>
+
+<ol start={2}>
+
+<li>
+
+<p><strong><em>Serial Monitor</em></strong></p>
+
+</li>
+
+</ol>
+
+<em>Serial monitor</em> bisa digunakan untuk men-<em>debug</em> secara <em>software</em>. Jika tanpa <em>serial monitor</em>, pengguna tidak bisa melakukan <em>debug</em> untuk aplikasi yang dibuat sehingga untuk menemukan solusinya, pengguna harus men-<em>debug</em> dari sisi hardware. Misal ketika ada <em>error</em>, pengguna akan mencoba dengan LED atau menambah/mengurangi rangkaian.
+
+Tapi jika menggunakan <em>serial monitor</em>, pengguna akan tahu <em>error</em>-nya melalui data yang dikirimkan oleh Arduino. Misal ketika nyala LED terlalu lama atau terlalu pelan, pengguna langsung bisa mengecek nilai (angka) yang digunakan untuk delay dan semua isi variabel dalam program yang dibuat. Sehingga pengguna bisa menelusuri logika dan algoritma program berdasarkan data-data yang dikirimkan tadi.
+
+Pada <em>board</em> Arduino, pin 0 dan 1 ada tulisan RX dan TX. Pin tersebut berfungsi untuk menerima dan mengirim data melalui komunikasi serial dari Arduino ke komputer melalui kabel USB. Pin 0 (RX) dan 1 (TX) digunakan untuk komunikasi serial hardware, sehingga penggunaannya bersamaan dengan Serial Monitor dapat menyebabkan konflik. Untuk menggunakan komunikasi serial tidak perlu menambahkan komponen tambahan pada arduino karena pada <em>board</em> tersebut sudah disediakan. Cukup hanya dengan menghubungkan Arduino ke komputer, dan bisa langsung membuat program.
+
+<p class="kep">Tabel 1. 14 <em>Sketch Serial Monitor</em></p>
+
+```cpp
+// Panduan Praktikum
+// Internet of Things
+// coder DSS
+
+void setup() {
+ Serial.begin(9600);
+ Serial.println("Nama saya:");
+}
+
+int number = 0;
+
+void loop() {
+ Serial.print("Rafi");
+ Serial.println(number++);
+ delay(1000);
+}
+```
+
+Program diawali dengan Serial.begin(9600); yang berfungsi untuk membuka komunikasi antara Arduino dan komputer melalui serial monitor dengan kecepatan 9600 bit per detik. Nilai ini digunakan agar data yang dikirim bisa terbaca dengan baik di serial monitor. Setelah itu, Arduino langsung menampilkan teks “Nama saya:” sekali saja saat pertama kali dinyalakan. Selanjutnya pada bagian perulangan, Arduino akan terus mengirimkan teks “Rafi” yang diikuti angka yang terus bertambah mulai dari 0, 1, 2, dan seterusnya setiap 1 detik. Penambahan angka ini terjadi karena penggunaan number++ yang berarti nilai akan bertambah satu setiap kali program dijalankan ulang dalam loop. Perbedaan Serial.print() dan Serial.println() terletak pada tampilan hasilnya, di mana print() menampilkan teks tanpa pindah baris, sedangkan println() akan langsung berpindah ke baris baru setelah menampilkan data. Jika serial monitor ditutup lalu dibuka kembali, program akan mulai dari awal sehingga tulisan dan angka akan kembali dari kondisi awal.

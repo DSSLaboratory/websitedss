@@ -1,0 +1,819 @@
+---
+judul: "Percabangan dan Pengulangan"
+praktikum: logika-pemrograman
+pdf: logpem-2025
+nomor: 2
+ringkasan: "IF, FOR, WHILE, operator lanjutan, list, dan modul bawaan Python."
+halaman: 27
+---
+
+## Tujuan praktikum modul 2
+
+Dari pelaksanaan praktikum Modul 2 yang berjudul “Percabangan dan Pengulangan”, diharapkan :
+
+<ol>
+
+<li>
+
+Praktikan mampu memahami konsep percabangan menggunakan if, else if, else, serta gerbang logika seperti AND, OR, NOT.
+
+</li>
+
+<li>
+
+Praktikan mampu menerapkan pengulangan for, while, dan range serta menggabungkannya dengan percabangan dalam satu program untuk menyelesaikan permasalahan yang membutuhkan iterasi secara dinamis.
+
+</li>
+
+<li>
+
+Praktikan mampu membuat program sederhana yang memanfaatkan input, percabangan, pengulangan, dan operator logika sesuai studi kasus praktikum.
+
+</li>
+
+</ol>
+
+## 1\. Dasar Teori
+
+### 1.1 Percabangan
+
+Percabangan adalah struktur dalam pemrograman yang memungkinkan program mengambil keputusan berdasarkan suatu kondisi. Jika kondisi benar, program akan menjalankan perintah tertentu, sedangkan jika salah, program dapat menjalankan perintah lain atau melewati bagian tersebut. Pernyataan IF atau operator percabangan memiliki bermacam-macam bentuk dalam Python yaitu:
+
+<Ilustrasi nama="percabangan">Syarat yang sama, dua nilai stok, dua jalur yang berbeda.</Ilustrasi>
+
+<ol type="a">
+
+<li>
+
+<p><strong>Pernyataan IF sederhana</strong></p>
+
+Bentuk dari pernyataan IF yang sederhana adalah sebagai berikut:
+
+```python
+if kondisi:
+     (perintah)
+```
+
+Pernyataan pada bentuk ini hanya akan dijalankan jika kondisi itu benar. Jika kondisinya salah, maka perintah tidak dijalankan.
+
+<ol type="a">
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g001.webp" w={696} h={229} lebar={268} alt="Gambar 14 Penulisan Program IF">Gambar 14 Penulisan Program IF <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g002.webp" w={636} h={235} lebar={245} alt="Gambar 15 Output Program IF Sederhana">Gambar 15 Output Program IF Sederhana <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+<p><strong>Pernyataan IF ELSE</strong></p>
+
+Bentuk IF ELSE adalah sebagai berikut:
+
+```python
+if kondisi 1:
+     (perintah 1)
+else:
+     (perintah 2)
+```
+
+Pernyataan pada bentuk ini jika kondisinya benar, maka perintah 1 dijalankan. Jika kondisinya salah, maka program tidak berhenti begitu saja, melainkan langsung menjalankan perintah 2 yang ada di bagian else.
+
+<ol type="a">
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g003.webp" w={869} h={236} lebar={334} alt="Gambar 16 Penulisan Program IF ELSE">Gambar 16 Penulisan Program IF ELSE <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g004.webp" w={830} h={309} lebar={319} alt="Gambar 17 Output Program IF ELSE">Gambar 17 Output Program IF ELSE <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+<p><strong>Pernyataan IF ELIF</strong></p>
+
+Bentuk IF ELIF adalah sebagai berikut:
+
+```python
+if kondisi 1:
+     (perintah 1)
+elif kondisi 2:
+     (perintah 2)
+elif kondisi 3:
+     (perintah 3)
+else kondisi 4:
+     (perintah 4)
+```
+
+Pada bentuk ini, pengambilan keputusan dilakukan dengan cara mengecek lebih dari dua kemungkinan kondisi yang bisa terjadi. Kata kunci elif biasanya digunakan ketika kita tidak cukup hanya dengan if dan else, tetapi membutuhkan pilihan tambahan lain. Dengan elif, program bisa menyeleksi beberapa kondisi secara berurutan, dan hanya satu kondisi yang benar yang akan dijalankan.
+
+<ol type="a">
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g005.webp" w={697} h={435} lebar={268} alt="Gambar 18 Penulisan Program IF ELIF">Gambar 18 Penulisan Program IF ELIF <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g006.webp" w={699} h={283} lebar={269} alt="Gambar 19 Output Program IF ELIF">Gambar 19 <em>Output</em> Program IF ELIF <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+<p><strong>Pernyataan IF nested / IF bersarang</strong></p>
+
+Pernyataan IF bersarang adalah kondisi dimana sebuah pernyataan IF berada di dalam pernyataan IF lainnya. Jadi, ketika kondisi pertama benar, program bisa lanjut memeriksa kondisi lain di dalamnya. Hal ini berguna untuk membuat keputusan yang lebih detail. Hal yang perlu diperhatikan dalam IF bersarang adalah:
+
+<ul>
+
+<li>
+
+ELSE selalu berpasangan dengan IF yang paling dekat dan berada dalam blok yang sama.
+
+</li>
+
+<li>
+
+Jika sebuah IF berada di dalam blok IF lain, maka keputusan akan diperiksa secara bertahap, dari luar ke dalam.
+
+</li>
+
+</ul>
+
+Contoh bentuk IF bersarang :
+
+```python
+if kondisi 1 :
+   (perintah 1)
+   if kondisi 2 :
+      (perintah 2)
+   else kondisi 3:
+      (perintah 3)
+else kondisi 4:
+   (perintah 4)
+```
+
+<ul>
+
+<li>
+
+<em>Input</em>:
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g007.webp" w={643} h={384} lebar={247} alt="Gambar 20 Penulisan Program IF Bersarang">Gambar 20 Penulisan Program IF Bersarang <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<em>Output</em>:
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g008.webp" w={641} h={396} lebar={247} alt="Gambar 21 Output Program IF Bersarang">Gambar 21 <em>Output</em> Program IF Bersarang <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+### 1.2 Perulangan
+
+Perulangan atau <em>loop</em> adalah proses menjalankan perintah yang sama berulang-ulang dalam sebuah program. Di Python, ada dua jenis perulangan utama yaitu FOR dan WHILE. Perulangan punya beberapa bagian penting:
+
+<Ilustrasi nama="perulangan">Tiap putaran `i` bertambah satu dan satu hasil keluar, seperti `for i in range(1, 5)`.</Ilustrasi>
+
+<ol type="a">
+
+<li>
+
+<p><strong>Inisialisasi</strong></p>
+
+Langkah awal sebelum perulangan dimulai. Contoh: i = 0 sebelum while.
+
+</li>
+
+<li>
+
+<p><strong>Kondisi perulangan</strong></p>
+
+Syarat supaya perulangan tetap jalan. Contoh: i \< 5.
+
+</li>
+
+<li>
+
+<p><strong>Badan (</strong><strong><em>body</em></strong><strong>) perulangan</strong></p>
+
+Perintah-perintah yang akan diulang. Contoh: print(i)
+
+</li>
+
+<li>
+
+<p><strong>Akhir perulangan</strong></p>
+
+Bagian terakhir tiap perulangan, biasanya ada perubahan nilai. Contoh: i += 1
+
+</li>
+
+<li>
+
+<p><strong>Terminasi</strong></p>
+
+Aksi setelah perulangan selesai. (opsional, tidak selalu ada).
+
+Bentuk umum perulangan yaitu:
+
+\<inisialisasi\>
+
+awal perulangan
+
+badan perulangan
+
+akhir perulangan
+
+\<terminasi\>
+
+Berikut merupakan contoh dari perulangan:
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g009.webp" w={981} h={262} lebar={377} alt="Gambar 22 Penjelasan Bagian Perulangan">Gambar 22 Penjelasan Bagian Perulangan <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ol>
+
+Singkatnya, perulangan di Python bisa menggunakan FOR atau WHILE, dan keduanya bekerja dengan prinsip yang sama yaitu selama kondisi terpenuhi, program akan terus menjalankan perintah di dalamnya.
+
+#### 1.2.1 For
+
+Perulangan FOR digunakan jika ingin mengulang sesuatu dengan jumlah yang sudah jelas dari awal. Perulangan ini biasanya dikendalikan oleh sebuah variabel yang sering disebut variabel kendali yang nilainya berubah secara otomatis setiap kali <em>loop</em> berjalan. Sebab jumlah perulangannya sudah ditentukan, FOR digunakan jika ingin mengulang sejumlah langkah tertentu dan membaca elemen-elemen dalam sebuah urutan seperti <em>list, string,</em> atau hasil dari fungsi <em>range().</em> Misalnya, ingin menampilkan angka dari 1 sampai 5, maka bisa menggunakan <em>for i in range</em>(1, 6). Fungsi <em>range()</em> sendiri berguna untuk menghasilkan deretan angka sesuai aturan yang ditentukan, seperti nilai awal, batas akhir, dan langkah loncatan.
+
+<ol type="a">
+
+<li>
+
+<p><strong>Tanpa menggunakan fungsi</strong> <strong><em>range</em></strong></p>
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g010.webp" w={658} h={218} lebar={253} alt="Gambar 23 Penulisan Program FOR Tanpa Range">Gambar 23 Penulisan Program FOR Tanpa <em>Range</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g011.webp" w={636} h={306} lebar={245} alt="Gambar 24 Output Program FOR Tanpa Range">Gambar 24 <em>Output</em> Program FOR Tanpa <em>Range</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+<p><strong>Menggunakan fungsi range</strong></p>
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g012.webp" w={671} h={193} lebar={258} alt="Gambar 25 Penulisan Program FOR Menggunakan Range">Gambar 25 Penulisan Program FOR Menggunakan <em>Range</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g013.webp" w={672} h={332} lebar={258} alt="Gambar 26 Output Program FOR Menggunakan Range">Gambar 26 <em>Output</em> Program FOR Menggunakan <em>Range</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+#### 1.2.2 While
+
+Perulangan WHILE adalah salah satu bentuk perulangan di Python yang digunakan untuk menjalankan sebuah pernyataan atau blok kode secara berulang-ulang selama kondisi yang diberikan masih bernilai benar (<em>True</em>). Jadi, selama syarat atau kondisi pada WHILE terpenuhi, program akan terus mengulang perintah yang ada di dalamnya. Jika kondisi tersebut sudah tidak terpenuhi (<em>False</em>), maka perulangan akan berhenti secara otomatis.
+
+```python
+while (nama_variabel kondisi):
+    perintah
+```
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g014.webp" w={721} h={289} lebar={277} alt="Gambar 27 Penulisan Program WHILE">Gambar 27 Penulisan Program WHILE <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g015.webp" w={732} h={388} lebar={282} alt="Gambar 28 Output Program WHILE">Gambar 28 <em>Output</em> Program WHILE <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+### 1.3 Penggabungan Percabangan dan Pengulangan
+
+<ol type="a">
+
+<li>
+
+<p><strong>Menggunakan FOR dan IF</strong></p>
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g016.webp" w={607} h={319} lebar={233} alt="Gambar 29 Penulisan Program Penggabungan FOR dan IF">Gambar 29 Penulisan Program Penggabungan FOR dan IF <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g017.webp" w={694} h={377} lebar={267} alt="Gambar 30 Output Program Penggabungan FOR dan IF">Gambar 30 <em>Output</em> Program Penggabungan FOR dan IF <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+<p><strong>Menggunakan WHILE dan IF</strong></p>
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g018.webp" w={579} h={234} lebar={223} alt="Gambar 31 Penulisan Program Penggabungan WHILE dan IF">Gambar 31 Penulisan Program Penggabungan WHILE dan IF <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g019.webp" w={696} h={353} lebar={268} alt="Gambar 32 Output Program Penggabungan WHILE dan IF">Gambar 32 <em>Output</em> Program Penggabungan WHILE dan IF <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+### 1.4 Operator dan Operand
+
+Operator adalah instruksi yang diberikan untuk mendapatkan hasil yang diinginkan dari suatu proses operasi. Sedangkan operand adalah nilai asal yang dikenai atau digunakan dalam operasi tersebut. Operator sering dinyatakan dalam karakter matematis atau perintah singkat sederhana. Sebagai contoh, pada operasi penjumlahan 7 + 3, angka 7 dan 3 disebut sebagai operand dan karakter + disebut sebagai operator. Berdasarkan jumlah operandnya, operator dibagi menjadi 3 jenis, yakni:
+
+<ul>
+
+<li>
+
+Operator Unary, yakni operator yang hanya terdiri dari 1 operand.
+
+Contoh : +3, +11.12, -1, dan lain-lain.
+
+</li>
+
+<li>
+
+Operator Binary, yakni operator yang terdiri dari 2 operand. Kebanyakan operator merupakan jenis operator binary.
+
+Contoh : 10-4, 9\*4, 8 mod 2, dan lain-lain.
+
+Operator ternary (memiliki 3 operand) tidak dikenal dalam Python.
+
+</li>
+
+</ul>
+
+### 1.5 Jenis Operator Tambahan
+
+Selain operator yang dibahas di modul 1 seperti operator aritmatika unary dan binary, operator perbandingan, dan operator logika, ada beberapa operator lain yang dapat digunakan dalam pemrograman Python:
+
+<ol type="a">
+
+<li>
+
+<p><strong>Operator</strong> <strong><em>Assignment</em></strong></p>
+
+Operator <em>assignment</em> adalah operator yang digunakan untuk memasukkan nilai ke dalam suatu variabel.
+
+<div class="tabel">
+<table>
+<caption>Tabel 6Tipe Operator <em>Assignment</em></caption>
+<thead><tr><th>Operator</th><th>Keterangan Contoh</th></tr></thead>
+<tbody>
+<tr><td></td><td>Asumsi a = 10 dan b = 4</td></tr>
+<tr><td>\=</td><td>a = 10 Mengisikan nilai print (a) <em>(hasilnya 10)</em></td></tr>
+<tr><td>\+=</td><td>a += b Penambahan nilai print (a) <em>(hasilnya 14)</em></td></tr>
+<tr><td>\-=</td><td>a -= b Pengurangan nilai print (a) <em>(hasilnya 6)</em></td></tr>
+<tr><td>\*=</td><td>a \*= b Perkalian nilai print (a) <em>(hasilnya 40)</em></td></tr>
+<tr><td>/=</td><td>a /= b Pembagian nilai (pecahan) print (a) <em>(hasilnya 2.5)</em></td></tr>
+<tr><td>%=</td><td>a %= b Sisa hasil bagi nilai print (a) <em>(hasilnya 2)</em></td></tr>
+<tr><td>\*\*=</td><td>a \*= b Pemangkatan nilai print (a) <em>(hasilnya 10000)</em></td></tr>
+<tr><td>//=</td><td>a //= b Pembagian (bulat) print (a) <em>(hasilnya 2)</em></td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+<li>
+
+<p><strong>Operator</strong> <strong><em>String</em></strong></p>
+
+Operator <em>string</em> berfungsi untuk menyambung <em>string</em> satu dengan <em>string</em> yang lain. Hanya terdapat satu jenis operator <em>string</em>, yakni “+”.
+
+Contoh : “Belajar Python” + “di Praktikum Prokom”
+
+Hasilnya : Belajar Python di Praktikum Prokom
+
+</li>
+
+<li>
+
+<p><strong>Operator</strong> <strong><em>Bitwise</em></strong></p>
+
+Operator <em>bitwise</em> mirip dengan operator logika, namun operand yang digunakan berbentuk bit.
+
+<div class="tabel">
+<table>
+<caption>Tabel 7 Tipe Operator <em>Assignment</em></caption>
+<thead><tr><th>Operator</th><th>Keterangan</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td></td><td>Asumsi: a = 13 (0000 1101) b = 37 (0010 0101)</td><td></td></tr>
+<tr><td>&</td><td>Bitwise AND</td><td>a & b = 0000 0101</td></tr>
+<tr><td>\|</td><td>Bitwise OR</td><td>a \| b = 0010 1101</td></tr>
+<tr><td>^</td><td>Bitwise XOR</td><td>a ^ b = 0010 1000</td></tr>
+<tr><td>\~</td><td>Bitwise Not</td><td>\~a = 1111 0010</td></tr>
+<tr><td>\<\<</td><td>Bitwise shift left</td><td>a \<\< 2 = 0011 0100</td></tr>
+<tr><td>\>\></td><td>Bitwise shift right</td><td>a \>\> 2 = 0000 0011</td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+<li>
+
+<p><strong>Operator Keanggotaan (</strong><strong><em>Membership Operator</em></strong><strong>)</strong></p>
+
+Operator keanggotaan (<em>membership operator</em>) dalam pemrograman digunakan untuk memeriksa apakah suatu nilai atau objek adalah anggota dari sebuah koleksi data tertentu, seperti <em>list</em>, <em>set</em>, atau <em>dictionary</em>.
+
+<div class="tabel">
+<table>
+<caption>Tabel 8 Tipe Operator Keanggotaan</caption>
+<thead><tr><th>Operator</th><th>Keterangan</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td><em>in</em></td><td>Cek apakah nilai yang dicari ada di dalam himpunan, jika ada maka akan bernilai <em>True</em></td><td>List1 = \[1,2,3,4,5\] print (2 in List1) <em>(Hasilnya akan true)</em></td></tr>
+<tr><td><em>not in</em></td><td>Cek apakah nilai yang dicari tidak ada di dalam himpunan, jika tidak ada maka akn bernilai <em>True</em></td><td>List1 = \[1,2,3,4,5\] print (2 not in List1) <em>(Hasilnya akan false)</em></td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+<li>
+
+<p><strong>Operator Identitas (</strong><strong><em>Identity Operator</em></strong><strong>)</strong></p>
+
+Operator identitas (<em>identity operator</em>) adalah operator yang digunakan untuk memeriksa apakah dua objek adalah objek yang sama dalam memori, yaitu apakah mereka merujuk ke lokasi memori yang sama.
+
+<div class="tabel">
+<table>
+<caption>Tabel 9 Tipe Operator Keanggotaan</caption>
+<thead><tr><th>Operator</th><th>Keterangan</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td><em>is</em></td><td>Memeriksa apakah nilai di sebelah kiri operan memiliki identitas memori yang sama dengan nilai di sebelah kanan operan. Bila sama maka kondisi bernilai <em>True</em></td><td>a,b = 2 print (a is b) <em>(Hasilnya akan true)</em></td></tr>
+<tr><td><em>not is</em></td><td>Memeriksa apakah nilai di sebelah kiri operan memiliki identitas memori yang berbeda dengan nilai di sebelah kanan operan. Bila berbeda maka kondisi bernilai <em>True</em></td><td>a = 2 b = 8 print (a not is b) <em>(Hasilnya akan true)</em></td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+<li>
+
+<p><strong>Urutan Prioritas Operator dalan Python</strong></p>
+
+Urutan prioritas operator (<em>precedence operator</em>) dalam Python menentukan urutan di mana operator dievaluasi dalam sebuah ekspresi. Ini penting karena dapat mempengaruhi hasil akhir dari perhitungan.
+
+<div class="tabel">
+<table>
+<caption>Tabel 10 Tipe Operator Keanggotaan</caption>
+<thead><tr><th>Tingkat Prioritas</th><th>Operator</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>\*\*</td><td>Aritmatika</td></tr>
+<tr><td>2</td><td>\~, +, -</td><td>Bitwise</td></tr>
+<tr><td>3</td><td>\*, /, %, //</td><td>Aritmatika</td></tr>
+<tr><td>4</td><td>\+, -</td><td>Aritmatika</td></tr>
+<tr><td>5</td><td>\>\>, \<\<</td><td>Bitwise</td></tr>
+<tr><td>6</td><td>&</td><td>Bitwise</td></tr>
+<tr><td>7</td><td>^, \|</td><td>Bitwise</td></tr>
+<tr><td>8</td><td>\<=, \<, \>, \>=</td><td>Perbandingan</td></tr>
+<tr><td>9</td><td>\<\>, ==, !=</td><td>Perbandingan</td></tr>
+<tr><td>10</td><td>\=, %=, /=, //=, -=, +=, \*=, \*\*=</td><td>Penugasan</td></tr>
+<tr><td>11</td><td>is, is not</td><td>Identitas</td></tr>
+<tr><td>12</td><td>in, not in</td><td>Membership</td></tr>
+<tr><td>13</td><td>not, or, and</td><td>Logika</td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+</ol>
+
+### 1.6 <em>Data List</em>
+
+<em>Data list</em> adalah sebuah struktur yang digunakan untuk menyimpan banyak nilai sekaligus dalam satu variabel, dan dituliskan menggunakan tanda kurung siku \[\] dengan setiap elemen dipisahkan koma, misalnya kardus = \["buku", "pensil", "pulpen"\]. Untuk mengambil data di dalam list digunakan index, yaitu nomor urut posisi dari tiap elemen. Pada <em>array,</em> menghitung index mulai dari 0, bukan 1, sehingga kardus\[0\] akan menampilkan "buku" sebagai elemen pertama, kardus\[1\] menampilkan "pensil" sebagai elemen kedua, dan seterusnya sesuai urutan.
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g020.webp" w={649} h={227} lebar={250} alt="Gambar 33 Penulisan Program Data List">Gambar 33 Penulisan Program Data List <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g021.webp" w={562} h={220} lebar={216} alt="Gambar 34 Output Program Data List">Gambar 34 <em>Output</em> Program Data List <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+Data baru dapat ditambahkan pada <em>list</em> yang sudah dibuat sesuai kebutuhan dengan menggunakan append(). Metode ini akan menambahkan data tambahan pada posisi paling akhir dari list tanpa mengubah isi yang sudah ada sebelumnya. Sebagai contoh, apabila terdapat <em>list</em> kardus = \["buku", "pensil", "pulpen"\] kemudian diberikan perintah kardus.append("penggaris"), maka isi list akan berubah menjadi \["buku", "pensil", "pulpen", "penggaris"\]. Dengan demikian, list memiliki sifat yang fleksibel karena ukurannya dapat bertambah seiring dengan penambahan data.
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g022.webp" w={705} h={285} lebar={271} alt="Gambar 35 Penulisan Program Data List Menggunakan APPEND">Gambar 35 Penulisan Program Data List Menggunakan APPEND <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g023.webp" w={702} h={225} lebar={270} alt="Gambar 36 Output Program Data List Menggunakan APPEND">Gambar 36 <em>Output</em> Program Data List Menggunakan APPEND <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+Index pada list tidak hanya bisa ditulis dengan angka langsung, tetapi juga bisa berupa hasil dari operasi hitung. Misalnya pada perintah print(kardus\[4-2\]), bagian 4-2 terlebih dahulu dihitung oleh Python menjadi 2, sehingga sama dengan print(kardus\[2\]). Index pada list dimulai dari 0, maka kardus\[2\] akan mengambil elemen ketiga dari list. Jika isi list adalah \["buku", "pensil", "pulpen", "penggaris"\], maka output dari perintah tersebut adalah "pulpen".
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g024.webp" w={646} h={315} lebar={248} alt="Gambar 37 Penulisan Program Data List Menggunakan Index">Gambar 37 Penulisan Program Data List Menggunakan Index <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g025.webp" w={642} h={204} lebar={247} alt="Gambar 38 Output Program Data List Menggunakan Index">Gambar 38 <em>Output</em> Program Data List Menggunakan Index <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+### 1.7 Module & Library
+
+<em>Library</em> dalam Python adalah kumpulan modul dan package yang berisi fungsi, <em>class</em>, dan kode siap pakai untuk membantu menyelesaikan berbagai tugas tertentu. Dengan menggunakan modul atau <em>library</em>, kita tidak perlu menulis semua kode dari awal, cukup <em>import</em> modul atau <em>library</em> yang sesuai, lalu manfaatkan fungsi-fungsinya.
+
+<ol type="a">
+
+<li>
+
+Matplotlib
+
+Matplotlib adalah library <em>plotting 2D</em> yang digunakan untuk membuat grafik/gambar dua dimensi. Bisa menampilkan line plot, bar chart, histogram, scatter plot, dan lainnya. Sebelum menggunakan library ini diperlukan install labrary terlenih dahulu dengan menuliskan ”pip install matplotlib” pada terminator.
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g026.webp" w={927} h={368} lebar={357} alt="Gambar 39 Install Matplotlib">Gambar 39 Install Matplotlib <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g027.webp" w={672} h={409} lebar={258} alt="Gambar 40 Penulisan Program Menggunakan Matplotlib">Gambar 40 Penulisan Program Menggunakan Matplotlib <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g028.webp" w={435} h={342} lebar={167} alt="Gambar 41 Output Penulisan Program Menggunakan Matplotlib">Gambar 41 <em>Output</em> Penulisan Program Menggunakan Matplotlib <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Modul Random
+
+Modul random digunakan untuk menghasilkan angka acak. Misalnya untuk membuat permainan tebak angka, memilih data secara acak, atau simulasi.
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g029.webp" w={694} h={254} lebar={267} alt="Gambar 42 Penulisan Program Menggunakan Modul Random">Gambar 42 Penulisan Program Menggunakan Modul Random <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g030.webp" w={688} h={255} lebar={265} alt="Gambar 43 Output Program Menggunakan Modul Random">Gambar 43 <em>Output</em> Program Menggunakan Modul Random <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+<ol type="a" start={3}>
+
+<li>
+
+Modul Math
+
+Modul math adalah fungsi-fungsi untuk perhitungan matematika, seperti operasi trigonometri, logaritma, akar kuadrat, hingga konstanta matematika.
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g031.webp" w={636} h={223} lebar={245} alt="Gambar 44 Penulisan Program Menggunakan Modul Math">Gambar 44 Penulisan Program Menggunakan Modul Math <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g032.webp" w={669} h={224} lebar={257} alt="Gambar 45 Output Program Menggunakan Modul Math">Gambar 45 <em>Output</em> Program Menggunakan Modul Math <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Modul Os
+
+Modul os dipakai untuk berinteraksi dengan sistem operasi, misalnya membaca, mengganti nama file, atau menghapus file.
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g033.webp" w={722} h={275} lebar={278} alt="Gambar 46 Penulisan Program Menggunakan Modul Os">Gambar 46 Penulisan Program Menggunakan Modul Os <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g034.webp" w={536} h={82} lebar={206} alt="Gambar 47 Output Program Menggunakan Modul Os">Gambar 47 <em>Output</em> Program Menggunakan Modul Os <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+cls adalah perintah untuk melakukan <em>clear screen</em> atau membersihkan tampilan layar pada console. Dengan perintah ini, teks atau output yang sebelumnya muncul akan hilang sehingga layar terlihat kosong dan lebih rapi.
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Modul Datetime
+
+Modul datetime digunakan untuk berinteraksi dengan tanggal dan waktu, seperti membaca, menampilkan, menghitung selisih waktu.
+
+<ul>
+
+<li>
+
+<p><em>Input</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g035.webp" w={687} h={212} lebar={264} alt="Gambar 48 Penulisan Program Menggunakan Modul Datetime">Gambar 48 Penulisan Program Menggunakan Modul Datetime <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<Gambar src="/images/modul/logpem-2025-modul-2/g036.webp" w={656} h={220} lebar={252} alt="Gambar 49 Output Program Menggunakan Modul Datetime">Gambar 49 <em>Output</em> Program Menggunakan Modul Datetime <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+</li>
+
+</ol>

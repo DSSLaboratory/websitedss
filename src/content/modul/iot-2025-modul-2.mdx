@@ -1,0 +1,518 @@
+---
+judul: "Pengenalan Proses Input dalam Arduino"
+praktikum: internet-of-things
+pdf: iot-2025
+nomor: 2
+ringkasan: "Sensor ultrasonik, PIR, photoresistor, suhu, dan push button, sampai menampilkan hasilnya di LCD."
+halaman: 36
+---
+
+## 2.1 Tujuan Praktikum
+
+<ol>
+
+<li>
+
+Praktikan mampu memahami jenis dan kegunaan dari perangkat <em>input</em> dari arduino .
+
+</li>
+
+<li>
+
+Praktikan memahami mengenai pembuatan sistem <em>input</em> dalam Arduino.
+
+</li>
+
+<li>
+
+Praktikan mampu menggunakan perangkat <em>input</em> Arduino dan mampu mengintegrasikannya dengan perangkat <em>output.</em>
+
+</li>
+
+<li>
+
+Praktikan dapat mengaplikasikan penggunaan Arduino dalam sistem <em>input</em> pada masalah kehidupan sehari-hari.
+
+</li>
+
+</ol>
+
+## 2.2 Dasar Teori
+
+### 2.2.1 <em>Input</em>
+
+<em>Input</em> dalam sistem komputer merupakan proses masuknya sebuah perintah, informasi atau hasil pengindraan dari kondisi sekitar. Perangkat <em>input</em> merupakan sebuah perangkat yang memberikan data atau informasi masukan kepada komputer atau perangkat elektrik dengan tujuan sebagai sebuah tanda untuk melakukan proses atau sebagai sumber informasi pemrosesan sistem. Pada Arduino ada banyak perangkat <em>input</em>. Berikut adalah contoh dari perangkat <em>input</em>.
+
+<Ilustrasi nama="ultrasonik">Sensor ultrasonik mengukur waktu pantulan `t` (mikrodetik), lalu menghitung jarak `S` dalam cm.</Ilustrasi>
+
+<ol>
+
+<li>
+
+<p><strong>Sensor Ultrasonik</strong></p>
+
+Sensor ultrasonik adalah sebuah sensor yang berfungsi untuk mengubah besaran fisis(bunyi) menjadi besaran listrik dan sebaliknya. Cara kerja sensor ini didasarkan pada prinsip dari pantulan suatu gelombang suara sehingga dapat dipakai untuk menafsirkan eksistensi (jarak) suatu benda dengan frekuensi tertentu. Disebut sebagai sensor ultrasonik karena sensor ini menggunakan gelombang ultrasonik (bunyi ultrasonik). Berikut ini merupakan gambar dari sensor ultrasonik.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g001.webp" w={372} h={280} lebar={143} alt="Gambar 2. 1 Sensor Ultrasonik">Gambar 2. 1 Sensor Ultrasonik <small>Sumber: Tokopedia.com</small></Gambar>
+
+Gelombang ultrasonik adalah gelombang bunyi yang mempunyai frekuensi sangat tinggi yaitu di atas 20.000 Hz dan untuk sensor HC-SR04 umumnya menggunakan frekuensi sebesar 40.000 Hz. Bunyi ultrasonik tidak dapat di dengar oleh telinga manusia. Bunyi ultrasonik dapat didengar oleh anjing, kucing, kelelawar, dan lumba-lumba. Bunyi ultrasonik bisa merambat melalui zat padat, cair dan gas. Reflektivitas bunyi ultrasonik di permukaan zat padat hampir sama dengan reflektivitas bunyi ultrasonik di permukaan zat cair. Akan tetapi, gelombang bunyi ultrasonik akan diserap oleh tekstil dan busa. Berikut ini adalah beberapa aplikasi dari gelombang ultrasonik:
+
+</li>
+
+</ol>
+
+<ul>
+
+<li>
+
+<strong>Dalam bidang kesehatan</strong>, gelombang ultrasonik bisa digunakan untuk melihat organ-organ dalam tubuh manusia seperti untuk mendeteksi tumor, liver, otak dan menghancurkan batu ginjal. Gelombang ultrasonik juga dimanfaatkan pada alat USG (ultrasonografi) yang biasa digunakan oleh dokter kandungan.
+
+</li>
+
+<li>
+
+<strong>Dalam bidang industri</strong>, gelombang ultrasonik digunakan untuk mendeteksi keretakan pada logam, meratakan campuran besi dan timah, meratakan campuran susu agar homogen, mensterilkan makanan yang diawetkan dalam kaleng, dan membersihkan benda benda yang sangat halus. Gelombang ultrasonik juga bisa digunakan untuk mendeteksi keberadaan mineral maupun minyak bumi yang tersimpan di dalam perut bumi.
+
+</li>
+
+<li>
+
+<strong>Dalam bidang pertahanan</strong>, Gelombang ultrasonik digunakan sebagai sonar atau alat navigasi, baik di darat maupun di dalam air. Gelombang ultrasonik digunakan oleh kapal untuk mengetahui keberadaan kapal selam, dipasang pada kapal selam untuk mendeteksi kapal di permukaan air, serta untuk mengukur kedalaman laut..
+
+Pada sensor ultrasonik, gelombang ultrasonik dibangkitkan melalui sebuah alat yang disebut dengan piezoelektrik dengan frekuensi tertentu. Piezoelektrik ini akan menghasilkan gelombang ultrasonik (umumnya berfrekuensi 40kHz) ketika sebuah osilator diterapkan pada benda tersebut. Secara umum, alat ini akan menembakkan gelombang ultrasonik menuju suatu area atau suatu target. Setelah gelombang menyentuh permukaan target, maka target akan memantulkan kembali gelombang tersebut. Gelombang pantulan dari target akan ditangkap oleh sensor, kemudian sensor menghitung selisih antara waktu pengiriman gelombang dan waktu gelombang pantul diterima.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g002.webp" w={377} h={200} lebar={145} alt="Gambar 2. 2 Cara Kerja Sensor Ultrasonik">Gambar 2. 2 Cara Kerja Sensor Ultrasonik <small>Sumber: nofgipiston.wordpress.com</small></Gambar>
+
+Karena kecepatan bunyi adalah 340 m/s, maka rumus untuk mencari
+
+<Gambar rumus src="/images/modul/iot-2025-modul-2/r003.webp" w={164} h={82} lebar={63} alt="340 . t S = 2" />
+
+Di mana S merupakan jarak antara sensor ultrasonik dengan benda (bidang pantul), dan t adalah selisih antara waktu pemancaran gelombang oleh <em>transmitter</em> dan waktu ketika gelombang pantul diterima oleh <em>receiver</em>. HC-SR04 merupakan sensor ultrasonik siap pakai, yaitu satu alat yang berfungsi sebagai pengirim, penerima, dan pengontrol gelombang ultrasonik. Alat ini dapat digunakan untuk mengukur jarak benda dari 2 cm hingga 4 m dengan akurasi 3 mm.
+
+Dengan demikian, untuk menghitung jarak yang hanya maksimal 4 m, maka rumus di atas harus dimodifikasi atau disesuaikan satuannya. Mikrokontroler dapat bekerja pada orde mikrosekon (1 s = 1.000.000 μs), dan satuan jarak dapat diubah ke satuan sentimeter (1 m = 100 cm). Oleh sebab itu, rumus di atas dapat diperbarui menjadi:
+
+<Gambar rumus src="/images/modul/iot-2025-modul-2/r004.webp" w={326} h={196} lebar={125} alt="100 340 ( ) . t 1000000 S = 2 0,034 . t S = 2" />
+
+Berikut ini merupakan gambar pin pada sensor ultrasonik.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g005.webp" w={366} h={302} lebar={141} alt="Gambar 2. 3 Pin Sensor Ultrasonik">Gambar 2. 3 Pin Sensor Ultrasonik <small>Sumber: howtomechatronics.com</small></Gambar>
+
+Alat ini memiliki 4 pin, pin VCC, G, <em>Trigger</em>, dan <em>Echo</em>. Pin VCC untuk listrik positif dan GND untuk ground-nya. Pin <em>Trigger</em> untuk trigger keluarnya sinyal dari sensor dan pin <em>Echo</em> untuk menangkap sinyal pantul dari benda. Cara menggunakan alat ini yaitu:
+
+</li>
+
+<li>
+
+Ketika memberikan tegangan positif pada pin <em>Trigger</em> selama 10μS, maka sensor akanmengirimkan 8 step sinyal ultrasonik dengan frekuensi 40kHz.
+
+</li>
+
+<li>
+
+Selanjutnya, sinyal akan diterima pada pin <em>Echo.</em>
+
+</li>
+
+<li>
+
+Untuk mengukur jarak benda yang memantulkan sinyal tersebut, selisih waktu ketikamengirim dan menerima sinyal digunakan untuk menentukan jarak benda tersebut.
+
+</li>
+
+<li>
+
+Rumus untuk menghitung jaraknya adalah S = (0.034 \*t) /2 cm.
+
+Berikut adalah visualisasi dari sinyal yang dikirimkan oleh sensor HC-SR04.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g006.webp" w={732} h={229} lebar={282} alt="Gambar 2. 4 Visualisasi Sensor HC-SR04">Gambar 2. 4 Visualisasi Sensor HC-SR04 <small>Sumber: birolistrik.com</small></Gambar>
+
+Berikut adalah visualisasi dari rangkaian Sensor Jarak dengan HC-SR04.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g007.webp" w={650} h={433} lebar={250} alt="Gambar 2. 5 Rangkaian Sensor HC-05">Gambar 2. 5 Rangkaian Sensor HC-05 <small>Sumber: tinkercad.com</small></Gambar>
+
+Berikut merupakan salah satu contoh sketch program sensor jarak dengan sensor ultrasonik.
+
+<p class="kep">Tabel 2. 1 <em>Sketch</em> Sensor Ultrasonik</p>
+
+```cpp
+ // Panduan Praktikum
+ // Internet of Things
+ // koder DSS
+
+const int pTrig = 9;
+const int pEcho = 10;
+
+ void setup() {
+Serial.begin(9600);
+pinMode(pTrig, OUTPUT);
+  pinMode(pEcho, INPUT);
+  }
+
+long durasi = 0;
+void loop() {
+//trigger selama 10μs
+digitalWrite(pTrig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(pTrig, LOW);
+
+  durasi = pulseIn (pEcho, HIGH);
+ Serial.print("Durasi: ");
+Serial.print(durasi);
+
+Serial.print(", Jarak: ");
+ Serial.println((durasi *0.034)/2);
+delay(1000);
+
+
+}
+```
+
+Program pada <em>Sketch</em> 7.1 akan mengaktifkan pin <em>Trigger</em> selama 10μs, kemudian akan menunggu hingga pin <em>Echo</em> bernilai HIGH. Fungsi <em>pulseIn()</em> akan memerintahkan sistem untuk menunggu hingga pin <em>Echo</em> bernilai HIGH. Lama proses menunggu akan dianggap sebagai durasi pengiriman + penerimaan sinyal <em>echo</em> yang dipantulkan oleh benda. Sedikit penjelasan tentang fungsi <em>pulseIn()</em>, fungsi ini standarnya memiliki 3 parameter, 2 parameter Pin dan Value dan 1 parameter <em>Timeout</em> sebagai parameter tambahan:
+
+</li>
+
+</ul>
+
+pulseIn(Pin, Value);
+
+pulseIn(Pin,Value,
+
+Timeout);
+
+Pada parameter Value, bisa memasukkan HIGH atau LOW, Arduino akan menunggu hingga kondisi tersebut dipenuhi. Sedangkan <em>Timeout</em> digunakan ketika dalam waktu tertentu kondisi belum juga terpenuhi.
+
+<ol start={2}>
+
+<li>
+
+<p><strong>PIR Sensor</strong></p>
+
+PIR (<em>Passive Infrared Receiver</em>) adalah perangkat input pada Arduino yang berfungsi mendeteksi perubahan radiasi inframerah di lingkungan sekitar yang umumnya berasal dari pergerakan manusia atau objek. Sensor PIR menggunakan komponen pyroelectric yang mampu mendeteksi pancaran inframerah dalam jangkauan tertentu. Berikut adalah gambar dari sensor PIR:
+
+<Gambar src="/images/modul/iot-2025-modul-2/g008.webp" w={376} h={201} lebar={145} alt="Gambar 2. 6 Sensor PIR">Gambar 2. 6 Sensor PIR <small>Sumber: Tokopedia.com</small></Gambar>
+
+Sensor PIR memiliki 3 buah kaki, sebuah kaki berfungsi sebagai GND, satu kaki berfungsi sebagai <em>power</em>, dan satu kaki sebagai pin. Cara kerja dari sensor pir adalah sensor infrared akan memindai lingkungan sekitar, jika ada gerakan sensor inframerah akan mengirimkan sinyal kepada mikrokontroller bahwa terdeteksi sebuah gerakan. Berikut adalah contoh rangkaian PIR sensor.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g009.webp" w={812} h={506} lebar={312} alt="Gambar 2. 7 Rangkaian Sensor PIR">Gambar 2. 7 Rangkaian Sensor PIR <small>Sumber: tinkercad.com</small></Gambar>
+
+Berikut merupakan kode untuk menjalankan rangkaian.
+
+<p class="kep">Tabel 2. 2 <em>Sketch</em> PIR</p>
+
+```cpp
+ #define PirPin 12
+ int motion;
+ void setup()
+{
+ Serial.begin(9600);
+pinMode(PirPin,INPUT);
+ }
+ void loop ()
+{
+motion=digitalRead(PirPin);
+   if (motion == 1)
+   {
+   Serial.println("There is a Motion...");
+}
+else
+{
+Serial.println("There is no Motion...");
+   }
+  }
+```
+
+</li>
+
+<li>
+
+<p><strong><em>Photoresistor</em></strong></p>
+
+<em>Photoresistor</em> atau sensor cahaya merupakan sebuah sensor Arduino yang menerima rangsangan cahaya yang ada di sekitar. <em>Photoresistor</em> merupakan sebuah <em>resistor</em> yang terbuat dari sel cahaya yang sensitif terhadap cahaya. Berikut adalah gambar sensor cahaya.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g010.webp" w={266} h={243} lebar={102} alt="Gambar 2. 8 Photoresistor">Gambar 2. 8 Photoresistor <small>Sumber: Tokopedia.com</small></Gambar>
+
+Photoresistor atau LDR (<em>Light Dependent Resistor)</em> memiliki dua kaki terminal. Salah satu kaki dihubungkan ke tegangan positif (VCC), sedangkan kaki lainnya dihubungkan ke pin analog Arduino dan ke <em>ground</em> (GND/negatif) dengan ditambahkan resistor<em>.</em> Cara kerja photoresistor atau LDR adalah menerima cahaya dari lingkungan sekitar sehingga nilai hambatannya berubah sesuai intensitas cahaya yang diterima. Perubahan hambatan tersebut menghasilkan perubahan tegangan yang kemudian dibaca oleh mikrokontroler melalui pin analog untuk diolah sesuai program yang digunakan. Berikut adalah contoh rangkaian <em>photoresistor</em>.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g011.webp" w={669} h={324} lebar={257} alt="Gambar 2. 9 Rangkaian Sensor Photoresistor">Gambar 2. 9 Rangkaian Sensor Photoresistor <small>Sumber: tinkercad.com</small></Gambar>
+
+Berikut adalah kode yang digunakan untuk mengoperasikannya.
+
+<p class="kep">Tabel 2. 3 <em>Sketch</em> Photoresistor</p>
+
+```cpp
+ int ldrPin = A0;
+ int ledPin = 13;
+ int nilaiLDR = 0;
+
+ void setup() {
+pinMode(ledPin, OUTPUT);
+ }
+ void loop() {
+nilaiLDR = analogRead(ldrPin);
+
+    if (nilaiLDR < 500) {
+      digitalWrite(ledPin, HIGH);
+    } else {
+digitalWrite(ledPin, LOW);
+}
+delay(200);
+}
+```
+
+</li>
+
+<li>
+
+<p><strong><em>Temperature Sensor</em></strong></p>
+
+<em>Temperature sensor</em> adalah sebuah sensor yang digunakan untuk mendeteksi suhu yang ada di sekitar perangkat. Sensor yang sering digunakan adalah sensor LM35 yang mampu mendeteksi suhu pada rentang -55°C hingga 150°C. Selain itu terdapat sensor lain yaitu DHT22 merupakan sensor suhu dan kelembapan yang memiliki kalibrasi lebih baik serta melakukan konversi data secara internal sehingga hasil pengukuran dalam satuan Celsius dapat langsung dikirim dalam bentuk digital dan dibaca oleh mikrokontroler tanpa konversi tambahan. Berikut merupakan gambar dari sensor suhu LM35.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g012.webp" w={329} h={357} lebar={127} alt="Gambar 2. 10 Sensor LM35">Gambar 2. 10 Sensor LM35 <small>Sumber: shopee.com</small></Gambar>
+
+<em>Temperature sensor</em> LM35 memiliki 3 kaki, satu kaki sebagai VCC, satu kaki sebagai pin analog <em>out</em>, dan satu kaki sebagai GND. Cara kerja sensor suhu adalah sensor suhu akan memindai suhu sekitar dan mengkonversi hasil penghitungan suhu menjadi sebuah aliran listrik sebagai sebuah data yang akan dikirimkan kepada <em>mikrokontroller</em> untuk diproses. Berikut adalah gambar dari rangkaian arduino sensor suhu menggunakan sensor LM35.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g013.webp" w={919} h={373} lebar={353} alt="Gambar 2. 11 Rangkaian Sensor LM35">Gambar 2. 11 Rangkaian Sensor LM35 <small>Sumber: tinkercad.com</small></Gambar>
+
+</li>
+
+</ol>
+
+Berikut adalah kode yang digunakan untuk menjalankan rangkaian.
+
+<p class="kep">Tabel 2. 4 <em>Sketch</em> LM35</p>
+
+```cpp
+ void setup()
+ {
+ Serial.begin(9600);
+}
+
+void loop()
+ {
+ // Membaca nilai analog dari sensor pada pin A0 dan menyimpannya ke
+ variabel Vol
+  float Vol = analogRead(A0);
+// Mengubah nilai analog menjadi suhu dalam derajat Celsius menggunakan
+ rumus kalibrasi lalu menampilkannya pada Serial Monitor
+
+Serial.println((100.0/205.0)*(Vol-153.0)+25.0);
+delay(500);
+  }
+```
+
+Berikut ini merupakan gambar dari sensor DHT 22.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g014.webp" w={472} h={426} lebar={182} alt="Gambar 2. 12 Sensor DHT 22">Gambar 2. 12 Sensor DHT 22 <small>Sumber: Lazada.com</small></Gambar>
+
+<em>Sensor</em> suhu dan kelembapan DHT22 memiliki 4 kaki, yaitu satu kaki sebagai VCC, satu kaki sebagai Data (digital), satu kaki sebagai NC (<em>Not Connected</em>/tidak digunakan), dan satu kaki sebagai GND. Cara kerja sensor DHT22 adalah sensor akan mendeteksi suhu dan kelembapan udara di sekitar, kemudian mengolahnya di dalam sensor menjadi data digital. Data tersebut dikirim melalui pin Data ke mikrokontroler untuk diproses lebih lanjut. Perbedaan antara LM35 dan DHT22 terletak pada jenis data dan cara pembacaannya. LM35 hanya mengukur suhu dan menghasilkan sinyal analog berupa tegangan, sehingga perlu dikonversi terlebih dahulu menggunakan ADC (Analog to Digital Converter) pada mikrokontroler. Sedangkan DHT22 dapat mengukur suhu sekaligus kelembapan dan langsung menghasilkan data digital, sehingga bisa dibaca tanpa konversi dan lebih stabil terhadap gangguan (<em>noise</em>). Berikut <em>ini</em> merupakan adalah gambar dari rangkaian arduino sensor suhu menggunakan sensor DHT22.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g015.webp" w={621} h={474} lebar={239} alt="Gambar 2. 13 Rangkaian Sensor DHT 22">Gambar 2. 13 Rangkaian Sensor DHT 22 <small>Sumber: tinkercad.com</small></Gambar>
+
+Berikut adalah <em>kode</em> yang digunakan untuk menjalankan rangkaian.
+
+<p class="kep">Tabel 2. 5 <em>Sketch</em> DHT22</p>
+
+```cpp
+ #include "DHT.h"
+
+ const int DHTPIN = 2;
+const int LEDPIN = 13;
+const int DHTTYPE = DHT22;
+
+ DHT dht(DHTPIN, DHTTYPE);
+ void setup() {
+Serial.begin(9600);
+dht.begin();
+  pinMode(LEDPIN, OUTPUT);
+ }
+
+  void loop() {
+   float suhu = dht.readTemperature();
+
+   if (isnan(suhu)) {
+    Serial.println("Sensor error");
+    return;
+   }
+
+   Serial.print("Suhu: ");
+   Serial.print(suhu);
+   Serial.println(" C");
+
+   if (suhu > 20) {
+    digitalWrite(LEDPIN, HIGH);
+   } else {
+    digitalWrite(LEDPIN, LOW);
+   }
+   delay(2000);
+  }
+```
+
+<ol start={5}>
+
+<li>
+
+<p><strong><em>Push Button</em></strong></p>
+
+</li>
+
+</ol>
+
+<em>Push button</em> didefinisikan sebagai sakelar mekanis sederhana yang berfungsi untuk mengirimkan sinyal logika diskrit (High atau Low) ke pin input mikrokontroler melalui mekanisme penutupan kontak listrik sementara (Margolis, 2012). <em>Push button</em> adalah komponen sakelar sederhana yang berfungsi untuk menghubungkan atau memutuskan aliran arus listrik dalam suatu rangkaian secara sementara (momentary). Dalam konteks Arduino, push button digunakan sebagai perangkat input digital yang memberikan sinyal kepada mikrokontroler berdasarkan interaksi fisik pengguna (Hughes, 2016). Berikut ini merupakan gambar dan tabel Fungsi Kaki Push Button.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g016.webp" w={525} h={463} lebar={202} alt="Gambar 2. 14 Push Button">Gambar 2. 14 <em>Push Button</em> <small>Sumber: Tokopedia.com</small></Gambar>
+
+<div class="tabel">
+<table>
+<caption>Tabel 2. 6 Pin <em>Push Button</em></caption>
+<tbody>
+<tr><td>Kaki</td><td>Simbol</td><td>Fungsi</td></tr>
+<tr><td>Pin A & B</td><td>Input/Output</td><td>Pasangan jalur pertama yang terhubung internal</td></tr>
+<tr><td>Pin C & D</td><td>Input/Output</td><td>Pasangan jalur kedua yang terhubung internal</td></tr>
+</tbody>
+</table>
+</div>
+
+Berdasarkan karakteristik tersebut, pemasangan <em>push button</em> pada Arduino memerlukan perhatian khusus pada penggunaan resistor. Penjelasan singkat mengenai konfigurasi <em>Pull-up</em> dan <em>Pull-down</em>:
+
+<ul>
+
+<li>
+
+<em>Floating</em>: Kondisi di mana pin input Arduino tidak terhubung ke mana pun (mengambang), sehingga nilai logikanya bisa berubah-ubah secara tidak menentu akibat gangguan elektromagnetik.
+
+</li>
+
+<li>
+
+<em>Pull-down</em> Resistor: Menggunakan resistor (biasanya 10k Ohm) yang dihubungkan ke GND agar saat tombol tidak ditekan, pin input tetap bernilai LOW secara stabil.
+
+</li>
+
+<li>
+
+<em>Internal Pull-up:</em> Fitur pada Arduino yang memungkinkan kita menggunakan resistor internal melalui pemrograman, sehingga pemasangan kabel menjadi lebih sederhana tanpa perlu resistor fisik tambahan.
+
+</li>
+
+</ul>
+
+Untuk merangkai <em>Push Button</em> (Konfigurasi <em>Pull-down</em>), Anda membutuhkan satu buah resistor 10k Ohm dan beberapa kabel jumper:
+
+<ol>
+
+<li>
+
+Satu kaki <em>push button</em> disambungkan ke 5V Arduino.
+
+</li>
+
+<li>
+
+Kaki diseberangnya disambungkan ke Pin Digital 2 Arduino.
+
+</li>
+
+<li>
+
+Kaki yang sama (Pin Digital 2) juga disambungkan ke Resistor 10k Ohm yang menuju ke GND.
+
+Berikut merupakan Sketch untuk program dasar pembacaan <em>Push Button</em>.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g017.webp" w={918} h={300} lebar={353} alt="Gambar 2. 15 Rangkaian Push Button">Gambar 2. 15 Rangkaian <em>Push Button</em> <small>Sumber: tinkercad.com</small></Gambar>
+
+<p class="kep">Tabel 2. 7 <em>Sketch Push Button</em></p>
+
+```cpp
+int button= 2;
+int nilaitombol;
+int count;
+int led= 13;
+
+void setup(){
+pinMode(button, INPUT_PULLUP);
+pinMode(led, OUTPUT);
+}
+
+void loop(){
+nilaitombol= digitalRead(button);
+if(nilaitombol == 0){
+count++;
+delay(200);
+if(count==1){
+digitalWrite(led, HIGH);
+}
+if(count==2){
+digitalWrite(led, LOW);
+count=0;
+}
+}
+}
+```
+
+</li>
+
+</ol>
+
+Pada Arduino, pengendalian input digital tidak memerlukan library khusus seperti LCD, namun menggunakan fungsi bawaan bahasa C Arduino. Perintah pada baris ke-7 adalah untuk melakukan inisialisasi mode pin menggunakan fungsi pinMode().
+
+Fungsi digitalRead(pin) memiliki 1 parameter wajib yaitu nomor pin digital yang ingin dibaca statusnya. Fungsi ini akan mengembalikan nilai HIGH jika ada tegangan yang masuk ke pin tersebut, dan LOW jika tidak ada. Ini mirip dengan fungsi analogRead(), namun hanya mengenal dua kondisi pasti (0 atau 1).
+
+Fungsi digitalWrite(pin, value) berfungsi untuk memberikan instruksi kepada pin output (dalam hal ini LED). Jika tombol memberikan status HIGH, maka perintah digitalWrite(ledPin, HIGH) akan mengeksekusi penyalaan lampu.
+
+Satu hal penting dalam penggunaan push button adalah fenomena Bouncing, yaitu adanya getaran mekanis saat tombol ditekan yang membuat Arduino membaca sinyal HIGH-LOW berkali-kali dalam waktu sangat singkat. Untuk mengatasi ini, biasanya ditambahkan fungsi delay() singkat atau menggunakan library khusus seperti Bounce2.h untuk proses <em>debouncing</em>.
+
+## 2.3 Integrasi Sistem <em>Input</em> dan <em>Output</em>
+
+Pada banyak keadaan, perangkat IoT Arduino menggunakan kombinasi perangkat input dan output untuk membentuk suatu sistem yang memiliki fungsi tertentu. Perangkat input berperan membaca kondisi yang ada, sedangkan perangkat <em>output</em> digunakan untuk menyampaikan informasi dari kondisi tersebut. Contoh perangkat Arduino yang menggunakan <em>input</em> dan <em>output</em> adalah alat penghitung jarak yang memanfaatkan sensor ultrasonik sebagai input untuk mengukur jarak, serta LCD sebagai <em>output</em> untuk menampilkan hasil pengukuran. Berikut ini merupakan gambar rangkaiannya.
+
+<Gambar src="/images/modul/iot-2025-modul-2/g018.webp" w={770} h={392} lebar={296} alt="Gambar 2. 16 Rangkaian Sensor Jarak dan LCD">Gambar 2. 16 Rangkaian Sensor Jarak dan LCD <small>Sumber: Tinkercad.com</small></Gambar>
+
+Cara kerja rangkaian tersebut adalah sensor ultrasonik mengukur jarak yang diberikan, lalu input berupa data jarak akan diproses dalam mikrokontroler untuk mengkonversikan ukuran jarak yang didapat sensor ultrasonik agar menjadi ukuran dalam satuan centimeter dan inchi, kemudian informasi jarak yang sudah dikonversi tersebut akan ditampilkan melalui perangkat output berupa LCD agar pengguna dapat mengetahui jarak yang dipindai oleh sensor ultrasonik. berikut adalah kode yang digunakan dalam rangkaian tersebut.
+
+<p class="kep">Tabel 2. 8 <em>Sketch</em> Integrasi Input dan Output</p>
+
+```cpp
+ #include <Wire.h>
+ #include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+int trigPin = 8;
+int echoPin = 9;
+ float distance;
+ float duration;
+
+ void setup() {
+    pinMode(trigPin, OUTPUT);
+    pinMode(echoPin, INPUT);
+    lcd.init();
+    lcd.backlight();
+    lcd.setCursor(0,0);
+    lcd.print("ULTRASONIC");
+    lcd.setCursor(0,1);
+    lcd.print("Sensor Demo");
+    delay(1000);
+  }
+
+  void loop() {
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+
+    duration = pulseIn(echoPin, HIGH);
+    distance = duration * 0.0343 / 2;
+
+    lcd.clear();
+    lcd.setCursor(0,0);
+    lcd.print(distance);
+    lcd.print(" cm");
+
+   lcd.setCursor(0,1);
+    lcd.print(distance / 2.54);
+    lcd.print(" in");
+
+    delay(100);
+  }
+```

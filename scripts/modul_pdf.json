@@ -1,0 +1,140 @@
+{
+  "logpem25": {
+    "file": "MODUL LOGPEM 2025_2026.pdf",
+    "id": "logpem-2025",
+    "judul": "Modul Pembelajaran Logika Pemrograman 2025/2026",
+    "praktikum": "logika-pemrograman",
+    "bahasa": "python",
+    "geser": 1,
+    "atas": 95,
+    "bawah": 765,
+    "kanan": 541,
+    "bagian": [
+      ["modul-1", 1, 8, 26, "Pengenalan Logika Pemrograman", "Algoritma, flowchart, pseudocode, VS Code, variabel, tipe data, operator, dan input-output di Python."],
+      ["modul-2", 2, 27, 48, "Percabangan dan Pengulangan", "IF, FOR, WHILE, operator lanjutan, list, dan modul bawaan Python."],
+      ["modul-3", 3, 49, 67, "Penerapan Pola Logika dan Fungsi Dasar", "Pola pencarian, seleksi, validasi, fungsi, ekspor Excel, grafik, statistik, dan file ZIP."]
+    ],
+    "sisip": {
+      "modul-1": [
+        ["1.6.1 Variabel", "<Ilustrasi nama=\"variabel\">Satu nama menyimpan satu nilai. Nilai `stok` diganti, namanya tetap.</Ilustrasi>"]
+      ],
+      "modul-2": [
+        ["1.1 Percabangan", "<Ilustrasi nama=\"percabangan\">Syarat yang sama, dua nilai stok, dua jalur yang berbeda.</Ilustrasi>"],
+        ["1.2 Perulangan", "<Ilustrasi nama=\"perulangan\">Tiap putaran `i` bertambah satu dan satu hasil keluar, seperti `for i in range(1, 5)`.</Ilustrasi>"]
+      ],
+      "modul-3": [
+        ["1.2 Fungsi", "<Ilustrasi nama=\"fungsi\">Masukan diolah di dalam fungsi, lalu hasilnya dikembalikan dengan `return`.</Ilustrasi>"]
+      ]
+    }
+  },
+  "iot": {
+    "file": "MODUL IOT FIX_2025_2026.pdf",
+    "id": "iot-2025",
+    "judul": "Modul Pembelajaran Internet of Things 2025/2026",
+    "praktikum": "internet-of-things",
+    "atas": 68,
+    "bawah": 778,
+    "kanan": 526,
+    "bahasa": "cpp",
+    "buang": ["PENGENALAN ARDUINO DAN FUNGSI OUTPUT ARDUINO", "PENGENALAN PROSES INPUT DALAM ARDUINO", "INTEGERASI INPUT DAN OUTPUT PADA ARDUINO"],
+    "bagian": [
+      ["modul-1", 1, 7, 35, "Pengenalan Arduino dan Fungsi Output Arduino", "Struktur program Arduino, pin GPIO, LED, buzzer, seven segment, LCD, motor, dan simulasi di Tinkercad."],
+      ["modul-2", 2, 36, 53, "Pengenalan Proses Input dalam Arduino", "Sensor ultrasonik, PIR, photoresistor, suhu, dan push button, sampai menampilkan hasilnya di LCD."],
+      ["modul-3", 3, 54, 60, "Integrasi Input dan Output pada Arduino", "Menggabungkan sensor dan output lewat Bluetooth HC-05 dan aplikasi terminal di HP."]
+    ],
+    "sisip": {
+      "modul-1": [
+        ["1.2.5 Struktur Dasar", "<Ilustrasi nama=\"setuploop\">`setup()` berjalan sekali. `loop()` berputar terus, di sini membuat LED berkedip.</Ilustrasi>"]
+      ],
+      "modul-2": [
+        ["2.2.1 ", "<Ilustrasi nama=\"ultrasonik\">Sensor ultrasonik mengukur waktu pantulan `t` (mikrodetik), lalu menghitung jarak `S` dalam cm.</Ilustrasi>"]
+      ],
+      "modul-3": [
+        ["3.2.5 ", "<Ilustrasi nama=\"bluetooth\">Karakter `1` dikirim dari HP, diterima HC-05, dibaca Arduino, lalu buzzer berbunyi seperti di contoh 3.2.6.</Ilustrasi>"]
+      ]
+    }
+  },
+  "sikom": {
+    "file": "MODUL SIKOM 2025_2026.pdf",
+    "id": "simkom-2025",
+    "judul": "Modul Pembelajaran Simulasi Komputer 2025/2026",
+    "praktikum": "simulasi-komputer",
+    "atas": 90,
+    "bawah": 775,
+    "kanan": 541,
+    "buang": ["TEORI PEMODELAN DAN SIMULASI", "SOFTWARE", "MENJALANKAN SIMULASI DAN PELAPORAN", "STUDI KASUS"],
+    "bagian": [
+      ["bab-1", 1, 10, 29, "Teori Pemodelan dan Simulasi", "Sistem, model, simulasi, sistem antrian, dan langkah menyusun model simulasi."],
+      ["bab-2", 2, 30, 48, "Software ExtendSim", "Library, blok, konektor, koneksi, dan label blok di ExtendSim."],
+      ["bab-3", 3, 49, 55, "Menjalankan Simulasi dan Pelaporan", "Simulation setup, menjalankan simulasi, dan membaca report."],
+      ["bab-4", 4, 56, 84, "Studi Kasus", "Delapan kasus: pencucian mobil, bank, lini produksi, kanban, salon, fotokopi, dan roller coaster."]
+    ],
+    "sisip": {
+      "bab-1": [
+        ["1.5 Sistem Antrian", "<Ilustrasi nama=\"antrian\">Satu server dengan disiplin FIFO: yang datang lebih dulu dilayani lebih dulu.</Ilustrasi>"]
+      ],
+      "bab-2": [
+        ["2.2 Blok ExtendSim", "<Ilustrasi nama=\"blok\">Empat blok dasar. Item mengalir dari Create sampai Exit.</Ilustrasi>"]
+      ]
+    }
+  },
+  "vba": {
+    "file": "Modul Pelatihan Microsoft Excel Virtual Basic.pdf",
+    "id": "vba-2026",
+    "judul": "Modul Macro VBA Excel",
+    "praktikum": "vba",
+    "atas": 50,
+    "bawah": 775,
+    "kanan": 541,
+    "bahasa": "vb",
+    "vba": true,
+    "mono": true,
+    "bagian": [
+      ["chapter-1", 1, 8, 17, "Overview & Scale", "Mengenal VBA dan menyiapkan Excel: Developer Tab, Trust Center, dan jenis file macro."],
+      ["chapter-2", 2, 18, 35, "Creating Your Initial Macro", "Merekam macro, Visual Basic Editor, special cells, dan menyalin data dengan macro."],
+      ["chapter-3", 3, 36, 46, "Object Reference Library", "Pustaka objek, model objek VBA, properti, dan metode."],
+      ["chapter-4", 4, 47, 59, "Control and Looping", "Tipe data, With, If Then, For Each, For Next, dan Do Loop."],
+      ["chapter-5", 5, 60, 100, "UserForm", "Membuat UserForm, memakai Toolbox, dan studi kasus lengkap beserta lampirannya."]
+    ],
+    "sisip": {
+      "chapter-2": [
+        ["2.1 ", "<Ilustrasi nama=\"makro\">Langkah direkam sekali, lalu macro menjalankannya lagi kapan saja.</Ilustrasi>"]
+      ],
+      "chapter-3": [
+        ["3.3 Model Objek", "<Ilustrasi nama=\"objek\">Objek Excel bersarang: untuk sampai ke satu sel, kode menyebut induknya dari luar ke dalam.</Ilustrasi>"]
+      ],
+      "chapter-4": [
+        ["4.5 ", "<Ilustrasi nama=\"perulangan\">For Next menjalankan baris yang sama untuk tiap nilai `i`.</Ilustrasi>"]
+      ],
+      "chapter-5": [
+        ["5.1.1 ", "<Ilustrasi nama=\"userform\">Pengguna mengisi form, lalu VBA menulis isinya ke baris baru di worksheet.</Ilustrasi>"]
+      ]
+    },
+    "ganti": {
+      "chapter-1": [
+        ["<tr><td>Disable all <em>Macro</em>s without notification Disable all <em>Macro</em>s with notification Disable all <em>Macro</em>s except digitally signed <em>Macro</em>s Enable all <em>Macro</em>s (not recommended, potentially dangerous <em>code</em> can run)</td><td><em>File</em> yang berisi <em>Macro</em> akan dinonaktifkan otomatis dan tidak dapat dijalankan Ketika <em>file</em> terbuka, <em>Macro</em>s otomatis nonaktif dan akan berjalan jika diaktifkan terlebih dahulu <em>Macro</em>s akan otomatis jalan jika ada <em>file</em> excel yang berisi <em>Macro</em> dengan digitally signed oleh <em>Trust</em>ed publisher <em>Macro</em>s otomatis akan jalan ketika <em>file</em> dibuka namun pilihan ini tidak direkomendasikan karena rawan</td></tr>", "<tr><td>Disable all <em>Macro</em>s without notification</td><td><em>File</em> yang berisi <em>Macro</em> akan dinonaktifkan otomatis dan tidak dapat dijalankan</td></tr>\n<tr><td>Disable all <em>Macro</em>s with notification</td><td>Ketika <em>file</em> terbuka, <em>Macro</em>s otomatis nonaktif dan akan berjalan jika diaktifkan terlebih dahulu</td></tr>\n<tr><td>Disable all <em>Macro</em>s except digitally signed <em>Macro</em>s</td><td><em>Macro</em>s akan otomatis jalan jika ada <em>file</em> excel yang berisi <em>Macro</em> dengan digitally signed oleh <em>Trust</em>ed publisher</td></tr>\n<tr><td>Enable all <em>Macro</em>s (not recommended, potentially dangerous <em>code</em> can run)</td><td><em>Macro</em>s otomatis akan jalan ketika <em>file</em> dibuka namun pilihan ini tidak direkomendasikan karena rawan</td></tr>"]
+      ],
+      "chapter-5": [
+        ["merujuk komponen dalam kode</td></tr>\n<tr><td><em>Caption</em></td><td>VBA. Mengatur", "merujuk komponen dalam kode VBA.</td></tr>\n<tr><td><em>Caption</em></td><td>Mengatur"]
+      ]
+    }
+  },
+  "pti": {
+    "file": "Modul Praktikum PTI Chapter 2 (1).pdf",
+    "id": "pti-2025",
+    "judul": "Modul Praktikum Proyek Teknik Industri: Enterprise Resource Planning 2025/2026",
+    "praktikum": "proyek-teknik-industri",
+    "atas": 95,
+    "bawah": 765,
+    "kanan": 541,
+    "bagian": [
+      ["modul-10", 10, 90, 106, "Enterprise Resource Planning", "Konsep ERP dan praktik proses bisnis di Odoo."]
+    ],
+    "sisip": {
+      "modul-10": [
+        ["A. <em>Enterprise", "<Ilustrasi nama=\"erp\">Data penjualan masuk sekali, lalu terbaca oleh modul lain lewat satu database.</Ilustrasi>"]
+      ]
+    },
+    "ambil": [90, 106]
+  }
+}

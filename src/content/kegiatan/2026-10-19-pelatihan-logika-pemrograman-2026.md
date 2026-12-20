@@ -3,6 +3,7 @@ judul: Pelatihan Logika Pemrograman 2026
 tanggal: 2026-10-19
 kategori: Pelatihan
 ringkasan: Lab DSS membuka Pelatihan Logika Pemrograman 2026 untuk mengasah logika, problem solving, dan dasar pemrograman dari nol.
+cover: /images/ilustrasi/logpem.webp
 instagram: https://www.instagram.com/p/DeqzITzgYfI/
 ---
 

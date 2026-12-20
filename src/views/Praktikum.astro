@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import ModulSheet from '../components/ModulSheet.astro';
+import AlurPraktikum from '../components/AlurPraktikum.astro';
 import { chipOf } from '../data/alat';
 import { pick, type Lang } from '../i18n';
 
@@ -20,7 +21,7 @@ const names = Object.fromEntries(praktikum.map((p) => [p.id, pick(lang, p.data.n
     lang={lang}
     crumb={en ? 'Practicum' : 'Praktikum'}
     title={en ? 'Five practicums, five tools' : 'Lima praktikum, lima alat'}
-    lead={en ? 'Each practicum is a chip on the board, coloured after the tool it uses. Open one for its materials, its tool and its module archive.' : 'Setiap praktikum adalah satu chip di papan, berwarna sesuai alat yang dipakainya. Buka satu untuk materi, alat, dan arsip modulnya.'}
+    lead={en ? 'What you do in each one, the tool you use, and the flow every module follows.' : 'Apa yang dikerjakan di tiap praktikum, alat yang dipakai, dan alur yang dilalui setiap modul.'}
   />
 
   <section class="board holes">
@@ -32,7 +33,7 @@ const names = Object.fromEntries(praktikum.map((p) => [p.id, pick(lang, p.data.n
             return (
               <li class={`bc bc--${i}`}>
                 <a class="ic" href={`/praktikum/${p.id}`} style={`--c:${c.warna}`}>
-                  <span class="notch" aria-hidden="true" />
+                  <img src={`/images/ilustrasi/praktikum-${p.id}.webp`} alt="" width="1000" height="860" loading={i < 3 ? 'eager' : 'lazy'} />
                   <span class="nm">{pick(lang, p.data.nama, p.data.nama_en)}</span>
                   <small>{pick(lang, c.alat, c.alat_en)}</small>
                 </a>
@@ -45,6 +46,9 @@ const names = Object.fromEntries(praktikum.map((p) => [p.id, pick(lang, p.data.n
       </ul>
     </div>
   </section>
+  <div class="rail" aria-hidden="true"></div>
+
+  <AlurPraktikum lang={lang} />
   <div class="rail" aria-hidden="true"></div>
 
   <section class="sec sec--plain" id="arsip">
@@ -60,6 +64,7 @@ const names = Object.fromEntries(praktikum.map((p) => [p.id, pick(lang, p.data.n
         </p>
       </div>
       <ModulSheet names={names} lang={lang} />
+      <p class="rak"><a class="cta cta--ink" href="/modul">{en ? 'Read modules on the web (Indonesian)' : 'Baca modul di web'}</a></p>
     </div>
   </section>
 </Base>
@@ -89,8 +94,16 @@ const names = Object.fromEntries(praktikum.map((p) => [p.id, pick(lang, p.data.n
     grid-column: 4 / 6;
   }
   .bc .ic {
-    min-height: 132px;
+    padding: 8px 16px 20px;
+    justify-items: center;
     font-size: 23px;
+  }
+  .bc .ic img {
+    width: min(260px, 100%);
+    height: auto;
+  }
+  .rak {
+    margin-top: 28px;
   }
   .bc .ic small {
     font-size: 14px;
@@ -113,10 +126,6 @@ const names = Object.fromEntries(praktikum.map((p) => [p.id, pick(lang, p.data.n
     .bc--3,
     .bc--4 {
       grid-column: auto;
-    }
-    .bc .ic {
-      min-height: 100px;
-      font-size: 20px;
     }
   }
 </style>

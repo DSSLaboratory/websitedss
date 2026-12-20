@@ -72,7 +72,20 @@ const modul = defineCollection({
       .string()
       .regex(/^\/modul\/.+\.pdf$/, 'file harus di /modul/...pdf')
       .refine((f) => existsSync(`public${f}`), 'PDF belum ada di folder public/modul/'),
-    disetujui_oleh: z.string().min(1, 'isi nama dosen yang menyetujui'),
+    disetujui_oleh: z.string(), // nama dosen; kosong = belum terbit, hanya tampil di npm run dev
+  }),
+});
+
+// Versi baca di web, satu file per modul/bab. Dicetak dari PDF oleh scripts/modul_pdf.py.
+const bacaan = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: './src/content/modul' }),
+  schema: z.object({
+    judul: z.string(),
+    praktikum: z.string(), // slug praktikum
+    pdf: z.string(), // id di modul.json; tombol unduh menuju file-nya
+    nomor: z.number(), // Modul ke-
+    ringkasan: z.string(),
+    halaman: z.number(), // halaman awal di PDF unduhan
   }),
 });
 
@@ -105,6 +118,8 @@ const asisten = defineCollection({
               panggilan: z.string(),
               jabatan: z.string().default('Anggota'),
               angkatan: z.string().optional(),
+              email: z.string().email().optional(),
+              line: z.string().regex(/^[\w.-]+$/, 'isi ID LINE saja, tanpa @ atau link').optional(),
               instagram: z.string().url().optional(), // akun pribadi; kosong = kartu menuju post divisinya
             }),
           )
@@ -122,4 +137,4 @@ const instagram = defineCollection({
   }),
 });
 
-export const collections = { dosen, praktikum, kegiatan, modul, publikasi, asisten, instagram };
+export const collections = { dosen, praktikum, kegiatan, modul, bacaan, publikasi, asisten, instagram };

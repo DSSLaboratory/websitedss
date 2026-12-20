@@ -1,0 +1,653 @@
+---
+judul: "Creating Your Initial Macro"
+praktikum: vba
+pdf: vba-2026
+nomor: 2
+ringkasan: "Merekam macro, Visual Basic Editor, special cells, dan menyalin data dengan macro."
+halaman: 18
+---
+
+## 2.1 Record Macro
+
+<em>Macro</em> adalah kumpulan perintah atau instruksi otomatis yang diprogram untuk menggantikan serangkaian tugas berulang menjadi satu tindakan tunggal (seperti sekali klik tombol atau menekan kombinasi <em>keyboard</em>). Perbedaan dengan VBA, jika VBA merupakan bahasa yang dipakai untuk menulis perintah di balik tombol <em>Macro</em> tersebut. Sedangkan <em>Macro</em> adalah fitur tombol yang ditekan supaya Excel (atau Word) mengerjakan tugas berulang secara otomatis dalam sekali klik. Berikut tahapan dan catatan penting yang perlu diperhatikan secara seksama ketika melakukan <em>record Macro</em>
+
+<Ilustrasi nama="makro">Langkah direkam sekali, lalu macro menjalankannya lagi kapan saja.</Ilustrasi>
+
+<ol>
+
+<li>
+
+Berikut beberapa cara dalam me-<em>record Macro</em>
+
+<ol type="a">
+
+<li>
+
+Tekan tombol <em>Macro</em> pada kiri bawah
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g001.webp" w={742} h={291} lebar={285} alt="Gambar 17 Tombol Macro Sisi Bawah Sheet">Gambar 17 Tombol <em>Macro</em> Sisi Bawah <em>Sheet</em></Gambar>
+
+</li>
+
+<li>
+
+Menggunakan <em>shortcut keyboard</em> Alt + T + M + R.
+
+</li>
+
+<li>
+
+Melalui <em>Tab Developer</em> \> <em>Record Macro</em>.
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g002.webp" w={1069} h={118} lebar={411} alt="Gambar 18 Bar Developer">Gambar 18 <em>Bar Developer</em></Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g003.webp" w={676} h={280} lebar={260} alt="Gambar 19 Fitur Record Macro">Gambar 19 Fitur <em>Record Macro</em></Gambar>
+
+</li>
+
+<li>
+
+Membuka <em>Tab</em> “<em>View</em>” kemudian tekan <em>Macro</em>s lalu <em>record Macro</em>
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g004.webp" w={1208} h={212} lebar={465} alt="Gambar 20 Tab View dan Fitur Macros">Gambar 20 <em>Tab View</em> dan Fitur <em>Macro</em>s</Gambar>
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+Setelah <em>Macro</em> terbuka, maka akan ada tampilan seperti pada Gambar di bawah ini, kemudian tahapan selanjutnya
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g005.webp" w={770} h={614} lebar={296} alt="Gambar 21 Record Macro Settings Window View">Gambar 21 <em>Record Macro Setting</em>s <em>Window View</em></Gambar>
+
+<ol type="a">
+
+<li>
+
+Memberikan nama <em>Macro</em>
+
+Untuk memberikanm nama pada <em>file Macro</em> ada beberapa himbauan yang perlu diketahui yakni tidak diperkenankan penggunaan spasi, angka tidak bisa diletakkan pada posisi depan, dan tidak bisa menggunakan karakter spesial. Berikut contoh penggunaan nama <em>Macro</em> yang benar:
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g006.webp" w={732} h={713} lebar={282} alt="Gambar 22 View Windows Macro Name Setting">Gambar 22 <em>View Window</em>s <em>Macro Name Setting</em></Gambar>
+
+Dapat menggunakan <em>underscore</em> “\_” atau strip “-”
+
+</li>
+
+<li>
+
+Menentukan <em>shortcut key</em> (<em>Optional</em>)
+
+Pintasan tombol (<em>shortcut key</em>) berfungsi untuk menjalankan makro secara cepat. Penggunaan huruf kapital lebih disarankan dibanding huruf kecil agar tidak menimpa perintah standar Excel, seperti ctrl+s (<em>save</em>), ctrl+c (<em>copy</em>), ctrl+v (<em>paste</em>).
+
+<div class="tabel">
+<table>
+<caption><em>Tab</em>el 2 <em>Shortcut Key</em></caption>
+<tbody>
+<tr><td>Huruf</td><td><em>Shortcut key</em></td></tr>
+<tr><td>Huruf Kecil</td><td>Ctrl + ...</td></tr>
+<tr><td>Huruf Kapital</td><td>Ctrl + <em>Shift</em> + ...</td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+<li>
+
+Menentukan Lokasi Penyimpanan
+
+Berikut rincian keterangan dari setiap pilihan tempat <em>workbook</em> di <em>Macro</em>
+
+<div class="tabel">
+<table>
+<caption><em>Tab</em>el 3 Pilihan Tempat <em>Workbook Macro</em></caption>
+<tbody>
+<tr><td>Pilihan</td><td>Keterangan</td></tr>
+<tr><td>Personal <em>Macro Workbook</em></td><td>Tersimpan dalam default template di XLSTART Folder</td></tr>
+<tr><td>New <em>Workbook</em></td><td><em>Workbook Bar</em>u</td></tr>
+<tr><td>This <em>Workbook</em></td><td><em>Workbook</em> yang sedang dibuka saat ini</td></tr>
+</tbody>
+</table>
+</div>
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g007.webp" w={801} h={227} lebar={308} alt="Gambar 23 Pemilihan Tempat Macro">Gambar 23 Pemilihan Tempat <em>Macro</em></Gambar>
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+Jalankan proses tahapan yang ingin direkam
+
+</li>
+
+<li>
+
+Hentikan <em>Macro</em> (<em>Stop Recording</em>)
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g008.webp" w={672} h={280} lebar={258} alt="Gambar 24 Stop Recording Macro">Gambar 24 <em>Stop Recording Macro</em></Gambar>
+
+</li>
+
+</ol>
+
+## 2.2 <em>Visual Basic Editor</em> (VBE)
+
+Saat merekam makro, <em>file</em> makro tersebut akan tersimpan di dalam suatu tempat yang disebut <em>Visual Basic Editor</em> (VBE). Terdapat beberapa hal penting yang perlu diperhatikan:
+
+<ol>
+
+<li>
+
+Apabila Anda menutup jendela VBE, <em>workbook</em> akan tetap terbuka.
+
+</li>
+
+<li>
+
+Namun, ketika Anda menutup <em>workbook</em>, maka VBE juga akan otomatis ikut tertutup. Hal ini menunjukkan bahwa VBE terhubung langsung dengan <em>workbook</em> tersebut.
+
+</li>
+
+</ol>
+
+Satu jendela VBE dapat dimanfaatkan untuk semua <em>file</em> Excel yang sedang terbuka. Melalui satu pusat VBE ini, Anda dapat menyusun kode untuk seluruh <em>workbook</em> yang sedang aktif. Untuk membuka <em>Visual Basic Editor</em>, Anda dapat menggunakan beberapa cara berikut:
+
+<ol>
+
+<li>
+
+<em>Shortcut</em>: Anda dapat mengakses VBE dengan menekan kombinasi tombol Alt + F11.
+
+</li>
+
+<li>
+
+Melalui menu <em>View</em>, lalu <em>Macro</em>, lalu <em>View Macro</em>s, kemudian Edit <em>Macro</em>.
+
+</li>
+
+<li>
+
+Membuka <em>Tab Developer</em>, lalu pilih <em>Macro</em>s, lalu kemudian klik Edit <em>Macro</em>.
+
+</li>
+
+<li>
+
+Atau dapat langsung menuju <em>Tab Developer</em>, lalu klik ikon <em>Visual Basic</em>.
+
+</li>
+
+</ol>
+
+Berikut merupakan tampilan dari <em>Visual Basic Editor</em>:
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g009.webp" w={1119} h={737} lebar={430} alt="Gambar 25 Tampilan VBE">Gambar 25 Tampilan VBE</Gambar>
+
+<ol type="A">
+
+<li>
+
+Tombol kembali ke Excel, atau dapat diakses menggunakan kombinasi tombol pintas Alt + F11.
+
+</li>
+
+<li>
+
+<em>Insert Tab</em>, berfungsi untuk menambahkan <em>Module</em>, <em>UserForm</em>, serta <em>Class Module</em>.
+
+</li>
+
+<li>
+
+<em>Project Window</em>, tempat untuk menampilkan seluruh <em>workbook</em>, <em>sheet</em>, dan tampilan kode VBA yang sedang aktif. Sebagai contoh, <em>workbook</em> 1.1 yang sedang terbuka akan menampilkan seluruh lem<em>Bar</em> kerja (<em>sheet</em>) di dalamnya. Saat Anda merekam atau menyusun perintah makro, kode tersebut akan tersimpan di dalam <em>Modules</em>. Ketika folder <em>module</em> dibuka, secara standar akan terlihat <em>Module1</em> beserta <em>module</em> makro lain yang telah dibuat. Pada umumnya, penulisan kode dilakukan di dalam <em>modules</em> karena lebih praktis untuk menerapkannya ke seluruh bagian <em>workbook</em> ini. Kode juga dapat dituliskan secara langsung pada <em>sheet</em> tertentu, yang akan dicontohkan saat kembali ke tampilan Excel.
+
+</li>
+
+<li>
+
+<em>Properties Window</em>, bagian yang menampilkan rincian informasi secara detail mengenai <em>workbook</em>, <em>sheet</em>, maupun <em>module</em> yang sedang dipilih.
+
+</li>
+
+<li>
+
+Run, Break, dan Reset, tombol yang digunakan untuk mengeksekusi kode (<em>run</em>), menghentikan sementara jalannya kode (<em>break/pause</em>), serta menghentikan total dan mengembalikan alur kerja ke <em>Bar</em>is awal (<em>reset/stop</em>).
+
+</li>
+
+<li>
+
+<em>Code Window</em>, area utama yang digunakan untuk mengetikkan kode program, sekaligus tempat munculnya instruksi hasil rekaman makro.
+
+</li>
+
+<li>
+
+Full Module <em>View</em> atau <em>Procedure View</em>, pilihan tampilan di mana <em>Full Module View</em> akan memperlihatkan seluruh <em>sub-Procedure</em> dalam satu jendela, sedangkan <em>Procedure View</em> hanya menampilkan satu <em>sub-Procedure</em> yang dipilih. Untuk menentukan <em>sub-Procedure</em> yang ingin ditayangkan, Anda dapat memilihnya melalui menu tenggelam (<em>dropdown</em>) di bagian atas <em>code Window</em>.
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g010.webp" w={1030} h={236} lebar={396} alt="Gambar 26 Procedure">Gambar 26 <em>Procedure</em></Gambar>
+
+</li>
+
+</ol>
+
+<ol type="a">
+
+<li>
+
+<em>Insert</em> Modul
+
+Untuk menambahkan modul <em>Bar</em>u, Anda dapat membuka <em>Tab Insert</em> pada VBE lalu memilih opsi Module, atau bisa juga dengan mengeklik kanan pada area <em>Project Window</em> kemudian pilih <em>Insert</em> lalu <em>Module</em>.
+
+Membuat <em>Sub Procedure</em>
+
+</li>
+
+<li>
+
+Membuat Sub <em>Procedure</em>
+
+Untuk membuat <em>sub Procedure</em>, Anda dapat menuliskan kode yang diawali dengan kata "Sub" lalu diikuti oleh nama prosedur yang diinginkan, contohnya:
+
+```vb
+Sub DeleteSheet()
+End Sub
+```
+
+Untuk mengakhiri <em>sub Procedure</em>, (Anda dapat menutupnya dengan perintah)
+
+</li>
+
+<li>
+
+Mengganti Nama Modul
+
+Untuk mengubah nama modul, Anda dapat melakukannya dengan mengeklik modul yang ingin diganti, lalu menuju ke <em>properties Window</em> dan mengubah bagian namanya di sana.
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g011.webp" w={978} h={708} lebar={376} alt="Gambar 27 Properties Sheet">Gambar 27 <em>Properties Sheet</em></Gambar>
+
+</li>
+
+</ol>
+
+## 2.3 Cell Selection (Special Cells)
+
+<em>Special cells</em> merupakan fitur di Excel yang dapat membantu dalam pembuatan makro dinamis (<em>dynamic Macro</em>). Fitur ini digunakan untuk membantu memanipulasi kumpulan data dengan perekam <em>Visual Basic</em> (<em>Visual Basic Recorder</em>), sehingga pengguna dapat memeriksa serta memperbaiki kesalahan yang muncul selama proses perekaman makro berlangsung. Agar aplikasinya lebih mudah dipahami, digunakan contoh sederhana pada kumpulan data di bawah ini:
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g012.webp" w={992} h={789} lebar={382} alt="Gambar 28 Raw Data">Gambar 28 Raw Data</Gambar>
+
+Permasalahannya yaitu terdapat sel-sel pada kolom <em>Red Flag</em> yang masih kosong. Maka, tujuan dari pembuatan makro ini nantinya adalah memilih seluruh area kumpulan data, mendeteksi sel-sel yang kosong, dan mengisi huruf "N" di dalam sel-sel tersebut.
+
+Langkah-langkahnya adalah sebagai berikut:
+
+<ol>
+
+<li>
+
+Klik tombol <em>Record Macro</em>.
+
+</li>
+
+<li>
+
+Isi kotak dialog <em>Record Macro</em> (hanya sebagai contoh, dapat dimodifikasi):
+
+<ul>
+
+<li>
+
+<em>Macro Name</em>: <code>SpecialCells</code>
+
+</li>
+
+<li>
+
+<em>Shortcut Key</em>: <code>Ctrl + Shift + N</code>
+
+</li>
+
+<li>
+
+<em>Store Macro in</em>: <code>This workbook,</code> Lalu klik OK.
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Modul <em>Bar</em>u akan terbentuk di dalam <em>Visual Basic Editor</em> (VBE). VBE dapat diakses melalui kombinasi tombol pintas Alt + F11. Namun, ada kemungkinan modul <em>Bar</em>u tidak terbentuk apabila <em>workbook</em> sebelumnya masih terbuka saat membuat makro <em>Bar</em>u, sehingga sistem akan tetap menggunakan modul yang sudah ada sebelumnya.
+
+</li>
+
+<li>
+
+Di dalam VBE, mulailah dengan mendefinisikan setiap tahapan tugas menggunakan komentar (awali dengan tanda kutip tunggal <code>'</code>). Pada kasus ini, kita membaginya ke dalam dua bagian tugas.
+
+</li>
+
+<li>
+
+Fitur <em>Special Cells</em> pada Excel dapat diakses melalui menu <em>Home</em>, kemudian <em>Editing</em>, lalu <em>Find</em> & <em>Select</em>, lalu <em>Go To Special</em>.
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g013.webp" w={1110} h={125} lebar={427} alt="Gambar 29 Tab Home dan Fitur Editing (Find & Select)">Gambar 29 <em>Tab Home</em> dan Fitur <em>Editing</em> (<em>Find</em> & <em>Select</em>)</Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g014.webp" w={335} h={495} lebar={129} alt="Gambar 30 Windows View Fitur Find & Select">Gambar 30 <em>Window</em>s <em>View</em> Fitur Find & <em>Select</em></Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g015.webp" w={551} h={592} lebar={212} alt="Gambar 31 Windows View Fitur Go To Special">Gambar 31 <em>Window</em>s <em>View</em> Fitur <em>Go To Special</em></Gambar>
+
+</li>
+
+<li>
+
+Pilih opsi "<em>Current Region</em>" lalu klik OK.
+
+</li>
+
+<li>
+
+Ulangi langkah ke-5, lalu pilih opsi "Blanks" dan klik OK.
+
+</li>
+
+<li>
+
+Ketikkan huruf "N" pada bilah rumus (<em>formula Bar</em>) di Excel.
+
+</li>
+
+<li>
+
+Tekan kombinasi tombol Ctrl + <em>Enter</em>.
+
+Sehingga kode pemrograman pada VBE akan terlihat seperti Gambar di bawah ini:
+
+```vb
+Sub SpecialCells()
+' SpecialCells Macro ' Keyboard Shortcut: Ctrl+Shift+N ' Task 1:
+Mengisi kolom yang kosong dengan huruf N
+Selection.CurrentRegion.Select
+Selection.SpecialCells(xlCellTypeBlanks).Select
+Selection.FormulaR1C1 = "N"
+End Sub
+```
+
+Selanjutnya dilanjutkan ke Tugas 2 (<em>Task 2</em>), yaitu menyorot (<em>highlight</em>) sel yang memiliki rumus (<em>formula</em>). Langkah-langkahnya adalah sebagai berikut (merupakan kelanjutan dari langkah-langkah sebelumnya):
+
+</li>
+
+<li>
+
+Ketikkan komentar (<em>comment</em>) untuk tugas 2 di dalam VBE.
+
+</li>
+
+<li>
+
+Akses kembali fitur <em>Go To Special</em>.
+
+</li>
+
+<li>
+
+Pilih opsi Current Region.
+
+</li>
+
+<li>
+
+Ulangi langkah ke-11 lalu pilih <em>Form</em>ulas. Jenis rumus dapat dibedakan berdasarkan angka, teks, logika, dan kesalahan (<em>error</em>). Pada kasus ini, pilih semuanya.
+
+</li>
+
+<li>
+
+Berikan warna latar (<em>fill color</em>) untuk menyorot sel-sel yang memiliki rumus tersebut. Sebagai contoh, gunakan warna kuning.
+
+</li>
+
+<li>
+
+Jika sudah selesai, Anda dapat mengeklik bagian mana saja pada lem<em>Bar</em> kerja Excel. Langkah ini berguna agar ketika makro dijalankan, kursor akan selalu kembali ke rentang sel tempat klik tersebut diletakkan. Namun, pada contoh ini langkah tersebut dapat dilewati saja.
+
+</li>
+
+<li>
+
+Hentikan perekaman makro (<em>stop Macro</em>) dengan menggunakan kombinasi tombol pintas Alt + T + M + R atau melalui cara lainnya.
+
+Kedua tugas ini dapat dipisahkan ke dalam sub-prosedur yang berbeda. Untuk membuat sub-prosedur <em>Bar</em>u, lakukan langkah-langkah berikut:
+
+<ul>
+
+<li>
+
+Ketikkan awalan prosedur lalu tekan Enter.
+
+</li>
+
+<li>
+
+Pindahkan prosedur Tugas 2 (<em>Task 2</em>) di antara <em>Bar</em>is Sub dan End Sub dari sub-prosedur yang <em>Bar</em>u:
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g016.webp" w={947} h={826} lebar={364} alt="Gambar 32 Coding Pemindahan Prosedur Task 2">Gambar 32 <em>Coding</em> Pemindahan Prosedur <em>Task</em> 2</Gambar>
+
+</li>
+
+</ul>
+
+Kedua sub-prosedur tersebut dapat memiliki tombol pintas (<em>shortcut key</em>) yang berbeda. Berikut adalah langkah-langkah untuk mengatur tombol pintas pada prosedur <em>Highlight Formulas</em>:
+
+<ul>
+
+<li>
+
+Buka <em>Tab Developer</em>, lalu Klik <em>Macro</em>s.
+
+</li>
+
+<li>
+
+Pilih opsi Highlight<em>Form</em>ulas lalu klik tombol <em>Options</em>.
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g017.webp" w={934} h={900} lebar={359} alt="Gambar 33 Windows View Macro Highlight Formulas">Gambar 33 <em>Window</em>s <em>View Macro</em> Highlight <em>Form</em>ulas</Gambar>
+
+</li>
+
+<li>
+
+Tentukan kombinasi tombol pintas (<em>shortcut key</em>) yang diinginkan, kemudian klik tombol OK.
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g018.webp" w={791} h={530} lebar={304} alt="Gambar 34 Windows View Macro Options">Gambar 34 <em>Window</em>s <em>View Macro Options</em></Gambar>
+
+</li>
+
+<li>
+
+Menjalankan Makro (<em>Run Macro</em>)
+
+Pengujian dapat dilakukan langsung pada kumpulan data di dalam <em>worksheet</em> sesuai dengan tombol pintas yang telah ditetapkan untuk masing-masing tugas. Sebagai contoh seperti di atas:
+
+<ul>
+
+<li>
+
+Tekan Ctrl + <em>Shift</em> + N untuk memasukkan huruf "N" ke seluruh sel yang kosong pada rentang data.
+
+</li>
+
+<li>
+
+Tekan Ctrl + <em>Shift</em> + F untuk menyorot (<em>highlight</em>) sel-sel yang memuat rumus (<em>formula</em>).
+
+</li>
+
+</ul>
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+## 2.4 Copy Data dengan <em>Macro</em>
+
+Agar dapat menyalin data menggunakan makro, kita perlu memahami algoritma penulisan kodenya terlebih dahulu. Terdapat dua metode penulisan kode, yaitu perekaman mutlak (<em>absolute recording</em>) dan perekaman relatif (<em>relative recording</em>). Secara umum, Excel akan menulis kode menggunakan referensi mutlak (<em>absolute references</em>). Kita dapat mengaktifkan mode perekaman referensi relatif dengan membuka <em>Tab</em> <strong><em>Developer</em></strong> lalu mengeklik tombol <strong><em>Use Relative References</em></strong>. Apabila tombol tersebut berubah menjadi warna abu-abu, artinya mode perekaman relatif sedang aktif. Selanjutnya, jika tombol itu Anda klik sekali lagi, posisi Anda akan kembali ke mode perekaman mutlak (<em>absolute recording</em>).
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g019.webp" w={965} h={369} lebar={371} alt="Gambar 35 Fitur Use Relative References">Gambar 35 Fitur <em>Use Relative References</em></Gambar>
+
+<ol type="a">
+
+<li>
+
+Absolute <em>Record</em>
+
+Perekaman mutlak (<em>absolute recording</em>) menghasilkan kode yang berbasis pada alamat tetap suatu sel. Sebagai contoh, jika kita ingin membuat makro untuk mendeteksi <em>Bar</em>is kosong pertama setelah data terakhir, langkah-langkahnya adalah sebagai berikut:
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g020.webp" w={1122} h={721} lebar={432} alt="Gambar 36 Excel View Absolute Record">Gambar 36 Excel <em>View</em> Absolute <em>Record</em></Gambar>
+
+Contoh Hasil Rekaman:
+
+```vb
+Sub Absolute()
+Range("A3").Select > memilih sel aktif pada A3
+Selection.End(xlDown).Select > Ctrl + (panah bawah)
+Range("A9").Select > arrow ke bawah sekali
+End Sub
+```
+
+</li>
+
+<li>
+
+<p><strong><em>Relative Recording</em></strong></p>
+
+<em>Relative recording</em> adalah metode perekaman kode yang merekam perpindahan atau pergerakan dari sel aktif sebelumnya menuju ke sel aktif yang dituju.
+
+<Gambar src="/images/modul/vba-2026-chapter-2/g021.webp" w={1122} h={722} lebar={432} alt="Gambar 37 Excel View Relative Coding">Gambar 37 Excel <em>View Relative Coding</em></Gambar>
+
+Contoh Hasil Rekaman:
+
+```vb
+Sub Relative()
+ActiveCell.Offset(-6, 0).Range("A1").Select --> Klik sel A3 (sel aktif
+sebelumnya berasal dari A6)
+Selection.End(xlDown).Select > Ctrl + [panah bawah]
+ActiveCell.Offset(1, 0).Range("A1").Select --> tekan tombol panah ke
+bawah sekali
+End Sub
+```
+
+Perekaman relatif merekam setiap perpindahan menggunakan fungsi <code>"offset(a, b)"</code>, di mana huruf <code>a</code> menunjukkan arah perpindahan <em>Bar</em>is, sedangkan huruf <code>b</code> menunjukkan arah perpindahan kolom.
+
+</li>
+
+<li>
+
+<p><strong>Kombinasi Absolut dan Relatif</strong></p>
+
+Untuk memperoleh hasil kode pemrograman yang ideal, kita perlu memadukan antara metode absolut dan relatif agar skrip yang dihasilkan menjadi lebih andal (<em>robust</em>). Sebagai ilustrasi, perhatikan proses penyalinan data berikut ini:
+
+```vb
+Sub Copy_Data()
+Sheets("NewData#1").Select
+Range("A4").Select
+Range(Selection, Selection.End(xlDown)).Select
+Range(Selection, Selection.End(xlToRight)).Select
+Selection.Copy
+Sheets("SummaryData").Select
+Range("A3").Select
+Selection.End(xlDown).Select
+ActiveCell.Offset(1, 0).Range("A1").Select
+ActiveSheet.Paste
+Sheets("NewData#2").Select
+Range("A4").Select
+Range(Selection, Selection.End(xlDown)).Select
+Range(Selection, Selection.End(xlToRight)).Select
+Application.CutCopyMode = False
+Selection.Copy
+Sheets("SummaryData").Select
+Range("A3").Select
+Selection.End(xlDown).Select
+ActiveCell.Offset(1, 0).Range("A1").Select
+ActiveSheet.Paste
+Range("A3").Select
+End Sub
+```
+
+</li>
+
+</ol>
+
+## 2.5 Cara Menjalankan Makro
+
+Terdapat beberapa metode yang bisa digunakan untuk menjalankan makro di dalam Excel, antara lain:
+
+<ol>
+
+<li>
+
+Menggunakan tombol pintas Alt + F8.
+
+<ol type="a">
+
+<li>
+
+Buka <em>Tab Developer</em> → klik <em>Macro</em>s → pilih Run.
+
+</li>
+
+<li>
+
+Buka <em>Tab View</em> → klik <em>Macro</em>s → pilih Run.
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+Menggunakan tombol pintas (<em>shortcut key</em>) yang telah Anda tetapkan sebelumnya.
+
+</li>
+
+<li>
+
+Menambahkan makro ke dalam bilah alat akses cepat (<em>Quick Access ToolBar</em>).
+
+</li>
+
+<li>
+
+Menambahkan makro ke bagian pita menu (<em>Ribbon</em>).
+
+</li>
+
+<li>
+
+Menyisipkan bentuk (<em>shape</em>) atau Gambar apa saja, lalu klik kanan dan pilih Assign <em>Macro</em>.
+
+</li>
+
+<li>
+
+Menyisipkan tombol kontrol <em>form</em>ulir (<em>Form Control button</em>) melalui <em>Tab Developer</em> → <em>Insert</em> → <em>Form</em> Controls.
+
+</li>
+
+</ol>

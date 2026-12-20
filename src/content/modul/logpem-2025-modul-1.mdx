@@ -1,0 +1,681 @@
+---
+judul: "Pengenalan Logika Pemrograman"
+praktikum: logika-pemrograman
+pdf: logpem-2025
+nomor: 1
+ringkasan: "Algoritma, flowchart, pseudocode, VS Code, variabel, tipe data, operator, dan input-output di Python."
+halaman: 8
+---
+
+## Tujuan praktikum modul 1
+
+Dari pelaksanaan praktikum Modul 1 yang berjudul “Pengenalan Logika Pemrograman, diharapkan :
+
+<ol>
+
+<li>
+
+Praktikan mampu memahami perintah dasar yang digunakan dalam Python.
+
+</li>
+
+<li>
+
+Praktikan mampu memahami dan mengerti pengenalan logika dan algoritma dalam Python.
+
+</li>
+
+<li>
+
+Praktikan dapat memahami dan mengidentifikasi berbagai tipe dasar yang digunakan dalam Python.
+
+</li>
+
+<li>
+
+Praktikan dapat terlatih dalam berpikir logis dan sistematis melalui penyusunan kode program.
+
+</li>
+
+<li>
+
+Praktikan dapat mengoperasikan dan membuat aplikasi menggunakan Software Python.
+
+</li>
+
+</ol>
+
+## 1\. Dasar Teori
+
+### 1.1 Logika Pemrograman
+
+Logika dapat diartikan sebagai ilmu tentang cara berpikir untuk melakukan kegiatan dengan tujuan tertentu. Pemograman merupakan suatu proses guna mengimplementasikan algoritma dengan menggunakan suatu bahasa pemrograman (Isroqmi, 2017). Dapat disimpulkan bahwa logika pemrograman adalah kemampuan berpikir secara sistematis, analitis, dan terstruktur untuk merancang urutan instruksi atau algoritma yang dapat dipahami dan dijalankan oleh komputer guna menyelesaikan suatu permasalahan secara efisien. Logika ini menjadi fondasi utama dalam proses penulisan kode program yang benar, terorganisir, dan dapat diimplementasikan dengan berbagai bahasa pemrograman.
+
+Logika pemrograman bukan hanya tentang menulis kode, tetapi juga melibatkan proses berpikir logis untuk menentukan (Kadir, 2020):
+
+<ol type="a">
+
+<li>
+
+Langkah-langkah penyelesaian masalah (algoritma),
+
+</li>
+
+<li>
+
+Pengambilan keputusan (percabangan),
+
+</li>
+
+<li>
+
+Pengulangan proses (perulangan),
+
+</li>
+
+<li>
+
+Serta pengelolaan data (variabel, struktur data, dsb.)
+
+</li>
+
+</ol>
+
+Python dirancang sebagai bahasa pemrograman yang mudah dipelajari sehingga membantu pemula memahami konsep pemrograman dan pemecahan masalah secara lebih sederhana (Downey, 2015). Penguasaan logika ini memberikan banyak manfaat, seperti mempermudah proses debugging, meningkatkan keterampilan problem-solving, serta mempercepat proses pengembangan sistem atau aplikasi hingga meningkatkan kemampuan berpikir kritis dan pengambilan keputusan dalam pengembangan perangkat lunak.
+
+### 1.2 <em>Computational Thinking</em>
+
+<em>Computational Thinking</em> (CT) adalah suatu pendekatan berpikir yang digunakan untuk memahami dan menyelesaikan masalah secara logis, efisien, dan sistematis dengan cara yang memungkinkan solusinya diotomatisasi, misalnya menggunakan komputer. Berpikir komputasional merupakan proses pemikiran untuk merumuskan masalah dan solusi agar solusi tersebut dapat dinyatakan secara efektif (Juldial & Haryadi, 2024). Sehingga dapat diketahui bahwa <em>Computational Thinking</em> merupakan konsep berpikir untuk menyelesaikan masalah secara logis serta efisien sehingga solusi didapatkan dengan baik. Konsep ini tidak hanya terbatas pada ilmu komputer, tetapi juga dapat diterapkan dalam bidang lain seperti ekonomi, biologi, teknik, hingga kehidupan sehari-hari.
+
+Menurut (Supiarmo, 2021) terdapat 4 komponen utama dalam <em>Computational Thinking</em> yakni sebagai berikut :
+
+<ol>
+
+<li>
+
+Dekomposisi, keterampilan menyelsaikan suatu masalah kompleks dalam bentuk yang sederhana agar mudah dipahami dan diselesaikan.
+
+</li>
+
+<li>
+
+Abstraksi atau pengenalan pola, kemampuan mengidentifikasi pola atau informasi yang diperlukan tinggi digunakan dalam menyelesaikan masalah.
+
+</li>
+
+<li>
+
+Penyusunan Algoritma, kemampuan merancang tindakan langkah demi langkah atau alur penyelesain suatu masalah.
+
+</li>
+
+<li>
+
+Generalisasi, kemampuan menentukan penyelsaian secara umum untuk diterapkan dalam menyelesaikan masalah yang berbeda.
+
+</li>
+
+</ol>
+
+Adapun penerapan berpikir komputasional dapat ditemukan di berbagai bidang. Dalam kehidupan sehari-hari, misalnya, seseorang yang menyusun jadwal kegiatan secara efisien dengan mempertimbangkan prioritas dan waktu secara tidak langsung telah menerapkan prinsip-prinsip dekomposisi dan algoritma. Di lingkungan pendidikan, guru dapat merancang strategi pembelajaran yang lebih efektif dengan mengidentifikasi pola kebutuhan siswa dan menyusun tahapan pembelajaran yang terstruktur. Di sektor industri, berpikir komputasional digunakan dalam perancangan sistem otomatisasi produksi, analisis data proses kerja, serta pengembangan perangkat lunak berbasis logika sistem. Bahkan di bidang kesehatan, pendekatan ini dapat diterapkan untuk menganalisis gejala pasien, menyusun protokol diagnosis, hingga merancang sistem informasi medis yang efisien. Oleh karena itu, berpikir komputasional merupakan kompetensi penting yang tidak hanya relevan bagi bidang ilmu komputer, tetapi juga memiliki kontribusi luas dalam menyelesaikan berbagai persoalan di berbagai disiplin ilmu.
+
+### 1.3 Pengantar Algoritma
+
+#### 1.3.1 Algoritma
+
+Algoritma adalah urutan langkah-langkah logis penyelesaian masalah yang disusun secara sistematis (Munir, 2016). Sedangkan menurut pendapat lainnya, algoritma adalah urutan langkah-langkah logis penyelesaian masalah yang disusun secara sistematis dan logis (Isroqmi, 2017). Dapat disimpulkan bahwa algoritma merupakan suatu istilah tentang rangkaian langkah-langkah yang logis serta sistemastis untuk menyelesaikan suatu masalah tertentu. Algoritma tidak hanya berkaitan dengan dunia komputer akan teapi algoritma juga berlaku dalam kehidupan sehari-hari. Setiap langkah dalam algoritma disusun secara berurutan dan jelas, sehingga dapat dijalankan baik oleh manusia maupun oleh mesin, seperti komputer. Dalam proses pemrograman, algoritma berfungsi sebagai pedoman utama dalam menyusun instruksi yang dapat diterjemahkan ke dalam bahasa pemrograman, agar komputer dapat mengeksekusi perintah tersebut secara tepat dan efisien.
+
+Algoritma dapat disusun dalam berbagai bentuk representasi, seperti uraian naratif, diagram alir (<em>flowchart</em>), maupun pseudocode, sebelum diterjemahkan ke dalam bahasa pemrograman. Setiap algoritma dirancang dengan memperhatikan efisiensi waktu dan penggunaan sumber daya, sehingga memungkinkan proses penyelesaian masalah berlangsung secara optimal. Di era digital saat ini, algoritma tidak hanya diterapkan dalam pengembangan perangkat lunak dan sistem informasi, tetapi juga menjadi fondasi utama dalam bidang kecerdasan buatan, analisis data, keamanan siber, serta berbagai sektor lainnya seperti ekonomi, industri, dan kesehatan. Algoritma memberikan sejumlah manfaat yang signifikan, baik dalam dunia pendidikan, industri, maupun kehidupan sehari-hari.
+
+Beberapa manfaat utama dari algoritma antara lain sebagai berikut (Aisyah, 2023):
+
+<ol>
+
+<li>
+
+Menyederhanakan Permasalahan Kompleks
+
+Algoritma membantu dalam memecah suatu permasalahan besar menjadi langkah langkah kecil yang lebih mudah dipahami dan diselesaikan.
+
+</li>
+
+<li>
+
+Meningkatkan Efisiensi Proses
+
+Dengan menyusun langkah-langkah penyelesaian yang tepat, algoritma memungkinkan proses kerja atau perhitungan dilakukan secara lebih cepat dan hemat sumber daya.
+
+</li>
+
+<li>
+
+Mendorong Pola Pikir Logis Dan Sistematis
+
+Penerapan algoritma melatih individu untuk berpikir secara terstruktur, logis, dan konsisten dalam menyelesaikan permasalahan.
+
+</li>
+
+<li>
+
+Menjadi Dasar Pengembangan Teknologi
+
+Hampir seluruh aplikasi dan sistem berbasis teknologi informasi dibangun berdasarkan algoritma, mulai dari perangkat lunak sederhana hingga sistem cerdas.
+
+</li>
+
+<li>
+
+Memfasilitasi Otomatisasi
+
+Algoritma memungkinkan tugas-tugas rutin dan berulang untuk dijalankan secara otomatis oleh komputer, sehingga meningkatkan produktivitas dan akurasi.
+
+</li>
+
+</ol>
+
+#### 1.3.2 Keterkaitan Algoritma dengan Pemrograman
+
+Algoritma adalah urutan langkah-langkah logis penyelesaian masalah yang disusun secara sistematis dan logis. Pemrograman merupakan suatu proses guna mengimplementasikan algoritma dengan menggunakan suatu bahasa pemrograman (Isroqmi, 2017). Dapat disimpulkan bahwa algoritma merupakan langkah untuk memecahkan masalah secara efektif. Sedangkan bahasa pemrograman adalah notasi yang digunakan untuk menggambarkan proses komputasi dalam bentuk yang dapat dipahami oleh komputer sekaligus mudah dibaca oleh manusia
+
+Oleh karena itu, berdasarkan pengertian algoritma dan pemrograman, dapat disimpulkan bahwa program merupakan hasil penerapan algoritma dalam bentuk kode yang dijalankan oleh komputer. Setiap program komputer yang berjalan dengan baik didahului oleh algoritma yang dirancang dengan benar. Dengan kata lain, algoritma berfungsi sebagai langkah-langkah logis penyelesaian masalah, sedangkan pemrograman menjadi sarana untuk mewujudkan algoritma tersebut ke dalam aplikasi yang dapat digunakan.
+
+#### 1.3.3 <em>Flowchart</em> dan Pseudocode
+
+<em>Flowchart</em> atau diagram alir adalah representasi visual dari suatu proses atau alur logika yang digambarkan menggunakan simbol-simbol standar. <em>Flowchart</em> merupakan gambaran berbentuk suatu grafik yang disertai langkah langkah dan urutan suatu prosedur dari suatu program. <em>Flowchart</em> dapat membantu proses analisis, perancangan dan pengkodean untuk memecahkan masalah kedalam bagian-bagian yang lebih kecil untuk pengoperasiannya (Malabay, 2016). Oleh karena itu, <em>flowchart</em> berfungsi untuk menggambarkan urutan langkah-langkah dalam menyelesaikan suatu permasalahan atau melaksanakan prosedur tertentu secara sistematis dan terstruktur. Setiap langkah atau aktivitas dalam <em>flowchart</em> direpresentasikan oleh simbol tertentu yang memiliki makna khusus, seperti persegi panjang untuk proses, jajar genjang untuk <em>input/output</em>, dan belah ketupat untuk keputusan atau percabangan. Berikut merupakan simbol-simbol yang ada pada <em>flowchart</em> :
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g001.webp" w={833} h={846} lebar={320} alt="Gambar 1 Simbol Flowchart">Gambar 1 Simbol <em>Flowchart</em> <small>Sumber : https://www.artofit.org/image-gallery/22658804370629992/simbol-simbol-flowchart/</small></Gambar>
+
+<em>Flowchart</em> digunakan untuk memberikan gambaran suatu proses produksi agar mudah dipahami dan mudah dilihat berdasarkan urutan langkahnya dari proses yang satu ke proses yang lainnya (Malabay, 2016). Beberapa fungsi dan kegunaan <em>flowchart</em>, yakni:
+
+<ol>
+
+<li>
+
+Mempermudah Pemahaman Alur Proses
+
+<em>Flowchart</em> menyajikan informasi secara visual, sehingga memudahkan pemahaman terhadap urutan langkah-langkah proses, baik untuk pengguna teknis maupun non teknis.
+
+</li>
+
+<li>
+
+Meningkatkan Efisiensi Perancangan Sistem
+
+Dengan <em>flowchart</em>, perancang sistem dapat mengidentifikasi urutan kerja secara lebih terstruktur, sehingga meminimalkan kesalahan dalam tahap implementasi.
+
+</li>
+
+<li>
+
+Membantu Dalam Dokumentasi Sistem
+
+<em>Flowchart</em> berfungsi sebagai alat dokumentasi yang menggambarkan logika program atau sistem secara lengkap dan mudah ditelusuri di masa mendatang.
+
+</li>
+
+<li>
+
+Mempermudah Komunikasi Tim
+
+Karena bersifat universal dan mudah dipahami, <em>flowchart</em> membantu meningkatkan komunikasi antaranggota tim dalam proses pengembangan sistem atau perangkat lunak.
+
+</li>
+
+<li>
+
+Memfasilitasi Deteksi Dan Perbaikan Kesalahan (<em>Debugging)</em>
+
+Dengan melihat alur proses dalam <em>flowchart</em>, pengembang dapat lebih mudah menemukan titik kesalahan logika dan memperbaikinya secara tepat.
+
+</li>
+
+<li>
+
+Sebagai Alat Perancanaan Dan Evaluasi
+
+<em>Flowchart</em> digunakan dalam tahap awal perencanaan sistem dan dapat dievaluasi sebelum implementasi dilakukan, sehingga menghemat waktu dan biaya pengembangan.
+
+</li>
+
+</ol>
+
+Pseudocode merupakan cara penulisan algoritma menggunakan bahasa sederhana yang mudah dipahami manusia dan menyerupai bahasa pemrograman (Sitorus, 2015). Pseudocode ditulis menggunakan bahasa manusia yang disederhanakan, sehingga mudah dipahami oleh siapa pun yang membaca, baik oleh pemula maupun oleh pengembang perangkat lunak. Meskipun tidak dapat dijalankan langsung oleh komputer, pseudocode berfungsi sebagai jembatan antara rancangan algoritma dan implementasinya dalam bahasa pemrograman.
+
+Pseudocode biasanya disusun sebelum proses penulisan program dimulai, guna memastikan bahwa alur logika dan urutan langkah penyelesaian masalah telah dirancang secara tepat dan efisien. Struktur penulisan pseudocode umumnya mengikuti format logika pemrograman seperti penggunaan perintah jika (<em>if</em>), selama (<em>while</em>), ulangi (<em>for</em>), masukan (<em>input</em>), dan keluaran (<em>output</em>), namun dengan bahasa yang lebih bebas dan fleksibel. Keunggulan utama dari pseudocode adalah kemampuannya dalam menyampaikan ide atau logika program tanpa perlu memikirkan detail teknis dari sintaks bahasa pemrograman tertentu. Hal ini membuat pseudocode sangat bermanfaat dalam proses pembelajaran, perancangan sistem, kolaborasi tim pengembang, dan dokumentasi logika program. Tujuan dari penggunaan untuk mempermudah programmer dalam pemahaman dibandingkan menggunakan bahasa pemrograman yang umum digunakan, terlebih aspeknya yang ringkas serta tidak bergantung pada suatu sistem tertentu. Adapun pseudocode memiliki berbagai manfaat dan kegunaan dalam proses perancangan program dan pembelajaran algoritma, antara lain:
+
+<ol>
+
+<li>
+
+Membantu Merancang Logika Program
+
+Pseudocode memungkinkan penulis program untuk merancang logika dan struktur algoritma secara sistematis sebelum ditulis dalam bahasa pemrograman tertentu.
+
+</li>
+
+<li>
+
+Mengurangi Kompleksitas Sintaks
+
+Karena tidak bergantung pada aturan sintaks bahasa pemrograman tertentu, pseudocode membantu fokus pada pemecahan masalah tanpa harus memikirkan struktur teknis kode.
+
+</li>
+
+<li>
+
+Mempermudah Proses Translasi ke Kode Program
+
+Dengan pseudocode sebagai acuan, proses konversi ke dalam bahasa pemrograman menjadi lebih cepat dan terarah karena alur dan logika telah tersusun dengan baik.
+
+</li>
+
+<li>
+
+Memfasilitasi Komunikasi dalam Tim
+
+Pseudocode dapat digunakan oleh anggota tim dengan latar belakang teknis yang berbeda sebagai sarana komunikasi logika program yang mudah dipahami bersama.
+
+</li>
+
+<li>
+
+Mendukung Dokumentasi Algoritma
+
+Pseudocode dapat digunakan sebagai bagian dari dokumentasi teknis untuk menjelaskan cara kerja suatu program atau sistem secara ringkas dan jelas.
+
+</li>
+
+<li>
+
+Menjadi Media Pembelajaran Efektif
+
+Dalam proses pembelajaran, pseudocode membantu peserta didik memahami konsep algoritmik tanpa terbebani oleh aturan sintaksis bahasa pemrograman.
+
+<div class="tabel">
+<table>
+<caption>Tabel 1 Kelebihan & Kelemahan <em>Flowchart</em> dan Pseudocode</caption>
+<thead><tr><th>Aspek</th><th><em>Flowchart</em></th><th>Pseudocode</th></tr></thead>
+<tbody>
+<tr><td><strong>Kelebihan</strong></td><td>a. Visual jelas dan mudah dipahami awam.<br />b. Baik untuk dokumentasi dan presentasi.</td><td>a. Ringkas dan cepat ditulis.<br />b. Mudah diubah menjadi kode program.</td></tr>
+<tr><td><strong>Kelemahan</strong></td><td>a. Membutuhakn waktu lebih lama untuk dibuat.<br />b. Sulit untuk program kompleks.</td><td>a. Tidak ada aturan baku, gaya bisa berbeda.<br />b. Rawan salah tafsir.</td></tr>
+<tr><td><strong>Perbedaan</strong></td><td>c. Kurang efisien saat revisi.<br />a. Bentuk : Diagram simbol<br />b. Fungsi : Tunjukkan alur logika visual.</td><td>c. Kurang visual.<br />a. Bentuk : Teks mirip kode<br />b. Fungsi : Jelaskan logika dengan teks</td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+</ol>
+
+Dapat disimpulkan bahwa <em>flowchart</em> dan pseudocode merupakan alat bantu penting dalam merancang algoritma. <em>Flowchart</em> menyajikan alur proses secara visual, sedangkan pseudocode menggambarkan logika program dalam bentuk teks terstruktur. Keduanya mempermudah pemahaman, komunikasi, dan implementasi sistem secara sistematis dan efisien.
+
+### 1.4 Python
+
+Python merupakan bahasa pemrograman yang <em>dynamically-typed</em>, yang berarti pengguna tidak perlu mendeklarasikan tipe data untuk nilai yang akan disimpan dalam program. Fitur ini membuat Python lebih fleksibel dan ramah bagi pemula Python merupakan salah satu bahasa pemrograman yang sangat direkomendasikan bagi pemula. Bahasa ini memiliki sintaks sederhana, struktur mudah dipahami, serta didukung oleh komunitas yang luas, sehingga memberikan pengalaman belajar yang efektif dan ramah pengguna.
+
+Berbeda dengan bahasa pemrograman lain seperti C++ atau Java yang menuntut pemahaman teknis mendalam, misalnya manajemen memori atau hierarki kelas, Python memungkinkan pemula lebih fokus pada logika serta konsep dasar pemrograman tanpa terbebani kerumitan teknis. Sehingga dapat disimpulkan bahwa Python merupakan salah satu bahasa pemrograman yang sangat direkomendasikan untuk para pemula karena memiliki fitur yang mudah dipahami serta didukung dengan suatu komunitas yang luas.
+
+### 1.5 IDE & Visual Studio Code
+
+#### 1.5.1 Ide
+
+IDE merupakan singkatan dari <em>Integrated Development Environment</em> yang merupakan program komputer sebagai lingkungan pengembangan aplikasi atau program komputer yang memiliki beberapa fasilitas yang diperlukan dalam pembangunan perangkat lunak. Tujuan dari IDE adalah untuk menyediakan semua utilitas yang diperlukan dalam membangun perangkat lunak. Menjadi seorang <em>programmer</em> diharuskan untuk mengetahui berbagai IDE untuk pembangunan perangkat lunak. Umumnya sebuah IDE, atau secara bebas dapat diterjemahkan sebagai Lingkungan Pengembangan Terpadu, setidaknya memiliki fasilitas antara lain:
+
+<ol type="a">
+
+<li>
+
+<em>Editor</em>, fasilitas ini gunanya untuk menuliskan kode atau fungsi-fungsi yang dapat diterjemahkan oleh mesin komputer sebagai kode <em>programming</em>.
+
+</li>
+
+<li>
+
+<em>Compiler</em>, gunanya untuk menjalankan bentuk kode program yang di tuliskan di editor dan mengubah dalam bentuk <em>binary</em> yang kemudian ditampilkan sesuai perintah perintah kode mesin.
+
+</li>
+
+<li>
+
+<em>Debuger</em>, gunanya untuk mengecek dan mengetes jalannya kode program untuk mencari/mendebug kesalahan dari program.
+
+</li>
+
+<li>
+
+<em>Frame/views,</em> fasilitias ini gunanya untuk menujukan atau menampilkan hasil dari perintah-perintah kode program yang dieksekusikan oleh <em>compiler</em> dari <em>editor</em>.
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g002.webp" w={1107} h={595} lebar={426} alt="Gambar 2 Gambar IDE">Gambar 2 Gambar IDE <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ol>
+
+#### 1.5.2 Visual Studio Code
+
+Visual Studio Code merupakan sebuah IDE (<em>Integrated Developing Environment</em>) sumber terbuka dan gratis yang dikembangkan oleh Microsoft. Dirilis pertama kali pada April 2015, Visual Studio Code menyediakan fitur-fitur canggih seperti <em>debugging</em>, kontrol Git terintegrasi, penyorotan sintaks, dan penyelesaian kode cerdas. IDE ini mendukung berbagai bahasa pemrograman dan teknologi, menjadikannya alat serbaguna yang popular di kalangan pengembang. Visual Studio Code telah menjadi salah satu editor kode paling popular di dunia, terutama karena kemudahan penggunaan, performa yang cepat, dan fleksibilitasnya dalam berbagai skenario pengembangan. Berikut merupakan menu yang dapat ditemukan pada Visual Studio Code:
+
+<ol>
+
+<li>
+
+<p><em>Main Menu</em></p>
+
+Berikut adalah contoh tampilan <em>main menu</em> :
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g003.webp" w={283} h={372} lebar={109} alt="Gambar 3 Main Menu">Gambar 3 <em>Main Menu</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+<em>Main menu</em> dapat ditemukan di pojok kiri (<em>default</em>). Fasilitas ini dapat digunakan untuk membuka dan membuat suatu proyek, membuat ulang kode, menjalankan dan melakukan <em>debug</em> aplikasi, menyimpan <em>file</em>, dan menggunakan <em>extension</em> yang difasilitasi oleh Visual Studio Code.
+
+</li>
+
+<li>
+
+<p><em>Main Toolbar</em></p>
+
+Berikut adalah contoh tampilan <em>Toolbar</em> :
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g004.webp" w={623} h={51} lebar={240} alt="Gambar 4 Main Tool Bar">Gambar 4 <em>Main Tool Bar</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+<em>Main toolbar</em> berisikan tombol perintah penting untuk akses yang lebih cepat.
+
+</li>
+
+<li>
+
+<p><em>Search Bar</em></p>
+
+Berikut adalah contoh tampilan <em>Search Bar</em> :
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g005.webp" w={784} h={49} lebar={302} alt="Gambar 5 Search Bar">Gambar 5 <em>Search Bar</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+<em>Search bar</em> dapat digunakan untuk mencari <em>file</em> yang akan dilakukan proses penulisan kode <em>script (coding).</em>
+
+</li>
+
+<li>
+
+<p><em>Exercise Worksheet</em></p>
+
+Berikut adalah contoh tampilan <em>worksheet</em> :
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g006.webp" w={753} h={108} lebar={290} alt="Gambar 6 Worksheet">Gambar 6 <em>Worksheet</em> <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+Menu ini adalah halaman untuk menuliskan kode <em>script</em> (<em>coding).</em>
+
+</li>
+
+<li>
+
+Terminal
+
+Berikut adalah contoh tampilan terminal :
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g007.webp" w={910} h={215} lebar={350} alt="Gambar 7 Terminal">Gambar 7 Terminal <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+Menu ini berisi simulasi program yang sudah decoding di <em>exercise worksheet.</em>
+
+</li>
+
+</ol>
+
+#### 1.5.3 <em>Extensions</em> Visual Studio Code
+
+Ekstensi pada Visual Studio Code adalah suatu plugin atau fasilitas yang dapat diinstal untuk menambahkan fungsionalitas baru untuk memperluas kemampuan yang sudah ada dalam <em>editor</em>. <em>Extensions</em> memungkinkan pengguna untuk menyesuaikan dan memperkaya lingkungan pengembangan mereka sesuai dengan kebutuhan spesifik mereka. Berikut merupakan <em>extensions</em> yang akan digunakan selama keberjalanan praktikum Logika Pemrograman.
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g008.webp" w={685} h={243} lebar={263} alt="Gambar 8 Python by Microsoft">Gambar 8 Python by Microsoft <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+Penggunaan <em>extensions</em> ini dapat membantu dalam menjalankan kode <em>script</em> dan melakukan <em>debugging</em>. Untuk mendapatkan <em>extensions</em> Python by Microsoft. Anda dapat menuju main menu dan klik menu <em>extensions</em>, atau anda dapat menggunakan shortcut (Ctrl + Shift + X). Kemudian search Python lalu <em>install</em>.
+
+### 1.6 Variabel & Tipe Data
+
+#### 1.6.1 Variabel
+
+Variabel berperan sebagai tempat penyimpanan data yang nilainya bisa berubah, dan memiliki berbagai peran seperti penyimpan nilai tetap (konstan), penghitung, penampung nilai terbaru, pengumpul nilai, dan lainnya (Schneider & Gersting, 2018). Variabel merupakan suatu nama atau simbol yang digunakan untuk menyimpan data atau nilai tertentu (Downey, 2015). Sehingga dapat disimpulkan bahwa variabel berfungsi sebagai wadah penyimpanan sementara di dalam memori komputer yang memungkinkan program untuk mengakses, mengelola, dan memanipulasi data dengan efisien.
+
+<Ilustrasi nama="variabel">Satu nama menyimpan satu nilai. Nilai `stok` diganti, namanya tetap.</Ilustrasi>
+
+Variabel memiliki dua komponen utama, yaitu nama variabel (<em>identifier</em>) dan nilai yang disimpan. Nama variabel digunakan untuk merujuk ke nilai yang tersimpan di dalamnya, sedangkan nilai dapat berupa angka, teks (<em>string</em>), boolean, maupun tipe data lainnya sesuai kebutuhan program.
+
+#### 1.6.2 Contoh Penggunaan Variabel dalam Python
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g009.webp" w={495} h={296} lebar={190} alt="Gambar 9 Penggunaan Variabel">Gambar 9 Penggunaan Variabel <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+Penjelasan :
+
+<ol type="a">
+
+<li>
+
+<em>nama</em> adalah variabel bertipe string yang menyimpan teks <strong>“Rina”</strong>
+
+</li>
+
+<li>
+
+<em>umur</em> adalah variabel bertipe integer yang menyimpan nilai <strong>20</strong>
+
+</li>
+
+<li>
+
+<em>tinggi</em> adalah variabel bertipe float yang menyimpan nilai <strong>165.5</strong>
+
+</li>
+
+<li>
+
+<em>mahasiswa</em> adalah variabel bertipe Boolean yang menyimpan nilai <strong>True</strong>
+
+</li>
+
+</ol>
+
+#### 1.6.3 Tipe Data
+
+Berikut merupakan tipe-tipe data yang terdapat pada pemrograman :
+
+<ol>
+
+<li>
+
+Integer (int)
+
+Merupakan tipe data numerik yang digunakan untuk menyimpan bilangan bulat, baik positif maupun negatif, tanpa bagian desimal. Contoh : 10, -5, 0
+
+</li>
+
+<li>
+
+Float (float)
+
+Tipe data ini digunakan untuk menyimpan bilangan pecahan atau desimal, yang memiliki bagian di belakang koma. Contoh : 3.14, - 0.5, 100.0
+
+</li>
+
+<li>
+
+String (str)
+
+Merupakan tipe data yang digunakan untuk menyimpan teks atau kumpulan karakter. Nilai string ditulis di antara tanda kutip tunggal (') atau kutip ganda ("). Contoh : “Rina”, ‘Belajar Python’
+
+</li>
+
+<li>
+
+Boolean (bool)
+
+Tipe data logika yang hanya memiliki dua nilai: <em>True</em> (benar) dan <em>False</em> (salah). Tipe ini sering digunakan dalam pengambilan keputusan (kondisional). Contoh: True, False
+
+</li>
+
+<li>
+
+List (list)
+
+Tipe data yang digunakan untuk menyimpan sekumpulan data dalam satu variabel. Elemen di dalam list dapat berupa berbagai tipe data, dan dapat diubah (<em>mutable</em>). Ditandai dengan tanda kurung siku \[ \]. Contoh : \[1,2,3\], \[“apel”, “jeruk”, “mangga”\]
+
+</li>
+
+<li>
+
+Tuple (tuple)
+
+Mirip dengan list, tetapi bersifat tetap (<em>immutable</em>). Artinya nilai di dalam tuple tidak dapat diubah setelah didefinisikan. Ditulis dengan tanda kurung biasa ( ) . Contoh : (1,2,3), (“a”, “b”, “c”)
+
+</li>
+
+<li>
+
+Dictionary (dict)
+
+Tipe data yang menyimpan pasangan kunci (<em>key</em>) dan nilai (<em>value)</em>. Digunakan untuk menyimpan data yang berelasi. Ditulis dengan tanda kurung kurawa \{ \}. Contoh : \{“nama” : “Rina”, “umur” : “20”\}
+
+</li>
+
+<li>
+
+Set (set)
+
+Tipe data yang menyimpan kumpulan nilai yang unik (tidak ada duplikat) dan tidak terurut. Contoh : \{1,2,3\}, \{“apel”, “jeruk”\}
+
+</li>
+
+</ol>
+
+### 1.7 Operator Dasar
+
+Operator dasar dalam pemrograman merupakan simbol atau karakter khusus yang digunakan untuk melakukan operasi tertentu terhadap satu atau lebih operand (nilai atau variabel). (Setiawan, 2023) menjelaskan bahwa operator merupakan simbol atau tanda khusus dalam bahasa pemrograman yang digunakan untuk melakukan operasi matematika, perbandingan, logika, maupun manipulasi data lainnya. Operator memungkinkan proses penggabungan, modifikasi, atau manipulasi nilai-nilai variabel dalam sebuah program. Jenis operator dasar yang umum adalah operator aritmatika (penjumlahan, pengurangan, perkalian, pembagian), operator perbandingan (sama dengan, tidak sama, lebih besar, lebih kecil), operator logika (AND, OR, NOT), operator penugasan (seperti =, +=, -=), serta operator bitwise yang bekerja pada level bit data. Pemahaman dan penggunaan operator dengan tepat sangat penting untuk keberhasilan penulisan dan eksekusi program komputer. Operator ini sangat penting karena memungkinkan program melakukan perhitungan, perbandingan, serta pengambilan keputusan secara logis. Secara umum, operator dasar dibagi menjadi tiga jenis utama, yaitu operator aritmatika, operator perbandingan, dan operator logika.
+
+<ol>
+
+<li>
+
+Operator Aritmetika
+
+Operator aritmetika adalah operator yang sering digunakan dalam suatu proses perhitungan matematis, baik berupa perhitungan bulat maupun pecahan. Selain itu, operator aritmetika juga berperan memberikan tanda kepositifnegatifan suatu angka. Berikut adalah sintaks operator aritmetika unary:
+
+<p><strong>\[nama\_variabel\] = \[operator aritmetika\] \[variabel\_1\]</strong></p>
+
+<div class="tabel">
+<table>
+<caption>Tabel 2 Operator Aritmatika Unary</caption>
+<thead><tr><th>Operator</th><th>Keterangan</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td>\+</td><td>Tanda positif</td><td>\+8</td></tr>
+<tr><td>\-</td><td>Tanda negatif</td><td>\-6</td></tr>
+</tbody>
+</table>
+</div>
+
+Berikut adalah sintaks operator aritmetika binary:
+
+<p><strong>\[nama\_variabel\] = \[variabel\_1\] \[operator aritmetika\] \[variabel\_2\]</strong></p>
+
+<div class="tabel">
+<table>
+<caption>Tabel 3 Operator Aritmatika Binary</caption>
+<thead><tr><th>Operator</th><th>Keterangan</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td>\+</td><td>Penambahan</td><td>4 + 5 <em>(hasilnya 9)</em></td></tr>
+<tr><td>\-</td><td>Pengurangan</td><td>7 – 4 <em>(hasilnya 3)</em></td></tr>
+<tr><td>\*</td><td>Perkalian</td><td>3 \* 6 <em>(hasilnya 18)</em></td></tr>
+<tr><td>/</td><td>Pembagian (pecahan)</td><td>33 / 5 <em>(hasilnya 6.6)</em></td></tr>
+<tr><td>%</td><td>Sisa hasil bagi</td><td>33 % 5 <em>(hasilnya 3)</em></td></tr>
+<tr><td>\*\*</td><td>Pemangkatan</td><td>2 \*\* 3 <em>(hasilnya 8)</em></td></tr>
+<tr><td>//</td><td>Pembagian (bulat)</td><td>11 // 2 <em>(hasilnya 5)</em></td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+<li>
+
+Operator Perbandingan
+
+Operator perbandingan digunakan untuk membandingkan dua nilai dan menghasilkan nilai boolean yaitu True (benar) atau False (salah). Operator ini banyak digunakan dalam struktur kendali seperti percabangan dan perulangan.
+
+<div class="tabel">
+<table>
+<caption>Tabel 4 Operator Perbandingan</caption>
+<thead><tr><th>Operator</th><th>Keterangan</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td>\==</td><td>Sama dengan</td><td>14 == 8 <em>(output : False)</em></td></tr>
+<tr><td>\<\></td><td>Tidak sama dengan</td><td>14 \<\> 8 <em>(output : True)</em></td></tr>
+<tr><td>!=</td><td>Membandingkan sama tidaknya</td><td>7 != 7 (<em>output : False</em>)</td></tr>
+<tr><td>\></td><td>Lebih besar</td><td>14 \> 8 <em>(output : True)</em></td></tr>
+<tr><td>\<</td><td>Lebih kecil</td><td>14 \< 8 <em>(output : False)</em></td></tr>
+<tr><td>\>=</td><td>Lebih besar atau sama dengan</td><td>96 \>= 6 <em>(output : True)</em></td></tr>
+<tr><td>\<=</td><td>Lebih kecil atau sama dengan</td><td>1.1 = 14 <em>(output : True)</em></td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+<li>
+
+Operator Logika
+
+Operator logika digunakan untuk menggabungkan ekspresi logika (boolean) dan menghasilkan nilai akhir berupa True atau False. Operator ini berperan penting dalam pengambilan keputusan dalam program.
+
+<div class="tabel">
+<table>
+<caption>Tabel 5 Operator Logika</caption>
+<thead><tr><th>Operator</th><th>Keterangan</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td>and</td><td>Menghasilkan <em>true</em> jika kedua operand <em>true</em></td><td>TRUE and FALSE <em>(output: False)</em></td></tr>
+<tr><td>Or</td><td>Menghasilkan <em>true</em> jika salah satu operand <em>true</em></td><td>TRUE or FALSE <em>(output: True)</em></td></tr>
+<tr><td>not</td><td>Menghasilkan <em>true</em> jika operand <em>false</em></td><td>not FALSE <em>(output: True)</em></td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+</ol>
+
+### 1.8 <em>Input & Output</em>
+
+#### 1.8.1 <em>Input</em>
+
+<em>Input</em> adalah cara agar program dapat menerima data dari pengguna saat dijalankan. Sesuai dengan namanya, <em>input</em> berarti “memasukkan”, sehingga pengguna bisa mengetikkan atau memasukkan sendiri data yang diperlukan ke dalam program (Nabila Nurasyifa1, 2024). Data yang dimasukkan ini bisa berupa teks, angka, atau karakter lain yang kemudian diolah oleh program untuk menghasilkan keluaran sesuai kebutuhan. Dengan adanya input, program menjadi lebih interaktif karena hasilnya bisa berbeda tergantung data yang diberikan oleh pengguna.
+
+Di Python, input ditulis menggunakan fungsi input () Secara default, data yang diterima dari input () adalah string (teks). Jika ingin digunakan sebagai angka untuk perhitungan, maka perlu dikonversi terlebih dahulu ke tipe data integer menggunakan fungsi int ().
+
+#### 1.8.2 <em>Output</em>
+
+<em>Output</em> adalah hasil yang ditampilkan oleh program setelah data diproses. <em>Output</em> bisa berupa teks, angka, atau informasi lainnya yang ditampilkan kepada pengguna. Dalam Python, fungsi yang digunakan untuk menampilkan <em>output</em> adalah print() (Nabila Nurasyifa1, 2024).
+
+#### 1.8.3 Contoh <em>Input & Output</em>
+
+Berikut merupakan beberapa contoh <em>input</em> dan <em>output</em> :
+
+<ol type="a">
+
+<li>
+
+Input Teks
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g010.webp" w={655} h={192} lebar={252} alt="Gambar 10 Contoh Input Teks">Gambar 10 Contoh Input Teks <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+Dari hasil <em>input</em> teks di atas, akan didapatkan hasil <em>output</em> sebagai berikut :
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g011.webp" w={625} h={309} lebar={240} alt="Gambar 11 Contoh Output Berdasarkan Input Teks">Gambar 11 Contoh Output Berdasarkan Input Teks <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+<li>
+
+Input Angka
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g012.webp" w={671} h={185} lebar={258} alt="Gambar 12 Contoh Input Angka">Gambar 12 Contoh Input Angka <small>Sumber : Dokumen Pribadi</small></Gambar>
+
+</li>
+
+</ol>
+
+Dari hasil <em>input</em> angka di atas, akan didapatkan hasil <em>output</em> sebagai berikut :
+
+<Gambar src="/images/modul/logpem-2025-modul-1/g013.webp" w={446} h={181} lebar={172} alt="Gambar 13 Contoh Output Berdasarkan Input Angka">Gambar 13 Contoh Output Berdasarkan Input Angka <small>Sumber : Dokumen Pribadi</small></Gambar>

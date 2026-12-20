@@ -22,7 +22,7 @@ const jumlah = aktif.divisi.reduce((n, d) => n + d.anggota.length, 0);
             <ul class="kartu-grid">
               {d.anggota.map((a, i) => (
                 <li>
-                  <AnggotaCard awal={di + i === 0} nama={a.nama} panggilan={a.panggilan} jabatan={a.jabatan} meta={`Decisioner ${a.angkatan}`} link={{ label: 'Instagram', href: a.instagram ?? d.instagram }} />
+                  <AnggotaCard awal={di + i === 0} nama={a.nama} panggilan={a.panggilan} jabatan={a.jabatan} meta={`Decisioner ${a.angkatan}`} link={{ label: 'Instagram', href: a.instagram ?? d.instagram }} email={a.email} line={a.line} />
                 </li>
               ))}
             </ul>

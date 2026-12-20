@@ -1,0 +1,555 @@
+---
+judul: "UserForm"
+praktikum: vba
+pdf: vba-2026
+nomor: 5
+ringkasan: "Membuat UserForm, memakai Toolbox, dan studi kasus lengkap beserta lampirannya."
+halaman: 60
+---
+
+## 5.1 Pengenalan <em>UserForm</em>
+
+### 5.1.1 Pengertian <em>UserForm</em>
+
+<em>UserForm</em> merupakan salah satu objek dalam <em>Visual Basic for Applications</em> (VBA) yang digunakan untuk membuat antarmuka pengguna (<em>user interface</em>) dalam <em>Microsoft Excel</em>. <em>UserForm</em> dirancang untuk memudahkan pengguna berinteraksi dengan aplikasi melalui komponen-komponen tertentu, seperti <em>Label</em>, <em>TextBox</em>, dan <em>CommandButton</em>. Melalui komponen tersebut, pengguna dapat memasukkan data, memilih informasi, menampilkan hasil pengolahan, serta menjalankan perintah tanpa harus berinteraksi secara langsung dengan sel-sel pada <em>worksheet</em>.
+
+<Ilustrasi nama="userform">Pengguna mengisi form, lalu VBA menulis isinya ke baris baru di worksheet.</Ilustrasi>
+
+Dalam penerapannya, <em>UserForm</em> dapat dikembangkan sesuai dengan kebutuhan pengguna melalui pengaturan tampilan, properti, serta penulisan kode VBA. Setiap komponen yang ditempatkan pada <em>UserForm</em> dapat memiliki fungsi dan perilaku tertentu sesuai dengan instruksi program yang diberikan. Sebagai contoh, TextBox dapat digunakan untuk menerima input nama atau nomor identitas, sedangkan CommandButton dapat digunakan untuk menjalankan proses penyimpanan data.
+
+Selain berfungsi sebagai media input, <em>UserForm</em> juga dapat dihubungkan dengan <em>worksheet</em> sebagai tempat penyimpanan dan pengolahan data. Hubungan tersebut memungkinkan pengguna melakukan berbagai aktivitas, seperti menambahkan data <em>Bar</em>u, menampilkan data yang tersimpan, memper<em>Bar</em>ui informasi, dan menghapus data melalui antarmuka yang telah dirancang. Oleh karena itu, <em>UserForm</em> tidak hanya berperan sebagai elemen <em>visual</em>, tetapi juga sebagai sarana untuk menghubungkan interaksi pengguna dengan proses otomatisasi yang dijalankan menggunakan VBA. Berikut adalah contoh penggunaan <em>UserForm</em> sebagai media antarmuka.
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g001.webp" w={494} h={388} lebar={190} alt="Gambar 49 Contoh Penerapan UserForm dalam VBA">Gambar 49 Contoh Penerapan <em>UserForm</em> dalam VBA</Gambar>
+
+### 5.1.2 Fungsi dan Manfaat <em>UserForm</em>
+
+Penggunaan <em>UserForm</em> dalam Microsoft Excel memiliki peran penting dalam meningkatkan kemudahan dan keteraturan proses pengolahan data. Salah satu fungsi utamanya adalah menyediakan antarmuka input yang lebih sistematis dibandingkan dengan pengisian data secara langsung pada <em>worksheet</em>. Melalui <em>UserForm</em>, pengembang dapat menyusun kolom input, daftar pilihan, dan tombol perintah sesuai dengan kebutuhan aplikasi sehingga pengguna memperoleh petunjuk yang lebih jelas mengenai informasi yang harus dimasukkan dan tindakan yang dapat dilakukan.
+
+<em>UserForm</em> juga mendukung otomatisasi pekerjaan melalui penggunaan kode VBA yang dijalankan berdasarkan tindakan pengguna. Sebagai contoh, tombol Simpan dapat diprogram untuk memindahkan data dari <em>form</em> ke work<em>sheet</em>, tombol Reset dapat digunakan untuk mengosongkan kolom input, sedangkan tombol Tutup dapat digunakan untuk menutup tampilan <em>form</em>. Fungsi-fungsi tersebut memungkinkan beberapa tahapan pekerjaan dilakukan melalui satu antarmuka sehingga proses pengolahan data menjadi lebih praktis dan terorganisasi. Dari sisi tampilan, <em>UserForm</em> memberikan fleksibilitas bagi pengembang untuk menyesuaikan susunan komponen, ukuran, judul, dan karakteristik antarmuka berdasarkan kebutuhan pengguna. <em>Form</em> yang dirancang dengan baik dapat membantu pengguna memahami alur kerja aplikasi tanpa harus mengetahui secara langsung struktur work<em>sheet</em> atau kode VBA yang digunakan di baliknya. Hal ini menjadikan <em>UserForm</em> relevan untuk berbagai kebutuhan administrasi, seperti pencatatan data mahasiswa, pengelolaan data karyawan, inventaris <em>Bar</em>ang, transaksi penjualan, dan pencatatan kegiatan.
+
+### 5.1.3 Langkah dan Cara Membuka <em>UserForm</em>
+
+Untuk membuat <em>UserForm</em> pada Microsoft Excel, pengguna perlu membuka <em>Visual Basic</em> for Applications (VBA), yaitu lingkungan pemrograman yang digunakan untuk mengembangkan dan mengatur otomatisasi di Excel. Pembuatan <em>UserForm</em> dapat dilakukan melalui beberapa langkah berikut.
+
+<ol>
+
+<li>
+
+Membuka menu <em>Developer</em>
+
+Buka Microsoft Excel, kemudian pilih <em>Tab Developer</em> pada menu ribbon. <em>Tab</em> ini menyediakan berbagai fitur pengembangan, termasuk akses ke <em>Visual Basic Editor</em>. Jika <em>Tab Developer</em> belum tersedia, pengguna perlu mengaktifkannya terlebih dahulu melalui pengaturan Excel
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g002.webp" w={1121} h={221} lebar={431} alt="Gambar 50 Tampilan Tab Home">Gambar 50 Tampilan Tab Home</Gambar>
+
+</li>
+
+<li>
+
+Membuka <em>Visual Basic Editor</em>
+
+Pada <em>Tab Developer</em>, klik <em>Visual Basic</em> untuk membuka jendela <em>Visual Basic Editor</em> (VBE). Lingkungan ini digunakan untuk membuat, mengedit, dan mengelola kode VBA serta objek yang terdapat dalam <em>workbook</em> Excel
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g003.webp" w={1121} h={246} lebar={431} alt="Gambar 51 Tampilan Tab Developer">Gambar 51 Tampilan Tab Developer</Gambar>
+
+</li>
+
+<li>
+
+Memilih menu <em>Insert</em>
+
+Setelah <em>Visual Basic Editor</em> terbuka, pilih menu <em>Insert</em> pada bagian menu <em>Bar</em>. Menu ini menyediakan beberapa pilihan untuk menambahkan objek <em>Bar</em>u ke dalam proyek VBA.
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g004.webp" w={910} h={102} lebar={350} alt="Gambar 52 Tampilan Menu Bar">Gambar 52 Tampilan Menu Bar</Gambar>
+
+</li>
+
+<li>
+
+Memilih <em>UserForm</em>
+
+Klik opsi <em>UserForm</em> pada menu <em>Insert</em>. Excel akan membuat sebuah <em>form Bar</em>u yang dapat dirancang sesuai kebutuhan. Setelah <em>UserForm</em> berhasil dibuat, pengguna dapat menambahkan berbagai komponen melalui <em>Toolbox</em>, seperti Label, TextBox, dan CommandButton, serta mengatur tampilannya melalui jendela <em>Properties</em>.
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g005.webp" w={938} h={217} lebar={361} alt="Gambar 53 Tab Insert VBA">Gambar 53 Tab Insert VBA</Gambar>
+
+</li>
+
+</ol>
+
+### 5.1.4 Contoh <em>UserForm</em>
+
+Salah satu penerapan <em>UserForm</em> dalam <em>Microsoft Excel</em> VBA adalah pembuatan aplikasi sederhana untuk mengelola data menggunakan antarmuka interaktif. Pada contoh berikut, <em>UserForm</em> digunakan untuk mengelola data yang terdiri dari ID, <em>Name</em>, dan <em>City</em>. Data tersebut disimpan pada <em>worksheet</em> Excel dan dapat diakses melalui sebuah <em>form</em>. Melalui contoh ini, dapat dipahami bagaimana <em>UserForm</em> berperan sebagai penghubung antara pengguna dengan data yang tersimpan di dalam <em>worksheet</em>, mulai dari memasukkan informasi, menampilkan data, hingga melakukan perubahan terhadap data yang sudah tersedia.
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g006.webp" w={791} h={557} lebar={304} alt="Gambar 54 User Form">Gambar 54 User Form</Gambar>
+
+<em>Input</em> merupakan data atau informasi yang dimasukkan oleh pengguna melalui komponen yang tersedia pada <em>UserForm</em>. Pada contoh aplikasi tersebut, terdapat tiga kolom input utama, yaitu:
+
+<ol>
+
+<li>
+
+ID: Digunakan untuk memasukkan atau menentukan nomor identitas setiap data. ID berfungsi sebagai penanda untuk membedakan satu data dengan data lainnya.
+
+</li>
+
+<li>
+
+<em>Name</em>: Digunakan untuk memasukkan nama individu yang akan dicatat ke dalam tabel.
+
+</li>
+
+<li>
+
+<em>City</em>: Digunakan untuk memasukkan nama kota yang berkaitan dengan individu tersebut.
+
+</li>
+
+</ol>
+
+Pengguna dapat memasukkan data baru melalui kolom yang tersedia atau memilih data yang sudah tersimpan untuk melakukan perubahan.
+
+<em>Output</em> merupakan hasil pengolahan data yang ditampilkan oleh aplikasi setelah pengguna melakukan suatu tindakan melalui <em>UserForm</em>. Adapun hasil dan fungsi yang ditunjukkan pada <em>UserForm</em> adalah sebagai berikut:
+
+<ol>
+
+<li>
+
+Tampilan Data pada Worksheet: Menampilkan seluruh data yang telah tersimpan, meliputi ID, nama, dan kota masing-masing individu.
+
+</li>
+
+<li>
+
+Show <em>UserForm</em>: Tombol yang digunakan untuk membuka antarmuka <em>UserForm</em> dari worksheet.
+
+</li>
+
+<li>
+
+Edit / Add: Tombol yang digunakan untuk menambahkan data baru atau memperbarui informasi dari data yang telah dipilih.
+
+</li>
+
+<li>
+
+Clear: Tombol untuk mengosongkan kolom input sehingga pengguna dapat memasukkan informasi baru.
+
+</li>
+
+<li>
+
+Close: Tombol untuk menutup tampilan <em>UserForm</em> dan kembali ke worksheet Excel.
+
+</li>
+
+</ol>
+
+Berdasarkan gambar, data yang ditampilkan pada worksheet antara lain John dari New York, Cindy, Bob dari Vancouver, Janet dari Amsterdam, dan Peter. Ketika ID 3 dipilih, <em>UserForm</em> menampilkan informasi Bob dengan kota Vancouver.
+
+## 5.2 Mengenal <em>Toolbox</em> dan Manfaat <em>UserForm</em>
+
+### 5.2.1 Pengertian <em>Toolbox</em>
+
+<em>Toolbox</em> merupakan salah satu bagian dari <em>Visual Basic Editor</em> (VBE) yang menyediakan berbagai <em>control</em> untuk membangun antarmuka pada <em>UserForm</em>. <em>Toolbox</em> berfungsi sebagai tempat untuk memilih komponen yang akan digunakan, kemudian menempatkannya pada area desain <em>UserForm</em> sesuai dengan kebutuhan aplikasi. Melalui <em>Toolbox</em>, pengembang dapat membuat tampilan <em>form</em> yang interaktif sehingga pengguna dapat memasukkan data, memilih opsi, melihat informasi, dan menjalankan perintah tertentu.
+
+### 5.2.2 Komponen dari <em>Toolbox</em>
+
+<em>Toolbox</em> pada <em>UserForm</em> menyediakan berbagai komponen yang dapat digunakan untuk membangun antarmuka aplikasi di <em>Microsoft Excel</em>. Setiap komponen memiliki fungsi yang berbeda, mulai dari menampilkan informasi, menerima masukan pengguna, menyediakan pilihan, hingga menjalankan perintah tertentu. Pemilihan komponen perlu disesuaikan dengan tujuan <em>form</em> agar antarmuka yang dibuat mudah dipahami dan digunakan. Berikut merupakan komponen-komponen <em>Toolbox</em> yang umum digunakan dalam pembuatan <em>UserForm</em> beserta fungsi dan contoh penerapannya.
+
+<div class="tabel">
+<table>
+<caption>Tabel 5 Komponen Toolbox</caption>
+<thead><tr><th>No.</th><th>Komponen</th><th>Fungsi dan contoh penggunaan</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Label</td><td>Digunakan untuk menampilkan teks atau keterangan yang membantu pengguna memahami informasi yang harus diisi. Contohnya, label Nama Mahasiswa yang diletakkan di samping kolom input nama.</td></tr>
+<tr><td>2</td><td>TextBox</td><td>Digunakan untuk menerima atau menampilkan teks yang dapat dimasukkan maupun diubah oleh pengguna. Contohnya, kolom untuk mengisi nama, NIM, alamat, atau keterangan.</td></tr>
+<tr><td>3</td><td>CommandButton</td><td>Digunakan untuk menjalankan perintah ketika tombol diklik. Contohnya, tombol Simpan, Reset, Cari, dan Tutup. Tindakan tersebut perlu diatur melalui kode VBA.</td></tr>
+<tr><td>4</td><td>ComboBox</td><td>Digunakan untuk menyediakan daftar pilihan dalam bentuk menu tarik-turun (dropdown) dan, bergantung pada pengaturannya, memungkinkan pengguna mengetikkan nilai. Contohnya, pilihan program studi atau departemen.</td></tr>
+<tr><td>5</td><td><em>Listbox</em></td><td>Digunakan untuk menampilkan daftar item yang dapat dipilih pengguna. Contohnya, menampilkan daftar nama mahasiswa atau data <em>Bar</em>ang yang tersedia.</td></tr>
+<tr><td>6</td><td>CheckBox</td><td>Digunakan untuk memilih atau membatalkan suatu opsi secara independen. Komponen ini sesuai untuk pilihan yang dapat dipilih lebih dari satu. Contohnya, memilih beberapa jenis fasilitas yang tersedia.</td></tr>
+<tr><td>7</td><td>OptionButton</td><td>Digunakan untuk memilih satu opsi dari beberapa alternatif dalam kelompok pilihan. Contohnya, memilih status mahasiswa Aktif atau Cuti.</td></tr>
+<tr><td>8</td><td>Frame</td><td>Digunakan untuk mengelompokkan komponen yang saling berkaitan agar susunan <em>form</em> lebih terstruktur. Contohnya, mengelompokkan pilihan jenis kelamin atau informasi pribadi.</td></tr>
+<tr><td>9</td><td>MultiPage</td><td>Digunakan untuk menyusun beberapa halaman dalam satu <em>UserForm</em> sehingga informasi dapat dibagi berdasarkan kategori. Contohnya, halaman Data Pribadi, Data Akademik, dan Kontak.</td></tr>
+<tr><td>10</td><td><em>Tab</em>Strip</td><td>Digunakan untuk menyediakan <em>Tab</em> navigasi pada suatu area <em>form</em>. Perilaku dan tampilan konten yang berubah ketika <em>Tab</em> dipilih perlu diatur sesuai kebutuhan program.</td></tr>
+<tr><td>11</td><td>Image</td><td>Digunakan untuk menampilkan Gambar pada <em>UserForm</em>. Contohnya, menampilkan logo organisasi, logo perusahaan, atau Gambar pendukung aplikasi.</td></tr>
+<tr><td>12</td><td>ToggleButton</td><td>Digunakan sebagai tombol dengan dua keadaan, yaitu aktif dan tidak aktif. Contohnya, mengaktifkan atau menonaktifkan suatu pilihan dalam aplikasi.</td></tr>
+<tr><td>13</td><td>Scroll<em>Bar</em></td><td>Digunakan untuk memilih atau mengubah nilai melalui penggeser, serta membantu navigasi pada rentang nilai tertentu.</td></tr>
+<tr><td>14</td><td>SpinButton</td><td>Digunakan untuk menaikkan atau menurunkan nilai secara bertahap. Contohnya, mengatur jumlah <em>Bar</em>ang atau menentukan angka tertentu.</td></tr>
+</tbody>
+</table>
+</div>
+
+### <em>5.2.3</em> Contoh Penggunaan Komponen <em>Toolbox</em>
+
+Berikut adalah contoh dari Penggunaan <em>Toolbox</em> di <em>UserForm:</em>
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g007.webp" w={400} h={674} lebar={154} alt="Gambar 55 User Form Toolbox">Gambar 55 User Form Toolbox</Gambar>
+
+Contoh penggunaan komponen Toolbox dapat dilihat pada rancangan <em>UserForm Dinner Planner</em> berikut. <em>Form</em> ini digunakan untuk mengumpulkan informasi pengguna dan preferensi makan malam, mulai dari identitas, pilihan lokasi, waktu, hingga anggaran yang tersedia. Dalam contoh ini, beberapa komponen <em>Toolbox</em> dikombinasikan untuk membentuk antarmuka yang terstruktur dan memudahkan pengguna mengisi informasi sesuai kebutuhan.
+
+<div class="tabel">
+<table>
+<caption>Tabel 6 Penerapan Toolbox dalam Dinner Planner</caption>
+<thead><tr><th>No.</th><th>Komponen</th><th>Penggunaan pada Dinner Planner</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Label</td><td>Menampilkan keterangan seperti <em>Name, Phone Number, City Preference, Dinner Preference, Date, Do you have a car?, dan Maximum to spend</em>.</td></tr>
+<tr><td>2</td><td>TextBox</td><td>Menyediakan kolom input untuk nama dan nomor telepon pengguna.</td></tr>
+<tr><td>3</td><td><em>Listbox</em></td><td>Menampilkan daftar pilihan kota, yaitu <em>San Francisco, Oakland</em>, dan Richmond. Pengguna dapat memilih kota yang diinginkan.</td></tr>
+<tr><td>4</td><td>ComboBox</td><td>Menyediakan pilihan preferensi makan malam melalui menu tarik-turun pada bagian Dinner Preference.</td></tr>
+<tr><td>5</td><td>CheckBox</td><td>Memungkinkan pengguna memilih tanggal makan malam. Pada contoh ini tersedia pilihan June 13th, June 20th, dan June 27th.</td></tr>
+<tr><td>6</td><td>Frame</td><td>Mengelompokkan pilihan pada bagian <em>Do you have a car</em>? agar pilihan terkait tersusun dalam satu area.</td></tr>
+<tr><td>7</td><td>OptionButton</td><td>Menyediakan dua pilihan yang saling eksklusif, yaitu <em>Yes</em> dan <em>No</em>, untuk menunjukkan apakah pengguna memiliki mobil.</td></tr>
+<tr><td>8</td><td>SpinButton</td><td>Menyediakan kontrol panah atas dan bawah untuk menaikkan atau menurunkan nilai anggaran.</td></tr>
+<tr><td>9</td><td>TextBox</td><td>Menampilkan atau menerima nilai maksimum anggaran yang dapat dimasukkan atau diubah pengguna.</td></tr>
+<tr><td>10</td><td>CommandButton</td><td>Menyediakan tombol OK, <em>Clear</em>, dan <em>Cancel</em> untuk menjalankan tindakan sesuai program yang dibuat.</td></tr>
+</tbody>
+</table>
+</div>
+
+Pada bagian awal <em>form</em>, komponen <em>Label</em> digunakan sebagai petunjuk untuk setiap informasi yang perlu diisi. <em>TextBox</em> ditempatkan di samping <em>label Name</em> dan <em>Phone</em> Number agar pengguna dapat memasukkan identitasnya. Penggunaan kedua komponen tersebut menunjukkan bagaimana <em>Label</em> dan <em>TextBox</em> dapat dikombinasikan untuk membentuk kolom input yang jelas dan mudah dipahami.
+
+Selanjutnya, <em>Listbox</em> digunakan untuk menampilkan beberapa pilihan kota secara langsung pada <em>form</em>. Berbeda dengan <em>Listbox</em>, <em>ComboBox</em> pada bagian <em>Dinner Preference</em> menyediakan pilihan melalui menu tarik-turun sehingga tidak membutuhkan banyak ruang pada antarmuka. Kedua komponen tersebut berguna ketika pengguna perlu memilih informasi dari daftar yang telah ditentukan oleh pengembang.
+
+Pada bagian <em>Date</em>, <em>CheckBox</em> digunakan untuk menyediakan beberapa pilihan tanggal. Pengguna dapat memilih satu atau beberapa tanggal sesuai kebutuhan. Sementara itu, Frame digunakan untuk mengelompokkan dua <em>OptionButton</em> pada bagian pertanyaan kepemilikan mobil. <em>OptionButton Yes</em> dan <em>No</em> dirancang sebagai pilihan yang saling eksklusif dalam satu kelompok, sehingga pengguna dapat menentukan salah satu jawaban.
+
+Pada bagian <em>Maximum to spend</em>, <em>TextBox</em> digunakan untuk menampilkan atau menerima nilai anggaran, sedangkan <em>SpinButton</em> menyediakan tombol panah untuk menaikkan atau menurunkan nilai tersebut secara bertahap. Agar berfungsi sesuai kebutuhan, pengembang perlu menghubungkan <em>SpinButton</em> dengan <em>TextBox</em> melalui kode VBA dan menentukan batas nilai serta besar perubahan setiap langkah.
+
+Terakhir, terdapat tiga <em>CommandButton</em>, yaitu <em>OK</em>, <em>Clear</em>, dan <em>Cancel</em>. Tombol OK dapat diprogram untuk memproses atau menyimpan pilihan pengguna, tombol Clear untuk mengosongkan atau mengatur ulang isian, dan tombol <em>Cancel</em> untuk membatalkan proses atau menutup <em>form</em>. Fungsi tersebut bergantung pada kode VBA yang diberikan kepada masing-masing tombol.
+
+### 5.2.4 Mengatur <em>Properties</em>, Nama Komponen, dan Layout dari <em>UserForm</em>
+
+<em>Properties Window</em> merupakan bagian dari <em>Visual Basic Editor</em> (VBE) yang digunakan untuk melihat dan mengatur karakteristik suatu objek atau komponen pada <em>UserForm</em>. Melalui jendela ini, pengembang dapat menyesuaikan nama komponen, teks yang ditampilkan, ukuran, warna, jenis huruf, serta berbagai pengaturan lainnya sesuai kebutuhan aplikasi. Pengaturan tersebut bertujuan agar tampilan <em>UserForm</em> lebih terstruktur, mudah dipahami, dan sesuai dengan fungsi yang diinginkan.
+
+<ol>
+
+<li>
+
+Langkah-langkah menampilkan Properties Window dapat dilakukan dengan membuka <em>UserForm</em> pada Visual Basic Editor,
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g008.webp" w={489} h={611} lebar={188} alt="Gambar 56 Tampilan User Form">Gambar 56 Tampilan User Form</Gambar>
+
+</li>
+
+<li>
+
+kemudian memilih komponen yang ingin diatur. Jika jendela Properties belum terlihat, pilih menu View lalu Properties Window.
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g009.webp" w={718} h={717} lebar={276} alt="Gambar 57 Tampilan Menu View">Gambar 57 Tampilan Menu View</Gambar>
+
+</li>
+
+<li>
+
+Setelah itu, jendela Properties akan menampilkan daftar pengaturan dari objek yang sedang dipilih,
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g010.webp" w={355} h={541} lebar={137} alt="Gambar 58 Tampilan Windows Properties">Gambar 58 Tampilan Windows Properties</Gambar>
+
+</li>
+
+</ol>
+
+Pada jendela <em>Properties</em>, terdapat dua tampilan pengelompokan properti, yaitu <em>Alphabetic</em> dan <em>Categorized</em>. Tampilan <em>Alphabetic</em> menyusun properti berdasarkan urutan abjad, sedangkan <em>Categorized</em> mengelompokkan properti berdasarkan jenis atau fungsinya. Pengguna dapat memilih tampilan yang paling memudahkan proses pengaturan komponen. Beberapa properti penting yang sering digunakan dalam pembuatan <em>UserForm</em> antara lain sebagai berikut.
+
+<div class="tabel">
+<table>
+<caption>Tabel 7 <em>Important Properties</em></caption>
+<thead><tr><th>Properti</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td><em>(Name)</em></td><td>Menentukan nama objek yang digunakan untuk merujuk komponen dalam kode VBA.</td></tr>
+<tr><td><em>Caption</em></td><td>Mengatur teks yang ditampilkan pada komponen yang mendukung properti ini, seperti Label, CommandButton, dan <em>UserForm</em>.</td></tr>
+<tr><td><em>BackColor</em></td><td>Mengatur warna latar belakang komponen yang mendukung properti ini.</td></tr>
+<tr><td><em>ForeColor</em></td><td>Mengatur warna teks atau warna depan komponen.</td></tr>
+<tr><td><em>Font</em></td><td>Mengatur jenis huruf, ukuran, dan gaya tulisan.</td></tr>
+<tr><td><em>Height</em></td><td>Mengatur tinggi komponen.</td></tr>
+<tr><td><em>Width</em></td><td>Mengatur le<em>Bar</em> komponen.</td></tr>
+<tr><td><em>Enabled</em></td><td>Menentukan apakah komponen dapat digunakan oleh pengguna.</td></tr>
+<tr><td><em>Visible</em></td><td>Menentukan apakah komponen ditampilkan atau disembunyikan.</td></tr>
+<tr><td><em>ControlTipText</em></td><td>Menentukan teks bantuan yang muncul ketika penunjuk tetikus diarahkan ke komponen.</td></tr>
+</tbody>
+</table>
+</div>
+
+Properti (<em>Name</em>) perlu diperhatikan karena digunakan untuk mengidentifikasi komponen ketika menulis kode VBA. Sebagai contoh, komponen <em>Label</em> yang secara default bernama <em>Label1</em> dapat diubah menjadi LablNama. Penggunaan nama yang deskriptif membantu pengembang memahami fungsi setiap komponen dan memudahkan pemeliharaan kode program. Perlu dibedakan antara properti (<em>Name</em>) dan <em>Caption</em>. Properti (<em>Name</em>) digunakan sebagai identitas objek dalam kode VBA, sedangkan <em>Caption</em> menentukan tulisan yang terlihat pada komponen tertentu. Sebagai contoh, sebuah CommandButton dapat memiliki (<em>Name</em>) berupa BtnSimpan dan Caption berupa Simpan. Dengan demikian, pengguna melihat tulisan Simpan pada tombol, sementara pengembang menggunakan btnSimpan untuk merujuk objek tersebut dalam kode.
+
+Selain mengatur properti setiap komponen, pengembang perlu memperhatikan layout atau tata letak <em>UserForm</em>. <em>Layout</em> mencakup pengaturan posisi, ukuran, jarak, dan susunan komponen agar antarmuka terlihat rapi serta mudah digunakan. Komponen yang memiliki hubungan fungsi sebaiknya ditempatkan berdekatan, misalnya <em>Label</em> Nama di samping <em>TextBox</em> untuk memasukkan nama.
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g011.webp" w={646} h={218} lebar={248} alt="Gambar 59 Tampilan User Form (Label & TextBox)">Gambar 59 Tampilan User Form (Label & TextBox)</Gambar>
+
+Pengaturan layout dapat dilakukan dengan memilih komponen pada area desain <em>UserForm</em>, kemudian menyeretnya ke posisi yang diinginkan dan menyesuaikan ukurannya. Pengembang juga dapat mengatur nilai Height dan Width melalui <em>Properties Window</em> untuk memperoleh ukuran yang lebih presisi. Setelah seluruh komponen tersusun, jalankan <em>UserForm</em> untuk memeriksa apakah teks terbaca dengan jelas, tidak ada komponen yang saling bertumpuk, dan seluruh tombol dapat digunakan dengan nyaman.
+
+## <em>5.3</em> Studi Kasus Penggunaan VBA dan <em>UserForm</em>
+
+### 5.3.1 Study Case 1
+
+Sebuah perusahaan membutuhkan sistem sederhana untuk mengelola inventaris dan proses pengadaan barang menggunakan <em>Microsoft Excel</em> VBA. Selama ini, pencatatan kategori, informasi barang, dan pengadaan masih dilakukan secara terpisah sehingga menyulitkan proses pencarian, pembaruan, serta pemantauan data barang. Untuk mengatasi permasalahan tersebut, dikembangkan sebuah aplikasi berbasis <em>UserForm</em> yang mengintegrasikan pengelolaan kategori barang, data barang, dan pencatatan pengadaan dalam satu sistem.
+
+Aplikasi ini terdiri dari tiga bagian utama yang saling terhubung. Bagian pertama adalah <em>Form</em> Kategori Barang, yang digunakan untuk mencatat dan mengelola kategori sebagai dasar pengelompokan inventaris. Bagian kedua adalah <em>Form</em> Barang, yang berfungsi untuk mencatat informasi barang secara lebih terperinci, meliputi nama barang, satuan, kategori, dan harga beli. Bagian ketiga adalah <em>Form</em> Pengadaan Barang, yang digunakan untuk mencatat informasi pengadaan, seperti ruang penyimpanan, kode barang, nama barang, kategori, satuan, harga beli, merek, dan gambar barang.
+
+Ketiga <em>form</em> tersebut memiliki fungsi yang berbeda, tetapi saling mendukung dalam pengelolaan inventaris. Data kategori yang telah dibuat dapat digunakan sebagai pilihan pada <em>Form</em> Barang maupun <em>Form</em> Pengadaan Barang. Selanjutnya, data barang yang telah dicatat dapat menjadi referensi dalam proses pengadaan. Dengan adanya integrasi tersebut, perusahaan dapat memiliki pencatatan inventaris yang lebih terstruktur dan memudahkan pengelolaan informasi barang.
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g012.webp" w={490} h={492} lebar={188} alt="Gambar 60 Form Kategori Barang">Gambar 60 Form Kategori Barang</Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g013.webp" w={491} h={646} lebar={189} alt="Gambar 61 Form Barang">Gambar 61 Form Barang</Gambar>
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g014.webp" w={810} h={471} lebar={312} alt="Gambar 62 Form Pengadaan Barang">Gambar 62 Form Pengadaan Barang</Gambar>
+
+### 5.3.2 Penjelasan <em>Study Case</em> 1
+
+Sistem ini menggunakan Microsoft Excel sebagai media penyimpanan database dan VBA sebagai bahasa pemrograman untuk mengatur interaksi pengguna dengan aplikasi.
+
+Terdapat beberapa <em>worksheet</em> yang berperan sebagai database, yaitu:
+
+<div class="tabel">
+<table>
+<caption>Tabel 8 <em>Worksheet</em></caption>
+<thead><tr><th>Worksheet</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td>DatabaseKategori</td><td>Menyimpan daftar kategori barang.</td></tr>
+<tr><td>DatabaseBarang</td><td>Menyimpan informasi utama setiap barang.</td></tr>
+<tr><td>DatabaseRuang</td><td>Menyimpan data ruang atau lokasi penyimpanan.</td></tr>
+<tr><td>DatabaseInventory</td><td>Menyimpan informasi inventaris berdasarkan ruang, kode barang, dan kondisi barang.</td></tr>
+</tbody>
+</table>
+</div>
+
+Selain worksheet, program juga menggunakan <em>Named Range</em>, seperti NamaKategori, NamaBarang, dan NamaRuang, untuk mempermudah pengambilan data dari database dan menampilkannya pada komponen <em>UserForm</em>. Secara umum, hubungan ketiga <em>form</em> dapat digambarkan sebagai berikut:
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g015.webp" w={346} h={1054} lebar={133} alt="Gambar 63 Hubungan antara ketiga UserForm">Gambar 63 Hubungan antara ketiga <em>UserForm</em></Gambar>
+
+Perlu diperhatikan bahwa gambar tersebut merupakan gambaran hubungan logis antarmodul. Dalam kode, hubungan data dilakukan melalui worksheet dan <em>Named Range</em>, bukan berarti ketiga <em>form</em> selalu berjalan secara berurutan.
+
+#### Logika Program <em>Form</em> Kategori Barang
+
+<em>Form</em> Kategori Barang merupakan bagian awal dari sistem yang berfungsi untuk mengelola master data kategori. Kategori yang telah dimasukkan nantinya digunakan sebagai referensi pilihan pada <em>Form</em> Barang dan <em>Form</em> Pengadaan Barang.
+
+#### Inisialisasi dan Menampilkan Data Kategori
+
+Ketika <em>Form</em> Kategori Barang diaktifkan, program menjalankan prosedur <em>UserForm</em>\_Activate(). Pada tahap ini, program terlebih dahulu menghubungkan objek worksheet dengan DatabaseKategori menggunakan perintah Set wsKategori = Sheets("DatabaseKategori"). Selanjutnya, program memeriksa apakah sel A3 pada worksheet tersebut masih kosong. Sel A3 digunakan sebagai indikator keberadaan data kategori. Apabila sel tersebut kosong, program akan menghentikan proses lebih lanjut. Jika data tersedia, program menghubungkan <em>Listbox</em> dengan <em>Named Range</em> NamaKategori melalui properti RowSource. Dengan demikian, daftar kategori yang telah tersimpan pada worksheet dapat langsung ditampilkan pada <em>Listbox</em>.
+
+#### Pengaturan Tampilan TextBox
+
+Program juga mengatur tampilan TextBox berdasarkan interaksi pengguna. Ketika pengguna mulai masuk ke kolom kategori, event txtKategori\_Enter() dijalankan dan warna latar belakang TextBox berubah menjadi putih. Sebaliknya, ketika pengguna meninggalkan kolom tersebut, event txtKategori\_Exit() dijalankan sehingga warna latar belakang kembali menjadi abu-abu. Pengaturan ini berfungsi sebagai penanda visual untuk menunjukkan komponen yang sedang digunakan oleh pengguna.
+
+#### Proses Menambahkan Kategori
+
+Ketika tombol Tambah diklik, program menjalankan prosedur cmdTambah\_Click(). Proses pertama adalah menghubungkan worksheet DatabaseKategori sebagai tempat penyimpanan data. Selanjutnya, program memeriksa apakah kategori yang dimasukkan sudah tersedia pada database. Pemeriksaan dilakukan dengan membandingkan nilai TextBox terhadap data dalam <em>Named Range</em> NamaKategori. Apabila kategori yang sama ditemukan, program menampilkan pesan bahwa kategori sudah tersedia, kemudian mengosongkan TextBox dan mengembalikan fokus ke kolom kategori. Jika kategori belum pernah dimasukkan, program memeriksa apakah TextBox kosong. Apabila belum diisi, program menampilkan pesan bahwa kategori barang belum diisi dan meminta pengguna melengkapi kolom tersebut. Setelah kedua pemeriksaan berhasil dilewati, program menentukan posisi record terakhir dan memasukkan kategori baru pada baris berikutnya di worksheet. Kemudian, sumber data <em>Listbox</em> dan ComboBox Kategori pada <em>Form</em> Barang diperbarui agar kategori yang baru ditambahkan dapat langsung digunakan. Terakhir, workbook disimpan menggunakan perintah ThisWorkbook.Save.
+
+#### Proses Mengedit Kategori
+
+Ketika pengguna memilih salah satu kategori pada <em>Listbox</em>, event listKategori\_Click() dijalankan. Program mengambil nilai kategori yang dipilih dan menampilkannya pada TextBox. Nilai yang sama juga dimasukkan ke ComboBox Kategori pada <em>Form</em> Barang. Ketika tombol Edit diklik, program memeriksa apakah pengguna telah memilih kategori pada <em>Listbox</em>. Jika belum, program menampilkan pesan agar pengguna memilih kategori terlebih dahulu. Jika kategori telah dipilih, program memeriksa apakah TextBox telah diisi. Selanjutnya, program mencari kategori lama pada database dan mengganti nilainya dengan kategori baru yang dimasukkan pengguna. Setelah proses pengubahan selesai, daftar kategori dan sumber pilihan ComboBox pada <em>Form</em> Barang diperbarui kembali.
+
+#### Proses Menghapus Kategori
+
+Ketika tombol Hapus diklik, program terlebih dahulu memeriksa apakah terdapat kategori yang dipilih pada <em>Listbox</em>. Jika tidak ada pilihan, program menampilkan pesan agar pengguna menentukan kategori yang akan dihapus. Jika kategori telah dipilih, program mencari posisi data tersebut dalam database dan menjalankan proses penghapusan. Setelah itu, daftar kategori diperbarui agar data yang telah dihapus tidak lagi ditampilkan pada <em>Listbox</em> maupun pilihan kategori di <em>Form</em> Barang.
+
+#### Menutup <em>Form</em>
+
+Ketika tombol Keluar diklik, program menjalankan perintah Unload Me. Perintah tersebut digunakan untuk menutup <em>UserForm</em> dan mengeluarkan objek <em>form</em> dari memori. Berikut merupakan alur pengerjaan atau logika dari pembuatan <em>UserForm</em>
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g016.webp" w={1089} h={502} lebar={419} alt="Gambar 64 Flowchart Pembuatan UserForm">Gambar 64 Flowchart Pembuatan <em>UserForm</em></Gambar>
+
+#### Logika Program <em>Form</em> Barang
+
+<em>Form</em> Barang merupakan bagian kedua yang berfungsi untuk mengelola master data barang. Data yang dicatat meliputi nama barang, satuan, kategori, dan harga beli. Berbeda dengan <em>Form</em> Kategori Barang, <em>form</em> ini memiliki beberapa fitur tambahan, seperti navigasi record, pencarian data, pengurutan data, dan pengelolaan daftar barang.
+
+#### Inisialisasi dan Mengambil Data dari Database
+
+Ketika <em>Form</em> Barang diaktifkan, program menghubungkan worksheet DatabaseBarang sebagai sumber data utama. Program kemudian memeriksa apakah sel A3 masih kosong untuk mengetahui apakah database telah memiliki record barang. Jika database kosong, program menjalankan prosedur DatabaseKosong(). Prosedur tersebut digunakan untuk menampilkan pemberitahuan bahwa belum terdapat data barang dan mengatur nilai minimum serta maksimum ScrollBar menjadi nol. Jika database telah berisi data, program menghitung jumlah record yang tersedia dengan mencari baris terakhir yang terisi pada kolom A. Jumlah record tersebut kemudian digunakan untuk menentukan batas navigasi ScrollBar. Program juga memeriksa apakah worksheet sedang berada dalam kondisi filter. Jika terdapat filter aktif, data ditampilkan kembali secara keseluruhan dan baris yang sebelumnya tersembunyi ditampilkan. Selanjutnya, nilai ScrollBar diatur berdasarkan jumlah record yang tersedia. Dengan mekanisme ini, pengguna dapat berpindah dari satu data barang ke data lainnya menggunakan ScrollBar.
+
+#### Mengatur Tampilan dan Input Pengguna
+
+Sama seperti <em>Form</em> Kategori Barang, beberapa komponen pada <em>Form</em> Barang memiliki pengaturan tampilan berdasarkan interaksi pengguna. Ketika pengguna masuk ke TextBox atau ComboBox tertentu, warna latar belakang komponen berubah menjadi putih. Ketika pengguna meninggalkan komponen tersebut, warnanya kembali menjadi abu-abu. Pengaturan ini diterapkan pada kolom Nama Barang, Satuan, Kategori, dan Harga Beli. Selain itu, program juga mengatur <em>form</em>at angka pada kolom Harga Beli melalui event Change, sehingga nilai yang dimasukkan dapat ditampilkan dalam <em>form</em>at angka atau mata uang sesuai pola yang ditentukan dalam kode.
+
+#### Proses Navigasi Data Barang
+
+Salah satu fitur utama <em>Form</em> Barang adalah kemampuan menampilkan data berdasarkan nomor record yang dipilih pengguna. Ketika nilai ScrollBar berubah, event scrollBarang\_Change() dijalankan. Program mengambil nilai ScrollBar dan menggunakannya untuk menentukan posisi record pada worksheet. Dalam kode, posisi record dihitung dengan menambahkan angka 2 terhadap nilai ScrollBar karena data <strong>dimulai dari baris ketiga.</strong>
+
+Setelah posisi record diketahui, program mengambil informasi barang dari worksheet dan menampilkannya pada komponen <em>UserForm</em>. Informasi yang ditampilkan meliputi nama barang, satuan, kategori, dan harga beli.
+
+Selain menggunakan ScrollBar, pengguna juga dapat menggunakan tombol navigasi seperti menuju record awal dan akhir. Tombol tersebut mengatur nilai ScrollBar ke posisi minimum atau maksimum sehingga pengguna dapat berpindah ke data pertama maupun data terakhir. Program juga menampilkan informasi posisi record melalui Label. Contohnya, ketika pengguna sedang melihat record kedua dari total sepuluh data, Label akan menampilkan keterangan bahwa pengguna sedang berada pada record 2 dari 10 record data.
+
+#### Proses Menambahkan Data Barang
+
+Ketika tombol Tambah diklik, program menjalankan prosedur cmdTambah\_Click(). Tahap pertama adalah memeriksa kelengkapan data yang dimasukkan pengguna. Program melakukan pemeriksaan terhadap beberapa kolom, yaitu Nama Barang, Satuan, Kategori, dan Harga Beli. Jika salah satu kolom belum diisi, program menampilkan pesan kesalahan dan mengarahkan fokus kembali ke komponen yang perlu dilengkapi. Setelah seluruh kolom terisi, program memeriksa apakah nama barang sudah terdapat dalam database. Pemeriksaan dilakukan dengan membandingkan nama barang yang dimasukkan dengan data yang telah tersimpan. Jika ditemukan nama barang yang sama, program menampilkan pesan bahwa nama barang sudah tersedia dan meminta pengguna memasukkan nama yang berbeda.Jika seluruh pemeriksaan berhasil dilewati, program menentukan baris terakhir database dan menambahkan data baru pada baris berikutnya. Data yang dimasukkan meliputi nama barang, satuan, kategori, dan harga beli sesuai dengan kolom penyimpanannya. Setelah proses penambahan selesai, jumlah record diperbarui, ScrollBar disesuaikan dengan jumlah data terbaru, dan workbook disimpan.
+
+#### Proses Mengedit Data Barang
+
+Fitur Edit digunakan untuk memperbarui informasi barang yang sudah tersimpan dalam database. Ketika tombol <em>Edit</em> diklik, program terlebih dahulu mengambil posisi record yang sedang ditampilkan berdasarkan nilai <em>ScrollBa</em>r.
+
+Selanjutnya, program memeriksa apakah database memiliki data dan memastikan seluruh kolom input telah terisi. Jika terdapat kolom yang kosong, program menampilkan pesan kesalahan dan mengarahkan pengguna kembali ke kolom tersebut. Apabila data telah lengkap, program mengambil posisi baris barang yang akan diperbarui, kemudian mengganti informasi lama dengan nilai baru yang terdapat pada komponen <em>UserForm</em>. Setelah perubahan dilakukan, program memperbarui tampilan data dan menyimpan <em>workbook</em>.
+
+#### Proses Menghapus Data Barang
+
+Ketika tombol Hapus diklik, program menentukan record yang sedang aktif berdasarkan posisi ScrollBar. Setelah itu, program memeriksa keberadaan data dan menjalankan proses penghapusan pada record yang dipilih. Setelah data dihapus, jumlah record pada database diperbarui. Nilai maksimum ScrollBar juga dikurangi agar sesuai dengan jumlah data yang tersisa. Program kemudian menyesuaikan kembali posisi navigasi dan informasi record pada <em>UserForm</em>.
+
+#### Fitur Pencarian dan Pengurutan Data
+
+Selain fungsi tambah, edit, dan hapus, <em>Form</em> Barang juga menyediakan fasilitas pencarian dan pengurutan data. Pada fitur pencarian, program menggunakan metode Find untuk mencari nama barang pada <em>Named Range</em> NamaBarang. Sebelum pencarian dilakukan, program memeriksa apakah database memiliki data dan mengembalikan tampilan worksheet ke kondisi tanpa filter apabila sebelumnya terdapat penyaringan data. Fitur pengurutan menggunakan metode Sort pada worksheet DatabaseBarang. Data dapat diurutkan berdasarkan nama barang secara ascending (A–Z) maupun descending (Z–A).
+
+#### Mengakses <em>Form</em> Kategori Barang
+
+<em>Form</em> Barang juga menyediakan akses menuju <em>Form</em> Kategori Barang melalui tombol yang telah disediakan. Ketika tombol tersebut diklik, program mengaktifkan dan menampilkan <em>form</em> KategoriBarang. Fitur ini memungkinkan pengguna mengelola kategori tanpa harus meninggalkan proses pengelolaan data barang. Setelah kategori baru ditambahkan atau diperbarui, sumber pilihan ComboBox Kategori pada <em>Form</em> Barang dapat diperbarui berdasarkan <em>Named Range</em> NamaKategori. Berikut adalah Gambaran flowchart dari Form kedua
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g017.webp" w={1032} h={777} lebar={397} alt="Gambar 65 Flowchart UserForm Ke-2">Gambar 65 Flowchart <em>UserForm</em> Ke-2</Gambar>
+
+#### Logika Program <em>Form</em> Pengadaan Barang
+
+<em>Form</em> Pengadaan Barang merupakan bagian ketiga yang digunakan untuk mencatat dan mengelola informasi inventaris berdasarkan lokasi atau ruang penyimpanan. <em>Form</em> ini memiliki fungsi yang lebih luas karena tidak hanya mencatat identitas barang, tetapi juga menghubungkan data barang dengan ruang penyimpanan, kategori, kondisi barang, serta gambar barang.
+
+Berdasarkan kode yang terdapat dalam dokumen, worksheet yang digunakan dalam <em>form</em> ini adalah DatabaseRuang, DatabaseBarang, dan DatabaseInventory.
+
+#### Inisialisasi dan Mengambil Data Master
+
+Ketika <em>Form</em> Pengadaan Barang diaktifkan, program menghubungkan ketiga worksheet tersebut melalui objek wsDtbsRuang, wsDtbsBarang, dan wsDtbsInv.
+
+Tahap berikutnya adalah memeriksa ketersediaan data ruang dan barang. Jika data ruang tersedia, program menghubungkan ComboBox Ruang dengan <em>Named Range</em> NamaRuang. Begitu pula jika data barang tersedia, ComboBox Nama Barang dihubungkan dengan <em>Named Range</em> NamaBarang.
+
+#### Memilih Ruang dan Menampilkan Data Inventaris
+
+Salah satu fungsi utama <em>Form</em> Pengadaan Barang adalah menampilkan inventaris berdasarkan ruang yang dipilih. Ketika pengguna memilih suatu ruang melalui ComboBox Ruang, program menjalankan prosedur perubahan atau pencarian berdasarkan nilai ruang tersebut. Program kemudian mengakses <em>Named Range</em> NamaRuangInventory untuk menemukan data inventaris yang berkaitan dengan ruang yang dipilih. Sebelum menampilkan hasil pencarian, program memeriksa apakah worksheet sedang berada dalam kondisi filter. Jika terdapat filter aktif, program mengembalikan tampilan worksheet ke kondisi semula. Selanjutnya, program memeriksa apakah ruang yang dipilih memiliki data inventaris. Jika tidak ditemukan data, program mengosongkan tampilan <em>Listbox</em> atau menampilkan informasi sesuai kondisi yang ditentukan dalam kode. Jika data tersedia, program mengambil informasi dari worksheet dan memasukkannya ke dalam <em>Listbox</em>. Informasi yang ditampilkan meliputi nomor record, kode barang, nama barang, dan kondisi barang.
+
+#### Mengambil Informasi Barang Secara Otomatis
+
+<em>Form</em> Pengadaan Barang juga memiliki mekanisme pengambilan informasi berdasarkan nama barang yang dipilih. Ketika pengguna memilih nama barang pada ComboBox Nama Barang, program mencari nama tersebut pada <em>Named Range</em> NamaBarang menggunakan metode Find. Setelah posisi barang ditemukan, program mengambil informasi dari kolom yang berkaitan dan menampilkannya pada komponen <em>form</em>.
+
+Informasi yang dapat diambil meliputi satuan, kategori, dan harga beli. Dengan mekanisme ini, pengguna tidak perlu memasukkan kembali seluruh informasi barang yang sebelumnya telah tersimpan pada <em>Form</em> Barang.
+
+#### Menampilkan Gambar Barang
+
+Salah satu fitur tambahan pada <em>Form</em> Pengadaan Barang adalah penggunaan komponen Image untuk menampilkan gambar barang. Program menyediakan fungsi untuk memeriksa keberadaan file gambar berdasarkan alamat atau lokasi file yang ditentukan. Jika file ditemukan, gambar dapat ditampilkan pada komponen Image dengan pengaturan ukuran yang telah ditentukan. Sebaliknya, apabila file gambar tidak ditemukan, program dapat menangani kondisi tersebut sesuai prosedur yang tersedia.
+
+#### Proses Menambahkan Data Inventaris
+
+Ketika pengguna menambahkan data inventaris, program terlebih dahulu memeriksa kelengkapan informasi yang diperlukan. Berdasarkan struktur <em>form</em> dan kode yang terlihat, informasi tersebut mencakup ruang, kode barang, nama barang, satuan, kategori, harga beli, merek, serta file gambar. Program melakukan validasi untuk memastikan informasi wajib telah dimasukkan. Jika terdapat kolom yang belum diisi, program menampilkan pesan kesalahan dan mengarahkan pengguna kembali ke kolom terkait. Selanjutnya, program memeriksa kemungkinan adanya kode barang yang sama pada database inventaris. Pemeriksaan dilakukan dengan membandingkan kode barang yang dimasukkan terhadap data pada <em>Named Range</em> KodeBarangInventory. Jika ditemukan kode yang sama, program menampilkan pemberitahuan bahwa kode barang telah tersedia sehingga data tidak langsung ditambahkan sebagai record baru. Apabila pemeriksaan berhasil dilewati, program menentukan posisi record terakhir dan memasukkan informasi inventaris ke dalam worksheet DatabaseInventory sesuai dengan susunan kolom yang telah ditentukan.
+
+#### Menampilkan dan Mengelola Data Inventaris
+
+Setelah data tersimpan, informasi inventaris dapat ditampilkan kembali melalui <em>Listbox</em> berdasarkan ruang yang dipilih pengguna. <em>Listbox</em> digunakan untuk menampilkan beberapa informasi dalam satu tampilan sehingga pengguna dapat melihat daftar inventaris secara lebih ringkas. Selain itu, komponen Image dapat digunakan untuk <strong>menampilkan dokumentasi visual barang yang dipilih.</strong>
+
+<em>Form</em> ini juga menyediakan tombol Tambah, Hapus, dan Keluar. Tombol Tambah digunakan untuk memasukkan data inventaris baru, sedangkan tombol Hapus digunakan untuk menghapus data yang dipilih. Tombol Keluar digunakan untuk menutup <em>UserForm</em>.
+
+#### Hubungan Ketiga <em>UserForm</em> dalam Satu Sistem
+
+Setelah memahami logika setiap <em>form</em>, hal yang paling penting adalah memahami bagaimana ketiganya saling berhubungan dalam satu aplikasi. Ketiga <em>form</em> tersebut memiliki hubungan berdasarkan ketergantungan data (<em>data dependency</em>). Artinya, informasi yang dibuat pada satu <em>form</em> dapat digunakan oleh <em>form</em> lainnya sebagai referensi dalam proses pengolahan data. Contohnya, ketika pengguna ingin mencatat barang baru, kategori barang harus tersedia terlebih dahulu agar dapat dipilih pada <em>Form</em> Barang. Setelah informasi barang tersimpan, data tersebut dapat digunakan kembali pada <em>Form</em> Pengadaan Barang. Selanjutnya, pengguna dapat menentukan ruang penyimpanan dan mencatat informasi inventaris berdasarkan barang yang telah tersedia.
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g018.webp" w={477} h={774} lebar={183} alt="Gambar 66 Flowchart Hubungan Ketiga UserForm">Gambar 66 Flowchart Hubungan Ketiga <em>UserForm</em></Gambar>
+
+Berikut gambaran alur keseluruhan sistem:
+
+<ol>
+
+<li>
+
+Alur kerja sistem inventaris
+
+</li>
+
+<li>
+
+Pengelolaan kategori
+
+</li>
+
+<li>
+
+Pengguna membuat kategori barang, misalnya Elektronik, Peralatan Kantor, dan Peralatan Produksi.
+
+</li>
+
+<li>
+
+Pengelolaan master barang
+
+</li>
+
+<li>
+
+Pengguna memasukkan nama barang, satuan, kategori, dan harga beli. Kategori diambil dari data yang sudah dibuat sebelumnya.
+
+</li>
+
+<li>
+
+Pengelolaan ruang
+
+</li>
+
+<li>
+
+Pengguna menentukan ruang atau lokasi penyimpanan sebagai referensi inventaris.
+
+</li>
+
+<li>
+
+Pencatatan pengadaan dan inventaris
+
+</li>
+
+<li>
+
+Pengguna memasukkan kode barang, memilih nama barang, menentukan ruang, serta melengkapi informasi lain seperti merek dan gambar.
+
+</li>
+
+<li>
+
+Penyimpanan dan penampilan data
+
+</li>
+
+<li>
+
+Data disimpan pada worksheet yang sesuai dan dapat ditampilkan kembali melalui <em>UserForm</em>.
+
+</li>
+
+</ol>
+
+#### Konsep Pemrograman VBA yang Digunakan
+
+Dari ketiga file kode tersebut, terdapat beberapa konsep VBA yang dapat dipelajari. Konsep-konsep ini penting karena menjadi dasar bagaimana aplikasi dapat berjalan secara interaktif.
+
+<div class="tabel">
+<table>
+<tbody>
+<tr><td>Konsep VBA</td><td>Penerapan dalam sistem</td></tr>
+<tr><td><em>Sub Procedure</em></td><td>Menjalankan fungsi tertentu, seperti Tambah, Edit, Hapus, dan pencarian.</td></tr>
+<tr><td><em>Private Sub</em></td><td>Menjalankan prosedur berdasarkan event dari <em>UserForm</em> atau kontrol.</td></tr>
+<tr><td><em>If...Then...Else</em></td><td>Memeriksa kondisi data kosong, duplikasi, dan kelengkapan input.</td></tr>
+<tr><td><em>For...Next</em></td><td>Melakukan pengulangan untuk memeriksa data pada database.</td></tr>
+<tr><td><em>With...End With</em></td><td>Mempermudah pengaturan dan pengaksesan objek worksheet.</td></tr>
+<tr><td><em>Set</em></td><td>Menghubungkan variabel objek dengan worksheet atau <em>Range</em>.</td></tr>
+<tr><td><em>Find</em></td><td>Mencari data tertentu pada worksheet.</td></tr>
+<tr><td><em>RowSource</em></td><td>Menghubungkan sumber data worksheet dengan <em>Listbox</em> atau ComboBox.</td></tr>
+<tr><td><em>MsgBox</em></td><td>Menampilkan pemberitahuan atau pesan kesalahan.</td></tr>
+<tr><td><em>ScrollBar</em></td><td>Mengatur navigasi record pada <em>Form</em> Barang.</td></tr>
+<tr><td><em>Sort</em></td><td>Mengurutkan data berdasarkan nama barang.</td></tr>
+<tr><td><em>ThisWorkbook.Save</em></td><td>Menyimpan perubahan workbook.</td></tr>
+<tr><td><em>Unload Me</em></td><td>Menutup <em>UserForm</em> yang sedang aktif.</td></tr>
+</tbody>
+</table>
+</div>
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g019.webp" w={1094} h={968} lebar={421} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g020.webp" w={1020} h={960} lebar={392} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g021.webp" w={1200} h={901} lebar={462} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g022.webp" w={912} h={918} lebar={351} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g023.webp" w={947} h={916} lebar={364} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g024.webp" w={947} h={882} lebar={364} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g025.webp" w={945} h={900} lebar={363} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g026.webp" w={964} h={1061} lebar={371} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g027.webp" w={986} h={906} lebar={379} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g028.webp" w={993} h={910} lebar={382} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g029.webp" w={1016} h={938} lebar={391} />
+
+<Gambar src="/images/modul/vba-2026-chapter-5/g030.webp" w={999} h={895} lebar={384} />

@@ -1,0 +1,334 @@
+---
+judul: "Integrasi Input dan Output pada Arduino"
+praktikum: internet-of-things
+pdf: iot-2025
+nomor: 3
+ringkasan: "Menggabungkan sensor dan output lewat Bluetooth HC-05 dan aplikasi terminal di HP."
+halaman: 54
+---
+
+## 3.1 Tujuan praktikum
+
+<ol>
+
+<li>
+
+Praktikan mampu memahami kegunaan dari modul HC-05
+
+</li>
+
+<li>
+
+Praktikkan mampu mengintegrasikan perangkat input dan <em>ouput</em> pada Arduino menggunakan modul HC-05
+
+</li>
+
+<li>
+
+Praktikkan dapat mengaplikasikan penggunaan Arduino secara terintegrasi dalam kehidupan sehari-hari.
+
+</li>
+
+</ol>
+
+## 3.2 Dasar teori
+
+### 3.2.1 Pengenalan Modul HC-05
+
+<em>Bluetooth</em> merupakan protokol komunikasi <em>wireless</em> yang bekerja pada frekuensi radio 2.4 GHz untuk pertukaran data jarak dekat (Saputra, Febriansyah, & Kuswara, 2014). Pada implementasinya menggunakan modul HC-05, proses komunikasi data dilakukan secara serial dengan kecepatan komunikasi yang umumnya berada pada kisaran 9600 bps hingga 115200 bps, tergantung konfigurasi modul yang digunakan. Dalam penggunaannya, HC-05 dapat beroperasi tanpa menggunakan <em>driver</em> khusus. Untuk menggunakan komunikasi antar <em>bluetooth</em> pada HC-05, minimal harus memenuhi dua kondisi berikut: 1. Komunikasi harus antara master dan <em>slave</em>. 2. <em>Password</em> harus benar (saat melakukan <em>pairing</em>). Modul <em>bluetooth</em> HC-05 memiliki spesifikasi yang dapat menghubungkan perangkat dengan jarak 30 meter dengan kondisi tanpa halangan dan efektif dalam rentang jarak 10 meter.
+
+HC-05 adalah modul <em>bluetooth</em> yang dirancang untuk komunikasi nirkabel (<em>wireless</em>). Modul HC-05 dapat bekerja pada rentang tegangan 3,3 V hingga 5 V DC, beroperasi dengan frekuensi 2.4 GHz. Dalam implementasinya dengan Arduino, kecepatan komunikasi HC-05 ditentukan oleh kecepatan komunikasi serial, yang secara <em>default</em> umumnya menggunkan 9600 bps. Modul HC-05 memiliki 2 mode konfigurasi, yaitu AT mode dan <em>Communication</em> mode. AT mode berfungsi melakukan pengaturan konfigurasi dari HC-05. Sedangkan <em>Communication</em> mode berfungsi untuk melakukan komunikasi <em>bluetooth</em> dengan perangkat lain. Modul ini dapat digunakan dalam konfigurasi “<em>master</em>” yang berarti dapat digunakan untuk mengirimkan (<em>transmitting</em>) data ataupun “<em>slave</em>” yang berarti dapat digunakan untuk menerima (<em>receiving</em>) data.
+
+### 3.2.2 Cara penggunaan HC-05
+
+<Gambar src="/images/modul/iot-2025-modul-3/g001.webp" w={971} h={668} lebar={373} alt="Gambar 3. 1 Modul Bluetooth HC-05">Gambar 3. 1 Modul <em>Bluetooth</em> HC-05 <small>Sumber: theengineeringprojects.com</small></Gambar>
+
+Modul HC-05 terdapat 6 pin yaitu:
+
+<ol>
+
+<li>
+
+Key/EN (Key/Enable): Pin ni digunakan untuk mengaktifkan mode perintah AT pada modul <em>bluetooth</em>. Jika pin Key/EN diatur ke nilai tinggi (<em>high</em>), maka modul ini akan bekerja dalam mode perintah. Jika tidak, secara <em>default</em> , modul ini berada dalam mode data. Laju baud <em>default</em> HC-05 dalam mode perintah adalah 38400bps dan 9600bps dalam mode data. Modul HC-05 memiliki dua mode:
+
+<ol type="a">
+
+<li>
+
+Mode Data: Pertukaran data antara perangkat-perangkat.
+
+</li>
+
+<li>
+
+Mode Perintah: Mode ini menggunakan perintah-perintah AT yang digunakan untuk mengubah pengaturan HC-05. Untuk mengirim perintah perintah ini ke modul, port serial (USART) digunakan.
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+VCC: Adalah pin daya. Dapat dihubungkan tegangan 5 V atau 3,3 V, tergantung pada kebutuhan daya modul.
+
+</li>
+
+<li>
+
+GND: Adalah pin yang dihubungkan ke <em>ground</em>.
+
+</li>
+
+<li>
+
+TXD (Transmit Data): Adalah pin di mana data serial dikirimkan (data yang diterima secara nirkabel oleh modul <em>bluetooth</em> dikirimkan keluar secara serial melalui pin TXD).
+
+</li>
+
+<li>
+
+RXD (<em>Receive</em> Data): Ini adalah pin di mana data diterima secara serial (data yang diterima akan dikirimkan secara nirkabel oleh modul <em>bluetooth</em>).
+
+</li>
+
+<li>
+
+State (Status): Pin ini memberikan informasi apakah sedang modul terhubung atau tidak.
+
+</li>
+
+</ol>
+
+### 3.2.3 Software pendukung modul HC-05
+
+Serial <em>bluetooth</em> Terminal adalah aplikasi akses terminal yang memungkinkan untuk pengguna dapat mengakses mikrokontroler arduino dan perangkat lain dengan antarmuka UART. program ini cocok untuk pemrogram dengan menggunakan <em>board</em> Arduino untuk mengontrol elemen buatan sendiri dari jarak jauh melalui modul komunikasi nirkabel <em>bluetooth</em>
+
+HC05 (Fadillah, Almazazi, & Pardede, 2022)
+
+<Gambar src="/images/modul/iot-2025-modul-3/g002.webp" w={433} h={350} lebar={167} alt="Gambar 3. 2 Software Serial Bluetooth Terminal">Gambar 3. 2 <em>Software</em> Serial <em>Bluetooth</em> Terminal <small>Sumber: googleplay.com</small></Gambar>
+
+### 3.2.4 Tutoral Menggunakan Serial <em>Bluetooth</em> Terminal
+
+<ol>
+
+<li>
+
+Instal Aplikasi Terminal Bluetooth:
+
+<ul>
+
+<li>
+
+Buka Play Store di perangkat Android.
+
+</li>
+
+<li>
+
+Cari aplikasi "Serial Bluetooth Terminal".
+
+</li>
+
+<li>
+
+Instal aplikasi tersebut di ponsel.
+
+<Gambar src="/images/modul/iot-2025-modul-3/g003.webp" w={570} h={366} lebar={219} alt="Gambar 3. 3 Tampilan Aplikasi pada Play Store">Gambar 3. 3 Tampilan Aplikasi pada Play Store <small>Sumber: Dokumentasi Pribadi Penulis</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Aktifkan Bluetooth di Ponsel:
+
+<ul>
+
+<li>
+
+Sembari aplikasi sedang diunduh, aktifkan Bluetooth di ponsel Android.
+
+</li>
+
+<li>
+
+Pastikan modul HC-05 Anda menyala dan LED-nya berkedip, yang menandakan modul tersebut dapat ditemukan
+
+<Gambar src="/images/modul/iot-2025-modul-3/g004.webp" w={669} h={390} lebar={257} alt="Gambar 3. 4 Tampilan Aplikasi Serial Bluettoth Terminal 1">Gambar 3. 4 Tampilan Aplikasi Serial Bluettoth Terminal 1 <small>Sumber: Dokumentasi Pribadi Penulis</small></Gambar>
+
+<Gambar src="/images/modul/iot-2025-modul-3/g005.webp" w={522} h={421} lebar={201} alt="Gambar 3. 5 Tampilan Aplikasi Serial Bluettoth Terminal 2">Gambar 3. 5 Tampilan Aplikasi Serial Bluettoth Terminal 2 <small>Sumber: Dokumentasi Pribadi Penulis</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Hubungkan HC-05 dengan Terminal Bluetooth Serial:
+
+<ul>
+
+<li>
+
+Buka aplikasi Serial Bluetooth Terminal.
+
+</li>
+
+<li>
+
+Tekan tombol tiga garis di sebelah "Terminal" untuk membuka menu.
+
+</li>
+
+<li>
+
+Pilih opsi menu Perangkat.
+
+</li>
+
+<li>
+
+Ketuk tombol Refesh untuk memindai perangkat yang terhubung.
+
+</li>
+
+<li>
+
+Setelah HC-05 ditampilkan, ketuk namanya untuk terhubung.
+
+</li>
+
+<li>
+
+Izinkan semua izin jika diminta dengan mengetuk Izinkan.
+
+<Gambar src="/images/modul/iot-2025-modul-3/g006.webp" w={699} h={300} lebar={269} alt="Gambar 3. 6 Tampilan Aplikasi Serial Bluettoth Terminal 3">Gambar 3. 6 Tampilan Aplikasi Serial Bluettoth Terminal 3 <small>Sumber: Dokumentasi Pribadi Penulis</small></Gambar>
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+Pengoprasian Terminal Bluetooth Serial:
+
+<ul>
+
+<li>
+
+Pada bagian kolom bagian bawah terdapat kolom untuk mengisi sebuah kode
+
+</li>
+
+<li>
+
+Pencet bagian kolom bagian bawah
+
+</li>
+
+<li>
+
+Kemudian isi perintah untuk mengoprasikan Arduino sesuai dengan codingan yang sudah dibuat.
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+### 3.2.5 Integrasi Sistem Input dan <em>Output</em> Arduino Secara <em>Wireless</em>
+
+Perangkat Arduino dapat diintegrasikan secara nirkabel (<em>wireless</em>) dalam pengoperasiannya. Ada beberapa jenis modul <em>wireless</em> yang dapat digunakan untuk mengintegrasikan perangkat arduino secara <em>wireless</em>, beberapa diantaranya yaitu: Modul ESP 8266 yang menggunakan komunikasi WIFI, Modul NRF24L01 yang menggunakan komunikasi antar perangkat dengan gelombang radio protokol berfrekuensi 2.4 GHz, serta Modul HC-05 yang menggunakan komunikasi <em>bluetooth</em>. Pada modul ini akan dijelaskan bagaimana contoh penggunaan modul <em>bluetooth</em> HC-05 yang digunakan untuk diintegrasikan dengan perangkat arduino. Pemilihan modul <em>bluetooth</em> HC-05 dikarenakan penggunaannya yang lebih mudah dan sederhana. Dan berikut merupakan gambar ilustrasi integrasi antara sistem input dan <em>output</em> arduino secara <em>wireless</em>.
+
+<Ilustrasi nama="bluetooth">Karakter `1` dikirim dari HP, diterima HC-05, dibaca Arduino, lalu buzzer berbunyi seperti di contoh 3.2.6.</Ilustrasi>
+
+<Gambar src="/images/modul/iot-2025-modul-3/g007.webp" w={746} h={449} lebar={287} alt="Gambar 3. 7 Integrasi Input dan Output Bluetooth HC-05">Gambar 3. 7 Integrasi <em>Input</em> dan <em>Output</em> Bluetooth HC-05 <small>Sumber: Indomaker.com</small></Gambar>
+
+### 3.2.6 Contoh Pemrograman Menggunakan HC-05
+
+Berikut merupakan contoh <em>coding</em> dengan objek pembuatan “bel istirahat sekolah” dengan sistem ter-integrasi antara Arduino dengan modul HC-05;
+
+<p class="kep">Tabel 3. 1 <em>Sketch</em> Modul <em>Bluetooth</em></p>
+
+```cpp
+#include <SoftwareSerial.h>
+
+const int pinBuzzer = 12;
+SoftwareSerial bluetooth(10, 11); // RX, TX
+
+void setup() {
+ pinMode(pinBuzzer, OUTPUT);
+ digitalWrite(pinBuzzer, LOW);
+ Serial.begin(9600);
+ bluetooth.begin(9600);
+}
+
+void loop() {
+ if (bluetooth.available()) {
+  char data = bluetooth.read();
+
+ if (data == '1') {
+  digitalWrite(pinBuzzer, HIGH); // buzzer menyala
+  bluetooth.println("Buzzer ON");
+ }
+
+ if (data == '2') {
+  digitalWrite(pinBuzzer, LOW); // buzzer mati
+  bluetooth.println("Buzzer OFF");
+ }
+ }
+}
+```
+
+## Daftar pustaka
+
+Arduino Team. (2023). <em>What is Arduino?</em> Arduino Official Documentation.
+
+Autodesk. (2022). <em>Tinkercad Official Documentation: Circuit Simulation.</em> Autodesk Inc.
+
+Balasubramanian, K. (2018). <em>Digital System Design and Microprocessors.</em> CRC Press.
+
+Crisp, J. (2004). <em>Introduction to Microprocessors and Microcontrollers, Second Edition.</em> Oxford: Newnes: Elsevier Science.
+
+Duarte, P. (2013). <em>Arduino Programming: Professional Projects.</em> Wiley Publishing.
+
+Duarte, P. (2013). <em>Arduino Programming: Professional Projects.</em> Wiley Publishing.
+
+Fadillah, A. N., Almazazi, A. D., & Pardede, M. (2022). RANCANG BANGUN ALAT KOMUNIKASI ANTAR SMARTPHONE MELALUI JARINGAN NIRKABEL LORA MULTI-HOP.
+
+Hughes, J. (2016). <em>Practical Electronics for Inventors.</em> McGraw-Hill Education.
+
+Kurniawan, A. (2021). <em>Arduino Nano Projects.</em> Berlin: Heidelberg: Springer Nature.
+
+Louis, L. (2016). Working Principle of Arduino and its Applications of Arduino. <em>International Journal of Control, Automation, Communication and Systems</em>.
+
+Margolis, M. (2012). <em>Arduino Cookbook, 2nd Edition.</em> O'Reilly Media.
+
+McRoberts, M. (2013). <em>Beginning Arduino.</em> Apress.
+
+Millan, E. (2021). <em>Simulating Circuits with Tinkercad: A Professional Guide.</em> Tech-Press Publishing.
+
+Molloy, D. (2018). <em>Exploring Arduino: Tools and Techniques for Engineering Wizardry.</em> New Jersey: John Wiley & Sons.
+
+Monk, S. (2022). <em>rogramming Arduino: Getting Started with Sketches, Third Edition.</em> McGraw Hill.
+
+Noergaard, T. (2012). <em>Embedded Systems Architecture: A Comprehensive Guide for Engineers and Programmers.</em> Elsevier Science.
+
+Saputra, A., Febriansyah, D., & Kuswara, H. (2014). Alat Kendali Lampu Rumah Menggunakan Bluettoth Berbasis Android. <em>Jurnal Teknologi dan Informatika (Teknomatika)</em>.
+
+Sari, I., & Wijaya, A. (2020). Efektivitas Simulasi Virtual Tinkercad dalam Pembelajaran Mikrokontroler. <em>Jurnal Pendidikan Teknologi dan Kejuruan</em>.
+
+Storey, N. (2017). <em>Electronics: A Systems Approach, 6th Edition.</em> Pearson Education.
+
+Wilmshurst, T. (2007). <em>Designing Embedded Systems with PIC Microcontrollers.</em> Elsevier Science.

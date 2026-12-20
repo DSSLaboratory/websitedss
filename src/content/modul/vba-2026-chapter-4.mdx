@@ -1,0 +1,645 @@
+---
+judul: "Control and Looping"
+praktikum: vba
+pdf: vba-2026
+nomor: 4
+ringkasan: "Tipe data, With, If Then, For Each, For Next, dan Do Loop."
+halaman: 47
+---
+
+<strong>4.1</strong> Tipe Data (<em>Data Types</em>)
+
+Tipe data berfungsi untuk mendeklarasikan suatu variabel dengan tujuan agar kode yang telah dibuat dapat berjalan dengan lebih cepat dan efisien. Secara <em>default</em>, VBA menggunakan tipe data <em>variant</em> yang dapat menyesuaikan diri secara otomatis dengan jenis data yang dimasukkan, seperti teks, angka, tanggal, dan lain-lain. Tipe data <em>variant</em> ini biasanya mengalokasikan memori sekitar 16 <em>bytes</em> untuk data berupa angka, serta lebih dari 16 <em>bytes</em> untuk data berupa teks. Akan tetapi, jika Anda ingin mengalokasikan ukuran memori yang jauh lebih kecil yakni hanya 1 <em>byte</em> Anda dapat menggunakan tipe data <em>Byte</em>. Berikut merupakan macam-macam Tipe Data (<em>Jenis Data Type</em>)
+
+<p class="kep"><em>Tab</em>el 4 Tipe Data</p>
+
+<Gambar src="/images/modul/vba-2026-chapter-4/g001.webp" w={1121} h={533} lebar={431} />
+
+## 4.1 With & End With
+
+Struktur With ... End With memberi tiga keuntungan:
+
+<ol>
+
+<li>
+
+Penulisan kode menjadi lebih cepat.
+
+</li>
+
+<li>
+
+Kode lebih mudah dirawat (maintenance).
+
+</li>
+
+<li>
+
+Kode berjalan lebih cepat saat dieksekusi.
+
+</li>
+
+</ol>
+
+Berikut contoh penggunaannya untuk mengubah font. Pertama, kode sebelum memakai With End With:
+
+```vb
+Set myRange = Range("A10", "A" & Cells(Rows.Count, 1).End(xlUp).Row)
+myRange.Font.Name = "Arial"
+myRange.Font.Size = 12
+myRange.Font.Bold = True
+```
+
+Kode yang sama sesudah memakai With... End With:
+
+```vb
+Set myRange = Range("A10", "A" & Cells(Rows.Count, 1).End(xlUp).Row)
+With myRange.Font
+    .Name = "Arial"
+    .Size = 12
+    .Bold = True
+End With
+```
+
+Dari kedua contoh terlihat bahwa penulisan kode jadi lebih ringkas. Eksekusinya juga lebih cepat, sebab properti objek tidak perlu dipanggil berulang kali.
+
+## 4.2 For Each untuk <em>Looping</em> pada Collection
+
+VBA memudahkan kita mengulang (<em>looping</em>) proses pada objek-objek yang sejenis. Misalnya:
+
+<ol>
+
+<li>
+
+Menjalankan kode untuk semua <em>Worksheet</em> dalam sebuah <em>Workbook</em>.
+
+</li>
+
+<li>
+
+Memberi instruksi pada semua <em>Cells</em> di dalam sebuah <em>Range</em>.
+
+</li>
+
+<li>
+
+Menjalankan kode untuk setiap <em>comment</em> di dalam work<em>sheet</em>.
+
+</li>
+
+</ol>
+
+<em>Looping</em> dapat dilakukan sebanyak <em>sheet</em> atau objek yang dibutuhkan. Sebagai contoh kasus, kita ingin memproteksi setiap work<em>sheet</em> yang ada di dalam <em>workbook</em>. Langkah-langkahnya:
+
+<ol>
+
+<li>
+
+Deklarasikan variabel untuk work<em>sheet</em>.
+
+```vb
+Dim sh As Worksheet
+```
+
+</li>
+
+<li>
+
+Jalankan perintah For Each untuk setiap work<em>sheet</em> di <em>workbook</em>.
+
+```vb
+For Each sh In ThisWorkbook.Worksheets
+```
+
+</li>
+
+<li>
+
+Tuliskan perintah yang ingin dijalankan pada tiap <em>sheet</em>, yaitu memproteksi <em>sheet</em> dengan password "test".
+
+```vb
+sh.Protect "test", True, True, True
+```
+
+</li>
+
+<li>
+
+Tutup perulangan dengan Next agar proses berlanjut ke <em>sheet</em> berikutnya.
+
+```vb
+Next sh
+```
+
+</li>
+
+</ol>
+
+## 4.3 If Then (Else, ElseIf)
+
+<em>Statement</em> If <em>Then</em> dipakai ketika ada hasil yang bergantung pada kondisi (<em>conditional outcomes</em>). Statement ini cocok bila terdapat dua kondisi atau lebih, misalnya state True atau False. Fungsinya mirip dengan rumus IF di Excel. If Then juga bisa dikombinasikan dengan operator AND dan OR, dan bila kondisinya lebih banyak dapat diperluas menjadi struktur If, Then, ElseIf, dan Else.
+
+<ol type="a">
+
+<li>
+
+Simple <em>If Then</em> satu <em>Bar</em>is
+
+```vb
+If Range("B3").Value <> "" Then Range("C3").Value = Range("B3").Value
+```
+
+</li>
+
+<li>
+
+<em>Simple If</em> lebih dari satu Baris
+
+```vb
+If Range("B3").Value <> "" Then
+    Range("C3").Value = Range("B3").Value
+End If
+```
+
+</li>
+
+<li>
+
+If ... Then ... ElseIf ... Else
+
+```vb
+Dim Sh As Worksheet
+For Each Sh In ThisWorkbook.Worksheets
+    If Sh.Name = "purpose" Then
+         Sh.Protect
+    ElseIf Sh.Name = "with" Then
+         Sh.Protect
+    Else
+         Sh.Protect "test", True, True, True
+    End If
+Next Sh
+```
+
+Pada contoh ini, <em>sheet</em> bernama "purpose" dan "with" diproteksi tanpa password, sedangkan <em>sheet</em> lainnya diproteksi dengan password "test".
+
+</li>
+
+</ol>
+
+## 4.4 <em>Project</em> : Mencari Total Cell yang Menggunakan <em>Form</em>ula
+
+Pada <em>Project</em> ini kita mencari berapa banyak cell yang berisi <em>form</em>ula. Logika yang dipakai adalah <em>looping</em> dan <em>if</em>. Langkah pengerjaannya:
+
+<ol>
+
+<li>
+
+Deklarasikan variabel cell sebagai <em>Range</em> dan variabel Count<em>Form</em>ula sebagai Long.
+
+```vb
+Dim cell As Range
+Dim CountFormula As Long
+```
+
+</li>
+
+<li>
+
+Lakukan perulangan pada setiap cell di <em>sheet</em> yang sedang aktif.
+
+```vb
+For Each cell In ActiveSheet.UsedRange
+```
+
+</li>
+
+<li>
+
+Gunakan logika IF: jika cell memiliki <em>form</em>ula, variabel Count<em>Form</em>ula bertambah satu.
+
+```vb
+If cell.HasFormula Then
+    CountFormula = CountFormula + 1
+End If
+```
+
+</li>
+
+<li>
+
+Tutup perulangan dengan Next.
+
+```vb
+Next cell
+```
+
+</li>
+
+<li>
+
+Tempatkan jumlah cell ber<em>form</em>ula tersebut ke sebuah cell.
+
+```vb
+Range("B6").Value = CountFormula
+```
+
+</li>
+
+</ol>
+
+## 4.5 <em>For Next</em> Counter Loop
+
+<em>Looping</em> sering dipakai di VBA untuk pekerjaan yang bersifat repetitif. Subbab ini menjelaskan penggunaan <em>For Next</em>. Perulangan <em>For Next</em> dibuat berdasarkan hitungan (counter), dan untuk keluar dari perulangan di tengah jalan dipakai statement Exit For. Studi kasus: kita memiliki <em>Tab</em>el penjualan <em>Bar</em>ang yang memuat perusahaan pembeli, kode pelanggan, tanggal dokumen, kuantitas, dan sebagainya. Tujuannya adalah menambahkan 10unit pada setiap <em>Bar</em>ang yang kuantitasnya lebih dari 400. Dalam <em>Tab</em>el contoh, <em>Bar</em>is berwarna kuning adalah item dengan kuantitas lebih dari 400. Untuk mempercepat pekerjaan ini, kita memakai VBA di Microsoft Excel agar lebih ringkas dan efisien.
+
+<Ilustrasi nama="perulangan">For Next menjalankan baris yang sama untuk tiap nilai `i`.</Ilustrasi>
+
+```vb
+Sub Simple_For()
+    Dim i As Long
+    Const StartRow As Byte = 10
+    Dim LastRow As Long
+    Dim myValue As Double
+    LastRow = Range("A" & StartRow).End(xlDown).Row
+    For i = StartRow To LastRow
+         myValue = Range("F" & i).Value
+         If myValue > 400 Then Range("F" & i).Value = myValue + 10
+         If myValue < 0 Then Exit For
+    Next i
+End Sub
+```
+
+Penjelasan kode<strong>:</strong>
+
+<ol>
+
+<li>
+
+Deklarasikan semua variabel yang dipakai. Variabel i adalah counter untuk perulangan For; StartRow menyimpan <em>Bar</em>is awal data, yaitu 10 karena data dimulai pada <em>Bar</em>is ke-10; LastRow membatasi perulangan sesuai banyaknya data; dan myValue menampung nilai kuantitas.
+
+</li>
+
+<li>
+
+<em>Bar</em>is LastRow = <em>Range</em>("A" & StartRow).End(xlDown).Row digunakan untuk mendapatkan nomor <em>Bar</em>is terakhir, dengan mencari <em>Bar</em>is paling bawah dari data.
+
+</li>
+
+<li>
+
+Perulangan For i = StartRow To LastRow berjalan dengan i mulai dari 10 (StartRow) hingga LastRow. Di setiap putaran, myValue diambil dari cell kolom F pada <em>Bar</em>is i; misalnya saat i = 10, F10 bernilai 130 sehingga myValue = 130.
+
+</li>
+
+<li>
+
+Diperlukan pengambilan keputusan dengan IF: bila myValue lebih dari 400, nilainya ditambah 10. Bila myValue kurang dari 0 (negatif), Exit For dijalankan untuk keluar dari perulangan, karena kuantitas pembelian tidak mungkin negatif. Setelah itu proses lanjut ke putaran berikutnya.
+
+</li>
+
+<li>
+
+Perulangan terus terjadi sampai i mencapai LastRow, sehingga setiap item dengan kuantitas di atas 400 otomatis bertambah 10 (misalnya 540 menjadi 550, 750 menjadi 760).
+
+</li>
+
+</ol>
+
+## 4.6 <em>For Next</em> Nested Loop
+
+<em>Nested loop</em> adalah perulangan di dalam perulangan. Perulangan yang di dalam diselesaikan terlebih dahulu, lalu proses kembali ke perulangan yang di luar untuk melanjutkan putarannya. Studi kasus subbab ini: memisahkan huruf dan angka pada data yang cukup banyak ke dalam kolom yang berbeda.
+
+Pada data tersedia dua kolom kosong, yaitu <em>Company Name</em> (kolom H) dan <em>Company Number</em> (kolom I). Kedua kolom ini akan diisi dari Company ID (kolom A) yang huruf dan angkanya dipisahkan. Cara praktisnya memakai VBA, dengan kode berikut:
+
+```vb
+Option Explicit
+```
+
+```vb
+Sub for_next_advanced()
+    Dim i As Long
+    Dim myvalue As String
+    Dim numfound As Long
+    Dim txtfound As String
+    Dim r As Long
+    Dim lastrow As Long
+    Const firstrow = 10
+    lastrow = Range("A" & Rows.Count).End(xlUp).Row
+    For r = firstrow To lastrow
+         myvalue = Range("A" & r).Value
+         For i = 1 To VBA.Len(myvalue)
+             If IsNumeric(VBA.Mid(myvalue, i, 1)) Then
+                 numfound = numfound & Mid(myvalue, i, 1)
+             ElseIf Not IsNumeric(Mid(myvalue, i, 1)) Then
+                 txtfound = txtfound & Mid(myvalue, i, 1)
+             End If
+         Next i
+         Range("H" & r).Value = txtfound
+         Range("I" & r).Value = numfound
+         numfound = 0
+         txtfound = ""
+    Next r
+End Sub
+```
+
+Penjelasan kode:
+
+<ol>
+
+<li>
+
+Deklarasikan variabel-variabel yang digunakan. Ada cukup banyak variabel, dan beberapa bertipe string karena nilainya berupa karakter sehingga valid bila memakai string.
+
+</li>
+
+<li>
+
+Tetapkan firstrow = 10 karena data dimulai di <em>Bar</em>is ke-10, lalu tentukan lastrow dengan mencari <em>Bar</em>is paling akhir.
+
+```vb
+Const firstrow = 10
+lastrow = Range("A" & Rows.Count).End(xlUp).Row
+```
+
+</li>
+
+<li>
+
+Lakukan perulangan dengan variabel r untuk mengambil myvalue dari kolom A, yaitu Company ID. Misalnya, jika sel pada <em>Bar</em>is yang sedang diproses berisi AT1030, maka myvalue = AT1030.
+
+```vb
+For r = firstrow To lastrow
+    myvalue = Range("A" & r).Value
+```
+
+</li>
+
+<li>
+
+Setelah myvalue didapat, lakukan perulangan di dalamnya (nested) untuk mengisi txtfound dan numfound:
+
+```vb
+For i = 1 To VBA.Len(myvalue)
+    If IsNumeric(VBA.Mid(myvalue, i, 1)) Then
+         numfound = numfound & Mid(myvalue, i, 1)
+    ElseIf Not IsNumeric(Mid(myvalue, i, 1)) Then
+         txtfound = txtfound & Mid(myvalue, i, 1)
+    End If
+Next i
+```
+
+</li>
+
+</ol>
+
+Fungsi VBA.Len menghitung jumlah karakter pada string; untuk myvalue = AT1030, VBA.Len bernilai 6. Jadi perulangan berjalan dari i = 1 sampai 6. Kemudian dilakukan logika IF: jika karakter hasil VBA.Mid bersifat numerik (angka), karakter itu digabungkan ke numfound; jika bukan angka (huruf), digabungkan ke txtfound. Fungsi VBA.Mid mengambil karakter pada posisi tertentu: misalnya Mid(myvalue, 2, 1) bernilai "T", artinya pada string tersebut diambil karakter nomor 2 sebanyak 1 karakter. Penjelasan lengkap fungsi ini ada di dokumentasi Microsoft (Mid <em>function</em>).
+
+<ol>
+
+<li>
+
+Langkah terakhir, nilai txtfound dan numfound dimasukkan ke kolom H dan I pada <em>Bar</em>is yang sesuai dengan nilai r. Setelah itu keduanya harus di-reset agar nilainya tidak menumpuk antar iterasi.
+
+```vb
+Range("H" & r).Value = txtfound
+Range("I" & r).Value = numfound
+numfound = 0
+txtfound = ""
+Next r
+```
+
+</li>
+
+</ol>
+
+Hasilnya, Company ID otomatis terpisah ke kolom berbeda; misalnya AT1030 menjadi "AT" dan 1030, sedangkan 1030SE6 menjadi "SE" dan 10306 (semua angka digabung berurutan).
+
+## 4.7 <em>For Next</em> Reverse Loop
+
+<em>Looping</em> biasanya berjalan maju dari i = 1 ke i = n, tetapi dapat juga dilakukan secara terbalik (<em>reverse</em>), yaitu dari i = n ke i = 1. Contoh berikut memakai reverse loop untuk menghapus atau memberi tanda pada setiap <em>Bar</em>is yang tersembunyi (<em>Hidden</em>). Pada data tersedia kolom <em>Hidden</em> untuk menandai <em>Bar</em>is yang disembunyikan. Sebagai contoh, kita menyembunyikan (lewat filter) semua <em>Bar</em>is dengan Company ID AT1030 dan 1030AT. Setelah itu dibuat kode VBA agar pemberian tanda pada <em>Bar</em>is tersembunyi bisa dilakukan lebih cepat dan praktis.
+
+```vb
+Sub Delete_Hidden_filteRed_Rows()
+    Dim r As Long
+    Const StartRow As Byte = 10
+    Dim LastRow As Long
+    LastRow = Range("A" & StartRow).CurrentRegion.Rows.Count +
+    StartRow - 2
+    For r = LastRow To StartRow Step -1
+         If Rows(r).Hidden = True Then
+             Range("H" & r).Value = "Hidden"
+             'Rows(r).Delete
+         End If
+    Next r
+End Sub
+```
+
+Penjelasan kode<strong>:</strong>
+
+<ol>
+
+<li>
+
+Deklarasi variabel r, LastRow, dan StartRow sama dengan subbab sebelumnya.
+
+</li>
+
+<li>
+
+Nilai LastRow didapat dari jumlah <em>Bar</em>is pada <em>current region</em>. Cara ini adalah alternatif lain untuk mencari <em>Bar</em>is paling akhir.
+
+```vb
+LastRow = Range("A" & StartRow).CurrentRegion.Rows.Count + StartRow - 2
+```
+
+</li>
+
+<li>
+
+Perulangan dilakukan secara terbalik:
+
+```vb
+For r = LastRow To StartRow Step -1
+    If Rows(r).Hidden = True Then
+         Range("H" & r).Value = "X"
+         'Rows(r).Delete
+    End If
+Next r
+```
+
+</li>
+
+</ol>
+
+r berjalan dari LastRow (<em>Bar</em>is paling bawah) hingga StartRow; Step -1 berarti setiap putaran nilai r berkurang 1. Pada setiap <em>Bar</em>is dilakukan logika IF: bila <em>Bar</em>is tersembunyi (Hidden = True), tanda "X" dituliskan di kolom Hidden (kolom H).
+
+<ol>
+
+<li>
+
+Untuk menghapus <em>Bar</em>is tersembunyi, hilangkan tanda petik (') pada <em>Bar</em>is
+
+```vb
+Rows(r).Delete dan tambahkan tanda petik pada Baris di atasnya (yang menulis
+```
+
+tanda di kolom H):
+
+```vb
+For r = LastRow To StartRow Step -1
+    If Rows(r).Hidden = True Then
+         'Range("H" & r).Value = "X"
+         Rows(r).Delete
+    End If
+Next r
+```
+
+</li>
+
+</ol>
+
+Hasil pemberian tanda: setiap <em>Bar</em>is yang tersembunyi (Company ID AT1030) ditandai di kolom Hidden. Hasil penghapusan: semua <em>Bar</em>is tersembunyi hilang, sehingga hanya data Company ID lain (seperti 1030SE6 dan 1030NL40) yang tersisa.
+
+## 4.8 Do Until & Do While Loop
+
+Konsep Do Loop hampir sama dengan <em>For Next</em> yang telah dipelajari, hanya saja Do Loop tidak harus memakai counter (meskipun <em>counter</em> tetap boleh dipakai). Do Loop dapat menggunakan kondisi apa pun (<em>any condition</em>).
+
+#### <em>Do Until Loop</em>
+
+<em>Do Until</em> terus berjalan sampai suatu kondisi terpenuhi, misalnya "loop ke cell-cell hingga cell menjadi kosong". Artinya, proses berulang terus sampai ditemukan cell yang kosong.
+
+```vb
+Sub Simple_Do_Until_V1()
+    StartCell = 8
+    Do Until Range("A" & StartCell).Value = ""
+         Range("B" & StartCell).Value = Range("A" & StartCell).Value + 10
+         StartCell = StartCell + 1
+    Loop
+End Sub
+```
+
+<ul>
+
+<li>
+
+Tentukan cell awal loop. StartCell = 8 berarti loop dimulai pada <em>Bar</em>is 8.
+
+</li>
+
+<li>
+
+Tuliskan kondisi yang diinginkan. Pada kasus ini: Do Until <em>Range</em>("A" & StartCell).Value = "", artinya loop berjalan pada kolom A mulai dari StartCell (<em>Bar</em>is 8) sampai menemukan cell yang kosong.
+
+</li>
+
+<li>
+
+Tuliskan proses yang terjadi selama loop. Di sini, sebelum cell kosong ditemukan, loop terus menambah 10 pada nilai di kolom A lalu menuliskan hasilnya di kolom B.
+
+</li>
+
+<li>
+
+Gunakan tombol F8 untuk meninjau langkah demi langkah apakah loop sudah sesuai dengan kondisi yang diinginkan.
+
+</li>
+
+</ul>
+
+Contoh hasil (kolom Quantity Add 10): 530→540, 530→540, 160→170, 730→740, 910→920, 800→810.
+
+#### <em>Do While Loop</em>
+
+<em>Do While</em> terus berjalan selama suatu kondisi spesifik masih terpenuhi, misalnya "loop ke cell selama cell tidak kosong". Perulangan berlangsung selama cell yang dilalui masih memiliki nilai, dan berhenti ketika kondisi tidak lagi terpenuhi, yaitu saat cell kosong.
+
+```vb
+Dim StartCell As Integer
+```
+
+```vb
+Sub Simple_Do_While()
+    StartCell = 8
+    Do While Range("A" & StartCell).Value <> ""
+         Range("C" & StartCell).Value = Range("A" & StartCell).Value + 10
+         StartCell = StartCell + 1
+    Loop
+End Sub
+```
+
+Langkahnya hampir sama dengan Do Until; yang berubah hanyalah kata <em>until</em> menjadi <em>while</em> pada kondisi. Perulangan terus terjadi selama cell memiliki nilai (\<\> ""). Hasilnya ditulis di kolom C (Add 10 – Do While).
+
+#### <em>Exit Do</em>
+
+Exit Do adalah perintah untuk meninggalkan loop kapan pun diinginkan. Ketika kita memeriksa kondisi di dalam loop dan kondisi tersebut sesuai, perintah Exit Do dapat dijalankan untuk mengakhiri loop.
+
+```vb
+Sub Simple_Do_Until_Conditional()
+    StartCell = 8
+    Do Until StartCell = 14
+         If Range("A" & StartCell).Value = 0 Then Exit Do
+         Range("D" & StartCell).Value = Range("A" & StartCell).Value + 10
+         StartCell = StartCell + 1
+    Loop
+End Sub
+```
+
+Pada kasus ini, Exit Do aktif apabila loop menemukan kondisi tertentu, yaitu cell bernilai 0. Begitu ditemukan cell bernilai 0, loop otomatis selesai. Pada contoh data (530, 530, 160, 0, 910, 800), hanya tiga <em>Bar</em>is pertama yang diproses (540, 540, 170) karena loop berhenti saat bertemu angka 0.
+
+## 4.9 Practical Do Loop with Input Box
+
+Contoh praktis lain dari Do Loop adalah dengan input box. Di sini dibuat input box yang meminta input berupa angka. Pengguna tidak dapat menutup input box jika yang dimasukkan bukan angka; do loop terus berjalan hingga input angka ditemukan, dan <em>Bar</em>u setelah itu input box selesai.
+
+```vb
+Sub Input_Number_Only()
+    Dim myAnswer As String
+    Do While IsNumeric(myAnswer) = False
+         myAnswer = VBA.InputBox("Please input Quantity")
+         If IsNumeric(myAnswer) Then MsgBox "Well Done!"
+    Loop
+End Sub
+```
+
+<ol>
+
+<li>
+
+Deklarasikan Sub-nya.
+
+</li>
+
+<li>
+
+Karena input yang diinginkan ditampung dalam variabel bertipe string,
+
+deklarasikan Dim myAnswer As String.
+
+</li>
+
+<li>
+
+Buat kondisi input box. Pada kasus ini, jika nilai yang diinput berupa angka,
+
+muncul message box "Well Done!" dan proses selesai. Jika yang diinput bukan angka (non-numeric), do loop terus bekerja dan input box muncul kembali.
+
+</li>
+
+<li>
+
+Buat tombol input. Di Excel, klik <em>Tab Developer</em> → <em>Insert</em> → pilih Button → <em>draw</em> → pilih <em>Macro</em> (sesuai nama Sub yang sudah dibuat), lalu beri nama tombol (pada contoh: "Input Numeric").
+
+</li>
+
+<li>
+
+Tampilan saat tombol ditekan pertama kali dan input yang dimasukkan salah: input box terus muncul kembali.
+
+</li>
+
+<li>
+
+Tampilan saat input yang dimasukkan benar (berupa angka): muncul pesan
+
+"Well Done!" dan proses berakhir.
+
+</li>
+
+</ol>

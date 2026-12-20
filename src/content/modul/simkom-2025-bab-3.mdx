@@ -1,0 +1,408 @@
+---
+judul: "Menjalankan Simulasi dan Pelaporan"
+praktikum: simulasi-komputer
+pdf: simkom-2025
+nomor: 3
+ringkasan: "Simulation setup, menjalankan simulasi, dan membaca report."
+halaman: 49
+---
+
+## 3.1 <em>Simulation Setup</em>
+
+Saat membuat model, Anda perlu menentukan berapa lama model tersebut akan berjalan dan menentukan parameter lainnya. Untuk mengakses jendela <em>Simulation Setup</em>, pilih <strong>Run \> Simulation Setup</strong>.
+
+<Gambar src="/images/modul/simkom-2025-bab-3/g001.webp" w={754} h={547} lebar={290} alt="Gambar 3. 1 Simulation Setup">Gambar 3. 1 <em>Simulation Setup</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+<strong>Keterangan</strong> :
+
+<ul>
+
+<li>
+
+<em>End time</em> : Waktu di mana simulasi akan berhenti.
+
+</li>
+
+<li>
+
+<em>Start time</em> : Waktu saat ini di awal simulasi. Secara <em>default</em> ini diatur ke 0, karena itu adalah titik awal yang paling umum.
+
+</li>
+
+<li>
+
+<em>Runs</em> : Jumlah replikasi atau pengulangan dari simulasi.
+
+</li>
+
+<li>
+
+<em>Global time</em> : Satuan waktu untuk keseluruhan model.
+
+</li>
+
+</ul>
+
+## 3.2 <em>Running</em> Simulasi
+
+<em>Running</em> simulasi merupakan kegiatan menjalankan model simulasi yang telah dirancang sesuai dengan waktu yang telah diset pada menu <em>simulation setup</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-3/g002.webp" w={243} h={95} lebar={93} alt="Gambar 3. 2 Ikon Running Program">Gambar 3. 2 Ikon <em>Running</em> Program <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+<ol>
+
+<li>
+
+Untuk merunning simulasi, gunakan tombol dengan simbol segitiga berwarna hijau.
+
+</li>
+
+<li>
+
+Untuk menghentikan simulasi, gunakan tombol stop berwarna merah.
+
+<Gambar src="/images/modul/simkom-2025-bab-3/g003.webp" w={454} h={88} lebar={175} alt="Gambar 3. 3 Ikon Simulasi">Gambar 3. 3 Ikon Simulasi <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Dari kiri ke kanan, berikut merupakan fungsi dari tombol di atas.
+
+</li>
+
+</ol>
+
+<ol>
+
+<li>
+
+Mengatur animasi pada saat simulasi dijalankan. Jika simbol tersebut terdapat garis miring berwarna merah muda, artinya animasi dinonaktifkan.
+
+</li>
+
+<li>
+
+Tombol <em>Turtle</em> berfungsi untuk melambatkan simulasi.
+
+</li>
+
+<li>
+
+Di antara tombol <em>turtle</em> dan <em>rabbit</em>, terdapat <em>slider</em> yang dapat mengatur kecepatan simulasi saat dijalankan.
+
+</li>
+
+<li>
+
+Tombol <em>Rabbit</em> berfungsi untuk mempercepat simulasi.
+
+<Gambar src="/images/modul/simkom-2025-bab-3/g004.webp" w={742} h={361} lebar={285} alt="Gambar 3. 4 Pengaturan Animasi">Gambar 3. 4 Pengaturan Animasi <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+</ol>
+
+Saat simulasi dijalankan, anda dapat mengatur animasi 2D yang merepresentasikan item pada model. Secara <em>default</em>, animasi dari item akan digambarkan dengan <strong>simbol bola berwarna hijau</strong>. Namun, Anda dapat menggunakan gambar animasi lain yang disediakan oleh ExtendSim. Anda dapat mengganti gambar animasi melalui tab <strong>Item Animation</strong>.
+
+## 3.3 Pelaporan
+
+Pelaporan atau <em>reporting</em> merupakan proses melaporkan informasi atau data-data dari hasil simulasi. Data-data ini dapat berupa panjang antrian, waktu tunggu, waktu pelayanan, utilisasi, jumlah produk jadi, biaya, dan lain-lain. Untuk membuat <em>report</em> dari setiap kali <em>run</em>, Anda dapat menggunakan blok <em>report manager</em>. Anda dapat menempatkan blok tersebut di mana pun pada lembar kerja model. Cara menggunakan blok <strong><em>report manager</em></strong> untuk membuat <em>report</em>:
+
+<ol>
+
+<li>
+
+Ambil blok <em>report manager</em> dan letakan pada lembar kerja
+
+</li>
+
+<li>
+
+Klik dua kali blok tersebut, kemudian muncul kotak dialog seperti berikut. Centang blok <em>activity</em> dan blok <em>queue</em> yang ingin dimasukan ke dalam <em>report</em>. Ikuti langkah (1) sampai dengan (4) seperti gambar. Lalu klik OK.
+
+<Gambar src="/images/modul/simkom-2025-bab-3/g005.webp" w={753} h={654} lebar={290} alt="Gambar 3. 5 Report Manager">Gambar 3. 5 <em>Report Manager</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Jalankan simulasi.
+
+</li>
+
+<li>
+
+Untuk membuka <em>report</em>, klik menu bar <strong>Database \></strong> <strong><em>Report</em></strong> <strong>Database</strong>.
+
+<Gambar src="/images/modul/simkom-2025-bab-3/g006.webp" w={288} h={601} lebar={111} alt="Gambar 3. 6 Report Database">Gambar 3. 6 <em>Report Database</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Centang <strong>Activities,</strong> <strong><em>Queue</em></strong><strong>s, dan Resources</strong>. Klik dua kali pada tabel yang ingin dibuka.
+
+<Gambar src="/images/modul/simkom-2025-bab-3/g007.webp" w={753} h={392} lebar={290} alt="Gambar 3. 7 Report Database (2)">Gambar 3. 7 <em>Report Database</em> (2) <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Berikut merupakan hasil dari simulasi untuk setiap kali <em>run</em>. Nomor <em>run</em> dimulai dari angka 0 (nol) dan seterusnya sesuai jumlah <em>run</em>. Anda dapat menyalin data tersebut dan memindahkannya ke Microsoft Excel.
+
+<Gambar src="/images/modul/simkom-2025-bab-3/g008.webp" w={1104} h={173} lebar={425} alt="Gambar 3. 8 Report Database (3)">Gambar 3. 8 <em>Report Database</em> (3) <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+Rekap data hasil simulasi tersebut dan lakukan analisis.
+
+</li>
+
+<li>
+
+Jika ingin menghapus/ mereset data <em>report</em>, klik kanan pada <em>activities</em> atau <em>queues</em> kemudian pilih <strong>Clear selected table \> Delete from database</strong>. <em>Run</em> kembali untuk mendapatkan <em>report</em> baru.
+
+<Gambar src="/images/modul/simkom-2025-bab-3/g009.webp" w={754} h={374} lebar={290} alt="Gambar 3. 9 Clear Selected Table">Gambar 3. 9 <em>Clear Selected Table</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+<Gambar src="/images/modul/simkom-2025-bab-3/g010.webp" w={569} h={185} lebar={219} alt="Gambar 3. 10 Delete Tables">Gambar 3. 10 <em>Delete Tables</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+</ol>
+
+## 3.4 Istilah-Istilah dalam <em>Report</em>
+
+Berikut merupakan istilah-istilah dalam kolom <em>report</em> (<strong>tabel</strong> <strong><em>activities</em></strong>):
+
+<ol>
+
+<li>
+
+<em>Block label</em>: Nama/ label blok (kosong jika tidak diberi nama)
+
+</li>
+
+<li>
+
+<em>Block number</em>: Nomor blok
+
+</li>
+
+<li>
+
+<em>Block name</em>: Nama jenis blok (<em>Activity</em>)
+
+</li>
+
+<li>
+
+<em>Current time</em>: Waktu saat ini ketika simulasi selesai
+
+</li>
+
+<li>
+
+<em>Run number</em>: Nomor <em>run</em> ( 0 berarti <em>run</em> pertama, 1 <em>run</em> kedua, dst)
+
+</li>
+
+<li>
+
+<em>Length</em>: Banyaknya item dalam blok <em>activity</em> tersebut
+
+</li>
+
+<li>
+
+<em>Average length</em>: Rata-rata jumlah item dalam blok <em>activity</em> tersebut
+
+</li>
+
+<li>
+
+<em>Maximum length</em>: Jumlah item maksimum yang berada dalam blok <em>activity</em> tersebut
+
+</li>
+
+<li>
+
+<em>Wait</em>: Waktu proses/ pelayanan <em>server</em>
+
+</li>
+
+<li>
+
+Average wait: Rata-rata waktu proses/ pelayanan <em>server</em>
+
+</li>
+
+<li>
+
+<em>Maximum wait</em>: Waktu proses/ pelayanan terlama
+
+</li>
+
+<li>
+
+<em>Number of arrivals</em>: Jumlah item yang masuk ke blok <em>activity</em>
+
+</li>
+
+<li>
+
+<em>Number of departures</em>: Jumlah item yang keluar dari blok <em>activity</em>
+
+</li>
+
+<li>
+
+<em>Number of preemptions</em>: Jumlah item yang keluar dari blok sebelum proses pelayanan selesai (terdapat interupsi)
+
+</li>
+
+<li>
+
+<em>Utilization</em>: Tingkat utilisasi <em>server</em>
+
+</li>
+
+<li>
+
+<em>Busy</em>: Persentase <em>server</em> saat sibuk
+
+</li>
+
+<li>
+
+<em>Idle</em>: Persentase <em>server</em> saat menganggur
+
+</li>
+
+<li>
+
+<em>Blocked</em>: Persentase <em>server</em> saat terjadi <em>blocked</em> (<em>server</em> tidak bisa memproses item baru, misal karena antrian didepannya penuh)
+
+</li>
+
+<li>
+
+<em>Shutdown</em>: Persentase <em>server</em> saat mengalami <em>shutdown</em>
+
+</li>
+
+<li>
+
+<em>Offshift</em>: Persentase <em>server</em> dalam keadaan <em>offshift</em>
+
+</li>
+
+<li>
+
+<em>Total cos</em>t: Total biaya dari suatu <em>server</em>
+
+</li>
+
+</ol>
+
+<strong>Catatan</strong>: Khusus untuk <em>activity</em> dengan <em>delay</em> nol, hanya diambil data <em>number of departures</em> sebagai jumlah item yang keluar dari sistem.
+
+Berikut merupakan istilah-istilah dalam kolom <em>report</em> (<strong>tabel</strong> <strong><em>queues</em></strong>):
+
+<ol>
+
+<li>
+
+<em>Block label</em>: Nama/ label blok (kosong jika tidak diberi nama)
+
+</li>
+
+<li>
+
+<em>Block number</em>: Nomor blok
+
+</li>
+
+<li>
+
+<em>Block name</em>: Nama jenis blok (<em>Queue</em>)
+
+</li>
+
+<li>
+
+<em>Current time</em>: Waktu saat ini ketika simulasi selesai
+
+</li>
+
+<li>
+
+<em>Run number</em>: Nomor <em>run</em> ( 0 berarti <em>run</em> pertama, 1 <em>run</em> kedua, dst)
+
+</li>
+
+<li>
+
+<em>Length</em>: Panjang antrian
+
+</li>
+
+<li>
+
+<em>Average length</em>: Rata-rata panjang antrian
+
+</li>
+
+<li>
+
+<em>Maximum length</em>: Panjang antrian maksimum
+
+</li>
+
+<li>
+
+<em>Wait</em>: Waktu tunggu (waktu antrian)
+
+</li>
+
+<li>
+
+<em>Average wait</em>: Rata-rata waktu tunggu
+
+</li>
+
+<li>
+
+<em>Maximum wait</em>: Waktu tunggu maksimum
+
+</li>
+
+<li>
+
+<em>Number of arrivals</em>: Jumlah item yang masuk ke blok <em>queue</em>
+
+</li>
+
+<li>
+
+<em>Number of departures</em>: Jumlah item yang keluar dari blok <em>queue</em>
+
+</li>
+
+<li>
+
+<em>Number of reneges</em>: Jumlah item yang keluar dari sistem sebelum mendapatkan pelayanan (<em>reneging</em>)
+
+</li>
+
+<li>
+
+<em>Utilization</em>: Utilisasi antrian
+
+</li>
+
+<li>
+
+<em>Total cost</em>: Total biaya dari suatu <em>server</em>
+
+</li>
+
+</ol>

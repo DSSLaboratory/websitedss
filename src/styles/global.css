@@ -3,9 +3,9 @@
 @import '@fontsource/carlito/400.css';
 @import '@fontsource/carlito/700.css';
 
-/* Konsep "Meja praktikum": situsnya satu breadboard (konsep/konsep-breadboard.html).
-   Papan = dasar, chip IC = praktikum, kabel jumper = alur, rel daya = pemisah section.
-   Hanya oranye yang menandai "sedang aktif". Kuning = LED status. Warna chip = warna alatnya.
+/* Konsep "Meja praktikum": situsnya satu breadboard yang menyala.
+   Papan = dasar, kabel = alur, rel daya = pemisah section, warna penuh = bagian yang "hidup":
+   oranye = hero, kuning = modul, warna alat = praktikum. Ilustrasi isometrik di public/images/ilustrasi.
    Archivo sempit untuk judul (label komponen), Archivo biasa untuk teks.
    JetBrains Mono hanya di kode & serial monitor, Carlito hanya di dalam sheet Excel. */
 :root {
@@ -43,6 +43,13 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Pindah halaman memudar singkat (browser yang belum mendukung: pindah biasa) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 html {
@@ -299,6 +306,25 @@ kbd {
 
 .cta--ink:hover {
   background: var(--ink-2);
+}
+
+/* Aksi kedua: garis, ikut warna teks di sekitarnya */
+.cta--garis {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 2.5px currentColor;
+}
+
+.cta--garis:hover {
+  background: rgb(128 128 128 / 0.18);
+}
+
+.cta:not(:has(.led)) {
+  padding-inline: 22px;
+}
+
+.cta:active {
+  transform: translateY(1px);
 }
 
 .led {

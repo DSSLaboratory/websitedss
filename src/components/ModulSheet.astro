@@ -1,15 +1,8 @@
 ---
 /** Arsip modul sebagai sheet Excel. Kosong = satu baris jujur "Belum ada modul yang diunggah". */
 import Workbook from './tools/Workbook.astro';
-import modulData from '../data/modul.json';
+import { arsipModul } from '../modul';
 
-interface Modul {
-  praktikum: string;
-  tahun: string;
-  judul: string;
-  file: string;
-  disetujui_oleh: string;
-}
 interface Props {
   names: Record<string, string>;
   only?: string; // slug praktikum, untuk halaman detail
@@ -17,7 +10,7 @@ interface Props {
 }
 const { names, only, lang = 'id' } = Astro.props;
 const en = lang === 'en';
-const rows = (modulData as Modul[]).filter((m) => !only || m.praktikum === only).sort((a, b) => b.tahun.localeCompare(a.tahun));
+const rows = arsipModul.filter((m) => !only || m.praktikum === only).sort((a, b) => b.tahun.localeCompare(a.tahun));
 ---
 
 <Workbook file={en ? 'module_archive.xlsx' : 'arsip_modul.xlsx'} lang={lang} ref="A1" fx={en ? 'Practicum' : 'Praktikum'} sheets={[{ id: 'arsip', label: en ? 'Module archive' : 'Arsip modul' }]}>
@@ -42,7 +35,7 @@ const rows = (modulData as Modul[]).filter((m) => !only || m.praktikum === only)
               <td data-c={`A${i + 2}`}>{names[m.praktikum] ?? m.praktikum}</td>
               <td data-c={`B${i + 2}`}>{m.tahun}</td>
               <td data-c={`C${i + 2}`}>{m.judul}</td>
-              <td data-c={`D${i + 2}`}>{m.disetujui_oleh}</td>
+              <td data-c={`D${i + 2}`}>{m.disetujui_oleh || (en ? 'Not yet' : 'Belum')}</td>
               <td>
                 <a href={m.file} download>
                   PDF

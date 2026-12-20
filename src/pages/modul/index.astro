@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import { rakModul, sampulModul, sebutan } from '../../modul';
+import { chipOf } from '../../data/alat';
+
+const rak = await rakModul();
+---
+
+<Base title="Modul" description="Modul praktikum Lab DSS yang bisa dibaca langsung di web, per bab dan dengan ilustrasi, plus PDF aslinya.">
+  <section class="atas">
+    <div class="wrap">
+      <h1>Rak modul praktikum</h1>
+      <p class="lead">Baca modul langsung di sini, per bab dan dengan ilustrasi. PDF aslinya bisa diunduh dari halaman yang sama.</p>
+    </div>
+  </section>
+
+  {
+    rak.map((r) => {
+      const c = chipOf(r.id);
+      return (
+        <section class="papan" style={`--c:${c.warna}`} data-papan aria-labelledby={`r-${r.id}`}>
+          <div class="wrap">
+            <header>
+              <img src={`/images/ilustrasi/praktikum-${r.id}.webp`} alt="" width="1000" height="860" loading="lazy" />
+              <div>
+                <h2 id={`r-${r.id}`}>{c.pendek}</h2>
+                <p>{c.alat}</p>
+              </div>
+            </header>
+            <div class="buku-buku">
+              {r.buku.map((b) => (
+                <article class="buku">
+                  <div class="kepala">
+                    <h3>{b.judul}</h3>
+                    <a href={b.file} download>
+                      Unduh PDF
+                    </a>
+                    {!b.disetujui_oleh && <p class="belum">Belum terbit, menunggu nama dosen penyetuju</p>}
+                  </div>
+                  <ul>
+                    {b.bab.map((m) => (
+                      <li data-lembar>
+                        <img src={sampulModul(m)} alt="" width="1000" height="860" loading="lazy" />
+                        <span class="no">{sebutan(m)}</span>
+                        <h4>
+                          <a href={`/modul/${m.id}`}>{m.data.judul}</a>
+                        </h4>
+                        <p>{m.data.ringkasan}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+              {!r.buku.length && (
+                <p class="kosong">
+                  Modulnya belum diunggah. <a href={`/praktikum/${r.id}`}>Lihat praktikumnya</a>
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+</Base>
+
+<script>
+  import { gsap, ScrollTrigger, tenang } from '../../scripts/gerak';
+
+  if (!tenang) {
+    ScrollTrigger.batch('[data-lembar]', {
+      start: 'top 88%',
+      once: true,
+      onEnter: (els) => gsap.from(els, { y: 70, rotation: 3, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.4)', stagger: 0.09, clearProps: 'all' }),
+    });
+    gsap.utils.toArray<HTMLElement>('[data-papan] header img').forEach((img) =>
+      gsap.from(img, { y: -50, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.6)', scrollTrigger: { trigger: img, start: 'top 80%', once: true } }),
+    );
+  }
+</script>
+
+<style>
+  .atas {
+    background: var(--yellow);
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+  .atas .wrap {
+    display: grid;
+    gap: 20px;
+  }
+  h1 {
+    max-width: 11ch;
+  }
+  .lead {
+    color: var(--ink);
+    font-weight: 500;
+    max-width: 48ch;
+  }
+  .papan {
+    background: var(--c);
+    color: var(--white);
+    padding-block: 48px 56px;
+  }
+  .papan .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  header {
+    display: grid;
+    gap: 4px;
+  }
+  header img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+  header h2 {
+    font-size: 2.1rem;
+  }
+  header p {
+    font-weight: 600;
+  }
+  .buku-buku {
+    display: grid;
+    gap: 44px;
+  }
+  .kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 24px;
+    margin-bottom: 14px;
+  }
+  .kepala h3 {
+    font-size: 1.4rem;
+  }
+  .kepala a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .belum {
+    width: 100%;
+    font-size: 15px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+    gap: 14px;
+  }
+  li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 0 20px 20px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+    color: var(--ink);
+    outline: 3px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color var(--t-fast) var(--ease);
+  }
+  li:hover {
+    outline-color: var(--yellow);
+  }
+  li img {
+    width: calc(100% + 40px);
+    max-width: none;
+    height: auto;
+    margin: 0 -20px 8px;
+    padding: 0 12px;
+    background: color-mix(in srgb, var(--c) 72%, white);
+  }
+  li .no {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--orange-ink);
+  }
+  li h4 {
+    font-size: 1.3rem;
+    line-height: 1.08;
+  }
+  li p {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  li a {
+    text-decoration: none;
+  }
+  li a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+  }
+  .kosong {
+    font-size: 1.15rem;
+  }
+  .papan :focus-visible {
+    outline-color: var(--white);
+  }
+  @media (max-width: 760px) {
+    .papan .wrap {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    header {
+      grid-template-columns: 130px 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+  }
+</style>

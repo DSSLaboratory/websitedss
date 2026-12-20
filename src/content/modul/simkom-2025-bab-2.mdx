@@ -1,0 +1,576 @@
+---
+judul: "Software ExtendSim"
+praktikum: simulasi-komputer
+pdf: simkom-2025
+nomor: 2
+ringkasan: "Library, blok, konektor, koneksi, dan label blok di ExtendSim."
+halaman: 30
+---
+
+Dalam simulasi berbasis komputer, model konseptual kemudian diterjemahkan ke dalam bentuk bahasa komputer untuk kemudian dilakukan verifikasi dan validasi suatu sistem simulasi. Pada praktikum ini digunakan <em>software</em> simulasi ExtendSim Floating License. ExtendSim merupakan produk dari Imagine That Inc. ExtendSim Floating License adalah ExtendSim dengan lisensi resmi yang menggunakan sistem <em>server</em> dan <em>client</em>. Floating License merupakan lisensi perangkat lunak yang memiliki keterbatasan jumlah lisensi untuk mengakses <em>software</em> tersebut.
+
+Dengan beberapa <em>library</em> yang dimiliki, ExtendSim mampu membantu dalam melakukan simulasi pada berbagai bidang. Untuk membuat sebuah model simulasi diperlukan blok yang merepresentasikan objek dan aktivitas pada dunia nyata, seperti antrian, sumber daya, pemilihan, penggabungan, dan lain sebagainya. Oleh karena itu, <em>software</em> ExtendSim memiliki banyak blok yang dikelompokkan ke dalam beberapa kategori menurut fungsi dan penggunaannya. Kelompok-kelompok blok inilah yang selanjutnya disebut sebagai <em>library</em>. Penjelasan yang lebih detail mengenai <em>library</em> akan dibahas lebih lanjut pada modul <em>software</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g010.webp" w={870} h={487} lebar={335} alt="Gambar 2. 1 Contoh Penggunaan ExtendSim">Gambar 2. 1 Contoh Penggunaan ExtendSim <small>(Sumber : behance.net)</small></Gambar>
+
+ExtendSim merupakan alat simulasi yang sangat <em>powerful</em>. Dengan menggunakan ExtendSim, pengguna dapat mengembangkan model dari berbagai proses kehidupan nyata atau proses yang diusulkan di berbagai bidang. ExtendSim digunakan untuk membangun model dari blok-blok penyusun, menelusuri proses yang terjadi di dalamnya, serta memahami hubungan antar elemen dalam sistem tersebut.
+
+<em>Software</em> ini memungkinkan pengguna untuk melakukan simulasi terhadap berbagai sistem atau proses dengan membuat representasi logis yang disajikan dalam format yang mudah digunakan. ExtendSim menyediakan seluruh kebutuhan untuk membangun model profesional yang dapat diaplikasikan dalam dunia bisnis, industri, maupun akademik.
+
+Dalam Praktikum Simulasi Komputer 2026, digunakan ExtendSim Floating License, yaitu versi ExtendSim dengan lisensi resmi berbasis <em>server</em> dan <em>client</em>. Jenis lisensi ini memiliki batasan jumlah pengguna yang dapat mengakses <em>software</em> secara bersamaan.
+
+Berikut merupakan tampilan ExtendSim 10 Floating License.
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g011.webp" w={1122} h={605} lebar={432} alt="Gambar 2. 2 Halaman Utama ExtendSim">Gambar 2. 2 Halaman Utama ExtendSim <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+## 2.1 <em>Library</em> ExtendSim
+
+Dalam merancang model simulasi, digunakan blok-blok berupa modul yang telah tersedia sesuai dengan program simulasi. <em>Library</em> merupakan <em>repository</em> atau kumpulan dari blok-blok yang digunakan untuk membangun model simulasi. ExtendSim memiliki beberapa <em>library</em>, masing - masing berisi blok yang digunakan untuk memodelkan situasi atau jenis sistem tertentu. Anda juga dapat mengembangkan <em>library</em> blok kustom Anda sendiri, atau membuat <em>library</em> untuk menyimpan dan mengatur blok hierarkis dengan cara yang paling cocok untuk kebutuhan pemodelan Anda. <em>Library</em> berlokasi di folder ExtendSim/ Documents/ <em>Libraries</em>.
+
+Berikut merupakan beberapa <em>library</em> yang tersedia di ExtendSim.
+
+<ol>
+
+<li>
+
+<em>Item library</em>, digunakan untuk pemodelan kejadian diskrit (<em>Discrete event simulation</em>).
+
+</li>
+
+<li>
+
+<em>Chart library</em>, berisi blok-blok yang digunakan untuk membuat grafik dan mencatat data.
+
+</li>
+
+<li>
+
+<em>Report library</em>, berisi blok-blok yang mengumpulkan informasi saat model dijalankan dan menampilkan serta menghitung statistik pada hasilnya.
+
+</li>
+
+<li>
+
+<em>Rate library</em>, digunakan untuk pemodelan tingkat diskrit (<em>Discrete rate simulation</em>).
+
+</li>
+
+<li>
+
+<em>Utilities library</em>, berisi kumpulan blok yang bermanfaat untuk melakukan berbagai tugas seperti menambahkan tombol aktif ke model, menyesuaikan data ke kurva, dan menyinkronkan model ke waktu nyata.
+
+</li>
+
+<li>
+
+<em>Value library</em>, berisi blok yang digunakan untuk mengelola value seperti <em>decision</em>, operasi matematis, atau <em>random number</em>.
+
+</li>
+
+<li>
+
+<em>Animation library</em>, berisi blok yang memungkinkan anda untuk menambahkan animasi secara kustom.
+
+</li>
+
+</ol>
+
+<em>Library window</em> menampilkan semua blok-blok yang terdapat pada masing-masing <em>library</em> secara alfabetis. <em>Library window</em> berada di sisi kanan dari tampilan aplikasi. Untuk membuka <em>library</em> secara manual, masuk ke menu <em>Library</em> dan pilih <em>Open Library Windows</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g012.webp" w={1122} h={609} lebar={432} alt="Gambar 2. 3 Library Windows">Gambar 2. 3 <em>Library</em> Windows <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+## 2.2 Blok ExtendSim
+
+Blok merupakan representasi dari objek dan aktivitas seperti antrian, sumber daya, proses, pemilihan, dan lain-lain. Berikut merupakan beberapa blok ExtendSim yang biasa digunakan dalam pemodelan simulasi kejadian diskrit.
+
+<Ilustrasi nama="blok">Empat blok dasar. Item mengalir dari Create sampai Exit.</Ilustrasi>
+
+<ol>
+
+<li>
+
+<p><em>Item Library</em></p>
+
+<ul>
+
+<li>
+
+<p><em>Executive</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g013.webp" w={153} h={151} lebar={59} alt="Gambar 2. 4 Blok Executive">Gambar 2. 4 Blok <em>Executive</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini harus ditempatkan di sebelah kiri semua blok lain dalam model kejadian diskrit (<em>discrete event</em>) dan laju diskrit (<em>discrete rate</em>). Blok ini merupakan blok persiapan untuk simulasi secara keseluruhan. Blok ini dibutuhkan dalam setiap model kejadian diskrit dan laju diskrit untuk menangani kejadian. Itu melakukan penjadwalan kejadian dan menyediakan kontrol simulasi, alokasi item, manajemen atribut, dan pengaturan model tingkat diskrit dan peristiwa diskrit lainnya.
+
+</li>
+
+<li>
+
+<p><em>Activity</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g014.webp" w={188} h={150} lebar={72} alt="Gambar 2. 5 Blok Activity">Gambar 2. 5 Blok <em>Activity</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini berfungsi sebagai <em>server</em> untuk melayani satu atau lebih item. Waktu pelayanan dapat diatur secara manual pada kotak dialog maupun secara <em>random</em> menggunakan distribusi statistik tertentu. Pada bidang manufaktur, blok ini dapat digunakan sebagai representasi dari proses atau mesin.
+
+</li>
+
+<li>
+
+<p><em>Convey</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g015.webp" w={306} h={108} lebar={118} alt="Gambar 2. 6 Blok Convey">Gambar 2. 6 Blok <em>Convey</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini dapat digunakan sebagai konveyor yang memindahkan barang dari satu lokasi ke lokasi lain.
+
+</li>
+
+<li>
+
+<p><em>Transport</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g016.webp" w={194} h={152} lebar={75} alt="Gambar 2. 7 Blok Transport">Gambar 2. 7 Blok <em>Transport</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini berfungsi untuk mengangkut barang dari satu titik ke titik lain berdasarkan informasi waktu, jarak, dan kecepatan.
+
+</li>
+
+<li>
+
+<p><em>Batching</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g017.webp" w={217} h={139} lebar={83} alt="Gambar 2. 8 Blok Batching">Gambar 2. 8 Blok <em>Batching</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini memungkinkan item dari beberapa sumber digabungkan sebagai satu item. Berguna untuk menyinkronkan sumber daya dan menggabungkan berbagai bagian pekerjaan. Dalam manufaktur, blok ini digunakan sebagai bagian dari proses perakitan (<em>assembly</em>).
+
+</li>
+
+<li>
+
+<p><em>Unbatch</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g018.webp" w={226} h={146} lebar={87} alt="Gambar 2. 9 Blok Unbatch">Gambar 2. 9 Blok <em>Unbatch</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menghasilkan banyak item dari satu item input. Blok ini dapat digunakan untuk <em>disassembly</em>, memecah paket menjadi komponen, dan lain-lain.
+
+</li>
+
+<li>
+
+<p><em>Set</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g019.webp" w={189} h={151} lebar={73} alt="Gambar 2. 10 Blok Set">Gambar 2. 10 Blok <em>Set</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini memberikan properti pada item yang melewatinya.
+
+</li>
+
+<li>
+
+<p><em>Get</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g020.webp" w={206} h={151} lebar={79} alt="Gambar 2. 11 Blok Get">Gambar 2. 11 Blok <em>Get</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menampilkan properti dari item yang melewati. Nilai properti ditampilkan dalam dialog dan keluaran pada konektor keluaran nilai (<em>value output</em>).
+
+</li>
+
+<li>
+
+<p><em>Queue</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g021.webp" w={176} h={155} lebar={68} alt="Gambar 2. 12 Blok Queue">Gambar 2. 12 Blok <em>Queue</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini berfungsi sebagai antrean berdasarkan algoritma antrean yang dipilih pengguna, seperti antrean <em>First in first out</em> (FIFO), <em>Last in first out</em> (LIFO), dan <em>Priority</em>. Selain itu, dapat dipertimbangkan juga perilaku reneging pada sistem antrian.
+
+</li>
+
+<li>
+
+<p><em>Queue Matching</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g022.webp" w={171} h={150} lebar={66} alt="Gambar 2. 13 Blok Queue Matching">Gambar 2. 13 Blok <em>Queue Matching</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini berguna untuk mencocokkan satu jenis barang dengan yang lain, seperti dalam perakitan ulang bagian dalam urutan yang benar atau untuk memastikan bahwa <em>sub assemblies</em> cocok satu sama lain dengan benar.
+
+</li>
+
+<li>
+
+<p><em>Resource Item</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g023.webp" w={170} h={151} lebar={65} alt="Gambar 2. 14 Blok Resource Item">Gambar 2. 14 Blok <em>Resource Item</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menampung dan menyediakan item (mobil, pekerja, pesanan, dan sebagainya) untuk digunakan dalam simulasi.
+
+</li>
+
+<li>
+
+<p><em>Resource Pool</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g024.webp" w={160} h={150} lebar={62} alt="Gambar 2. 15 Blok Resource Pool">Gambar 2. 15 Blok <em>Resource Pool</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menampung unit kumpulan sumber daya untuk digunakan dalam simulasi. Unit-unit ini membatasi kapasitas suatu bagian model. Misalnya, ini dapat digunakan untuk mewakili sejumlah meja di restoran.
+
+</li>
+
+<li>
+
+<p><em>Resource Pool Release</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g025.webp" w={239} h={137} lebar={92} alt="Gambar 2. 16 Blok Resource Pool Release">Gambar 2. 16 Blok <em>Resource Pool Release</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini melepaskan kembali sumber daya ke blok <em>resource pool</em> ketika item melewatinya.
+
+</li>
+
+<li>
+
+<p><em>Shutdown</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g026.webp" w={164} h={155} lebar={63} alt="Gambar 2. 17 Blok Shutdown">Gambar 2. 17 Blok <em>Shutdown</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menghasilkan informasi penonaktifan untuk aktivitas menurut <em>input</em> atau distribusi yang menentukan waktu antara kegagalan dan waktu perbaikan.
+
+</li>
+
+<li>
+
+<p><em>Catch Item</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g027.webp" w={175} h={148} lebar={67} alt="Gambar 2. 18 Blok Catch Item">Gambar 2. 18 Blok <em>Catch Item</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menangkap item yang dikirim oleh blok <em>Throw Item</em> tanpa menggunakan garis koneksi. Sejumlah blok <em>Throw</em> dapat mengirim item ke blok <em>Catch</em>.
+
+</li>
+
+<li>
+
+<p><em>Throw Item</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g028.webp" w={223} h={148} lebar={86} alt="Gambar 2. 19 Blok Throw Item">Gambar 2. 19 Blok <em>Throw Item</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini melempar item ke blok <em>Catch</em> tanpa menggunakan garis koneksi. Sejumlah blok <em>Throw</em> dapat mengirim item ke satu blok <em>Catch</em>.
+
+</li>
+
+<li>
+
+<p><em>Create</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g029.webp" w={195} h={146} lebar={75} alt="Gambar 2. 20 Blok Create">Gambar 2. 20 Blok <em>Create</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menyediakan <em>item</em> atau <em>value</em> untuk simulasi kejadian diskrit dengan waktu antar kedatangan tertentu. Anda dapat menggunakan distribusi statistik tertentu atau melakukan penjadwalan (<em>schedule</em>) kedatangan item atau <em>value</em> ke dalam model.
+
+</li>
+
+<li>
+
+<p><em>Exit</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g030.webp" w={277} h={161} lebar={107} alt="Gambar 2. 21 Blok Exit">Gambar 2. 21 Blok <em>Exit</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini mengeluarkan item dari simulasi. Jumlah item yang dikeluarkan oleh blok ini dilaporkan dalam dialognya dan pada konektor keluaran nilai. Namun, jika ingin melaporkan (<em>reporting</em>) jumlah item yang keluar dalam setiap kali <em>run</em>, dapat dikombinasikan dengan item <em>activity</em> dengan waktu <em>delay</em> sama dengan 0 seperti contoh berikut.
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g031.webp" w={399} h={132} lebar={153} alt="Gambar 2. 22 Blok Activity dan Exit">Gambar 2. 22 Blok <em>Activity</em> dan <em>Exit</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+</li>
+
+<li>
+
+<p><em>Equation</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g032.webp" w={210} h={148} lebar={81} alt="Gambar 2. 23 Blok Equation">Gambar 2. 23 Blok <em>Equation</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini digunakan untuk melakukan perhitungan atau operasi logika di dalam model ExtendSim. Blok ini menerima <em>input</em> dalam bentuk angka (<em>value</em>), lalu memprosesnya menggunakan rumus (<em>expression</em>), dan menghasilkan <em>output</em> nilai (<em>value</em>).
+
+</li>
+
+<li>
+
+<p><em>Shift</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g033.webp" w={202} h={146} lebar={78} alt="Gambar 2. 24 Blok Shift">Gambar 2. 24 Blok <em>Shift</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini digunakan untuk membuat jadwal kerja atau pola operasional yang akan mengatur kapasitas atau status operasional dari blok-blok lain dalam model simulasi. <em>Shift</em> ini bisa berupa:
+
+<ul>
+
+<li>
+
+ON/OFF (beroperasi atau tidak beroperasi)
+
+</li>
+
+<li>
+
+Numerik (mengatur tingkat kapasitas secara dinamis)
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+<p><em>Gate</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g034.webp" w={235} h={149} lebar={90} alt="Gambar 2. 25 Blok Gate">Gambar 2. 25 Blok <em>Gate</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini membatasi item melalui sebagian model, baik berdasarkan permintaan atau dengan menggunakan konektor sensor untuk memantau berapa banyak item yang ada di bagian model.
+
+</li>
+
+<li>
+
+<p><em>Select Item In</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g035.webp" w={213} h={144} lebar={82} alt="Gambar 2. 26 Blok Select Item In">Gambar 2. 26 Blok <em>Select Item In</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini akan memilih item dari satu input menjadi <em>output</em> berdasarkan keputusan.
+
+</li>
+
+<li>
+
+<p><em>Select Item Out</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g036.webp" w={213} h={141} lebar={82} alt="Gambar 2. 27 Blok Select Item Out">Gambar 2. 27 Blok <em>Select Item Out</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini akan memilih <em>output</em> mana yang mendapatkan item dari <em>input</em>, berdasarkan keputusan.
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+<p><em>Value Library</em></p>
+
+<ul>
+
+<li>
+
+<p><em>Random Number</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g037.webp" w={145} h={151} lebar={56} alt="Gambar 2. 28 Blok Random Number">Gambar 2. 28 Blok <em>Random Number</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menghasilkan bilangan bulat atau bilangan <em>real</em> secara acak berdasarkan distribusi yang dipilih. Anda dapat menggunakan dialog atau tiga <em>input</em> 1, 2, dan 3 untuk menentukan argumen distribusi. Anda dapat memilih jenis distribusi atau menggunakan Tabel Empiris.
+
+</li>
+
+<li>
+
+<p><em>Decision</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g038.webp" w={147} h={130} lebar={57} alt="Gambar 2. 29 Blok Decision">Gambar 2. 29 Blok <em>Decision</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini membuat keputusan yaitu TRUE atau FALSE berdasarkan <em>input</em> dan logika yang didefinisikan sebelumnya.
+
+</li>
+
+<li>
+
+<p><em>Equation</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g039.webp" w={178} h={115} lebar={68} alt="Gambar 2. 30 Blok Equation">Gambar 2. 30 Blok <em>Equation</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini mengeluarkan hasil dari persamaan yang dimasukkan dalam dialog. Anda dapat menggunakan operator, fungsi, dan nilai input bawaan ExtendSim sebagai bagian dari persamaan. Persamaan dapat memiliki sejumlah <em>input</em> dan sejumlah <em>output</em>.
+
+</li>
+
+<li>
+
+<p><em>Math</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g040.webp" w={188} h={146} lebar={72} alt="Gambar 2. 31 Blok Math">Gambar 2. 31 Blok <em>Math</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini akan melakukan operasi matematis yang dipilih dari <em>input-input</em>nya serta hasilnya sebagai <em>output</em>.
+
+</li>
+
+<li>
+
+<p><em>Max & Min</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g041.webp" w={198} h={152} lebar={76} alt="Gambar 2. 32 Blok Max & Min">Gambar 2. 32 Blok <em>Max</em> & <em>Min</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menentukan nilai maksimum dan minimum dari antara nilai <em>input</em>. Dialog menampilkan nilai maksimum dan minimum serta konektor <em>input</em> asalnya. Blok mengeluarkan nilai maksimum atau minimum dan nomor konektor masing-masing.
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+<p><em>Chart Library</em></p>
+
+<ul>
+
+<li>
+
+<p><em>Bar Chart</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g042.webp" w={178} h={135} lebar={68} alt="Gambar 2. 33 Blok Bar Chart">Gambar 2. 33 Blok <em>Bar Chart</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menampilkan perbandingan antara Kategori data untuk satu atau beberapa <em>Series</em>. Data dikategorikan ke dalam kelompok diskrit (kategori) seperti bulan dalam setahun, kelompok umur, jenis mesin, dll.
+
+</li>
+
+<li>
+
+<p><em>DB Line Chart</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g043.webp" w={162} h={131} lebar={62} alt="Gambar 2. 34 Blok DB Line Chart">Gambar 2. 34 Blok <em>DB Line Chart</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menampilkan data <em>database</em> ExtendSim sebagai grafik dan melaporkan data tersebut dalam tabel.
+
+</li>
+
+<li>
+
+<p><em>Histogram</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g044.webp" w={197} h={138} lebar={76} alt="Gambar 2. 35 Blok Histogram">Gambar 2. 35 Blok <em>Histogram</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menampilkan distribusi frekuensi data.
+
+</li>
+
+<li>
+
+<p><em>Line Chart</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g045.webp" w={166} h={141} lebar={64} alt="Gambar 2. 36 Blok Line Chart">Gambar 2. 36 Blok <em>Line Chart</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini memetakan nilai dari waktu ke waktu. Memberikan grafik dan tabel data hingga 20 <em>input</em> terkait waktu.
+
+</li>
+
+<li>
+
+<p><em>Scatter Chart</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g046.webp" w={154} h={145} lebar={59} alt="Gambar 2. 37 Blok Scatter Chart">Gambar 2. 37 Blok <em>Scatter Chart</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menampilkan dua set data yang diplot sebagai pasangan nilai X,Y hingga 20. Anda harus menghubungkan input X dan Y dari setidaknya satu pasangan untuk memplot data.
+
+</li>
+
+</ul>
+
+</li>
+
+<li>
+
+<p><em>Report Library</em></p>
+
+<ul>
+
+<li>
+
+<p><em>Cost Stats</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g047.webp" w={155} h={138} lebar={60} alt="Gambar 2. 38 Blok Report Library">Gambar 2. 38 Blok <em>Report Library</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Tempatkan blok ini di mana saja dalam model dan itu akan melaporkan statistik dengan interval kepercayaan, untuk setiap blok yang biayanya diaktifkan.
+
+</li>
+
+<li>
+
+<p><em>DB Statistics</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g048.webp" w={144} h={155} lebar={55} alt="Gambar 2. 39 Blok DB Statistics">Gambar 2. 39 Blok <em>DB Statistics</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini menghitung mean, varians, standar deviasi, minimum, maksimum, median, dan modus dalam tabel <em>database</em> ExtendSim.
+
+</li>
+
+<li>
+
+<p><em>Item Log Manager</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g049.webp" w={158} h={138} lebar={61} alt="Gambar 2. 40 Blok Item Log Manager">Gambar 2. 40 Blok <em>Item Log Manager</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini mengumpulkan informasi yang disesuaikan tentang bagaimana status item berubah dari waktu ke waktu, lalu mengemas informasi ini ke dalam laporan <em>database</em> yang dapat disesuaikan.
+
+</li>
+
+<li>
+
+<p><em>Report Manager</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g050.webp" w={168} h={150} lebar={65} alt="Gambar 2. 41 Blok Report Manager">Gambar 2. 41 Blok <em>Report Manager</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini membuat laporan dari setiap <em>simulation run</em> untuk blok, <em>event</em>, <em>item</em>, dan <em>resource</em>.
+
+</li>
+
+<li>
+
+<p><em>Statistics</em></p>
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g051.webp" w={126} h={153} lebar={48} alt="Gambar 2. 42 Blok Statistics">Gambar 2. 42 Blok <em>Statistics</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Blok ini mengakumulasi data pada jenis blok tertentu dan melaporkan statistiknya pada tabel.
+
+</li>
+
+</ul>
+
+</li>
+
+</ol>
+
+## 2.3 Konektor dan Koneksi
+
+Konektor digunakan untuk <em>input</em> dan <em>output</em> dari <em>item</em> atau <em>value</em> pada setiap blok.
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g052.webp" w={735} h={332} lebar={283} alt="Gambar 2. 43 Konektor ExtendSim">Gambar 2. 43 Konektor ExtendSim <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Berikut merupakan tabel jenis-jenis konektor.
+
+<div class="tabel">
+<table>
+<caption>Tabel 2. 1 Jenis – Jenis Konektor</caption>
+<thead><tr><th>Jenis Konektor</th><th><em>Input</em></th><th><em>Output</em></th><th>Kegunaan</th></tr></thead>
+<tbody>
+<tr><td><em>Value</em></td><td><img src="/images/modul/simkom-2025-bab-2/t001.webp" alt="" width={89} height={85} style={{width: 34}} /></td><td><img src="/images/modul/simkom-2025-bab-2/t002.webp" alt="" width={99} height={101} style={{width: 38}} /></td><td>Sebagai masuk dan keluarnya <em>value</em> dari satu blok ke blok yang lain</td></tr>
+<tr><td><em>Item</em></td><td><img src="/images/modul/simkom-2025-bab-2/t003.webp" alt="" width={99} height={100} style={{width: 38}} /></td><td><img src="/images/modul/simkom-2025-bab-2/t004.webp" alt="" width={101} height={100} style={{width: 39}} /></td><td>Sebagai masuk dan keluarnya item dari satu blok ke blok yang lain</td></tr>
+<tr><td><em>Flow</em></td><td><img src="/images/modul/simkom-2025-bab-2/t005.webp" alt="" width={91} height={89} style={{width: 35}} /></td><td><img src="/images/modul/simkom-2025-bab-2/t006.webp" alt="" width={87} height={89} style={{width: 33}} /></td><td>Untuk menyampaikan informasi tentang tarik efektif dari satu blok ke blok lainnya. Digunakan untk model laju diskrit</td></tr>
+</tbody>
+</table>
+</div>
+
+Untuk menghubungkan blok yang satu dengan yang lainnya, digunakan koneksi. Koneksi berfungsi untuk mengirimkan data, <em>item</em>, <em>value</em> dari satu blok ke blok yang lain melalui konektor. ExtendSim memiliki dua jenis koneksi, yaitu garis koneksi (<em>line connection</em>) dan koneksi bernama (<em>named connection</em>). Selain itu, blok <em>Throw</em> dan <em>Catch</em> dapat digunakan sebagai koneksi.
+
+Berikut merupakan jenis-jenis garis koneksi.
+
+<div class="tabel">
+<table>
+<caption>Tabel 2. 2 Garis Koneksi</caption>
+<thead><tr><th><em>Connector Type</em></th><th><em>Default Line</em></th></tr></thead>
+<tbody>
+<tr><td><em>Value</em></td><td><img src="/images/modul/simkom-2025-bab-2/t007.webp" alt="" width={168} height={51} style={{width: 65}} /></td></tr>
+<tr><td><em>Item</em></td><td><img src="/images/modul/simkom-2025-bab-2/t008.webp" alt="" width={168} height={51} style={{width: 65}} /></td></tr>
+<tr><td><em>Flow</em></td><td><img src="/images/modul/simkom-2025-bab-2/t009.webp" alt="" width={168} height={59} style={{width: 65}} /></td></tr>
+</tbody>
+</table>
+</div>
+
+Selain garis koneksi, terdapat koneksi bernama. Koneksi bernama merupakan label teks yang digunakan untuk merepresentasikan satu output di banyak lokasi pada model tanpa menggunakan garis koneksi.
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g053.webp" w={747} h={313} lebar={287} alt="Gambar 2. 44 Koneksi Bernama">Gambar 2. 44 Koneksi Bernama <small>(Sumber : extendsim.com)</small></Gambar>
+
+Pada gambar tersebut, “<em>Length</em>” merupakan koneksi bernama (<em>named connection</em>). Koneksi ini mengirimkan data panjang antrian (L) dari blok <em>queue</em> ke blok <em>chart</em>. Untuk membuat <em>named connection</em>, klik dua kali pada lembar kerja yang kosong, kemudian ketikkan nama koneksinya.
+
+## 2.4 Label Blok
+
+Label blok merupakan nama untuk setiap blok yang bertujuan untuk mempermudah dalam memahami model. Untuk memberi nama atau label pada blok, klik dua kali pada blok yang akan diberi nama, kemudian akan muncul kotak dialog. Pada bagian bawah kotak dialog, terdapat <em>textbox</em> disebelah kanan “<em>Help</em>”. Isikan nama/ label blok pada <em>textbox</em> tersebut.
+
+<Gambar src="/images/modul/simkom-2025-bab-2/g054.webp" w={657} h={639} lebar={253} alt="Gambar 2. 45 Label Blok">Gambar 2. 45 Label Blok <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>

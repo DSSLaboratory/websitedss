@@ -1,0 +1,228 @@
+---
+/**
+ * Alur satu modul praktikum: lima adegan di satu kabel.
+ * Dasar: grid biasa. Dengan `geser` di layar lebar, section dipaku dan adegan bergeser mengikuti scroll (ScrollTrigger).
+ */
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+  geser?: boolean;
+}
+const { lang = 'id', geser = false } = Astro.props;
+const en = lang === 'en';
+const tahap = en
+  ? [
+      ['Pre-test & briefing', 'Before the session starts, students take a pre-test and get a briefing from the lab assistants.'],
+      ['Practicum in the lab', 'The module is worked through on the 4th floor of the Industrial Engineering building, with assistants on hand.'],
+      ['Report', 'Students write up the module and hand in the practicum report.'],
+      ['Post-test', 'A post-test closes the module.'],
+      ['Next module', 'The module is done. The same flow starts again with the next one.'],
+    ]
+  : [
+      ['Pre-test & briefing', 'Sebelum sesi dimulai, praktikan mengerjakan pre-test dan mendapat briefing dari asisten lab.'],
+      ['Praktikum di lab', 'Modul dikerjakan di lab, lantai 4 Gedung Teknik Industri, didampingi asisten.'],
+      ['Laporan', 'Praktikan menulis dan mengumpulkan laporan praktikum untuk modul itu.'],
+      ['Post-test', 'Post-test menutup modul.'],
+      ['Modul berikutnya', 'Satu modul tuntas. Alur yang sama dimulai lagi untuk modul berikutnya.'],
+    ];
+---
+
+<section class="alur holes" id="alur" data-alur={geser ? 'geser' : 'diam'}>
+  <div class="dalam">
+    <div class="wrap kepala">
+      <h2>{en ? 'One module, start to finish' : 'Satu modul, dari awal sampai tuntas'}</h2>
+      <p>{en ? 'Every practicum follows the same five steps.' : 'Semua praktikum berjalan lewat lima tahap yang sama.'}</p>
+    </div>
+    <ol class="lajur" data-lajur>
+      <svg class="kabel" aria-hidden="true" data-kabel><path class="k0"></path><path class="k1" pathLength="1"></path></svg>
+      {
+        tahap.map(([judul, isi], i) => (
+          <li>
+            <img src={`/images/ilustrasi/alur-${i + 1}.webp`} alt="" width="1000" height="860" loading="lazy" />
+            <div>
+              <h3>{judul}</h3>
+              <p>{isi}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger, tenang } from '../scripts/gerak';
+
+  document.querySelectorAll<HTMLElement>('[data-alur="geser"]').forEach((sec) => {
+    if (tenang) return;
+    const lajur = sec.querySelector<HTMLElement>('[data-lajur]')!;
+    const adegan = [...lajur.querySelectorAll<HTMLElement>('li')];
+    const svg = lajur.querySelector<SVGSVGElement>('[data-kabel]')!;
+    const garis = [...svg.querySelectorAll('path')];
+
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px) and (min-height: 620px)', () => {
+      sec.classList.add('is-geser');
+      // Kabel lewat di belakang alas tiap adegan, turun-naik di antaranya.
+      const rute = () => {
+        const w = lajur.scrollWidth;
+        const c = adegan.map((li) => {
+          const g = li.querySelector('img')!;
+          return [li.offsetLeft + g.offsetLeft + g.offsetWidth / 2, li.offsetTop + g.offsetTop + g.offsetHeight * 0.7];
+        });
+        const t = [[-40, c[0][1] + 60], ...c, [w + 40, c[4][1] + 60]];
+        const d = t.slice(1).reduce((s, [x, y], i) => {
+          const [a, b] = t[i];
+          const m = (x - a) / 2;
+          return `${s} C${a + m} ${b + 110} ${x - m} ${y + 110} ${x} ${y}`;
+        }, `M${t[0].join(' ')}`);
+        svg.setAttribute('viewBox', `0 0 ${w} ${lajur.offsetHeight}`);
+        svg.style.width = `${w}px`;
+        garis.forEach((g) => g.setAttribute('d', d));
+      };
+      rute();
+      ScrollTrigger.addEventListener('refreshInit', rute);
+
+      const jarak = () => lajur.scrollWidth - innerWidth;
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: sec, start: 'top top+=75', end: () => `+=${jarak()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },
+      });
+      tl.to(lajur, { x: () => -jarak(), duration: 1 }, 0).fromTo(garis[1], { strokeDashoffset: 0.82 }, { strokeDashoffset: 0, duration: 1 }, 0);
+      // Adegan "tercolok" saat arus sampai.
+      adegan.slice(1).forEach((li, i) => {
+        tl.fromTo(li.querySelector('img'), { y: -70, rotation: i % 2 ? 4 : -4 }, { y: 0, rotation: 0, duration: 0.16, ease: 'power2.out' }, Math.max(0, (i + 0.1) * 0.22));
+      });
+      return () => {
+        sec.classList.remove('is-geser');
+        ScrollTrigger.removeEventListener('refreshInit', rute);
+      };
+    });
+  });
+</script>
+
+<style>
+  .alur {
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+  .kepala {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px 48px;
+    margin-bottom: 32px;
+  }
+  .kepala > * {
+    background: var(--board);
+    padding-right: 10px;
+  }
+  .kepala h2 {
+    max-width: 14ch;
+  }
+  .kepala p {
+    color: var(--ink-2);
+    max-width: 34ch;
+  }
+  .lajur {
+    position: relative;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    width: min(var(--wrap), 100% - 2.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 32px 20px;
+  }
+  .kabel {
+    display: none;
+  }
+  li {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  li img {
+    width: 100%;
+    height: auto;
+  }
+  li div {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+  }
+  li h3,
+  li p {
+    background: var(--board);
+    padding-right: 8px;
+  }
+  li p {
+    color: var(--ink-2);
+    max-width: 34ch;
+  }
+
+  .is-geser {
+    padding-block: 0;
+  }
+  .is-geser .dalam {
+    height: calc(100svh - 75px);
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr);
+    align-items: center;
+    padding-block: 36px 28px;
+  }
+  .is-geser .kepala {
+    margin-bottom: 0;
+  }
+  .is-geser .kepala h2 {
+    max-width: none;
+  }
+  .is-geser .lajur {
+    display: flex;
+    gap: 7vw;
+    width: max-content;
+    margin: 0;
+    padding-inline: max(20px, calc((100vw - var(--wrap)) / 2)) 14vw;
+  }
+  .is-geser li {
+    width: min(520px, 58svh);
+  }
+  .is-geser li h3 {
+    font-size: 2.1rem;
+  }
+  .is-geser .kabel {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    max-width: none;
+    overflow: visible;
+  }
+  .kabel path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-width: 9;
+  }
+  .k0 {
+    stroke: #dcd9d1;
+  }
+  .k1 {
+    stroke: var(--orange);
+    stroke-dasharray: 1;
+  }
+
+  @media (max-width: 640px) {
+    li {
+      grid-template-columns: 128px 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+    .lajur {
+      gap: 16px;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 // @ts-check
-import { writeFile } from 'node:fs/promises';
+import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import { siapkanLapisan } from './scripts/lapisan-kartu.mjs';
 
 /** sitemap.xml & robots.txt dari daftar halaman hasil build. */
@@ -16,9 +17,28 @@ const sitemap = {
   },
 };
 
+/** PDF modul yang belum disetujui dosen (disetujui_oleh kosong) tidak ikut terpasang. */
+const saringModul = {
+  name: 'saring-modul',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const modul = JSON.parse(await readFile(new URL('./src/data/modul.json', import.meta.url), 'utf8'));
+      const belum = modul.filter((m) => !m.disetujui_oleh);
+      const gambar = new URL('./images/modul/', dir);
+      const folder = (await readdir(gambar).catch(() => [])).filter((f) => belum.some((m) => f.startsWith(`${m.id}-`)));
+      await Promise.all([...belum.map((m) => new URL(`.${m.file}`, dir)), ...folder.map((f) => new URL(`${f}/`, gambar))].map((u) => rm(u, { recursive: true, force: true })));
+      if (belum.length) console.log(`Belum terbit, menunggu nama dosen penyetuju di src/data/modul.json: ${belum.map((m) => m.id).join(', ')}`);
+    },
+  },
+};
+
 export default defineConfig({
+  // Warna kode di modul; komentar kodenya tetap terbaca (kontras > 4,5:1).
+  markdown: { shikiConfig: { theme: 'dark-plus' } },
   integrations: [
+    mdx(),
     sitemap,
+    saringModul,
     {
       name: 'lapisan-kartu',
       hooks: {

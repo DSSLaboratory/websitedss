@@ -1,0 +1,1132 @@
+---
+judul: "Teori Pemodelan dan Simulasi"
+praktikum: simulasi-komputer
+pdf: simkom-2025
+nomor: 1
+ringkasan: "Sistem, model, simulasi, sistem antrian, dan langkah menyusun model simulasi."
+halaman: 10
+---
+
+## 1.1 Definisi Sistem, Model, dan Pemodelan Sistem
+
+Sistem merupakan sekumpulan komponen yang saling berinteraksi untuk mencapai suatu tujuan di dalam lingkungan yang kompleks. <em>System thinking</em> adalah cara berpikir yang mengambil pandangan secara komprehensif terhadap hubungan antarbagian dalam suatu sistem (Daellenbach & McNickle, 2005).
+
+Model adalah suatu formulasi dalam bahasa tertentu yang merepresentasikan sistem nyata (<em>real system</em>). Pemodelan sistem adalah proses membangun model dari sistem nyata dalam bahasa tertentu agar dapat dipahami, dianalisis, dan dievaluasi.
+
+Permasalahan dunia nyata umumnya sangat kompleks sehingga sulit untuk dideskripsikan secara total. Tidak semua faktor dalam dunia nyata relevan terhadap permasalahan yang hendak diselesaikan. Oleh karena itu, diperlukan deskripsi parsial atau karakterisasi sistem melalui dua proses utama:
+
+<ul>
+
+<li>
+
+Simplifikasi, yaitu penyederhanaan dengan memilih hanya faktor-faktor yang relevan terhadap permasalahan.
+
+</li>
+
+<li>
+
+Idealisasi, yaitu penggambaran kondisi dunia nyata ke dalam bentuk yang lebih ideal agar lebih mudah dikelola dan diselesaikan.
+
+</li>
+
+</ul>
+
+## 1.2 Sistem
+
+Menurut Daellenbach & McNickle (2005), suatu sistem memiliki karakteristik sebagai berikut:
+
+<ol type="a">
+
+<li>
+
+Terdiri dari komponen-komponen yang terorganisir.
+
+</li>
+
+<li>
+
+Memiliki tujuan tertentu yang dicapai melalui perilaku sistem.
+
+</li>
+
+<li>
+
+Perilaku sistem dipengaruhi oleh interaksi antar-komponen; tidak ada komponen yang memiliki efek independen.
+
+</li>
+
+<li>
+
+Kumpulan komponen yang memenuhi ketiga karakteristik di atas dapat disebut sebagai subsistem.
+
+</li>
+
+<li>
+
+Sistem memiliki lingkungan luar yang menyediakan <em>input</em> dan menerima <em>output</em>.
+
+</li>
+
+<li>
+
+Sistem diidentifikasi oleh <em>observer</em> berdasarkan kepentingan atau tujuan tertentu.
+
+</li>
+
+</ol>
+
+### 1.2.1 Unsur Sistem
+
+Menurut Daellenbach & McNickle (2005), unsur-unsur yang terdapat dalam sistem meliputi:
+
+<ol>
+
+<li>
+
+Komponen
+
+Komponen merupakan entitas yang terdapat di dalam sistem, baik bersifat fisik maupun nonfisik (informasi, variabel, dan hubungan antar-entitas).
+
+</li>
+
+<li>
+
+Aktivitas
+
+Aktivitas menggambarkan perilaku sistem, terutama dalam proses transformasi input dari lingkungan menjadi <em>output</em>.
+
+</li>
+
+<li>
+
+Lingkungan Relevan
+
+Lingkungan relevan terdiri atas semua aspek di luar sistem yang memengaruhi atau dipengaruhi oleh sistem.
+
+<ol>
+
+<li>
+
+<p><em>Input</em></p>
+
+<em>Input</em> merupakan entitas yang diberikan oleh lingkungan terhadap sistem. <em>Input</em> terdiri atas <em>uncontrollable input</em> dan <em>controllable input</em>. <em>Uncontrollable input</em> merupakan <em>input</em> yang bersifat <em>given</em> dan tidak dapat diubah oleh <em>decision maker</em>. <em>Controllable input</em> merupakan <em>input</em> yang dapat diubah oleh <em>decision maker</em> dalam bentuk variabel keputusan, alternatif tindakan, atau aturan pengambilan keputusan.
+
+</li>
+
+<li>
+
+<p><em>Output</em></p>
+
+<em>Output</em> merupakan sesuatu yang diberikan oleh sistem kepada lingkungan (<em>environment</em>). <em>Output</em> dapat berupa barang, informasi, ataupun produk sisa. <em>Output</em> termasuk juga ukuran performansi atau indikator lain yang menggambarkan kinerja sistem sesuai dengan kehendak <em>observer</em>.
+
+</li>
+
+</ol>
+
+</li>
+
+<li>
+
+<p><em>Observer</em></p>
+
+<em>Observer</em> merupakan pihak yang mengamati sistem untuk tujuan tertentu. Kepentingan <em>observer</em> dalam sebuah sistem adalah sebagai <em>decision maker</em> atau pengambil keputusan dalam rangka mencapai tujuan yang diinginkan.
+
+</li>
+
+</ol>
+
+### 1.2.2 Batasan dan Hierarki Sistem
+
+Sistem memiliki batasan dengan lingkungannya. Dalam konteks batasan ini terdapat sistem yang tertutup dari pengaruh lingkungannya (<em>closed system</em>) dan sistem yang terbuka terhadap lingkungannya (<em>open system</em>). Namun secara praktik, tidak ada sistem yang benar-benar terbuka maupun tertutup.
+
+Menurut Daellenbach & McNickle (2005), batasan sistem didefinisikan dengan jelas oleh <em>observer</em> untuk memastikan sistem yang dibangun dapat mencapai tujuan yang diidentifikasi. Sistem dapat dibatasi dari lingkungan, di mana sebenarnya sistem tersebut merupakan bagian dari suatu sistem yang lebih luas yang berkaitan dengan hierarki sistem.
+
+### 1.2.3 Sistem Relevan
+
+Sistem relevan merupakan penggambaran sistem yang berguna dalam mengidentifikasi seluruh komponen yang relevan. Penggambaran ini meliputi hubungan antar struktur dan proses di mana masalah tersebut ditetapkan. Penggambaran sebuah sistem sebaiknya mengidentifikasi:
+
+<ol type="a">
+
+<li>
+
+Perubahan proses.
+
+</li>
+
+<li>
+
+Batasan sistem.
+
+</li>
+
+<li>
+
+Komponen dan <em>subsystem</em> dari sistem yang dikaji serta keseimbangan hubungan antara keduanya maupun terhadap struktur.
+
+</li>
+
+<li>
+
+<em>Input</em> yang berasal dari lingkungan sekitar.
+
+</li>
+
+<li>
+
+Hasil akhir dari sistem.
+
+</li>
+
+</ol>
+
+Empat aturan dalam mengidentifikasi komponen, <em>input</em>, baik yang bisa dikontrol maupun tidak, dan <em>output</em> sistem yaitu (Daellenbach & McNickle, 2005):
+
+<ol type="a">
+
+<li>
+
+Segala aspek yang mempengaruhi sistem tetapi tidak signifikan merupakan <em>input</em> dari lingkungan sistem (<em>input</em> luar).
+
+</li>
+
+<li>
+
+Segala aspek yang dipengaruhi oleh proses sistem tetapi tidak mempengaruhi aspek lainnya disebut <em>output</em> sistem.
+
+</li>
+
+<li>
+
+Segala aspek yang merupakan bagian dari struktur sistem atau transformasi sistemnya merupakan komponen sistem.
+
+</li>
+
+<li>
+
+Segala aspek yang tidak mempengaruhi sistem ataupun dipengaruhi olehnya atau bukan merupakan bagian dari struktur/transformasi proses dianggap tidak relevan dan dapat diabaikan.
+
+<div class="tabel">
+<table>
+<caption>Tabel 1. 1 Aturan Identifikasi Sistem</caption>
+<thead><tr><th><em>Question</em></th><th></th><th><em>Is aspect affected by system variables or inputs?</em></th><th></th></tr></thead>
+<tbody>
+<tr><td></td><td><strong><em>Answer</em></strong></td><td><strong><em>YES</em></strong></td><td><strong><em>NO</em></strong></td></tr>
+<tr><td><strong><em>Does aspect affect system?</em></strong></td><td><strong><em>YES</em></strong></td><td><em>Component or Relationship</em></td><td><em>Input</em></td></tr>
+<tr><td></td><td><strong><em>NO</em></strong></td><td><em>Output</em></td><td><em>Irrelevant</em></td></tr>
+</tbody>
+</table>
+</div>
+
+</li>
+
+</ol>
+
+### 1.2.4 Klasifikasi Sistem
+
+Sistem dapat diklasifikasikan sebagai berikut.
+
+<ol>
+
+<li>
+
+<p><em>White / Black Box</em></p>
+
+<em>Black Box</em> merupakan sebuah sistem di mana proses tidak dapat dipecahkan karena ada beberapa hal di dalam sistem tersebut yang tidak diketahui penuh oleh manusia. Manusia hanya mengetahui hubungan antara <em>input</em> dan <em>output</em> dari sistem tersebut tanpa mengetahui proses yang terjadi di dalamnya. Begitu pula sebaliknya dengan sistem sebagai <em>White Box</em>, manusia yang terlibat di dalam sistemnya mengerti sistem secara keseluruhan, tidak hanya <em>input</em> dan <em>output</em>-nya saja, tetapi juga mengetahui bagaimana sistem dan hubungan-hubungan subsistem yang ada di dalam sistem tersebut (Bunge, 1963).
+
+</li>
+
+<li>
+
+Diskrit / Kontinyu
+
+Suatu sistem dikatakan sistem diskrit jika variabel-variabel keadaan hanya berubah pada jangka waktu tertentu atau pada titik set waktu yang diskrit, contohnya jumlah pelanggan yang menunggu di antrian. Suatu sistem dikatakan sistem kontinu jika variabel-variabel berubah secara kontinu menurut waktu. Contohnya arus listrik, aliran air, dan sebagainya (Daellenbach & McNickle, 2005).
+
+</li>
+
+<li>
+
+Statis / Dinamis
+
+Sistem statis merupakan sistem di mana hubungan antara variabelnya bersifat langsung. Model statis menjelaskan hubungan yang tidak mengalami perubahan terhadap waktu. Sedangkan sistem dinamis merupakan sistem di mana variabelnya bergantung pada kondisi sebelumnya atau dapat berubah-ubah dari waktu ke waktu jika terjadi perubahan pada lingkungannya. Model dinamis berhubungan dengan adanya perubahan terhadap waktu (Sterman, 2002).
+
+</li>
+
+<li>
+
+Deterministik / Probabilistik
+
+Sistem deterministik merupakan sistem di mana operasi-operasi (<em>input</em>/<em>output</em>) yang terjadi di dalamnya dapat ditentukan atau diketahui dengan pasti. Hasil akhir dari simulasi deterministik telah ditentukan ketika sejumlah input dimasukkan ke dalam model, contohnya adalah sistem program komputer yang mampu melaksanakan secara tepat sesuai dengan rangkaian instruksinya. Apabila suatu sistem tersebut memiliki beberapa komponen acak (<em>random</em>), maka simulasi tersebut termasuk simulasi probabilistik. Sistem probabilistik adalah sistem yang <em>input</em> dan prosesnya dapat didefinisikan, tetapi <em>output</em> yang dihasilkan tidak dapat ditentukan dengan pasti atau sistem yang tidak dapat diprediksi dengan pasti karena mengandung unsur probabilitas. Hasil akhir atau <em>output</em> dari model probabilistik berupa komponen acak, contohnya sistem evapotranspirasi, sistem serapan hara, dan sistem fotosintesis (Daellenbach & McNickle, 2005).
+
+</li>
+
+<li>
+
+<p><em>Open / Closed</em></p>
+
+Sistem terbuka dan tertutup merupakan sistem yang paling mendasar dan paling banyak dipergunakan. Pembagian atas terbuka atau tertutup hanya didasarkan pada ketersediaan sumber daya. Sistem tertutup (<em>closed system</em>) merupakan sebuah sistem yang terisolasi sama sekali dari lingkungannya, sedangkan sistem terbuka (<em>open system</em>) terus-menerus melaksanakan pertukaran informasi dengan lingkungannya (Daellenbach & McNickle, 2005).
+
+</li>
+
+<li>
+
+<p><em>Terminating / Non – Terminating</em></p>
+
+<em>Terminating simulation</em> merupakan suatu simulasi yang dijalankan dalam durasi waktu yang sudah ditentukan karena adanya <em>events</em> atau kejadian yang menghentikan simulasi. Dalam <em>terminating simulation</em>, terdapat <em>event</em> yang secara khusus memiliki durasi tertentu. <em>Non-terminating simulation</em> merupakan suatu simulasi yang dibuat untuk mengamati sistem dalam jangka waktu yang lama atau untuk melihat kondisi <em>steady state</em> suatu simulasi, atau dengan kata lain waktu simulasi tidak ditentukan. <em>Non-terminating simulation</em> sering terjadi ketika kita merancang sistem baru atau mengganti sistem yang ada dan tertarik terhadap perilaku sistem dalam jangka waktu yang lama (Law, 2015).
+
+</li>
+
+</ol>
+
+## 1.3 Model dan Pemodelan
+
+### 1.3.1 Data dan Fakta
+
+Data atau fakta umum merupakan kumpulan informasi yang dapat memengaruhi sistem dan masih membutuhkan pengolahan agar terbentuk suatu sistem yang mudah dipahami. Data atau fakta umum terbagi menjadi dua jenis, yaitu fakta objektif dan fakta sosial.
+
+<ol>
+
+<li>
+
+Fakta Objektif
+
+Fakta objektif adalah fakta yang sudah teruji kebenarannya (<em>valid</em>) dan bersifat stabil.
+
+</li>
+
+<li>
+
+Fakta Sosial
+
+Fakta sosial adalah fakta yang kebenarannya masih perlu diselidiki dan bersifat labil.
+
+</li>
+
+</ol>
+
+### 1.3.2 <em>Six Elements</em>
+
+Situasi atau konteks masalah yang akan dimodelkan dapat dijelaskan lebih jelas melalui konsep <em>six elements</em> yang terdiri dari (Daellenbach & McNickle, 2005):
+
+<ol type="a">
+
+<li>
+
+<em>Decision Maker</em>, yaitu pihak yang bertindak sebagai pengambil keputusan.
+
+</li>
+
+<li>
+
+<em>Decision Maker’s Objectives</em>, yaitu tujuan yang ingin dicapai oleh pengambil keputusan.
+
+</li>
+
+<li>
+
+<em>Decision Criterion</em>, yaitu kriteria, parameter, atau nilai yang digunakan sebagai ukuran standar tercapainya tujuan yang diinginkan.
+
+</li>
+
+<li>
+
+<em>Performance Measure</em>, yaitu ukuran yang digunakan untuk menilai performa model dalam mencapai tujuan.
+
+</li>
+
+<li>
+
+<em>Control Inputs/Alternative Courses of Action</em>, yaitu alternatif kriteria lain yang dapat digunakan sebagai ukuran pencapaian tujuan.
+
+</li>
+
+<li>
+
+<em>Context</em>, yaitu seluruh aspek yang memengaruhi ukuran performansi baik secara langsung maupun tidak langsung, di mana pengambil keputusan tidak dapat mengatur aspek tersebut.
+
+</li>
+
+</ol>
+
+### 1.3.3 <em>Interest Stakeholders</em>
+
+<em>Stakeholder</em> atau pemangku kepentingan merupakan individu atau organisasi yang dapat memberikan dampak positif maupun negatif, atau mereka yang terdampak oleh aktivitas organisasi, institusi, maupun perusahaan. <em>Interest stakeholder</em> berfungsi untuk mengidentifikasi kebutuhan dan kepentingan para <em>stakeholder</em> serta menilai sejauh mana kepentingan mereka terhadap organisasi.
+
+Menurut Daellenbach & McNickle (2005), <em>stakeholder</em> terdiri atas:
+
+<ul>
+
+<li>
+
+<em>Problem Owner</em>, yaitu seseorang atau kelompok yang memiliki hubungan langsung dengan permasalahan yang ada.
+
+</li>
+
+<li>
+
+<em>Problem User</em>, yaitu seseorang atau kelompok yang memanfaatkan solusi yang disetujui oleh <em>problem owner</em>.
+
+</li>
+
+<li>
+
+<em>Problem Customer</em>, yaitu pihak yang terkena dampak dari masalah yang terjadi.
+
+</li>
+
+<li>
+
+<em>Problem Analyst</em>, yaitu pihak yang bertugas dan berwenang untuk meneliti serta menganalisis masalah guna memperoleh solusi.
+
+</li>
+
+</ul>
+
+### 1.3.4 <em>Rich Picture Diagram</em>
+
+<em>Rich Picture Diagram</em> (RPD) merupakan alat yang sangat ideal untuk mengomunikasikan situasi yang kompleks dan bermasalah. Diagram ini memuat berbagai informasi yang diketahui pengamat mengenai objek atau situasi yang telah diteliti sebelumnya. RPD menampilkan situasi secara menyeluruh sehingga pembaca dapat dengan mudah memahami permasalahan yang ada. Hubungan antar elemen, baik secara langsung maupun tidak langsung, dapat terlihat dengan jelas tanpa menimbulkan kebingungan. RPD berfungsi seperti narasi, namun disajikan dalam bentuk gambar sebagai media penyampaiannya. RPD juga dapat dihubungkan dengan situasi masalah yang sedang dibahas (Bell dkk., 2019).
+
+### 1.3.5 <em>Influence Diagram</em>
+
+<em>Influence Diagram</em> adalah alat grafis yang digunakan untuk merepresentasikan model keputusan, membantu proses perancangan, pengembangan, serta pemahaman suatu sistem. Diagram ini sering digunakan untuk menggambarkan pendekatan proses. Istilah <em>influence</em> menunjukkan adanya ketergantungan suatu variabel terhadap variabel lainnya. Karakterisasi sistem dapat digambarkan dalam <em>influence diagram</em>.
+
+<Gambar src="/images/modul/simkom-2025-bab-1/g001.webp" w={576} h={343} lebar={222} alt="Gambar 1. 1 Simbol Utama Influence Diagram">Gambar 1. 1 Simbol Utama <em>Influence Diagram</em> <small>(Sumber : Law (2015))</small></Gambar>
+
+Terdapat empat simbol utama dalam <em>influence diagram</em>, yaitu:
+
+<ul>
+
+<li>
+
+Kotak, menunjukkan variabel keputusan (<em>input</em> terkontrol).
+
+</li>
+
+<li>
+
+Lingkaran, menunjukkan variabel sistem.
+
+</li>
+
+<li>
+
+Awan, menunjukkan variabel yang tidak terkontrol.
+
+</li>
+
+<li>
+
+Oval, menunjukkan variabel hasil (<em>output</em>), baik yang bersifat final maupun sementara.
+
+</li>
+
+</ul>
+
+Simbol tersebut menggambarkan elemen-elemen yang terlibat, seperti <em>input</em> terkontrol (<em>control inputs</em>), <em>input</em> tidak terkontrol (<em>uncontrollable inputs</em>), <em>output</em>, dan komponen sistem. Setiap komponen direpresentasikan oleh atributnya masing-masing karena dapat berubah akibat hubungan pengaruh (<em>influence relationships</em>).
+
+### 1.3.6 Pemodelan Sistem
+
+#### 1.3.6.1 Jenis – Jenis Pemodelan Sistem
+
+Model sistem adalah representasi dari keseluruhan bagian esensial suatu sistem. Terdapat tiga jenis model sistem (Daellenbach & McNickle, 2005):
+
+<ol>
+
+<li>
+
+Ikonik (<em>Iconic Model</em>)
+
+Model fisik yang menyerupai sistem aslinya dalam skala lebih kecil dan detail yang lebih sederhana, seperti maket bangunan.
+
+</li>
+
+<li>
+
+Analog (<em>Analog Model</em>)
+
+Model yang menggunakan bentuk representasi lebih sederhana dan mudah dipahami untuk meniru sistem sebenarnya, contohnya penggunaan perangkat lunak CAD dalam desain produk.
+
+</li>
+
+<li>
+
+Simbolik (<em>Symbolic Model</em>)
+
+Model yang menggambarkan hubungan antar entitas dalam sistem melalui simbol-simbol, misalnya grafik, diagram alir, atau peta geografis.
+
+</li>
+
+</ol>
+
+#### 1.3.6.2 Model Matematis
+
+Model matematis merupakan bentuk lain dari model simbolik yang banyak digunakan dalam <em>operational research (OR)</em>. Hubungan antar entitas direpresentasikan melalui ekspresi matematis seperti persamaan, fungsi, dan pertidaksamaan (Daellenbach & McNickle, 2005).
+
+#### 1.3.6.3 Pendekatan Sistem
+
+Pendekatan sistem dapat dilakukan dengan dua cara, yaitu:
+
+<ol>
+
+<li>
+
+Pendekatan Struktural, yaitu membentuk struktur tertentu dari permasalahan yang dihadapi agar lebih mudah dipahami secara umum.
+
+</li>
+
+<li>
+
+Pendekatan Proses, yaitu pendekatan yang dilakukan apabila tidak ada asumsi mengenai struktur sistem yang diamati, sehingga perlu dilakukan observasi antar komponen dan lingkungan yang terlibat dalam sistem (Daellenbach & McNickle, 2005).
+
+</li>
+
+</ol>
+
+#### 1.3.6.4 Kriteria Model yang Baik
+
+Menurut Daellenbach & McNickle (2005), kriteria model yang baik meliputi:
+
+<ol type="a">
+
+<li>
+
+Sederhana, yaitu mudah dimengerti dan dibangun melalui pendekatan serta penyederhanaan situasi nyata.
+
+</li>
+
+<li>
+
+Lengkap, yaitu mencakup seluruh aspek penting yang memengaruhi ukuran kinerja sistem.
+
+</li>
+
+<li>
+
+Mudah Dimanipulasi dan Dikomunikasikan, yaitu mudah diperbarui, diubah <em>input</em>nya, dan memberikan hasil dengan cepat.
+
+</li>
+
+<li>
+
+Adaptif (<em>Robust</em>), yaitu mampu menyesuaikan diri terhadap perubahan <em>input</em> atau struktur sistem dengan sedikit modifikasi.
+
+</li>
+
+<li>
+
+Sesuai dengan Situasi Permasalahan, yaitu menghasilkan <em>output</em> yang relevan dengan biaya efisien dan waktu yang sesuai untuk pengambilan keputusan.
+
+</li>
+
+<li>
+
+Memberikan Informasi yang Relevan untuk Pengambilan Keputusan, yaitu <em>output</em> model harus berguna, relevan, dan dapat dijadikan dasar dalam proses pengambilan keputusan.
+
+</li>
+
+</ol>
+
+## 1.4 Simulasi
+
+### 1.4.1 Simulasi Komputer
+
+Simulasi adalah teknik untuk meniru operasi atau proses yang terjadi dalam suatu sistem dengan bantuan perangkat komputer, berdasarkan sejumlah asumsi tertentu agar sistem tersebut dapat dipelajari secara ilmiah. Simulasi merupakan alat yang sangat kuat apabila dipahami dan digunakan secara tepat. Pada dasarnya, simulasi dapat diartikan sebagai proses merancang model dari sistem nyata dan melakukan eksperimen terhadap model tersebut untuk memahami perilaku sistem serta mengevaluasi berbagai strategi operasional (Ingalls & White, 2009). Model simulasi pada dasarnya dikategorikan ke dalam tiga dimensi utama (Law, 2015):
+
+<ol>
+
+<li>
+
+Model Simulasi Statis dan Model Simulasi Dinamis
+
+Model simulasi statis digunakan untuk merepresentasikan sistem pada suatu waktu tertentu atau sistem yang tidak dipengaruhi oleh perubahan waktu, misalnya simulasi Monte Carlo. Sebaliknya, model simulasi dinamis digunakan ketika sistem yang dikaji dipengaruhi oleh perubahan waktu, contohnya sistem konveyor di pabrik.
+
+</li>
+
+<li>
+
+Model Simulasi Deterministik dan Model Simulasi Stokastik
+
+Jika model simulasi tidak mengandung variabel acak, maka disebut simulasi deterministik. Namun, kebanyakan sistem yang dimodelkan mengandung elemen acak, sehingga model yang digunakan disebut simulasi stokastik.
+
+</li>
+
+<li>
+
+Model Simulasi Kontinu dan Model Simulasi Diskrit
+
+Pengelompokan antara model kontinu dan diskrit ditentukan oleh karakteristik sistem yang dikaji. Sistem dikatakan diskrit jika variabel statusnya berubah pada titik waktu tertentu, sedangkan sistem kontinu mengalami perubahan variabel secara berkelanjutan seiring waktu.
+
+</li>
+
+</ol>
+
+Simulasi sering disebut sebagai metode terakhir yang digunakan untuk melakukan optimasi sistem, sebagaimana ditunjukkan dalam ilustrasi berikut.
+
+<Gambar src="/images/modul/simkom-2025-bab-1/g002.webp" w={569} h={446} lebar={219} alt="Gambar 1. 2 Cara-Cara Untuk Mempelajari Sistem">Gambar 1. 2 Cara-Cara Untuk Mempelajari Sistem <small>(Sumber : Law (2015))</small></Gambar>
+
+Simulasi digunakan karena beberapa alasan berikut:
+
+<ol type="a">
+
+<li>
+
+Sebagai cara untuk mempelajari sistem nyata yang sulit diamati secara langsung, misalnya jalur penerbangan pesawat ruang angkasa.
+
+</li>
+
+<li>
+
+Sistem terlalu kompleks sehingga solusi analitik tidak dapat dikembangkan.
+
+</li>
+
+<li>
+
+Pengamatan langsung terhadap sistem nyata tidak memungkinkan karena terlalu mahal, memakan waktu lama, atau berpotensi mengganggu jalannya sistem yang sedang beroperasi.
+
+</li>
+
+</ol>
+
+### 1.4.2 <em>Discrete Event Simulation</em>
+
+<em>Discrete Event Simulation</em> (DES) menggambarkan operasi suatu sistem sebagai rangkaian kejadian diskrit dalam waktu. Setiap kejadian berlangsung pada waktu tertentu dan menandai perubahan status sistem. Di antara dua kejadian berturut-turut, diasumsikan tidak ada perubahan yang terjadi, sehingga simulasi dapat melompat langsung dari satu peristiwa ke peristiwa berikutnya. Variabel status dalam DES berubah hanya pada titik waktu tertentu (Law, 2015).
+
+Komponen-komponen utama dalam model <em>Discrete Event Simulation</em> meliputi:
+
+<ol type="a">
+
+<li>
+
+Entitas, yaitu elemen yang menyebabkan perubahan kondisi (<em>state</em>) simulasi. Tanpa entitas, tidak ada proses yang terjadi dalam simulasi. Setiap entitas memiliki atribut.
+
+</li>
+
+<li>
+
+Atribut entitas, yaitu karakteristik yang melekat pada entitas dan menyimpan informasi statistik selama entitas diproses dalam sistem.
+
+</li>
+
+<li>
+
+Kejadian (<em>event</em>), yaitu kondisi yang terjadi pada waktu tertentu dan menyebabkan perubahan pada state sistem.
+
+</li>
+
+<li>
+
+Sumber daya (<em>resource</em>), yaitu segala sesuatu yang terbatas dan menjadi kendala dalam sistem.
+
+</li>
+
+<li>
+
+<em>Global variable</em>, yaitu variabel yang berlaku untuk keseluruhan model sepanjang waktu simulasi.
+
+</li>
+
+<li>
+
+<em>Random number generator</em>, yaitu program yang menghasilkan angka acak antara 0 dan 1 berdasarkan distribusi statistik tertentu.
+
+</li>
+
+<li>
+
+Kalender kejadian, yaitu daftar peristiwa yang dijadwalkan akan terjadi di masa mendatang.
+
+</li>
+
+<li>
+
+<em>System state variable</em>, yaitu variabel yang menggambarkan keadaan sistem pada waktu tertentu.
+
+</li>
+
+<li>
+
+Jam simulasi (<em>simulation clock</em>), yaitu variabel yang menunjukkan waktu saat ini dalam simulasi.
+
+</li>
+
+<li>
+
+<em>Statistic collector</em>, yaitu komponen yang bertugas mengumpulkan data statistik seperti kondisi sumber daya, nilai variabel, dan ukuran kinerja sistem.
+
+</li>
+
+</ol>
+
+## 1.5 Sistem Antrian
+
+Antrian merupakan fenomena yang muncul ketika kapasitas pelayanan dari suatu <em>server</em> tidak sebanding dengan jumlah kebutuhan akan pelayanan. Sistem antrian terdiri dari satu atau lebih <em>server</em> yang memberikan layanan tertentu kepada pelanggan yang datang. Jika pelanggan tiba dan mendapati semua <em>server</em> sedang sibuk, maka mereka akan menunggu dalam satu atau lebih barisan antrian. Contoh sistem antrian antara lain antrian nasabah di bank, antrian pasien di rumah sakit, maupun antrian material atau komponen yang menunggu untuk diproses oleh mesin dan operator (Law, 2015).
+
+<Ilustrasi nama="antrian">Satu server dengan disiplin FIFO: yang datang lebih dulu dilayani lebih dulu.</Ilustrasi>
+
+<Gambar src="/images/modul/simkom-2025-bab-1/g003.webp" w={754} h={268} lebar={290} alt="Gambar 1. 3 Sistem Antrian">Gambar 1. 3 Sistem Antrian <small>(Sumber : medium.com)</small></Gambar>
+
+### 1.5.1 Disiplin Antrian
+
+Disiplin antrian merupakan aturan atau urutan pelayanan terhadap pelanggan yang menunggu dalam sistem. Beberapa jenis disiplin antrian antara lain (Gross, 2008):
+
+<ol>
+
+<li>
+
+<em>First In First Out</em> (FIFO)
+
+Pelanggan yang datang terlebih dahulu akan dilayani lebih dulu. Contoh: antrian nasabah di bank.
+
+</li>
+
+<li>
+
+<em>Last In First Out</em> (LIFO)
+
+Pelanggan yang datang terakhir akan dilayani terlebih dahulu. Contoh: sistem bongkar muat barang.
+
+</li>
+
+<li>
+
+<em>Service In Random Order</em> (SIRO)
+
+Pelanggan dilayani secara acak tanpa urutan tertentu. Contoh: sistem undian.
+
+</li>
+
+<li>
+
+<p><em>Priority Queue</em></p>
+
+Pelanggan dengan tingkat prioritas lebih tinggi akan dilayani lebih dulu dibanding pelanggan dengan prioritas lebih rendah. Contoh: pasien di rumah sakit.
+
+</li>
+
+</ol>
+
+### 1.5.2 Struktur Antrian
+
+Struktur antrian menunjukkan konfigurasi jalur dan jumlah pelayanan dalam sistem. Beberapa jenis struktur antrian di antaranya:
+
+<ol>
+
+<li>
+
+<em>Single Channel – Single Phase</em>, hanya terdapat satu jalur dengan satu pelayanan.
+
+<Gambar src="/images/modul/simkom-2025-bab-1/g004.webp" w={734} h={170} lebar={282} alt="Gambar 1. 4 Single Channel – Single Phase">Gambar 1. 4 <em>Single Channel – Single Phase</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Contoh: antrian pada kasir.
+
+</li>
+
+<li>
+
+<em>Single Channel – Multi Phase</em>, terdapat satu jalur dengan dua atau lebih tahap pelayanan yang dilakukan secara berurutan.
+
+<Gambar src="/images/modul/simkom-2025-bab-1/g005.webp" w={737} h={146} lebar={283} alt="Gambar 1. 5 Single Channel – Multi Phase">Gambar 1. 5 <em>Single Channel – Multi Phase</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Contoh: lini produksi di mana suatu part melewati beberapa proses.
+
+</li>
+
+<li>
+
+<em>Multi Channel – Single Phase</em>, terdapat dua atau lebih jalur dengan jenis pelayanan yang sama dan satu antrian tunggal.
+
+<Gambar src="/images/modul/simkom-2025-bab-1/g006.webp" w={735} h={237} lebar={283} alt="Gambar 1. 6 Multi Channel – Single Phase">Gambar 1. 6 <em>Multi Channel – Single Phase</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Contoh: antrian nasabah bank dengan beberapa <em>teller</em>.
+
+</li>
+
+<li>
+
+<em>Multi Channel – Multi Phase</em>, terdiri dari dua atau lebih jalur dengan beberapa tahap pelayanan.
+
+<Gambar src="/images/modul/simkom-2025-bab-1/g007.webp" w={738} h={186} lebar={284} alt="Gambar 1. 7 Multi Channel – Multi Phase">Gambar 1. 7 <em>Multi Channel – Multi Phase</em> <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
+
+Contoh: proses registrasi mahasiswa di universitas.
+
+</li>
+
+</ol>
+
+### 1.5.3 Perilaku dalam Antrian
+
+Pelanggan dalam sistem antrian dapat dikategorikan menjadi dua, yaitu pelanggan sabar dan tidak sabar. Pelanggan yang tidak sabar dapat menunjukkan tiga jenis perilaku sebagai berikut:
+
+<ol>
+
+<li>
+
+<em>Balking</em>, yaitu pelanggan memutuskan untuk tidak memasuki sistem antrian karena melihat antrian terlalu panjang.
+
+</li>
+
+<li>
+
+<em>Reneging</em>, yaitu pelanggan yang telah bergabung dalam antrian kemudian meninggalkannya sebelum mendapatkan pelayanan.
+
+</li>
+
+<li>
+
+<em>Jockeying</em>, yaitu pelanggan berpindah dari satu jalur antrian ke jalur lain dalam sistem yang memiliki lebih dari satu barisan antrian.
+
+</li>
+
+</ol>
+
+## 1.6 Langkah – Langkah Penyusunan Model Simulasi Dalam Kehidupan Sehari - Hari
+
+Penyusunan model simulasi merupakan proses sistematis untuk merepresentasikan sistem nyata ke dalam model yang dapat dianalisis. Tahapan ini mengacu pada prinsip pemodelan dan simulasi dari Daellenbach & McNickle (2005) serta kerangka Discrete Event Simulation (Law, 2015).
+
+<ol>
+
+<li>
+
+Identifikasi Permasalahan
+
+Tahap awal ini bertujuan mendefinisikan masalah secara jelas agar simulasi terarah dan relevan. Aktivitas utama pada langkah ini yaitu sebagai berikut.
+
+<ul>
+
+<li>
+
+Menentukan fenomena yang akan dikaji
+
+</li>
+
+<li>
+
+Menetapkan tujuan simulasi
+
+</li>
+
+<li>
+
+Menentukan batasan sistem
+
+</li>
+
+</ul>
+
+Pada langkah ini, sistem nyata dipahami terlebih dahulu dengan mengidentifikasi isu utama yang ingin dianalisis. Tujuan simulasi kemudian ditetapkan sebagai dasar evaluasi, diikuti dengan penentuan batasan untuk menyederhanakan model hanya pada elemen yang relevan. Contohnya, simulasi antrian di <em>coffee shop</em> untuk menganalisis dan mengurangi waktu tunggu pelanggan.
+
+</li>
+
+<li>
+
+Penentuan Tujuan dan Ukuran Kerja
+
+Tahap ini bertujuan menetapkan sasaran yang ingin dicapai melalui simulasi serta menentukan indikator yang digunakan untuk mengukur keberhasilan model. Aktivitas utama pada langkah ini yaitu sebagai berikut.
+
+<ul>
+
+<li>
+
+Menentukan tujuan simulasi
+
+</li>
+
+<li>
+
+Menetapkan ukuran kinerja (<em>performance measures</em>)
+
+</li>
+
+</ul>
+
+Pada langkah ini, tujuan simulasi dirumuskan untuk memberikan arah analisis, misalnya meningkatkan efisiensi sistem, mengurangi waktu tunggu, atau mengoptimalkan pemanfaatan sumber daya. Selanjutnya, ukuran kinerja ditentukan sebagai parameter evaluasi yang bersifat kuantitatif dan terukur, seperti waktu tunggu rata-rata, panjang antrian, utilisasi <em>server</em>, atau <em>throughput</em> sistem. Contohnya, mengukur apakah penambahan kasir mampu menurunkan waktu tunggu pelanggan.
+
+</li>
+
+<li>
+
+Konseptualisasi Model
+
+Tahap ini bertujuan menyusun representasi logis dari sistem nyata sebelum diimplementasikan ke dalam perangkat lunak simulasi. Aktivitas utama pada langkah ini yaitu sebagai berikut.
+
+<ul>
+
+<li>
+
+Identifikasi entitas
+
+</li>
+
+<li>
+
+Penentuan atribut
+
+</li>
+
+<li>
+
+Definisi alur proses
+
+</li>
+
+<li>
+
+Identifikasi <em>resource</em>
+
+</li>
+
+<li>
+
+Penyusunan <em>Influence Diagram</em> atau <em>Rich Picture Diagram</em>
+
+</li>
+
+</ul>
+
+Pada langkah ini, sistem digambarkan secara konseptual untuk menunjukkan bagaimana elemen-elemen sistem saling berinteraksi. Entitas diidentifikasi sebagai objek yang diproses dalam sistem, atribut ditentukan sebagai karakteristik yang melekat pada entitas, alur proses dirumuskan untuk menggambarkan urutan aktivitas, serta <em>resource</em> dikenali sebagai sumber daya yang digunakan. Diagram konseptual digunakan untuk memperjelas hubungan antar komponen dan mempermudah proses translasi ke <em>software</em>. Contohnya, pada simulasi antrian bank, entitas berupa nasabah, <em>resource</em> berupa <em>teller</em>, dan <em>event</em> berupa kedatangan serta selesai pelayanan.
+
+</li>
+
+<li>
+
+Pengumpulan dan Analisis Data
+
+Tahap ini bertujuan memperoleh data yang relevan sebagai input model simulasi agar representasi sistem mendekati kondisi nyata. Aktivitas utama pada langkah ini yaitu sebagai berikut.
+
+<ul>
+
+<li>
+
+Mengumpulkan data sistem
+
+</li>
+
+<li>
+
+Mengidentifikasi jenis dan pola data
+
+</li>
+
+<li>
+
+Menentukan distribusi statistik yang sesuai
+
+</li>
+
+</ul>
+
+Pada langkah ini, data dikumpulkan melalui observasi, pencatatan, atau sumber historis yang berkaitan langsung dengan variabel sistem. Data yang diperoleh kemudian dianalisis untuk memahami karakteristiknya, seperti rata-rata, variabilitas, serta pola distribusi. Jenis data yang umum digunakan dalam simulasi meliputi waktu antar kedatangan, waktu pelayanan, dan probabilitas kejadian tertentu. Contohnya, mencatat waktu pelayanan kasir minimarket selama satu jam untuk menentukan distribusi waktu pelayanan.
+
+</li>
+
+<li>
+
+Translasi Model ke <em>Software</em>
+
+Tahap ini bertujuan menerjemahkan model konseptual ke dalam perangkat lunak simulasi agar sistem dapat dijalankan dan dianalisis. Aktivitas utama pada langkah ini yaitu sebagai berikut.
+
+<ul>
+
+<li>
+
+Menyusun blok atau modul proses
+
+</li>
+
+<li>
+
+Menentukan distribusi input
+
+</li>
+
+<li>
+
+Mengatur parameter simulasi
+
+</li>
+
+</ul>
+
+Pada langkah ini, elemen-elemen yang telah dirancang pada model konseptual diimplementasikan ke dalam software simulasi seperti ExtendSim, Arena, atau Simul8. Struktur proses, aliran entitas, logika kejadian, serta resource dimasukkan sesuai rancangan. Selain itu, parameter sistem dan distribusi data input diatur agar simulasi mencerminkan perilaku sistem nyata. Tahap ini menuntut ketelitian untuk memastikan tidak terjadi perbedaan antara model konseptual dan model komputerisasi.
+
+</li>
+
+<li>
+
+Verifikasi Model
+
+Tahap ini bertujuan memastikan bahwa model simulasi telah dibangun dengan benar sesuai logika dan rancangan konseptual. Aktivitas utama pada langkah ini yaitu sebagai berikut.
+
+<ul>
+
+<li>
+
+Memeriksa alur proses model
+
+</li>
+
+<li>
+
+Memastikan logika sistem berjalan sesuai desain
+
+</li>
+
+<li>
+
+Mengidentifikasi dan memperbaiki kesalahan model
+
+</li>
+
+</ul>
+
+Pada langkah ini, model diuji untuk menjawab pertanyaan seperti apakah alur proses sudah benar dan apakah entitas diproses sesuai urutan yang seharusnya. Verifikasi berfokus pada konsistensi internal model, bukan pada kesesuaian dengan sistem nyata. Jika ditemukan kesalahan logika, parameter, atau hubungan antar blok, maka dilakukan perbaikan. Contohnya, memastikan pelanggan dalam model antrian tidak langsung keluar sistem tanpa melalui proses pelayanan.
+
+</li>
+
+<li>
+
+Validasi Model
+
+Tahap ini bertujuan memastikan bahwa model simulasi mampu merepresentasikan sistem nyata secara memadai. Aktivitas utama pada langkah ini yaitu sebagai berikut.
+
+<ul>
+
+<li>
+
+Membandingkan hasil simulasi dengan data aktual
+
+</li>
+
+<li>
+
+Melakukan evaluasi logika model
+
+</li>
+
+<li>
+
+Menguji kesesuaian perilaku model terhadap sistem nyata
+
+</li>
+
+</ul>
+
+Pada langkah ini, keakuratan model dinilai dengan memeriksa apakah output simulasi mencerminkan kondisi nyata. Validasi dapat dilakukan dengan membandingkan hasil simulasi dengan data historis atau melalui face validity, yaitu evaluasi oleh pihak yang memahami sistem. Jika terdapat perbedaan signifikan, model perlu disesuaikan. Tahap ini penting untuk memastikan bahwa model layak digunakan sebagai dasar analisis dan pengambilan keputusan.
+
+</li>
+
+<li>
+
+Eksperimen Simulasi
+
+Tahap ini bertujuan menjalankan model simulasi dengan berbagai skenario untuk mengevaluasi alternatif keputusan atau perubahan sistem. Aktivitas utama pada langkah ini yaitu sebagai berikut.
+
+<ul>
+
+<li>
+
+Menentukan skenario eksperimen
+
+</li>
+
+<li>
+
+Mengubah variabel keputusan
+
+</li>
+
+<li>
+
+Menjalankan simulasi untuk setiap alternatif
+
+</li>
+
+</ul>
+
+Pada langkah ini, model digunakan sebagai alat uji coba untuk melihat dampak perubahan terhadap kinerja sistem. Variabel keputusan dapat dimodifikasi sesuai kebutuhan analisis, seperti menambah jumlah server, mengubah jam operasional, atau mengganti disiplin antrian. Hasil dari setiap skenario kemudian dibandingkan untuk mengidentifikasi alternatif terbaik. Tahap ini memungkinkan evaluasi tanpa risiko mengganggu sistem nyata.
+
+</li>
+
+<li>
+
+Analisis <em>Output</em>
+
+Tahap ini bertujuan mengolah dan menginterpretasikan hasil simulasi sebagai dasar pengambilan keputusan. Aktivitas utama pada langkah ini yaitu sebagai berikut.
+
+<ul>
+
+<li>
+
+Mengolah data hasil simulasi
+
+</li>
+
+<li>
+
+Mengevaluasi ukuran kinerja sistem
+
+</li>
+
+<li>
+
+Membandingkan hasil antar skenario
+
+</li>
+
+</ul>
+
+Pada langkah ini, output simulasi dianalisis menggunakan pendekatan statistik untuk memahami performansi sistem. Analisis dapat mencakup perbandingan antara model awal dan model alternatif, perhitungan confidence interval, serta evaluasi indikator kinerja seperti waktu tunggu, utilisasi resource, atau throughput. Hasil analisis digunakan untuk menilai efektivitas setiap skenario yang diuji.
+
+</li>
+
+<li>
+
+Rekomendasi dan Implementasi
+
+Tahap ini bertujuan menentukan solusi terbaik berdasarkan hasil analisis simulasi serta merumuskan tindakan perbaikan yang dapat diterapkan pada sistem nyata. Aktivitas utama pada langkah ini yaitu sebagai berikut.
+
+<ul>
+
+<li>
+
+Menentukan alternatif terbaik
+
+</li>
+
+<li>
+
+Menyusun rekomendasi perbaikan
+
+</li>
+
+<li>
+
+Mengusulkan implementasi keputusan
+
+</li>
+
+</ul>
+
+Pada langkah ini, hasil simulasi digunakan sebagai dasar dalam memilih kebijakan atau perubahan sistem yang paling efektif. Rekomendasi disusun dengan mempertimbangkan ukuran kinerja, efisiensi, serta kelayakan penerapan di dunia nyata. Contohnya, menambahkan satu kasir pada jam sibuk karena utilisasi server melebihi 90%, yang menunjukkan beban kerja terlalu tinggi dan berpotensi meningkatkan waktu tunggu pelanggan.
+
+</li>
+
+</ol>
+
+## 1.7 Contoh Kasus Simulasi dalam Kehidupan Sehari–Hari
+
+Berikut merupakan beberapa contoh kasus simulasi dalam kehidupan sehari – hari:
+
+<div class="tabel">
+<table>
+<caption>Tabel 1. 2 Kasus Simulasi dalam Kehidupan Sehari – Hari</caption>
+<thead><tr><th>Kasus</th><th>Sistem yang Disimulasikan</th><th>Tujuan</th></tr></thead>
+<tbody>
+<tr><td><em>Coffee shop</em></td><td>Antrian pelanggan</td><td>Mengurangi waktu tunggu</td></tr>
+<tr><td>Lampu lalu lintas</td><td>Arus kendaraan</td><td>Mengurangi kemacetan</td></tr>
+<tr><td>Klinik</td><td>Antrian pasien</td><td>Mengoptimalkan dokter</td></tr>
+<tr><td>Gudang</td><td>Aliran material</td><td>Mengurangi <em>bottleneck</em></td></tr>
+<tr><td>Restoran</td><td>Pelayanan pesanan</td><td>Mempercepat <em>service time</em></td></tr>
+</tbody>
+</table>
+</div>
