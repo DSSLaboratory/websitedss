@@ -114,11 +114,11 @@ Cara termudah, langsung di GitHub tanpa laptop:
 
 1. Buka file yang mau diubah di [repo ini](https://github.com/DSSLaboratory/websitedss), lalu klik ikon pensil.
 2. Ubah isinya, klik **Commit changes**, dan pilih **Create a new branch** supaya koordinator bisa memeriksa dulu.
-3. Koordinator memeriksa pratinjau yang dibuat Vercel, lalu menggabungkannya (**Merge**).
+3. Koordinator memeriksa pratinjau yang dibuat Vercel (login dengan akun Vercel lab), lalu menggabungkannya (**Merge**).
 
 Kalau ada isi yang salah format, pemasangan gagal dan situs lama tetap tampil. Pesan kesalahannya ada di Vercel, di bagian **Deployments**.
 
 ## Pengaturan hosting
 
 - Situs dipasang di Vercel, akun lab, proyek `lab-dss`: https://lab-dss.vercel.app
-- Saat punya domain sendiri, isi variabel lingkungan `SITE_URL` dengan alamatnya, misalnya `https://dss.ti.undip.ac.id`. Tanpa ini, sitemap dan gambar preview saat link dibagikan tidak keluar.
+- Saat punya domain sendiri, ganti variabel lingkungan `SITE_URL` dengan alamatnya, misalnya `https://dss.ti.undip.ac.id`. Sitemap dan gambar preview saat link dibagikan memakai alamat ini.

@@ -142,7 +142,7 @@ Semua konten divalidasi Zod saat `astro build`:
 
 ## 7. Hal yang Masih Terbuka / Belum Diputuskan
 
-- Domain & hosting. Kode di https://github.com/DSSLaboratory/websitedss (publik); push ke `main` otomatis dipasang ke https://lab-dss.vercel.app (akun Vercel lab, tim `dss`, proyek `lab-dss`). Situsnya masih dikunci Vercel Authentication; matikan saat diluncurkan. Setelah domain ada, isi variabel lingkungan `SITE_URL` di hosting (lihat README).
+- Domain & hosting. Kode di https://github.com/DSSLaboratory/websitedss (publik); push ke `main` otomatis dipasang ke https://lab-dss.vercel.app (akun Vercel lab, tim `dss`, proyek `lab-dss`). Dibuka untuk umum sejak 20 Desember 2026; pratinjau cabang selain `main` hanya bisa dibuka akun lab. `SITE_URL` sekarang berisi alamat itu; ganti kalau sudah punya domain sendiri (lihat README).
 - Email resmi lab, URL YouTube & LinkedIn, link Google Form peminjaman ruang & oprec (`src/data/site.json`).
 - Visi-misi resmi, kapasitas lab, spesifikasi PC, jam operasional, topik riset (`src/data/profil.json`).
 - Data lengkap profil 8 dosen (keahlian, bio, email, Scholar/SINTA/Scopus).
