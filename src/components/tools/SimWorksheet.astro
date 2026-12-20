@@ -1,31 +1,47 @@
 ---
 /**
- * Worksheet model ala ExtendSim: alur satu modul praktikum sebagai blok tersambung.
- * Tanpa angka karangan (tidak ada waktu proses/antrean). Klik blok = penjelasan tahap.
+ * Worksheet model ala ExtendSim: Kasus 1 (pencucian mobil 1 server) dari Bab 4 modul Simulasi Komputer.
+ * Semua angka berasal dari modul. Blok digambar sekali, lalu ditata dua kali: satu baris di layar lebar, dua baris di HP.
  */
 interface Props {
   lang?: 'id' | 'en';
-  file?: string;
 }
-const { lang = 'id', file = 'alur_modul_praktikum.mox' } = Astro.props;
+const { lang = 'id' } = Astro.props;
 const en = lang === 'en';
-const stages = [
-  { id: 'praktikan', blok: 'Create', label: en ? 'Students' : 'Praktikan', desc: en ? 'Students enter the practicum flow at the start of each module.' : 'Praktikan masuk ke alur praktikum di awal setiap modul.' },
-  { id: 'jenis', blok: 'Set', label: en ? 'Practicum type' : 'Jenis praktikum', desc: en ? 'Each student is tagged with the practicum they take: Programming Logic, IoT, Computer Simulation, IE Project or VBA.' : 'Praktikan ditandai sesuai praktikum yang diambil: Logika Pemrograman, IoT, Simulasi Komputer, Proyek Teknik Industri, atau VBA.' },
-  { id: 'antre', blok: 'Queue', label: en ? 'Pre-test & briefing' : 'Antre pre-test & briefing', desc: en ? 'Before the session: a pre-test and a briefing from the lab assistants.' : 'Sebelum praktikum: pre-test dan briefing dari asisten lab.' },
-  { id: 'lab', blok: 'Activity', label: en ? 'Practicum in the lab' : 'Praktikum di lab', desc: en ? 'The module is worked through in the lab on the 4th floor of the Industrial Engineering building, with assistants on hand.' : 'Modul dikerjakan di lab, lantai 4 Gedung Teknik Industri, didampingi asisten.' },
-  { id: 'laporan', blok: 'Set', label: en ? 'Report submitted' : 'Laporan dikumpulkan', desc: en ? 'Students submit the practicum report for the module.' : 'Praktikan mengumpulkan laporan praktikum untuk modul itu.' },
-  { id: 'post', blok: 'Activity', label: 'Post-test', desc: en ? 'A post-test closes the module.' : 'Post-test menutup modul.' },
-  { id: 'selesai', blok: 'Exit', label: en ? 'Module done' : 'Modul selesai', desc: en ? 'The module is complete; students move on to the next one.' : 'Modul selesai; praktikan lanjut ke modul berikutnya.' },
+const blok = [
+  { id: 'datang', tipe: 'Create', label: en ? 'Arrivals' : 'Kedatangan', desc: en ? 'Cars arrive. Time between arrivals is exponential with a mean of 4 time units.' : 'Mobil datang. Waktu antar kedatangan berdistribusi eksponensial dengan rataan 4 satuan waktu.' },
+  { id: 'antri', tipe: 'Queue', label: en ? 'Queue' : 'Antrian', desc: en ? 'Cars wait by FIFO: first in, first washed. Arrivals come every 4 on average while a wash takes 6, so the queue tends to keep growing.' : 'Mobil menunggu dengan aturan FIFO: yang datang dulu, dicuci dulu. Mobil datang rata-rata tiap 4, sedangkan mencuci butuh 6, jadi antrian cenderung terus memanjang.' },
+  { id: 'cuci', tipe: 'Activity', label: en ? 'Wash server' : 'Server pencucian', desc: en ? 'One server washes one car at a time. The wash time comes from the Random Number block.' : 'Satu server mencuci mobil satu per satu. Lama pencuciannya dikirim oleh blok Random Number.' },
+  { id: 'acak', tipe: 'Random', label: en ? 'Wash time' : 'Lama cuci', desc: en ? 'Random Number: wash time is normal with a mean of 6 and a standard deviation of 1 time unit.' : 'Random Number: lama pencucian berdistribusi normal dengan rataan 6 dan standar deviasi 1 satuan waktu.' },
+  { id: 'pergi', tipe: 'Activity', label: en ? 'Departure' : 'Kepergian', desc: en ? 'Delay 0. This block records how many cars go through to Exit, for the report.' : 'Delay 0. Blok ini mencatat jumlah mobil yang akan melewati Exit, untuk report.' },
+  { id: 'keluar', tipe: 'Exit', label: en ? 'Exit' : 'Keluar', desc: en ? 'Washed cars leave the model.' : 'Mobil yang sudah dicuci keluar dari model.' },
 ];
-const aktif = 'lab';
-const now = stages.find((s) => s.id === aktif)!;
+const AKTIF = 'antri';
+const now = blok.find((b) => b.id === AKTIF)!;
+
+// Titik = ujung kiri blok, tepat di garis jalur. Blok "acak" selalu di atas "cuci".
+const tata = [
+  {
+    kelas: 'model--lebar',
+    kotak: '0 0 860 206',
+    jam: [40, 40],
+    titik: { datang: [70, 140], antri: [226, 140], cuci: [392, 140], acak: [400, 42], pergi: [566, 140], keluar: [736, 140] },
+    jalur: 'M126 140H736',
+  },
+  {
+    kelas: 'model--hp',
+    kotak: '0 0 340 300',
+    jam: [28, 32],
+    titik: { datang: [16, 112], antri: [126, 112], cuci: [244, 112], acak: [252, 14], pergi: [96, 240], keluar: [222, 240] },
+    jalur: 'M72 112H318Q330 112 330 124V168Q330 180 318 180H24Q12 180 12 192V228Q12 240 24 240H222',
+  },
+] as const;
 ---
 
 <div class="win es" data-sim>
   <div class="es-title">
     <span class="es-logo" aria-hidden="true"></span>
-    {file}
+    {en ? 'car_wash.mox' : 'pencucian_mobil.mox'}
     <span class="es-run">
       <svg width="9" height="10" viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0L9 5L0 10Z" fill="currentColor"></path></svg>
       {en ? 'Running' : 'Berjalan'}
@@ -33,97 +49,89 @@ const now = stages.find((s) => s.id === aktif)!;
   </div>
   <div class="es-tabs" aria-hidden="true"><span class="on">Worksheet</span><span>Notebook</span></div>
   <div class="es-sheet">
-    <svg class="model" viewBox="0 8 860 252" role="group" aria-label={en ? 'Simulation model of one practicum module. Select a block to read its stage.' : 'Model simulasi alur satu modul praktikum. Pilih blok untuk membaca tahapnya.'}>
-      <defs>
-        <g id="cn-in"><rect x="-4" y="-4" width="8" height="8" fill="#fff" stroke="#58C258" stroke-width="1.6"></rect></g>
-        <g id="cn-out"><rect x="-4" y="-4" width="8" height="8" fill="#9a9a9a"></rect></g>
-      </defs>
-      <!-- Executive -->
-      <g aria-hidden="true">
-        <circle cx="40" cy="40" r="22" fill="#fff" stroke="#58C258" stroke-width="4"></circle>
-        <path d="M40 40 L40 26 M40 40 L30 46" stroke="#2b59c3" stroke-width="3"></path>
-        <g stroke="#2b59c3" stroke-width="2"><path d="M40 20v4M40 56v4M20 40h4M56 40h4"></path></g>
-        <text x="70" y="45" class="lb muted-lb">Executive</text>
-      </g>
-      <!-- Jalur item -->
-      <g aria-hidden="true">
-        {[[118, 170], [232, 286], [348, 404], [466, 520], [588, 660], [722, 776]].map(([a, b]) => (
-          <>
-            <path d={`M${a} 190 H${b}`} stroke="#9c9c9c" stroke-width="6" fill="none" />
-            <path d={`M${a} 190 H${b}`} stroke="#fff" stroke-width="2.2" fill="none" />
-          </>
-        ))}
-        <circle class="it" cx="118" cy="190" r="5"></circle>
-        <circle class="it it2" cx="118" cy="190" r="5"></circle>
-        <circle class="it it3" cx="118" cy="190" r="5"></circle>
-      </g>
-
-      <g class="blk" data-stage="praktikan" tabindex="0" role="button" aria-label={stages[0].label}>
-        <rect class="hit" x="56" y="150" width="76" height="96"></rect>
-        <g transform="translate(66,166)"><path class="sh" d="M2 0v48M10 0v48" stroke-width="4"></path><path class="sh" d="M18 14h14v-10l18 20-18 20v-10h-14z" fill="#fff" stroke-width="3"></path><use href="#cn-out" x="56" y="24"></use></g>
-        <text x="66" y="236" class="lb">{stages[0].label}</text>
-      </g>
-      <g class="blk" data-stage="jenis" tabindex="0" role="button" aria-label={stages[1].label}>
-        <rect class="hit" x="166" y="140" width="90" height="80"></rect>
-        <g transform="translate(170,168)"><use href="#cn-in" x="0" y="22"></use><path class="sh" d="M14 0h46l-14 44h-46z" fill="#fff" stroke-width="3" transform="translate(8,0)"></path><text x="40" y="27" class="br">{'{...}'}</text><path d="M24 30l6 6-6 6-6-6z" fill="#f0a030" stroke="#7a4a00" stroke-width="1"></path><use href="#cn-out" x="64" y="22"></use></g>
-        <text x="172" y="160" class="lb">{stages[1].label}</text>
-      </g>
-      <g class="blk" data-stage="antre" tabindex="0" role="button" aria-label={stages[2].label}>
-        <rect class="hit" x="268" y="146" width="100" height="106"></rect>
-        <g transform="translate(286,150)"><use href="#cn-in" x="0" y="40"></use><path class="sh" d="M10 0v56h40v-56" fill="#fff" stroke-width="4"></path><use href="#cn-out" x="62" y="40"></use></g>
-        {en ? <text x="272" y="232" class="lb">Pre-test &amp;</text> : <text x="270" y="232" class="lb">Antre pre-test</text>}
-        {en ? <text x="272" y="246" class="lb">briefing</text> : <text x="270" y="246" class="lb">&amp; briefing</text>}
-      </g>
-      <g class="blk" data-stage="lab" tabindex="0" role="button" aria-label={stages[3].label}>
-        <rect class="hit" x="392" y="160" width="100" height="86"></rect>
-        <g transform="translate(404,166)"><use href="#cn-in" x="0" y="24"></use><path class="sh" d="M8 0h40l14 24-14 24h-40z" fill="#fff" stroke-width="4"></path><circle cx="30" cy="24" r="11" fill="#fff" stroke="#55536a" stroke-width="2"></circle><path d="M30 24v-7M30 24l5 3" stroke="#55536a" stroke-width="2"></path><use href="#cn-out" x="66" y="24"></use></g>
-        <text x="394" y="236" class="lb">{stages[3].label}</text>
-      </g>
-      <g class="blk" data-stage="laporan" tabindex="0" role="button" aria-label={stages[4].label}>
-        <rect class="hit" x="508" y="140" width="110" height="80"></rect>
-        <g transform="translate(520,168)"><use href="#cn-in" x="0" y="22"></use><path class="sh" d="M14 0h46l-14 44h-46z" fill="#fff" stroke-width="3" transform="translate(8,0)"></path><text x="40" y="27" class="br">{'{...}'}</text><path d="M24 30l6 6-6 6-6-6z" fill="#f0a030" stroke="#7a4a00" stroke-width="1"></path><use href="#cn-out" x="64" y="22"></use></g>
-        <text x="510" y="160" class="lb">{stages[4].label}</text>
-      </g>
-      <g class="blk" data-stage="post" tabindex="0" role="button" aria-label={stages[5].label}>
-        <rect class="hit" x="652" y="160" width="80" height="86"></rect>
-        <g transform="translate(660,166)"><use href="#cn-in" x="0" y="24"></use><path class="sh" d="M8 0h40l14 24-14 24h-40z" fill="#fff" stroke-width="4"></path><circle cx="30" cy="24" r="11" fill="#fff" stroke="#55536a" stroke-width="2"></circle><path d="M30 24v-7M30 24l5 3" stroke="#55536a" stroke-width="2"></path><use href="#cn-out" x="66" y="24"></use></g>
-        <text x="660" y="236" class="lb">{stages[5].label}</text>
-      </g>
-      <g class="blk" data-stage="selesai" tabindex="0" role="button" aria-label={stages[6].label}>
-        <rect class="hit" x="762" y="160" width="92" height="86"></rect>
-        <g transform="translate(776,166)"><use href="#cn-in" x="0" y="24"></use><path class="sh" d="M8 14h14v-10l18 20-18 20v-10h-14z" fill="#fff" stroke-width="3"></path><path class="sh" d="M46 0v48M54 0v48" stroke-width="4"></path></g>
-        <text x="768" y="236" class="lb">{stages[6].label}</text>
-      </g>
-    </svg>
+    {
+      tata.map((t) => (
+        <svg class={`model ${t.kelas}`} viewBox={t.kotak} role="group" aria-label={en ? 'Car wash simulation model. Select a block to read what it does.' : 'Model simulasi pencucian mobil. Pilih blok untuk membaca tugasnya.'}>
+          <g aria-hidden="true">
+            <g transform={`translate(${t.jam[0]} ${t.jam[1]})`}>
+              <circle r="20" fill="#fff" stroke="#58C258" stroke-width="4" />
+              <path d="M0 0V-13M0 0L-9 6" stroke="#2b59c3" stroke-width="3" />
+              <text x="28" y="5" class="lb muted-lb">Executive</text>
+            </g>
+            <path d={t.jalur} stroke="#9c9c9c" stroke-width="6" fill="none" />
+            <path d={t.jalur} stroke="#fff" stroke-width="2.2" fill="none" />
+            <path d={`M${t.titik.acak[0] + 22} ${t.titik.acak[1] + 44}V${t.titik.cuci[1] - 24}`} stroke="#777" stroke-width="2" />
+            {[0, 1, 2].map((n) => <circle class="it" r="5" style={`offset-path:path('${t.jalur}');animation-delay:${n * -3}s`} />)}
+          </g>
+          {blok.map((b) => {
+            const [x, y] = t.titik[b.id as keyof typeof t.titik];
+            const acak = b.id === 'acak';
+            return (
+              <g class="blk" data-stage={b.id} tabindex="0" role="button" aria-label={`${b.tipe}: ${b.label}`} transform={`translate(${x} ${y})`}>
+                <rect class="hit" x={acak ? -70 : -8} y={acak ? -4 : -44} width={acak ? 118 : 84} height={acak ? 52 : 98} />
+                {b.tipe === 'Create' && (
+                  <>
+                    <path class="sh" d="M2-24V24M10-24V24" stroke-width="4" />
+                    <path class="sh" d="M18-10H32V-20L50 0L32 20V10H18Z" fill="#fff" stroke-width="3" />
+                  </>
+                )}
+                {b.tipe === 'Queue' && <path class="sh" d="M10-40V16H50V-40" fill="#fff" stroke-width="4" />}
+                {b.tipe === 'Activity' && (
+                  <>
+                    <path class="sh" d="M8-24H48L62 0L48 24H8Z" fill="#fff" stroke-width="4" />
+                    <circle cx="30" r="11" fill="#fff" stroke="#55536a" stroke-width="2" />
+                    <path d="M30 0V-7M30 0L35 3" stroke="#55536a" stroke-width="2" />
+                  </>
+                )}
+                {b.tipe === 'Exit' && (
+                  <>
+                    <path class="sh" d="M8-10H22V-20L40 0L22 20V10H8Z" fill="#fff" stroke-width="3" />
+                    <path class="sh" d="M46-24V24M54-24V24" stroke-width="4" />
+                  </>
+                )}
+                {acak && (
+                  <>
+                    <rect class="sh sh--abu" width="44" height="44" fill="#fff" stroke-width="3" />
+                    <path d="M8 36V30M15 36V22M22 36V14M29 36V22M36 36V30" stroke="#58C258" stroke-width="5" />
+                  </>
+                )}
+                {!acak && b.tipe !== 'Create' && <rect x="-4" y="-4" width="8" height="8" fill="#fff" stroke="#58C258" stroke-width="1.6" />}
+                {!acak && b.tipe !== 'Exit' && <rect x={b.tipe === 'Create' ? 52 : b.tipe === 'Queue' ? 58 : 62} y="-4" width="8" height="8" fill="#9a9a9a" />}
+                <text x={acak ? -8 : 30} y={acak ? 27 : 46} class="lb" text-anchor={acak ? 'end' : 'middle'}>{b.label}</text>
+              </g>
+            );
+          })}
+        </svg>
+      ))
+    }
   </div>
   <div class="es-info" aria-live="polite">
-    <p class="blk-type" data-type>{now.blok}</p>
+    <p class="blk-type" data-type>{now.tipe}</p>
     <div>
       <p class="blk-name" data-name>{now.label}</p>
       <p data-desc>{now.desc}</p>
     </div>
   </div>
   <div class="es-stats">
-    <span>{en ? 'Worksheet: one practicum module' : 'Worksheet: alur 1 modul praktikum'}</span>
-    <span>{en ? 'Blocks' : 'Blok'}: Create, Set, Queue, Activity, Exit + Executive</span>
-    <span>{en ? 'Source: DSS Lab practicum flow' : 'Sumber: alur praktikum Lab DSS'}</span>
+    <span>{en ? 'End time: 480 time units' : 'End time: 480 satuan waktu'}</span>
+    <span>{en ? 'Runs: 3' : 'Run: 3 kali'}</span>
+    <span>{en ? 'Source: Computer Simulation module, Chapter 4, Case 1' : 'Sumber: modul Simulasi Komputer, Bab 4, Kasus 1'}</span>
   </div>
-  <script type="application/json" data-stages set:html={JSON.stringify(stages)} />
+  <script type="application/json" data-stages set:html={JSON.stringify(blok)} />
 </div>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-sim]').forEach((win) => {
-    const stages = JSON.parse(win.querySelector('[data-stages]')?.textContent ?? '[]');
+    const blok: { id: string; tipe: string; label: string; desc: string }[] = JSON.parse(win.querySelector('[data-stages]')!.textContent!);
     const blks = [...win.querySelectorAll<SVGGElement>('.blk')];
     const set = (id: string) => {
-      const s = stages.find((x: { id: string }) => x.id === id);
-      if (!s) return;
+      const s = blok.find((x) => x.id === id)!;
       blks.forEach((b) => {
         const on = b.dataset.stage === id;
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', String(on));
       });
-      win.querySelector('[data-type]')!.textContent = s.blok;
+      win.querySelector('[data-type]')!.textContent = s.tipe;
       win.querySelector('[data-name]')!.textContent = s.label;
       win.querySelector('[data-desc]')!.textContent = s.desc;
     };
@@ -136,7 +144,7 @@ const now = stages.find((s) => s.id === aktif)!;
         }
       });
     });
-    set('lab');
+    set('antri');
   });
 </script>
 
@@ -194,13 +202,15 @@ const now = stages.find((s) => s.id === aktif)!;
     background-image: radial-gradient(circle, #e3e6ea 1px, transparent 1.2px);
     background-size: 12px 12px;
     padding: 8px 12px;
-    overflow-x: auto;
   }
   .model {
+    display: block;
     width: 100%;
-    min-width: 720px;
     height: auto;
     font-family: Arial, sans-serif;
+  }
+  .model--hp {
+    display: none;
   }
   .lb {
     font-size: 12px;
@@ -209,14 +219,12 @@ const now = stages.find((s) => s.id === aktif)!;
   .muted-lb {
     fill: #6b6980;
   }
-  .br {
-    font-size: 13px;
-    fill: var(--ink);
-    text-anchor: middle;
-  }
   .sh {
     stroke: #58c258;
     transition: stroke var(--t-fast) var(--ease);
+  }
+  .sh--abu {
+    stroke: #9a9a9a;
   }
   .hit {
     fill: transparent;
@@ -244,38 +252,19 @@ const now = stages.find((s) => s.id === aktif)!;
   .it {
     fill: var(--orange);
   }
-  .it2,
-  .it3 {
-    opacity: 0;
-  }
   @media (prefers-reduced-motion: no-preference) {
     .it {
       animation: flow 9s linear infinite;
     }
-    .it2 {
-      animation-delay: -3s;
-    }
-    .it3 {
-      animation-delay: -6s;
-    }
     @keyframes flow {
-      0% {
-        transform: translateX(0);
-        opacity: 1;
-      }
       96% {
-        transform: translateX(658px);
+        offset-distance: 100%;
         opacity: 1;
       }
       100% {
-        transform: translateX(658px);
+        offset-distance: 100%;
         opacity: 0;
       }
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .it {
-      transform: translateX(286px);
     }
   }
   .es-info {
@@ -312,5 +301,31 @@ const now = stages.find((s) => s.id === aktif)!;
   .es-stats span {
     padding: 9px 16px;
     border-right: 1px solid #e1e7ec;
+  }
+  @media (max-width: 640px) {
+    .model--lebar {
+      display: none;
+    }
+    .model--hp {
+      display: block;
+    }
+    .model--hp .lb {
+      font-size: 13px;
+    }
+    .es-info {
+      grid-template-columns: 84px 1fr;
+      gap: 14px;
+      padding: 16px 14px;
+      min-height: 246px; /* teks terpanjang; jendela tidak melompat saat blok diganti */
+    }
+    .es-stats {
+      display: grid;
+      gap: 4px;
+      padding: 10px 14px;
+    }
+    .es-stats span {
+      padding: 0;
+      border: 0;
+    }
   }
 </style>

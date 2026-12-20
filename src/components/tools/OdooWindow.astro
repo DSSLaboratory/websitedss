@@ -24,7 +24,7 @@ const hasViews = Astro.slots.has('views');
       {
         crumbs.map((c, i) => (
           <>
-            {i > 0 && <span class="sep">/</span>}
+            {i > 0 && <span class="sep" aria-hidden="true">/</span>}
             <span class:list={[i === crumbs.length - 1 && 'cur']}>{c}</span>
           </>
         ))

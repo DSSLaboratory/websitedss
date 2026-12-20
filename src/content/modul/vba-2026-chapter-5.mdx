@@ -155,6 +155,8 @@ Berdasarkan gambar, data yang ditampilkan pada worksheet antara lain John dari N
 
 <em>Toolbox</em> pada <em>UserForm</em> menyediakan berbagai komponen yang dapat digunakan untuk membangun antarmuka aplikasi di <em>Microsoft Excel</em>. Setiap komponen memiliki fungsi yang berbeda, mulai dari menampilkan informasi, menerima masukan pengguna, menyediakan pilihan, hingga menjalankan perintah tertentu. Pemilihan komponen perlu disesuaikan dengan tujuan <em>form</em> agar antarmuka yang dibuat mudah dipahami dan digunakan. Berikut merupakan komponen-komponen <em>Toolbox</em> yang umum digunakan dalam pembuatan <em>UserForm</em> beserta fungsi dan contoh penerapannya.
 
+<Ilustrasi nama="toolbox">Pilih komponen di Toolbox, lalu letakkan di form.</Ilustrasi>
+
 <div class="tabel">
 <table>
 <caption>Tabel 5 Komponen Toolbox</caption>
@@ -430,6 +432,8 @@ Setelah data tersimpan, informasi inventaris dapat ditampilkan kembali melalui <
 #### Hubungan Ketiga <em>UserForm</em> dalam Satu Sistem
 
 Setelah memahami logika setiap <em>form</em>, hal yang paling penting adalah memahami bagaimana ketiganya saling berhubungan dalam satu aplikasi. Ketiga <em>form</em> tersebut memiliki hubungan berdasarkan ketergantungan data (<em>data dependency</em>). Artinya, informasi yang dibuat pada satu <em>form</em> dapat digunakan oleh <em>form</em> lainnya sebagai referensi dalam proses pengolahan data. Contohnya, ketika pengguna ingin mencatat barang baru, kategori barang harus tersedia terlebih dahulu agar dapat dipilih pada <em>Form</em> Barang. Setelah informasi barang tersimpan, data tersebut dapat digunakan kembali pada <em>Form</em> Pengadaan Barang. Selanjutnya, pengguna dapat menentukan ruang penyimpanan dan mencatat informasi inventaris berdasarkan barang yang telah tersedia.
+
+<Ilustrasi nama="tigaform">Kategori harus ada dulu sebelum barang, dan barang sebelum pengadaan.</Ilustrasi>
 
 <Gambar src="/images/modul/vba-2026-chapter-5/g018.webp" w={477} h={774} lebar={183} alt="Gambar 66 Flowchart Hubungan Ketiga UserForm">Gambar 66 Flowchart Hubungan Ketiga <em>UserForm</em></Gambar>
 

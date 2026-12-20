@@ -1,0 +1,136 @@
+---
+/** Layar Aplikasi Odoo: delapan kelompok modul dan contohnya, dari Modul 10 PTI bagian D. */
+import OdooWindow from './OdooWindow.astro';
+
+interface Props {
+  lang?: 'id' | 'en';
+}
+const { lang = 'id' } = Astro.props;
+const en = lang === 'en';
+const kelompok: { nama: string; isi: string; isi_en: string; app: string[] }[] = [
+  { nama: 'Supply Chain', isi: 'Mengelola produksi, distribusi, dan pengadaan barang atau material.', isi_en: 'Manages production, distribution, and the procurement of goods or materials.', app: ['Inventory', 'Manufacturing', 'Purchase'] },
+  { nama: 'Sales', isi: 'Mengelola penjualan dan mengintegrasikan proses bisnis pembayaran.', isi_en: 'Manages sales and integrates the payment process.', app: ['CRM', 'Sales', 'Point of Sale'] },
+  { nama: 'Finance', isi: 'Mengelola keuangan perusahaan, terhubung dengan Sales.', isi_en: 'Manages company finances, connected to Sales.', app: ['Invoicing', 'Accounting', 'Expenses'] },
+  { nama: 'Services', isi: 'Mengelola proyek dan memantau aktivitas internal perusahaan.', isi_en: 'Manages projects and monitors internal activities.', app: ['Project', 'Timesheets', 'Planning'] },
+  { nama: 'Productivity', isi: 'Membantu perencanaan dan jalannya proses bisnis.', isi_en: 'Supports planning and day-to-day business processes.', app: ['Documents', 'Approvals', 'Knowledge'] },
+  { nama: 'Marketing', isi: 'Mengintegrasikan proses promosi perusahaan.', isi_en: 'Integrates the company’s promotion process.', app: ['Email Marketing', 'Social Marketing', 'Survey'] },
+  { nama: 'Human Resources', isi: 'Mengelola sumber daya manusia di perusahaan.', isi_en: 'Manages the company’s people.', app: ['Employees', 'Attendances', 'Recruitment'] },
+  { nama: 'Website', isi: 'Membuat dan menerbitkan website, termasuk e-commerce.', isi_en: 'Builds and publishes websites, including e-commerce.', app: ['Website', 'eCommerce', 'Blog'] },
+];
+---
+
+<div data-odoo-apps>
+  <OdooWindow app={en ? 'Apps' : 'Aplikasi'} crumbs={[en ? 'Apps' : 'Aplikasi', en ? 'Groups' : 'Kelompok']}>
+    <div class="rangka">
+      <div class="daftar" role="group" aria-label={en ? 'App groups' : 'Kelompok aplikasi'}>
+        {kelompok.map((k, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{k.nama}</button>)}
+      </div>
+      <div class="rinci" aria-live="polite">
+        {
+          kelompok.map((k, i) => (
+            <div data-k hidden={i !== 0}>
+              <h4>{k.nama}</h4>
+              <p>{en ? k.isi_en : k.isi}</p>
+              <ul>{k.app.map((a) => <li>{a}</li>)}</ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </OdooWindow>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-odoo-apps]').forEach((win) => {
+    const tombol = [...win.querySelectorAll<HTMLButtonElement>('.daftar button')];
+    const isi = [...win.querySelectorAll<HTMLElement>('[data-k]')];
+    tombol.forEach((t, i) =>
+      t.addEventListener('click', () => {
+        tombol.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+        isi.forEach((p, n) => (p.hidden = n !== i));
+      }),
+    );
+  });
+</script>
+
+<style>
+  .rangka {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .daftar {
+    display: grid;
+    padding: 8px;
+    background: #fff;
+    border-right: 1px solid #dee2e6;
+  }
+  .daftar button {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--r);
+    background: none;
+    color: #374151;
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .daftar button:hover {
+    background: #f1f3f5;
+  }
+  .daftar button[aria-pressed='true'] {
+    background: #e9dfe6;
+    color: #4a2f43;
+    font-weight: 600;
+  }
+  .rinci {
+    padding: 24px;
+  }
+  h4 {
+    margin: 0;
+    font-family: inherit;
+    font-stretch: 100%;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #111827;
+  }
+  .rinci p {
+    margin: 6px 0 20px;
+    max-width: 46ch;
+    font-size: 16px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  li {
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: var(--r);
+    font-weight: 600;
+    color: #111827;
+  }
+  @media (max-width: 760px) {
+    .rangka {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .daftar {
+      grid-template-columns: 1fr 1fr;
+      border-right: 0;
+      border-bottom: 1px solid #dee2e6;
+    }
+    .rinci {
+      padding: 16px;
+      min-height: 264px; /* tinggi tetap saat kelompok diganti */
+    }
+    .rinci p {
+      margin-bottom: 14px;
+    }
+  }
+</style>

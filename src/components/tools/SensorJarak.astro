@@ -1,0 +1,168 @@
+---
+/**
+ * Sketch sensor ultrasonik + LCD 16x2 dari Modul 2 IoT (Tabel 2.8).
+ * Pengunjung menggeser jarak benda; isi LCD dihitung dengan rumus yang sama seperti di sketch.
+ */
+import { warnaiIno } from '../../simulasi/warnai';
+
+interface Props {
+  lang?: 'id' | 'en';
+}
+const { lang = 'id' } = Astro.props;
+const en = lang === 'en';
+const AWAL = 20;
+
+const code = `void loop() {
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  distance = duration * 0.0343 / 2;
+
+  lcd.setCursor(0, 0);
+  lcd.print(distance);
+  lcd.print(" cm");
+
+  lcd.setCursor(0, 1);
+  lcd.print(distance / 2.54);
+  lcd.print(" in");
+}`;
+const lines = warnaiIno(code);
+---
+
+<div class="win sensor" data-sensor>
+  <div class="win__bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    sensor_jarak.ino
+    <span class="papan">Arduino Uno</span>
+  </div>
+  <div class="isi">
+    <div class="alat">
+      <div class="lcd">
+        <pre data-cm>{`${AWAL.toFixed(2)} cm`}</pre>
+        <pre data-in>{`${(AWAL / 2.54).toFixed(2)} in`}</pre>
+      </div>
+      <label>
+        <span>{en ? 'Object distance' : 'Jarak benda'}</span>
+        <input type="range" min="2" max="100" value={AWAL} aria-valuetext={`${AWAL} cm`} data-jarak />
+      </label>
+      <p>{en ? 'The LCD is calculated with the formula in the sketch.' : 'Angka di LCD dihitung dengan rumus di sketch.'}</p>
+    </div>
+    <pre class="ino">{lines.map((l) => <span class="l" set:html={l || ' '} />)}</pre>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sensor]').forEach((win) => {
+    const geser = win.querySelector<HTMLInputElement>('[data-jarak]')!;
+    const baca = () => {
+      const cm = geser.valueAsNumber;
+      win.querySelector('[data-cm]')!.textContent = `${cm.toFixed(2)} cm`;
+      win.querySelector('[data-in]')!.textContent = `${(cm / 2.54).toFixed(2)} in`;
+      geser.setAttribute('aria-valuetext', `${cm} cm`);
+    };
+    geser.addEventListener('input', baca);
+    baca();
+  });
+</script>
+
+<style>
+  .win__bar {
+    background: #00686f;
+    color: #fff;
+  }
+  .papan {
+    margin-left: auto;
+    background: rgb(0 0 0 / 0.22);
+    padding: 3px 10px;
+    border-radius: var(--r);
+  }
+  .isi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+  .alat {
+    display: grid;
+    align-content: center;
+    gap: 20px;
+    padding: 24px;
+    background: #f1f4f4;
+    border-right: 1px solid #dfe3e3;
+  }
+  .lcd {
+    padding: 14px 16px;
+    border: 10px solid #14202b;
+    border-radius: 6px;
+    background: #1f4fbf;
+    color: #fff;
+  }
+  .lcd pre {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    line-height: 1.4;
+  }
+  label {
+    display: grid;
+    font-weight: 700;
+  }
+  input {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    accent-color: var(--c-iot);
+    cursor: pointer;
+  }
+  .alat p {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .ino {
+    margin: 0;
+    padding: 18px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    background: #fff;
+    counter-reset: ln;
+    overflow-x: auto;
+  }
+  .l {
+    display: block;
+  }
+  .l::before {
+    counter-increment: ln;
+    content: counter(ln);
+    display: inline-block;
+    width: 2ch;
+    margin-right: 12px;
+    text-align: right;
+    color: #6b7075;
+  }
+  .ino :global(.k) {
+    color: #007a82;
+  }
+  .ino :global(.f) {
+    color: #b84800;
+  }
+  .ino :global(.s) {
+    color: #005c5f;
+  }
+  @media (max-width: 760px) {
+    .isi {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .alat {
+      gap: 12px;
+      padding: 16px;
+      border-right: 0;
+      border-bottom: 1px solid #dfe3e3;
+    }
+    .ino {
+      padding: 14px 12px;
+      font-size: 13px;
+    }
+    .l::before {
+      margin-right: 10px;
+    }
+  }
+</style>

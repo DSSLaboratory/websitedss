@@ -1,8 +1,10 @@
 ---
 /**
  * Panggung lima praktikum: pilih praktikum di deretan atas, jendela alatnya terbuka di bawah dan latar berganti ke warna alat itu.
- * Isi jendela = slot bernama sesuai slug. Tanpa JS semua panel tampil berurutan.
+ * Di HP dan tablet kelima panel tersusun ke bawah: tab menempel di atas, dan tab aktif serta warna latar mengikuti panel yang sedang dilihat.
+ * Isi jendela = contoh dari modulnya (ContohModul). Tanpa JS semua panel tampil berurutan.
  */
+import ContohModul from './ContohModul.astro';
 import { pick, type Lang } from '../i18n';
 
 interface Item {
@@ -12,6 +14,7 @@ interface Item {
   warna: string;
   data: { nama: string; nama_en: string; deskripsi: string; deskripsi_en: string; materi: string[] };
   jendela: string; // kalimat pendek: apa yang tampil di jendela ini
+  coba?: { label: string; href: string }; // tombol kedua, mis. ke simulator
 }
 interface Props {
   items: Item[];
@@ -19,7 +22,6 @@ interface Props {
 }
 const { items, lang } = Astro.props;
 const en = lang === 'en';
-const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
 ---
 
 <section class="panggung" data-panggung style={`--c:${items[0].warna}`} aria-labelledby="alat-h">
@@ -43,9 +45,12 @@ const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
             <h3>{pick(lang, p.data.nama, p.data.nama_en)}</h3>
             <p>{pick(lang, p.data.deskripsi, p.data.deskripsi_en)}</p>
             <p class="ket">{p.jendela}</p>
-            <a href={`/praktikum/${p.slug}`}>{en ? 'Practicum page' : 'Buka halaman praktikum'}</a>
+            <div class="tombol">
+              <a href={`/praktikum/${p.slug}`}>{en ? 'Practicum page' : 'Buka halaman praktikum'}</a>
+              {p.coba && <a class="garis" href={p.coba.href}>{p.coba.label}</a>}
+            </div>
           </div>
-          <div class="jendela" set:html={isi[i]} />
+          <div class="jendela"><ContohModul slug={p.slug} lang={lang} /></div>
         </div>
       ))
     }
@@ -54,24 +59,37 @@ const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
 
 <script>
   import { animate } from 'motion';
-  import { ScrollTrigger, tenang } from '../scripts/gerak';
+  import { gsap, ScrollTrigger, tenang } from '../scripts/gerak';
 
   const sec = document.querySelector<HTMLElement>('[data-panggung]');
   if (sec) {
-    const tabs = [...sec.querySelectorAll<HTMLButtonElement>('.deret [role="tab"]')];
+    const deret = sec.querySelector<HTMLElement>('.deret')!;
+    const tabs = [...deret.querySelectorAll<HTMLButtonElement>('button')];
     const panels = [...sec.querySelectorAll<HTMLElement>('.panel')];
-    const kini = () => tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+    let kini = 0;
+    let susun = false; // true = semua panel tampil berurutan (HP dan tablet)
 
-    const pilih = (i: number, fokus = false) => {
-      const dari = kini();
-      if (fokus) tabs[i].focus();
-      if (i === dari) return;
+    const tandai = (i: number) => {
+      kini = i;
       tabs.forEach((t, n) => {
-        t.setAttribute('aria-selected', String(n === i));
-        t.tabIndex = n === i ? 0 : -1;
+        if (susun) {
+          if (n === i) t.setAttribute('aria-current', 'true');
+          else t.removeAttribute('aria-current');
+        } else {
+          t.setAttribute('aria-selected', String(n === i));
+          t.tabIndex = n === i ? 0 : -1;
+        }
       });
       panels.forEach((p, n) => p.classList.toggle('is-on', n === i));
       sec.style.setProperty('--c', tabs[i].dataset.warna!);
+    };
+
+    const pilih = (i: number, fokus = false) => {
+      if (susun) return panels[i].scrollIntoView({ behavior: tenang ? 'auto' : 'smooth' });
+      const dari = kini;
+      if (fokus) tabs[i].focus();
+      if (i === dari) return;
+      tandai(i);
       ScrollTrigger.refresh();
       if (tenang) return;
       const arah = i > dari ? 1 : -1;
@@ -79,11 +97,44 @@ const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
       animate(panels[i].querySelector('.teks')!, { opacity: [0, 1], y: [14, 0] }, { duration: 0.28, ease: 'easeOut' });
       animate(panels[i].querySelector('.jendela')!, { opacity: [0, 1], x: [60 * arah, 0] }, { type: 'spring', stiffness: 240, damping: 28 });
     };
+
+    gsap.matchMedia().add('(max-width: 900px)', () => {
+      // Semua panel terlihat, jadi ini bukan tab lagi melainkan tautan lompat.
+      susun = true;
+      deret.setAttribute('role', 'group');
+      tabs.forEach((t) => ['role', 'aria-selected', 'aria-controls', 'tabindex'].forEach((a) => t.removeAttribute(a)));
+      panels.forEach((p) => p.removeAttribute('role'));
+      tandai(kini);
+      panels.forEach((p, i) =>
+        ScrollTrigger.create({
+          trigger: p,
+          start: 'top 50%',
+          end: 'bottom 50%',
+          onToggle: (st) => {
+            if (!st.isActive || i === kini) return;
+            tandai(i);
+            if (!tenang) animate(tabs[i].querySelector('img')!, { y: [-10, 0] }, { type: 'spring', stiffness: 420, damping: 16 });
+          },
+        }),
+      );
+      return () => {
+        susun = false;
+        deret.setAttribute('role', 'tablist');
+        tabs.forEach((t, i) => {
+          t.removeAttribute('aria-current');
+          t.setAttribute('role', 'tab');
+          t.setAttribute('aria-controls', panels[i].id);
+        });
+        panels.forEach((p) => p.setAttribute('role', 'tabpanel'));
+        tandai(kini);
+      };
+    });
+
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => pilih(i));
       t.addEventListener('keydown', (e) => {
         const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (n === undefined) return;
+        if (n === undefined || susun) return;
         e.preventDefault();
         pilih((n + tabs.length) % tabs.length, true);
       });
@@ -94,7 +145,7 @@ const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
       const i = panels.findIndex((p) => `#${p.id}` === location.hash);
       if (i < 0) return;
       pilih(i);
-      requestAnimationFrame(() => sec.scrollIntoView({ behavior: tenang ? 'auto' : 'smooth' }));
+      if (!susun) requestAnimationFrame(() => sec.scrollIntoView({ behavior: tenang ? 'auto' : 'smooth' }));
     };
     addEventListener('hashchange', dariHash);
     document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
@@ -128,7 +179,7 @@ const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
     padding: 8px 14px 14px;
     border: 0;
     border-radius: 6px;
-    background: rgb(255 255 255 / 0.1);
+    background: rgb(255 255 255 / 0.06);
     color: var(--white);
     font: inherit;
     text-align: left;
@@ -138,7 +189,7 @@ const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
   .deret button:hover {
     background: rgb(255 255 255 / 0.2);
   }
-  .deret button[aria-selected='true'] {
+  .deret button:is([aria-selected='true'], [aria-current]) {
     background: var(--white);
     color: var(--ink);
   }
@@ -167,11 +218,13 @@ const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
   .panel + .panel {
     margin-top: 48px;
   }
-  :global(.js) .panel {
-    margin-top: 0;
-  }
-  :global(.js) .panel:not(.is-on) {
-    display: none;
+  @media (min-width: 901px) {
+    :global(.js) .panel {
+      margin-top: 0;
+    }
+    :global(.js) .panel:not(.is-on) {
+      display: none;
+    }
   }
   .teks {
     display: grid;
@@ -198,8 +251,24 @@ const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
   .teks a:hover {
     background: var(--board-2);
   }
+  .tombol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .teks .garis {
+    background: none;
+    box-shadow: inset 0 0 0 2.5px currentColor;
+    color: var(--white);
+  }
+  .teks .garis:hover {
+    background: rgb(0 0 0 / 0.18);
+  }
   .panggung :focus-visible {
     outline-color: var(--white);
+  }
+  .panel:focus-visible {
+    outline: none; /* tujuan tautan #slug, bukan tombol */
   }
   .jendela {
     color: var(--ink);
@@ -209,23 +278,41 @@ const isi = await Promise.all(items.map((i) => Astro.slots.render(i.slug)));
     .panel {
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
+      scroll-margin-top: 92px; /* tinggi deretan tab; header sudah dihitung di scroll-padding-top */
     }
+    .panel + .panel {
+      margin-top: 72px;
+    }
+    /* Kelima alat muat selebar layar dan menempel di bawah header. */
     .deret {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      margin-inline: -1.25rem;
-      padding-inline: 1.25rem;
-      scroll-padding-inline: 1.25rem;
-      scrollbar-width: none;
+      position: sticky;
+      top: 63px;
+      z-index: 5;
+      gap: 4px;
+      margin: 20px -1.25rem 28px;
+      padding: 8px 1.25rem;
+      background: var(--c);
+      transition: background-color 0.45s var(--ease);
     }
     .deret button {
-      flex: 0 0 152px;
-      scroll-snap-align: start;
-      align-content: start;
+      justify-items: center;
+      padding: 4px 2px 8px;
+      background: none;
+      text-align: center;
     }
     .deret img {
-      width: 116px;
+      width: 54px;
+    }
+    .deret b {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .deret span {
+      font-size: 12px;
     }
   }
 </style>

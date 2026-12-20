@@ -3,8 +3,17 @@
  * Ilustrasi bergerak untuk modul: <Ilustrasi nama="percabangan">keterangan</Ilustrasi>.
  * Tambahan situs, tidak ada di PDF, jadi selalu diberi label "Ilustrasi tambahan".
  * Diputar sekali saat terlihat, bisa diputar ulang. Gambar diamnya sudah menjelaskan konsepnya,
- * jadi tetap terbaca tanpa gerak dan saat dicetak. Adegan baru: satu <svg> di sini, satu `alt`, dan satu fungsi di `adegan`.
+ * jadi tetap terbaca tanpa gerak dan saat dicetak. Adegan baru ditulis di src/ilustrasi/<praktikum>.ts: gambar, alt, dan geraknya jadi satu.
+ * Tiga belas adegan pertama masih ditulis langsung di file ini.
  */
+import type { Adegan } from '../../ilustrasi/alat';
+import iot from '../../ilustrasi/iot';
+import logpem from '../../ilustrasi/logpem';
+import pti from '../../ilustrasi/pti';
+import simkom from '../../ilustrasi/simkom';
+import vba from '../../ilustrasi/vba';
+
+const semua: Record<string, Record<string, Adegan>> = { logpem, iot, simkom, vba, pti };
 const alt = {
   variabel: 'Tiga kotak bernama barang, stok, dan harga, masing-masing menyimpan satu nilai. Nilai stok diganti dari 120 menjadi 95.',
   percabangan: 'Diagram alir: nilai stok diperiksa, kurang dari 100 menuju pesan ulang, selain itu menuju lanjut.',
@@ -21,14 +30,18 @@ const alt = {
   erp: 'Enam modul ERP tersambung ke satu database. Satu data penjualan terbaca oleh modul lain.',
 } as const;
 interface Props {
-  nama: keyof typeof alt;
+  nama: string;
 }
 const { nama } = Astro.props;
-const a = { role: 'img', 'aria-label': alt[nama] } as const;
+const berkas = Object.keys(semua).find((k) => nama in semua[k]);
+const baru = berkas && semua[berkas][nama];
+if (!baru && !(nama in alt)) throw new Error(`Ilustrasi "${nama}" belum ada di src/ilustrasi/`);
+const a = { role: 'img', 'aria-label': alt[nama as keyof typeof alt] } as const;
 const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41', oranye: '#ed5e02', tua: '#b84800', kuning: '#ecb705', ink: '#1c1b22', merah: '#d9342b' };
 ---
 
-<figure class="ilus" data-ilus={nama}>
+<figure class="ilus" data-ilus={nama} data-berkas={berkas}>
+  {baru && <svg class="baru" viewBox={`0 0 480 ${baru.h}`} role="img" aria-label={baru.alt} set:html={baru.g} />}
   {
     nama === 'variabel' && (
       <svg viewBox="0 0 720 250" {...a}>
@@ -58,9 +71,9 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
     nama === 'percabangan' && (
       <svg viewBox="0 0 720 330" {...a}>
         <path d="M150 165H262M458 165H520V80H556M360 250V288H556" class="rel" />
-        <path d="M150 165H262" class="jalan" data-j="masuk" pathLength="1" />
-        <path d="M458 165H520V80H556" class="jalan" data-j="tidak" pathLength="1" />
-        <path d="M360 250V288H556" class="jalan" data-j="ya" pathLength="1" />
+        <path d="M150 165H262" class="jalan" data-j="masuk" pathLength="1000" />
+        <path d="M458 165H520V80H556" class="jalan" data-j="tidak" pathLength="1000" />
+        <path d="M360 250V288H556" class="jalan" data-j="ya" pathLength="1000" />
         <rect x="20" y="130" width="130" height="70" rx="35" fill={T.kuning} />
         <text x="85" y="172">stok</text>
         <path d="M360 80L458 165L360 250L262 165Z" fill={T.oranye} />
@@ -77,7 +90,7 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
     nama === 'perulangan' && (
       <svg viewBox="0 0 720 280" {...a}>
         <path d="M150 40a100 100 0 1 1-.1 0Z" class="rel" />
-        <path d="M150 40a100 100 0 1 1-.1 0Z" class="jalan" data-j="putar" pathLength="1" />
+        <path d="M150 40a100 100 0 1 1-.1 0Z" class="jalan" data-j="putar" pathLength="1000" />
         <text x="150" y="116">i =</text>
         <text x="150" y="178" class="besar" data-i>4</text>
         {[1, 2, 3, 4].map((n, k) => (
@@ -122,7 +135,7 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
         <text x="115" y="130" class="nm kecil">setup()</text>
         <text x="115" y="156" class="w kecil">sekali</text>
         <path d="M282 135a95 95 0 1 1 190 0a95 95 0 1 1-190 0Z" class="rel" />
-        <path d="M282 135a95 95 0 1 1 190 0a95 95 0 1 1-190 0Z" class="jalan" data-j="putar" pathLength="1" />
+        <path d="M282 135a95 95 0 1 1 190 0a95 95 0 1 1-190 0Z" class="jalan" data-j="putar" pathLength="1000" />
         <text x="377" y="132" class="nm gelap">loop()</text>
         <text x="377" y="160" class="k">terus-menerus</text>
         <circle cx="610" cy="96" r="62" fill={T.kuning} opacity="0.35" data-sinar />
@@ -244,7 +257,7 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
     nama === 'erp' && (
       <svg viewBox="0 0 720 320" {...a}>
         {[['Penjualan', 110, 56], ['Pembelian', 360, 40], ['Persediaan', 610, 56], ['Produksi', 110, 264], ['Akuntansi', 360, 280], ['SDM', 610, 264]].map(([n, x, y], i) => (
-          <g><path d={`M360 160L${x} ${y}`} class="rel" /><path d={i ? `M360 160L${x} ${y}` : `M${x} ${y}L360 160`} class="jalan" data-j={`m${i}`} pathLength="1" /></g>
+          <g><path d={`M360 160L${x} ${y}`} class="rel" /><path d={i ? `M360 160L${x} ${y}` : `M${x} ${y}L360 160`} class="jalan" data-j={`m${i}`} pathLength="1000" /></g>
         ))}
         {[['Penjualan', 110, 56, T.oranye], ['Pembelian', 360, 40, T.biru], ['Persediaan', 610, 56, T.teal], ['Produksi', 110, 264, T.ungu], ['Akuntansi', 360, 280, T.hijau], ['SDM', 610, 264, '#565269']].map(([n, x, y, c], i) => (
           <g transform={`translate(${x} ${y})`}><g data-modul><rect x="-75" y="-30" width="150" height="60" rx="5" fill={c} /><text y="7" class={i ? 'w' : ''}>{n}</text></g></g>
@@ -266,6 +279,8 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
   gsap.registerPlugin(MotionPathPlugin);
   type TL = gsap.core.Timeline;
   type Q = (s: string) => Element[];
+  // Tiap halaman hanya memuat adegan praktikumnya sendiri.
+  const berkasAdegan = import.meta.glob<{ default: Record<string, { m: (tl: TL, q: Q) => void }> }>('../../ilustrasi/{logpem,iot,simkom,vba,pti}.ts');
 
   /** Gerakkan el menyusuri path [data-j=nama]; jalur .jalan ikut terisi. */
   const jalan = (tl: TL, q: Q, j: string, at?: string, duration = 0.8, el = q('[data-token]')) => {
@@ -289,19 +304,19 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
     },
     percabangan: (tl, q) => {
       [['120', 'tidak'], ['60', 'ya']].forEach(([angka, arah]) => {
-        tl.set(q('.jalan'), { strokeDashoffset: 1 }).set(q('[data-angka]'), { textContent: angka }).set(q('[data-token]'), { x: 85, y: 165 }).to(q('[data-token]'), { autoAlpha: 1, duration: 0.2 });
+        tl.set(q('.jalan'), { strokeDashoffset: 1000 }).set(q('[data-angka]'), { textContent: angka }).set(q('[data-token]'), { x: 85, y: 165 }).to(q('[data-token]'), { autoAlpha: 1, duration: 0.2 });
         jalan(tl, q, 'masuk');
         jalan(tl, q, arah, '+=0.5');
         tl.to(q('[data-token]'), { autoAlpha: 0, duration: 0.2 });
         denyut(tl, q(`[data-b="${arah}"]`), '<').to({}, { duration: 0.5 });
       });
-      tl.set(q('.jalan'), { strokeDashoffset: 1 });
+      tl.set(q('.jalan'), { strokeDashoffset: 1000 });
     },
     perulangan: (tl, q) => {
       const hasil = q('[data-hasil]');
       tl.set(hasil, { autoAlpha: 0, y: -24 });
       hasil.forEach((h, k) => {
-        tl.set(q('[data-i]'), { textContent: String(k + 1) }).set(q('[data-j="putar"]'), { strokeDashoffset: 1 });
+        tl.set(q('[data-i]'), { textContent: String(k + 1) }).set(q('[data-j="putar"]'), { strokeDashoffset: 1000 });
         jalan(tl, q, 'putar');
         tl.to(h, jatuh, '-=0.15');
       });
@@ -320,11 +335,11 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
     setuploop: (tl, q) => {
       const led = (on: boolean) => tl.set(q('[data-sinar]'), { opacity: on ? 0.35 : 0 }).set(q('[data-status]'), { textContent: on ? 'HIGH' : 'LOW' });
       led(false);
-      tl.set(q('[data-j="putar"]'), { strokeDashoffset: 1 });
+      tl.set(q('[data-j="putar"]'), { strokeDashoffset: 1000 });
       denyut(tl, q('[data-setup]'));
       jalan(tl, q, 'masuk', '+=0.2', 0.6);
       for (let i = 0; i < 3; i++) {
-        tl.set(q('[data-j="putar"]'), { strokeDashoffset: 1 });
+        tl.set(q('[data-j="putar"]'), { strokeDashoffset: 1000 });
         led(true);
         jalan(tl, q, 'putar', undefined, 1.6);
         tl.set(q('[data-sinar]'), { opacity: 0 }, '-=0.8').set(q('[data-status]'), { textContent: 'LOW' }, '<');
@@ -385,7 +400,7 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
     },
     erp: (tl, q) => {
       const m = q('[data-modul]');
-      tl.set(q('.jalan'), { strokeDashoffset: 1 });
+      tl.set(q('.jalan'), { strokeDashoffset: 1000 });
       denyut(tl, [m[0]], '+=0.2').to(q('[data-j="m0"]'), { strokeDashoffset: 0, duration: 0.6 });
       denyut(tl, q('[data-db]'));
       tl.to(q('.jalan').slice(1), { strokeDashoffset: 0, duration: 0.6, stagger: 0.08 }, '-=0.2').fromTo(m.slice(1), { scale: 1.12, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, ease: 'back.out(3)', stagger: 0.08, immediateRender: false }, '-=0.5').to(q('.jalan'), { strokeDashoffset: -1, duration: 0.6 }, '+=0.8');
@@ -393,9 +408,11 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
   };
 
   if (!tenang)
-    document.querySelectorAll<HTMLElement>('[data-ilus]').forEach((fig) => {
+    document.querySelectorAll<HTMLElement>('[data-ilus]').forEach(async (fig) => {
+      const { berkas, ilus } = fig.dataset;
+      const gerak = berkas ? (await berkasAdegan[`../../ilustrasi/${berkas}.ts`]()).default[ilus!].m : adegan[ilus!];
       const tl = gsap.timeline({ paused: true });
-      adegan[fig.dataset.ilus!](tl, gsap.utils.selector(fig));
+      gerak(tl, gsap.utils.selector(fig));
       const tombol = fig.querySelector<HTMLButtonElement>('[data-putar]')!;
       tombol.hidden = false;
       tombol.addEventListener('click', () => tl.restart());
@@ -403,103 +420,132 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
     });
 </script>
 
-<style>
+<style is:global>
   .ilus {
     margin: 8px 0;
     padding: 24px clamp(12px, 3vw, 32px) 12px;
     border-radius: 6px;
     background: #f6dccb; /* oranye muda: pembeda dari gambar asli PDF */
   }
-  svg {
+  .ilus svg {
     width: 100%;
     height: auto;
   }
-  text {
+  .ilus text {
     font-family: var(--font);
     font-weight: 700;
     font-size: 19px;
     fill: var(--ink);
     text-anchor: middle;
   }
-  .nm {
+  .ilus .nm {
     font-family: var(--mono);
     font-size: 25px;
     fill: #fff;
   }
-  .v {
+  .ilus .v {
     font-family: var(--mono);
     font-size: 23px;
   }
-  .kecil {
+  .ilus .baru {
+    display: block;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  .ilus .kc {
     font-size: 17px;
   }
-  .mini {
+  .ilus .kd {
+    font-family: var(--mono);
+    font-size: 18px;
+    white-space: pre;
+  }
+  .ilus .halus {
+    fill: none;
+    stroke: #8c7c72;
+    stroke-width: 4;
+  }
+  .ilus .sinyal {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 6;
+    stroke-linejoin: round;
+  }
+  .ilus .nyala {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 8;
+  }
+  .ilus .kecil {
+    font-size: 17px;
+  }
+  .ilus .mini {
     font-size: 15px;
   }
-  .gelap {
+  .ilus .gelap {
     fill: var(--ink);
   }
-  .w {
+  .ilus .w {
     fill: #fff;
   }
-  .k {
+  .ilus .k {
     font-size: 17px;
     fill: var(--ink-2);
   }
-  .kiri {
+  .ilus .kiri {
     text-anchor: start;
   }
-  .kanan {
+  .ilus .kanan {
     text-anchor: end;
   }
-  .sedang {
+  .ilus .sedang {
     font-size: 28px;
     font-weight: 900;
   }
-  .besar {
+  .ilus .besar {
     font-size: 58px;
     font-weight: 900;
   }
-  .rel {
+  .ilus .rel {
     fill: none;
     stroke: #c9b3a5;
     stroke-width: 8;
     stroke-linejoin: round;
   }
-  .jalan {
+  .ilus .jalan {
     fill: none;
     stroke: var(--orange);
     stroke-width: 8;
     stroke-linejoin: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
   }
-  .jalan.ada {
+  .ilus .jalan.ada {
     stroke-dasharray: none;
   }
-  .putus {
+  .ilus .putus {
     fill: none;
     stroke: #8c7c72;
     stroke-width: 3;
     stroke-dasharray: 6 8;
   }
-  .panah {
+  .ilus .panah {
     fill: none;
     stroke: var(--ink);
     stroke-width: 6;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .gel {
+  .ilus .gel {
     fill: none;
     stroke: var(--orange);
     stroke-width: 7;
     stroke-linecap: round;
   }
-  .gel.b {
+  .ilus .gel.b {
     stroke: #2b59c3;
   }
-  figcaption {
+  .ilus figcaption {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -510,10 +556,10 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
     line-height: 1.45;
     color: var(--ink-2);
   }
-  figcaption span {
+  .ilus figcaption span {
     flex: 1 1 260px;
   }
-  button {
+  .ilus button {
     min-height: 44px;
     padding: 0;
     border: 0;
@@ -527,8 +573,17 @@ const T = { teal: '#007a82', biru: '#3b5b7a', ungu: '#714b67', hijau: '#107c41',
     text-underline-offset: 5px;
     cursor: pointer;
   }
+  /* Di HP bingkainya melebar sampai tepi layar, supaya gambarnya sebesar mungkin. */
+  @media (max-width: 640px) {
+    .ilus {
+      /* Juga dari dalam daftar yang menjorok: selalu dari tepi kiri sampai tepi kanan layar. */
+      margin-inline: calc(100% + 1.25rem - 100vw) -1.25rem;
+      padding-inline: 0.75rem;
+      border-radius: 0;
+    }
+  }
   @media print {
-    button {
+    .ilus button {
       display: none;
     }
   }

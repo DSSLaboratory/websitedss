@@ -16,14 +16,31 @@
     ],
     "sisip": {
       "modul-1": [
-        ["1.6.1 Variabel", "<Ilustrasi nama=\"variabel\">Satu nama menyimpan satu nilai. Nilai `stok` diganti, namanya tetap.</Ilustrasi>"]
+        ["1.6.1 Variabel", "<Ilustrasi nama=\"variabel\">Satu nama menyimpan satu nilai. Nilai `stok` diganti, namanya tetap.</Ilustrasi>"],
+        ["1.2 <em>Computational", "<Ilustrasi nama=\"berpikir\">Satu masalah besar dipecah, dicari polanya, disusun langkahnya, lalu caranya dipakai lagi.</Ilustrasi>"],
+        ["1.3.3 ", "<Ilustrasi nama=\"flowchart\">Nilai 85 dan 75 melewati diagram yang sama, tetapi keluar di jalur yang berbeda.</Ilustrasi>"],
+        ["1.6.3 ", "<Ilustrasi nama=\"tipedata\">Bentuk nilainya menentukan tipenya. Tanda kutip membuat `\"Rina\"` menjadi teks.</Ilustrasi>"],
+        ["1.7 ", "<Ilustrasi nama=\"operator\">Operator aritmetika menghasilkan angka. Operator perbandingan dan logika menghasilkan `True` atau `False`.</Ilustrasi>"],
+        ["1.8.1 ", "<Ilustrasi nama=\"inputoutput\">`input()` selalu memberi teks. Ubah dulu dengan `int()` sebelum dihitung.</Ilustrasi>"]
       ],
       "modul-2": [
         ["1.1 Percabangan", "<Ilustrasi nama=\"percabangan\">Syarat yang sama, dua nilai stok, dua jalur yang berbeda.</Ilustrasi>"],
-        ["1.2 Perulangan", "<Ilustrasi nama=\"perulangan\">Tiap putaran `i` bertambah satu dan satu hasil keluar, seperti `for i in range(1, 5)`.</Ilustrasi>"]
+        ["1.2 Perulangan", "<Ilustrasi nama=\"perulangan\">Tiap putaran `i` bertambah satu dan satu hasil keluar, seperti `for i in range(1, 5)`.</Ilustrasi>"],
+        ["1.2.2 ", "<Ilustrasi nama=\"while\">`while` memeriksa syaratnya lebih dulu di setiap putaran, seperti contoh di bawah.</Ilustrasi>"],
+        ["1.3 ", "<Ilustrasi nama=\"forif\">Perulangan mendatangi tiap angka, percabangan menentukan apa yang dicetak.</Ilustrasi>"],
+        ["1.4 ", "<Ilustrasi nama=\"operand\">Operand adalah nilainya, operator adalah perintahnya.</Ilustrasi>"],
+        ["~Operator Bitwise", "<Ilustrasi nama=\"bitwise\">`&` menghasilkan 1 hanya kalau kedua bit di kolom itu bernilai 1.</Ilustrasi>"],
+        ["1.6 ", "<Ilustrasi nama=\"list\">Indeks dimulai dari 0, dan `append()` selalu menambah di paling belakang.</Ilustrasi>"],
+        ["1.7 ", "<Ilustrasi nama=\"grafik\">Yang dikerjakan Matplotlib: angka di dalam list digambar menjadi grafik. Angkanya hanya contoh.</Ilustrasi>"]
       ],
       "modul-3": [
-        ["1.2 Fungsi", "<Ilustrasi nama=\"fungsi\">Masukan diolah di dalam fungsi, lalu hasilnya dikembalikan dengan `return`.</Ilustrasi>"]
+        ["1.2 Fungsi", "<Ilustrasi nama=\"fungsi\">Masukan diolah di dalam fungsi, lalu hasilnya dikembalikan dengan `return`.</Ilustrasi>"],
+        ["1.1 Pola", "<Ilustrasi nama=\"pencarian\">Data diperiksa satu per satu dari depan, dan berhenti begitu ketemu.</Ilustrasi>"],
+        ["~Penerapan IF-ELIF-ELSE", "<Ilustrasi nama=\"elif\">Syarat diperiksa dari atas. Begitu satu terpenuhi, sisanya dilewati.</Ilustrasi>"],
+        ["~Pengolahan Data", "<Ilustrasi nama=\"olahdata\">Data dari contoh di bawah: tiap nilai diperiksa, lalu semuanya dirata-rata.</Ilustrasi>"],
+        ["~Validasi Input", "<Ilustrasi nama=\"validasi\">Data yang salah ditolak dan diminta lagi, sampai yang masuk benar.</Ilustrasi>"],
+        ["1.4.3 ", "<Ilustrasi nama=\"statistik\">Data dari contoh di bawah. Mean tertarik ke kanan oleh angka yang besar.</Ilustrasi>"],
+        ["1.4.4 ", "<Ilustrasi nama=\"zip\">Zip menggabungkan beberapa file, unzip mengeluarkannya lagi.</Ilustrasi>"]
       ]
     }
   },
@@ -44,13 +61,28 @@
     ],
     "sisip": {
       "modul-1": [
-        ["1.2.5 Struktur Dasar", "<Ilustrasi nama=\"setuploop\">`setup()` berjalan sekali. `loop()` berputar terus, di sini membuat LED berkedip.</Ilustrasi>"]
+        ["1.2.5 Struktur Dasar", "<Ilustrasi nama=\"setuploop\">`setup()` berjalan sekali. `loop()` berputar terus, di sini membuat LED berkedip.</Ilustrasi>"],
+        ["1.2.3 ", "<Ilustrasi nama=\"mikro\">Masukan dan keluaran sama-sama lewat I/O, dan CPU yang mengolahnya.</Ilustrasi>"],
+        ["1.2.4 ", "<Ilustrasi nama=\"breadboard\">Dua kaki komponen di kolom yang sama berarti sudah tersambung. Jangan taruh kedua kaki LED di satu kolom.</Ilustrasi>"],
+        ["1.2.7 ", "<Ilustrasi nama=\"gpio\">Pin digital menjawab ada atau tidak, pin analog menjawab seberapa besar.</Ilustrasi>"],
+        ["~LED", "<Ilustrasi nama=\"polaritas\">Kaki panjang LED ke pin digital, kaki pendek ke GND lewat resistor.</Ilustrasi>"],
+        ["~Seven Segment", "<Ilustrasi nama=\"segmen\">Angka 1 dari sketch di bawah. Pada common anode, LOW justru menyalakan segmen.</Ilustrasi>"],
+        ["~LCD I2C (Liquid Crystal Display I2C)", "<Ilustrasi nama=\"i2c\">Dua kabel data cukup untuk mengirim semua tulisan.</Ilustrasi>"],
+        ["~Stepper Motor 28BYJ-48", "<Ilustrasi nama=\"stepper\">Sudut putar ditentukan oleh jumlah langkah.</Ilustrasi>"],
+        ["~Servo", "<Ilustrasi nama=\"pwm\">Makin lebar pulsanya, makin besar sudut servonya.</Ilustrasi>"]
       ],
       "modul-2": [
-        ["2.2.1 ", "<Ilustrasi nama=\"ultrasonik\">Sensor ultrasonik mengukur waktu pantulan `t` (mikrodetik), lalu menghitung jarak `S` dalam cm.</Ilustrasi>"]
+        ["2.2.1 ", "<Ilustrasi nama=\"ultrasonik\">Sensor ultrasonik mengukur waktu pantulan `t` (mikrodetik), lalu menghitung jarak `S` dalam cm.</Ilustrasi>"],
+        ["~PIR Sensor", "<Ilustrasi nama=\"pir\">Sensor bereaksi pada perubahan, jadi yang terdeteksi adalah gerakan.</Ilustrasi>"],
+        ["~Photoresistor", "<Ilustrasi nama=\"ldr\">Batas di sketch di bawah adalah 500. Angka 800 dan 200 hanya contoh.</Ilustrasi>"],
+        ["~Temperature Sensor", "<Ilustrasi nama=\"suhu\">Suhu menjadi tegangan, tegangan menjadi angka, lalu rumus mengembalikannya ke derajat.</Ilustrasi>"],
+        ["~Push Button", "<Ilustrasi nama=\"bouncing\">Getaran saat tombol ditekan bisa terbaca sebagai beberapa kali tekan.</Ilustrasi>"],
+        ["2.3 ", "<Ilustrasi nama=\"integrasi\">Sensor memberi data, Arduino mengolah, LCD menampilkan.</Ilustrasi>"]
       ],
       "modul-3": [
-        ["3.2.5 ", "<Ilustrasi nama=\"bluetooth\">Karakter `1` dikirim dari HP, diterima HC-05, dibaca Arduino, lalu buzzer berbunyi seperti di contoh 3.2.6.</Ilustrasi>"]
+        ["3.2.5 ", "<Ilustrasi nama=\"bluetooth\">Karakter `1` dikirim dari HP, diterima HC-05, dibaca Arduino, lalu buzzer berbunyi seperti di contoh 3.2.6.</Ilustrasi>"],
+        ["3.2.1 ", "<Ilustrasi nama=\"pairing\">Dua syarat tersambung: satu master dan satu slave, dan password-nya cocok.</Ilustrasi>"],
+        ["3.2.2 ", "<Ilustrasi nama=\"txrx\">Yang mengirim (TX) disambung ke yang menerima (RX).</Ilustrasi>"]
       ]
     }
   },
@@ -71,10 +103,33 @@
     ],
     "sisip": {
       "bab-1": [
-        ["1.5 Sistem Antrian", "<Ilustrasi nama=\"antrian\">Satu server dengan disiplin FIFO: yang datang lebih dulu dilayani lebih dulu.</Ilustrasi>"]
+        ["1.5 Sistem Antrian", "<Ilustrasi nama=\"antrian\">Satu server dengan disiplin FIFO: yang datang lebih dulu dilayani lebih dulu.</Ilustrasi>"],
+        ["1.2.1 ", "<Ilustrasi nama=\"sistem\">Input datang dari lingkungan, diolah oleh komponen yang saling berinteraksi, lalu keluar sebagai output.</Ilustrasi>"],
+        ["1.2.2 ", "<Ilustrasi nama=\"hierarki\">Batas sistem ditentukan oleh apa yang sedang dikaji. Contohnya layanan bank.</Ilustrasi>"],
+        ["1.2.4 ", "<Ilustrasi nama=\"diskrit\">Diskrit berubah melompat, kontinu berubah terus.</Ilustrasi>"],
+        ["1.3.5 ", "<Ilustrasi nama=\"influence\">Dibaca dari atas: yang di atas memengaruhi yang di bawahnya. Contohnya antrian bank.</Ilustrasi>"],
+        ["1.3.6.1 ", "<Ilustrasi nama=\"jenismodel\">Benda yang sama, yaitu rumah, dimodelkan dengan tiga cara.</Ilustrasi>"],
+        ["1.4.2 ", "<Ilustrasi nama=\"des\">Di antara dua kejadian tidak ada yang berubah, jadi simulasi langsung melompat.</Ilustrasi>"],
+        ["1.5.1 ", "<Ilustrasi nama=\"disiplin\">Antriannya sama, yang dilayani berikutnya berbeda. Nomor menunjukkan urutan datang, tanda seru berarti mendesak.</Ilustrasi>"],
+        ["1.5.2 ", "<Ilustrasi nama=\"struktur\">Jalur menentukan berapa yang dilayani bersamaan, tahap menentukan berapa server yang dilewati satu pelanggan.</Ilustrasi>"],
+        ["1.5.3 ", "<Ilustrasi nama=\"perilaku\">Pelanggan oranye adalah yang tidak sabar.</Ilustrasi>"]
       ],
       "bab-2": [
-        ["2.2 Blok ExtendSim", "<Ilustrasi nama=\"blok\">Empat blok dasar. Item mengalir dari Create sampai Exit.</Ilustrasi>"]
+        ["2.2 Blok ExtendSim", "<Ilustrasi nama=\"blok\">Empat blok dasar. Item mengalir dari Create sampai Exit.</Ilustrasi>"],
+        ["2.3 ", "<Ilustrasi nama=\"konektor\">Garis ganda membawa item, garis tunggal membawa angka.</Ilustrasi>"]
+      ],
+      "bab-3": [
+        ["3.1 ", "<Ilustrasi nama=\"replikasi\">End time menentukan panjang satu run, Runs menentukan berapa kali diulang. Panjang batang hasil hanya contoh.</Ilustrasi>"],
+        ["3.4 ", "<Ilustrasi nama=\"utilisasi\">Utilization adalah bagian waktu saat server sibuk. Angkanya hanya contoh.</Ilustrasi>"]
+      ],
+      "bab-4": [
+        ["4.2 ", "<Ilustrasi nama=\"duaserver\">Server kedua membagi beban, jadi mobil tidak menumpuk.</Ilustrasi>"],
+        ["4.3 ", "<Ilustrasi nama=\"bank\">Tiap nasabah diberi atribut layanan, lalu diarahkan sesuai peluangnya.</Ilustrasi>"],
+        ["4.4 ", "<Ilustrasi nama=\"lini\">Perakitan baru berjalan setelah semua part-nya lengkap.</Ilustrasi>"],
+        ["4.5 ", "<Ilustrasi nama=\"kanban\">Permintaan bergerak ke belakang, barang bergerak ke depan.</Ilustrasi>"],
+        ["4.6 ", "<Ilustrasi nama=\"perilaku\">Di kasus ini pelanggan bisa balking dan reneging.</Ilustrasi>"],
+        ["4.7 ", "<Ilustrasi nama=\"fotokopi\">Selama istirahat server shutdown, dan tugas yang datang menunggu.</Ilustrasi>"],
+        ["4.8 ", "<Ilustrasi nama=\"coaster\">Gate menahan item sampai syaratnya terpenuhi.</Ilustrasi>"]
       ]
     }
   },
@@ -97,17 +152,35 @@
       ["chapter-5", 5, 60, 100, "UserForm", "Membuat UserForm, memakai Toolbox, dan studi kasus lengkap beserta lampirannya."]
     ],
     "sisip": {
+      "chapter-1": [
+        ["D. Save", "<Ilustrasi nama=\"xlsm\">File biasa tidak bisa menyimpan macro.</Ilustrasi>"]
+      ],
       "chapter-2": [
-        ["2.1 ", "<Ilustrasi nama=\"makro\">Langkah direkam sekali, lalu macro menjalankannya lagi kapan saja.</Ilustrasi>"]
+        ["2.1 ", "<Ilustrasi nama=\"makro\">Langkah direkam sekali, lalu macro menjalankannya lagi kapan saja.</Ilustrasi>"],
+        ["2.3 ", "<Ilustrasi nama=\"selkosong\">Hanya sel kosong yang terpilih, jadi sekali tulis langsung mengisi semuanya.</Ilustrasi>"],
+        ["2.4 ", "<Ilustrasi nama=\"relatif\">Mutlak mengingat alamat sel, relatif mengingat arah perpindahannya.</Ilustrasi>"]
       ],
       "chapter-3": [
-        ["3.3 Model Objek", "<Ilustrasi nama=\"objek\">Objek Excel bersarang: untuk sampai ke satu sel, kode menyebut induknya dari luar ke dalam.</Ilustrasi>"]
+        ["3.3 Model Objek", "<Ilustrasi nama=\"objek\">Objek Excel bersarang: untuk sampai ke satu sel, kode menyebut induknya dari luar ke dalam.</Ilustrasi>"],
+        ["3.4 ", "<Ilustrasi nama=\"properti\">Properti menjawab \"seperti apa objeknya\".</Ilustrasi>"],
+        ["3.5 ", "<Ilustrasi nama=\"metode\">Metode menjawab \"apa yang dilakukan objeknya\".</Ilustrasi>"]
       ],
       "chapter-4": [
-        ["4.5 ", "<Ilustrasi nama=\"perulangan\">For Next menjalankan baris yang sama untuk tiap nilai `i`.</Ilustrasi>"]
+        ["4.5 ", "<Ilustrasi nama=\"perulangan\">For Next menjalankan baris yang sama untuk tiap nilai `i`.</Ilustrasi>"],
+        ["4.1 ", "<Ilustrasi nama=\"with\">Bagian berwarna adalah nama objek yang ditulis berulang.</Ilustrasi>"],
+        ["4.2 ", "<Ilustrasi nama=\"foreach\">Tidak perlu tahu jumlah sheet-nya. Semua didatangi.</Ilustrasi>"],
+        ["4.3 ", "<Ilustrasi nama=\"salinsel\">Kode di bawahnya hanya berjalan kalau syaratnya benar.</Ilustrasi>"],
+        ["4.4 ", "<Ilustrasi nama=\"hitungrumus\">Looping mendatangi sel, If menentukan mana yang dihitung.</Ilustrasi>"],
+        ["4.6 ", "<Ilustrasi nama=\"nested\">Satu putaran loop luar berisi enam putaran loop dalam.</Ilustrasi>"],
+        ["4.7 ", "<Ilustrasi nama=\"mundur\">Bergerak dari baris terakhir aman untuk menghapus baris, karena baris yang belum diperiksa tidak bergeser.</Ilustrasi>"],
+        ["Do Until Loop", "<Ilustrasi nama=\"dountil\">Data dan hasilnya sama dengan contoh di bawah.</Ilustrasi>"],
+        ["Exit Do", "<Ilustrasi nama=\"exitdo\">Loop berhenti di nilai 0, jadi baris di bawahnya tidak diproses.</Ilustrasi>"],
+        ["4.9 ", "<Ilustrasi nama=\"inputbox\">Loop menolak keluar sampai isinya angka.</Ilustrasi>"]
       ],
       "chapter-5": [
-        ["5.1.1 ", "<Ilustrasi nama=\"userform\">Pengguna mengisi form, lalu VBA menulis isinya ke baris baru di worksheet.</Ilustrasi>"]
+        ["5.1.1 ", "<Ilustrasi nama=\"userform\">Pengguna mengisi form, lalu VBA menulis isinya ke baris baru di worksheet.</Ilustrasi>"],
+        ["5.2.2 ", "<Ilustrasi nama=\"toolbox\">Pilih komponen di Toolbox, lalu letakkan di form.</Ilustrasi>"],
+        ["Hubungan Ketiga", "<Ilustrasi nama=\"tigaform\">Kategori harus ada dulu sebelum barang, dan barang sebelum pengadaan.</Ilustrasi>"]
       ]
     },
     "ganti": {
@@ -132,7 +205,11 @@
     ],
     "sisip": {
       "modul-10": [
-        ["A. <em>Enterprise", "<Ilustrasi nama=\"erp\">Data penjualan masuk sekali, lalu terbaca oleh modul lain lewat satu database.</Ilustrasi>"]
+        ["A. <em>Enterprise", "<Ilustrasi nama=\"erp\">Data penjualan masuk sekali, lalu terbaca oleh modul lain lewat satu database.</Ilustrasi>"],
+        ["Proses Bisnis <em>Enterprise", "<Ilustrasi nama=\"prosesbisnis\">Dua rantai yang paling sering dipakai: menjual ke pelanggan dan membeli dari supplier.</Ilustrasi>"],
+        ["B. <em>Data Flow", "<Ilustrasi nama=\"dfd\">Empat simbol DFD dalam satu contoh penjualan.</Ilustrasi>"],
+        ["E. <em>E-Business", "<Ilustrasi nama=\"ebisnis\">Semua e-commerce adalah e-business, tetapi tidak sebaliknya.</Ilustrasi>"],
+        ["F. <em>E-Commerce", "<Ilustrasi nama=\"ecommerce\">Huruf pertama adalah penjual, huruf kedua pembeli.</Ilustrasi>"]
       ]
     },
     "ambil": [90, 106]

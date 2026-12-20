@@ -48,7 +48,8 @@ const posts = urls ?? (await getCollection('instagram', (p) => !onlyHome || p.da
     gap: 1.25rem;
     grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
     align-items: start;
-    overflow-x: clip; /* embed sempat lebih lebar dari layar HP saat dimuat */
+    position: relative; /* selama dimuat, embed berposisi absolute: tanpa ini ia lolos dari clip dan melebarkan halaman */
+    overflow-x: clip;
   }
   .ig :global(.instagram-media) {
     margin: 0 !important;

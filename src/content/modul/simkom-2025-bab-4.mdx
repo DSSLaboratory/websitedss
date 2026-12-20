@@ -107,6 +107,8 @@ Simpan model simulasi tersebut.
 
 Model ini pada prinsipnya hampir sama dengan model kasus 1, namun kita akan menambahkan 1 <em>server</em> tambahan. Aturan antrian tetap FIFO, dan antrian mobil akan memilih <em>server</em> yang <em>idle</em>. Sehingga, dari model kasus 1 terdapat penambahan blok <em>activity</em> sebagai <em>server</em> pencucian 2. Hubungkan random number ke <em>activity server</em> 2.
 
+<Ilustrasi nama="duaserver">Server kedua membagi beban, jadi mobil tidak menumpuk.</Ilustrasi>
+
 Berikut merupakan hasil rancangan dari model simulasi kasus 2.
 
 <Gambar src="/images/modul/simkom-2025-bab-4/g002.webp" w={898} h={474} lebar={345} alt="Gambar 4. 2 Model Simulasi Kasus 2">Gambar 4. 2 Model Simulasi Kasus 2 <small>(Sumber : Dokumentasi Pribadi)</small></Gambar>
@@ -116,6 +118,8 @@ Kasus 2 ini merupakan model alternatif dari kasus 1. Dalam analisisnya, dapat di
 ## 4.3 Kasus 3 : Antrian Bank
 
 Pada contoh kasus ini, kita akan belajar penggunaan atribut dalam model simulasi. Kasus antrian bank melibatkan 2 jenis pelayanan, yaitu transfer dan pembukaan rekening. Pelayanan transfer memiliki 3 <em>teller</em>, sedangkan pembukaan rekening hanya satu. Kedatangan nasabah berdistribusi eksponensial dengan rataan 60 detik. Probabilitas nasabah melakukan transfer adalah 0,75, sedangkan probabilitas nasabah melakukan pembukaan rekening adalah 0,25. Waktu pelayanan transfer berdistribusi uniform (300, 600) detik. Waktu pelayanan pembukaan rekening berdistribusi normal dengan rataan 900 detik dan standar deviasi 150 detik. Urutan pelayanan mengikuti aturan FIFO. Simulasikan sistem antrian bank tersebut selama 4 jam dan running sebanyak 3 kali replikasi.
+
+<Ilustrasi nama="bank">Tiap nasabah diberi atribut layanan, lalu diarahkan sesuai peluangnya.</Ilustrasi>
 
 <strong>Penyelesaian</strong>:
 
@@ -272,6 +276,8 @@ Simpan model simulasi tersebut.
 ## 4.4 Kasus 4 : Lini Produksi
 
 Kasus lini produksi melibatkan proses produksi dan perakitan sebuah produk. Sebuah perusahaan memproduksi produk X, yang mana produk X ini terdiri dari 2 <em>part</em> A dan 1 <em>part</em> B. <em>Part</em> A diproses di lini 1 melalui mesin 1 dan mesin 2. <em>Part</em> B diproses di lini 2 melalui mesin 3 dan mesin 4. Kedatangan bahan baku A yaitu konstan setiap 100 detik, sedangkan bahan baku B setiap 200 detik. Waktu proses tiap mesin dan biayanya yaitu:
+
+<Ilustrasi nama="lini">Perakitan baru berjalan setelah semua part-nya lengkap.</Ilustrasi>
 
 <ul>
 
@@ -445,6 +451,8 @@ Simpan model simulasi tersebut.
 
 Model ini merupakan simulasi dari mekanisme kanban. Kanban merupakan <em>tools</em> pada Sistem Produksi Toyota yang berbasis pada sistem tarik (<em>pull system</em>). Konsep sistem tarik mensyaratkan bahwa produksi dijalankan berdasarkan permintaan konsumen, sehingga dapat meminimasi <em>waste</em> berupa inventori. Pada model ini, permintaan atau pesanan konsumen akan dibangkitkan dengan mengikuti distribusi eksponensial dengan nilai rataan sebesar 300 detik. Kemudian permintaan akan menunggu untuk dipenuhi.
 
+<Ilustrasi nama="kanban">Permintaan bergerak ke belakang, barang bergerak ke depan.</Ilustrasi>
+
 Setelah permintaan datang, maka selanjutnya akan dilakukan proses produksi melalui dua mesin. Pada tahap pertama, proses permesinan memakan waktu 100 detik, sedangkan tahap kedua memakan waktu 150 detik. Setelah proses mesin 2 selesai, produk akan dikategorikan cacat (probabilitas 0,1) atau tidak cacat. Jika cacat, produk akan dibuang. Jika tidak cacat, produk akan dilanjutkan ke proses berikutnya. Tiap mesin memiliki <em>buffer</em> (antrian), di mana kapasitas maksimal tiap <em>buffer</em> adalah 3. Bila kapasitas <em>buffer</em> penuh maka proses produksi akan berhenti.
 
 Sebelum produk keluar dari sistem, produk akan melalui proses packing terlebih dahulu dengan waktu proses berdistribusi normal (60, 15). Pada mesin 1, terdapat penyimpanan bahan baku yang dengan <em>initial number</em> 50 unit. Jika bahan baku telah tersisa 35 unit, <em>warehouse</em> akan mendatangkan bahan baku sebanyak 20 unit ke penyimpanan tersebut. Simulasikan sistem produksi ini selama 8 jam dan 3 kali replikasi.
@@ -595,6 +603,8 @@ Simpan model simulasi tersebut.
 
 Kasus salon melibatkan penggunaan sumber daya (<em>resource</em>) yaitu kapster (pemangkas dan penata rambut). Kasus serupa juga berlaku pada kasus bengkel dengan <em>resource</em> montir, restoran dengan <em>resource</em> meja dan kursi, dan lain-lain. Pada kasus 6 ini, pelanggan memiliki perilaku <em>balking</em> dan <em>reneging</em>.
 
+<Ilustrasi nama="perilaku">Di kasus ini pelanggan bisa balking dan reneging.</Ilustrasi>
+
 Waktu kedatangan pelanggan berdistribusi uniform (600, 1800). Sebelum masuk ke antrian, pelanggan akan batal mengantri jika panjang antrian melebihi batas tertentu (<em>balking</em>). Batas tersebut berdistribusi uniform (5, 10). Jika kurang dari batas, pelanggan akan masuk ke antrian. Saat pelanggan menunggu di antrian, jika pelanggan tersebut sudah menunggu selama batas waktu tertentu, pelanggan tersebut akan keluar dari sistem tanpa mendapatkan pelayanan (<em>reneging</em>). Batas waktu tersebut berdistribusi uniform (900, 1800). Pelanggan akan mendapatkan pelayanan dengan disiplin antrian FIFO. Salon memiliki 3 kapster. Waktu pelayanan berdistribusi normal (1800, 500). Setelah mendapatkan pelayanan, pelanggan akan keluar dari sistem. Simulasikan sistem salon ini selama 8 jam dan 3 kali replikasi.
 
 <strong>Penyelesaian</strong>:
@@ -731,6 +741,8 @@ Simpan model simulasi tersebut.
 
 Kasus tukang fotokopi melibatkan <em>shutdown</em> sementara pada <em>server</em> karena adanya suatu gangguan. Kasus <em>shutdown server</em> juga dapat terjadi pada <em>maintenance</em> mesin dan jam istirahat. Tukang fotokopi beroperasi pada suatu perusahaan percetakan yang ramai. Tukang fotokopi beroperasi dari jam 8 pagi hingga jam 7 sore. Tukang fotokopi memiliki waktu istirahat dari jam 12 siang hingga jam 1 siang.
 
+<Ilustrasi nama="fotokopi">Selama istirahat server shutdown, dan tugas yang datang menunggu.</Ilustrasi>
+
 Waktu kedatangan tugas fotokopi berdistribusi uniform (1200, 2400) detik. Satu tugas fotokopi menghabiskan banyak kertas dan banyak waktu. Lama pengerjaan tugas fotokopi mengikuti distribusi normal (1800, 100). Sayangnya hidup tidak semulus itu. Mesin fotokopi dapat mengalami gangguan berupa kehabisan kertas, tinta atau <em>error</em>. Jarak antar gangguan memiliki distribusi normal (18000, 2000). Tukang fotokopi memerlukan waktu untuk mengatasi gangguan ini. Waktu yang diperlukan untuk mengatasi gangguan berdistribusi normal (1800, 150). Simulasikan sistem ini selama 9 jam dan 3 kali replikasi.
 
 <strong>Penyelesaian</strong>:
@@ -836,6 +848,8 @@ Simpan model simulasi tersebut.
 ## 4.8 Kasus 8 : <em>Roller Coaster</em>
 
 Kasus <em>roller coaster</em> melibatkan adanya <em>gate</em> dan <em>server</em> yang dapat melayani berberapa pelanggan sekaligus. <em>Gate</em> bertujuan untuk menghentikan aliran item pada sebuah model sampai kondisi tertentu terpenuhi. Kasus ini juga dapat dijumpai pada mesin atau wahana atau <em>server</em> yang dapat memproses berberapa item sekaligus dan tidak dapat diganggu gugat saat sedang melakukan pemrosesan.
+
+<Ilustrasi nama="coaster">Gate menahan item sampai syaratnya terpenuhi.</Ilustrasi>
 
 Waktu kedatangan pengunjung berdistribusi uniform real (30, 120). Pengunjung yang datang akan mengantri. Jumlah minimal orang untuk <em>roller coaster</em> beroperasi adalah 5 orang penumpang. Jika jumlah antrian belum mencapai 5, maka pengunjung harus menunggu hingga jumlah minimal orang terpenuhi. Kapasitas maksimal <em>roller coaster</em> adalah 10 orang. Waktu yang dibutuhkan <em>roller coaster</em> untuk berputar adalah 12,5 menit. Selama <em>roller coaster</em> berputar pengunjung tidak bisa naik ke wahana. Simulasikan sistem ini selama 8 jam dan 3 replikasi.
 

@@ -1,164 +1,166 @@
-# Setup & Context Guide — Website Lab DSS
+# Setup & konteks: Website Lab DSS
 
-Dokumen orientasi cepat untuk sesi baru. Baca file ini lebih dulu sebelum menjelajahi repo agar langsung paham arsitektur, desain aktif, skema konten, dan batasan proyek tanpa membaca ulang semuanya dari awal.
+Orientasi untuk memulai pekerjaan di repo ini. Baca ini dulu sebelum menjelajahi kode. Terakhir disesuaikan dengan kode: 20 Desember 2026.
 
----
+## 1. Mulai dari mana
 
-## 1. Ringkasan Proyek
+| Mau apa | Baca atau pakai |
+|---|---|
+| Mengubah isi: kegiatan, aslab, modul, kontak | `README.md` |
+| Mengubah tampilan apa pun | Skill `desain-dss`, lalu `DESIGN.md` |
+| Memahami struktur kode | Bagian 3 dan 4 di bawah |
+| Mencari siapa memakai apa | `graphify query "<pertanyaan>"` |
+| Tujuan produk dan penggunanya | `PRODUCT.md` |
+| Spesifikasi awal dan pertanyaan terbuka | `PRD-Website-Lab-DSS.md` |
 
-- **Produk:** Situs profil statis **Laboratorium Decision Support System (Lab DSS)**, Departemen Teknik Industri, Universitas Diponegoro (Lantai 4, Gedung TI, Tembalang).
-- **Stack:** Astro `7.5.2` (static site penuh, tanpa backend, tanpa database, tanpa login).
-- **Gerak:** `gsap` (hero, scroll, ilustrasi modul) dan `motion` (pindah tab, progres baca). Pintu masuknya `src/scripts/gerak.ts`.
-- **Modul web:** MDX lewat `@astrojs/mdx`, dicetak dari PDF oleh `scripts/modul_pdf.py` (pengaturan per dokumen di `scripts/modul_pdf.json`). `--cek` membandingkan kata hasil dengan PDF; terakhir 99,3-100% di 16 halaman, sisanya judul halaman dan keterangan "(Lanjutan)".
-- **Bahasa & Font:** TypeScript, CSS murni (`src/styles/global.css`), font lokal via `@fontsource-variable/archivo`, `@fontsource-variable/jetbrains-mono`, `@fontsource/carlito`.
-- **Sumber Kebenaran Lain:**
-  - `PRODUCT.md` — tujuan produk, persona, prinsip, bukti data yang sudah ada vs belum ada.
-  - `PRD-Website-Lab-DSS.md` — spesifikasi halaman, aturan modul PDF, pertanyaan terbuka (§12).
-  - `graphify-out/GRAPH_REPORT.md` & `graphify-out/graph.json` — codemap / knowledge graph dari `src/`.
-  - **Catatan penting:** `AUDIT-Desain.md` (17 Des 2026) adalah audit desain **fase lama** (konsep flowchart FigCraft). Desain aktif saat ini di kode sudah berevolusi ke konsep **"Meja Praktikum / Breadboard"** (`konsep/konsep-breadboard.html`).
-  - **Status codemap:** `graphify-out/` disegarkan 20 Des 2026, setelah redesign. Telusuri dengan `graphify query "<pertanyaan>"`. Segarkan dengan `graphify update src`, lalu pindahkan isi `src/graphify-out/` ke `graphify-out/`.
+Dokumen lama yang sudah tidak berlaku sebagai acuan desain: `AUDIT-Desain.md` (konsep flowchart) dan `konsep/konsep-breadboard.html` (versi awal breadboard).
 
----
+## 2. Ringkasan dan perintah
 
-## 2. Perintah Penting
+Situs profil statis Laboratorium Decision Support System, Teknik Industri Undip. Tidak ada backend, database, atau login.
+
+- **Kerangka:** Astro 7, TypeScript, CSS biasa. Butuh Node.js 22.23 atau lebih baru.
+- **Gerak:** `gsap` dan `motion`. GSAP diimpor lewat `src/scripts/gerak.ts`.
+- **Modul web:** MDX (`@astrojs/mdx`), dicetak dari PDF oleh `scripts/modul_pdf.py`.
+- **3D:** `three`, hanya dimuat di halaman simulasi (sekitar 147 KB setelah dikompres).
+- **Huruf:** Archivo, JetBrains Mono, Carlito. Semua dari `@fontsource`, tanpa server luar.
 
 ```bash
-npm run dev       # Jalankan server lokal Astro
-npm run build     # Validasi Zod semua konten + build statis ke dist/
-npm run preview   # Preview hasil build
+npm install       # sekali saja
+npm run dev       # http://localhost:4321
+npm run build     # validasi semua isi + bangun ke dist/
+npm run preview   # lihat hasil build
 ```
 
----
+Setelah mengubah `src/simulasi/rangkaian.ts`, jalankan `node scripts/cek_rangkaian.ts`. Skrip itu memeriksa tiap kaki komponen sampai ke pin yang benar.
 
-## 3. Sistem Desain Aktif ("Meja Praktikum" / Breadboard)
+Alat Python (hanya untuk modul dan ilustrasi): `pip install pymupdf pillow numpy`.
 
-Didefinisikan di `src/styles/global.css` (referensi visual: `konsep/konsep-breadboard.html`):
+```bash
+python scripts/modul_pdf.py <nama>          # PDF jadi halaman web (nama = entri di modul_pdf.json)
+python scripts/modul_pdf.py --cek           # bandingkan jumlah kata dengan PDF
+python scripts/modul_pdf.py --unduhan       # salinan PDF untuk diunduh, tanpa data pribadi
+python scripts/ilustrasi/modul.py <folder>  # sampul modul
+```
 
-- **Metafora visual:** Situs adalah papan breadboard yang menyala. Beranda dibuka dengan sinyal yang mengalir lewat lima stasiun praktikum sampai lampu keputusan, lalu latar menyala oranye. Pola lubang (`.holes`), rel daya (`.rail`), chip IC (`.ic`), kabel (`.jumper`), dan jendela alat (`.win`) tetap dipakai.
-- **Bidang warna penuh** menandai bagian: oranye = pembuka Beranda & Kegiatan, kuning = modul, warna alat = praktikum, hitam = lokasi & footer.
-- **Ilustrasi isometrik** di `public/images/ilustrasi/` dan lapisan papan hero di `public/images/papan/`. Digambar dengan kode (numpy + Pillow, tanpa model gambar) oleh skrip di `assets-src/ilustrasi/` yang butuh `claude-drawing-skill`. Koordinat kabel dan label hero ada di `src/data/papan.json`, dicetak bersama gambarnya.
-- **Aturan gerak:** keadaan akhir selalu ada di CSS, jadi halaman utuh tanpa JS. Semua gerak besar dilewati saat `prefers-reduced-motion`. Tidak ada animasi yang berulang terus; hero dan ilustrasi modul punya tombol putar ulang.
-- **Token warna (`:root`):**
-  - Papan & netral: `--board: #fafaf7`, `--board-2: #f1f0ec`, `--hole: #c9c7c1`, `--white: #fff`
-  - Teks: `--ink: #1c1b22`, `--ink-2: #3b3a44`, `--muted: #55536a` (kontras 7,1:1 di papan)
-  - Aksen brand: `--orange: #ed5e02` (aksi utama/kabel aktif — **selalu pakai teks `--ink` di atasnya, jangan teks putih kecil karena kontras putih di `#ed5e02` hanya 3,39:1**), `--orange-ink: #b84800` (teks/link oranye di papan, 5,2:1), `--yellow: #ecb705` (LED status saja, bukan teks)
-  - Rel daya: `--rail-red: #d9342b`, `--rail-blue: #2b59c3`
-  - Warna chip per praktikum (`src/data/alat.ts`):
-    - Logika Pemrograman (Python): `--c-logpem: #1e1d26`
-    - Internet of Things (Arduino): `--c-iot: #007a82` (hijau Arduino digelapkan supaya teks putih ≥ 4,5:1)
-    - Simulasi Komputer: `--c-sim: #3b5b7a`
-    - Proyek Teknik Industri (Odoo): `--c-pti: #714b67`
-    - VBA (Excel): `--c-vba: #107c41`
-- **Tipografi:**
-  - Heading (`h1`–`h4`): `Archivo Variable` condensed (`font-stretch: 78%–82%`, `font-weight: 900`).
-  - Body: `Archivo Variable` `17px`.
-  - Kode & serial monitor: `JetBrains Mono Variable` (`--mono`).
-  - Sheet Excel (`Workbook`): `Carlito` (`--sheet`).
-- **Radius standar:** `--r: 4px` (jendela `.win`: `6px`).
-- **Loader resmi:** `src/components/PageLoader.astro` adalah animasi logo spiral buatan pengelola, tampil sekali per sesi (`sessionStorage` `dss-loader-seen` di `Base.astro`). **Jangan dihapus atau diubah tanpa diminta.**
+`scripts/ilustrasi/` juga butuh `claude-drawing-skill` terpasang di `~/.claude/skills/`.
 
----
-
-## 4. Peta Struktur Folder & File
+## 3. Peta folder
 
 ```text
-Website DSS/
-├── astro.config.mjs            # SITE_URL, sitemap/robots, pencetak lapisan kartu
+├── CLAUDE.md                   # Aturan singkat untuk Claude; dibaca otomatis
+├── DESIGN.md                   # Aturan desain
+├── README.md                   # Panduan aslab: mengubah isi situs
+├── .claude/skills/desain-dss/  # Alur + bundle skill desain, cek.js, cek-kabel.js
+├── astro.config.mjs            # MDX, sitemap, saring-modul, pencetak lapisan kartu
+├── scripts/
+│   ├── modul_pdf.py + .json    # PDF modul jadi halaman; pengaturan tiap PDF
+│   ├── ilustrasi/              # Penggambar isometrik
+│   │   ├── gambar.py           #   sampul kegiatan + objek dasar (papan, LED, laptop, orang)
+│   │   ├── papan_hero.py       #   papan hero berlapis + src/data/papan.json
+│   │   ├── adegan.py           #   ikon praktikum dan alur modul
+│   │   └── modul.py            #   sampul modul
+│   ├── cek_rangkaian.ts        # Pemeriksa sambungan kabel simulator
+│   └── lapisan-kartu.mjs       # Lapisan foto kartu anggota
 ├── src/
-│   ├── content.config.ts       # Skema Zod untuk 7 Astro Content Collections
-│   ├── modul.ts                # Gabungan modul.json + versi baca MDX; menyaring yang belum disetujui
-│   ├── sampul.ts               # Sampul kegiatan: foto atau ilustrasi per kategori
-│   ├── scripts/gerak.ts        # GSAP + ScrollTrigger + cek reduced motion
-│   ├── i18n.ts                 # Kamus ID/EN, helper t(), href(), pick(), daftar enPages
-│   ├── styles/global.css       # Token warna, breadboard, rail, chip IC, window, utilitas
-│   ├── layouts/Base.astro      # Shell HTML, meta/hreflang, PageLoader, Header, Footer, observer jumper
-│   ├── views/                  # Template halaman bilingual (dipakai pages/ dan pages/en/)
-│   │   ├── Home.astro          # BoardHero, AlurPraktikum, PanggungAlat (5 jendela alat), kegiatan terbaru, ModulTeaser, orang, lokasi
-│   │   ├── Tentang.astro       # Profil lab, visi-misi, layanan, bidang, struktur divisi
-│   │   ├── Dosen.astro         # Grid kartu profil 8 dosen (AnggotaCard)
-│   │   ├── DosenDetail.astro   # Detail 1 dosen (profil window + facts + publikasi)
-│   │   ├── Riset.astro         # Bidang keilmuan, topik riset, tabel publikasi
-│   │   ├── Praktikum.astro     # 5 chip besar praktikum + AlurPraktikum + ModulSheet arsip modul
-│   │   ├── Fasilitas.astro     # SerialMonitor fasilitas, software, peminjaman ruang, foto gedung
-│   │   └── Kontak.astro        # SerialMonitor sosmed/email + alamat & Google Maps
-│   ├── pages/                  # Routing Astro (ID di root, EN di pages/en/)
-│   │   ├── index.astro, tentang.astro, riset.astro, fasilitas.astro, kontak.astro
-│   │   ├── dosen/index.astro, dosen/[slug].astro
-│   │   ├── praktikum/index.astro, praktikum/[slug].astro
-│   │   ├── kegiatan/index.astro, kegiatan/[slug].astro   # ID only
-│   │   ├── modul/index.astro, modul/[slug].astro         # ID only: rak modul & halaman baca
-│   │   ├── asisten.astro                                 # ID only (5 divisi, 22 kartu AnggotaCard)
-│   │   ├── rekrutmen.astro                               # ID only (status oprec dari site.json)
-│   │   └── en/...                                        # Mirror EN untuk: /, tentang, dosen, dosen/[slug], riset, praktikum, fasilitas, kontak
+│   ├── content.config.ts       # Skema Zod untuk 8 koleksi
+│   ├── i18n.ts                 # Kamus ID/EN, href(), pick(), daftar enPages
+│   ├── modul.ts                # Modul yang boleh tampil, rak modul, sampul modul
+│   ├── sampul.ts               # Sampul kegiatan: foto, atau ilustrasi per kategori
+│   ├── foto-anggota.ts         # Mencari foto anggota dari nama file
+│   ├── scripts/gerak.ts        # GSAP, ScrollTrigger, cek gerak dikurangi
+│   ├── simulasi/               # Simulator Arduino 3D: rangkaian (data), sketsa (logika), model dan panggung (Three.js)
+│   ├── ilustrasi/              # Ilustrasi bergerak di modul, satu file per praktikum; alat.ts = alat gambar dan geraknya
+│   ├── styles/global.css       # Token dan kelas bersama
+│   ├── layouts/Base.astro      # Kerangka HTML, meta, loader, header, footer
+│   ├── views/                  # Isi halaman dua bahasa
+│   ├── pages/                  # Alamat halaman (ID di akar, EN di pages/en/)
 │   ├── components/
-│   │   ├── Header.astro, Footer.astro, PageHead.astro, PageLoader.astro
-│   │   ├── BoardHero.astro, AlurPraktikum.astro, PanggungAlat.astro, KegiatanCard.astro, ModulSheet.astro
-│   │   ├── modul/               # Ilustrasi (GSAP), Catatan, ModulTeaser
-│   │   ├── AnggotaCard.astro    # Kartu dosen/aslab berlapis; efek blur & bayangan dicetak scripts/lapisan-kartu.mjs, jangan pakai filter CSS
-│   │   ├── InstagramGrid.astro  # Embed IG di /kegiatan, skrip dimuat saat hampir terlihat
-│   │   ├── tools/              # PyWindow, SerialMonitor, SimWorksheet, OdooProject, OdooWindow, Workbook, Vbe, GanttChart
-│   │   └── [LEGACY / TIDAK DIPAKAI]: HeroFlow.astro
-│   ├── content/                # Markdown collections (dikelola aslab)
-│   │   ├── dosen/*.md          # 8 file dosen (1 kepala lab + 7 dosen ahli)
-│   │   ├── praktikum/*.md      # 5 praktikum (baru Logpem yang punya daftar materi 3 modul)
-│   │   ├── modul/*.mdx         # 16 halaman modul dari 5 PDF, satu file per modul/bab
-│   │   └── kegiatan/*.md       # 6 artikel kegiatan dari caption IG asli
-│   └── data/                   # JSON/TS data (dikelola aslab)
-│       ├── alat.ts             # Mapping slug praktikum -> nama pendek, alat, warna chip
-│       ├── asisten.json        # Periode 2026/2027, 5 divisi, 22 anggota
-│       ├── profil.json         # Tagline, profil, bidang, fasilitas, layanan (visi/misi/riset masih kosong)
-│       ├── site.json           # Nama lab, alamat, sosmed (@labdss.undip), status oprec, link form
-│       ├── instagram.json      # 6 URL post/reel IG pilihan
-│       ├── modul.json          # 5 PDF modul; `disetujui_oleh` kosong = tidak ikut terbit
-│       └── publikasi.json      # Daftar publikasi (masih [])
+│   │   ├── BoardHero, AlurPraktikum, PanggungAlat, KegiatanCard   # Beranda dan kegiatan
+│   │   ├── ContohModul                  # Contoh asli dari modul di jendela alat; Beranda dan halaman praktikum
+│   │   ├── AnggotaCard, ModulSheet, InstagramGrid
+│   │   ├── Header, Footer, PageHead, PageLoader
+│   │   ├── modul/              # Gambar, Catatan, Ilustrasi, ModulTeaser
+│   │   ├── tools/              # Jendela Python, sensor Arduino, Serial Monitor, ExtendSim, Odoo, Excel, VBE, Gantt
+│   │   └── HeroFlow            # Tidak dipakai, sisa versi lama
+│   ├── content/                # dosen, praktikum, kegiatan (.md), modul (.mdx)
+│   └── data/                   # asisten, modul, site, profil, instagram, publikasi, papan (.json), alat.ts, contoh.ts
 ├── public/
-│   ├── favicon.svg
-│   └── images/
-│       ├── logo-dss.svg        # Logo resmi Lab DSS
-│       ├── foto/               # gedung-ti.webp, divisi-a.webp, divisi-c.webp
-│       └── icons/              # instagram.svg, tiktok.svg, youtube.svg
-└── assets-src/                 # [GITIGNORED] Foto mentah Drive (berisi data pribadi aslab)
+│   ├── modul/                  # PDF unduhan, sudah bersih dari data pribadi
+│   └── images/                 # foto, icons, ilustrasi, papan, modul
+├── modul-praktikum/            # [TIDAK DI GIT] PDF asli; sebagian memuat NIM dan email
+├── assets-src/                 # [TIDAK DI GIT] Foto mentah, modul yang tidak dirilis
+└── graphify-out/               # [TIDAK DI GIT] Graf kode
 ```
 
----
+### Halaman
 
-## 5. Skema Konten (`src/content.config.ts`)
+| Alamat | File | Bahasa |
+|---|---|---|
+| `/` | `views/Home.astro` | ID + EN |
+| `/tentang`, `/dosen`, `/dosen/[slug]`, `/riset`, `/praktikum`, `/fasilitas`, `/kontak` | `views/` | ID + EN |
+| `/praktikum/[slug]` | `pages/praktikum/[slug].astro` | ID |
+| `/praktikum/internet-of-things/simulasi` | `pages/praktikum/internet-of-things/simulasi.astro` | ID |
+| `/kegiatan`, `/kegiatan/[slug]` | `pages/kegiatan/` | ID |
+| `/modul`, `/modul/[slug]` | `pages/modul/` | ID |
+| `/asisten`, `/rekrutmen` | `pages/` | ID |
 
-Semua konten divalidasi Zod saat `astro build`:
+## 4. Isi dan skema
 
-| Koleksi | Sumber | Field Utama | Status Data Saat Ini |
-|---|---|---|---|
-| `dosen` | `src/content/dosen/*.md` | `nama`, `panggilan`, `peran` (`kepala`\|`dosen`), `jabatan`, `jabatan_en`, `keahlian[]`, `bio`, `bio_en`, `email?`, `scholar?`, `sinta?`, `scopus?`, `urutan` | 8 dosen terisi `nama`, `panggilan`, `peran`, `jabatan`, `urutan`. Field detail (`keahlian`, `bio`, `email`, tautan) masih kosong/dikomentari. Foto dicari dari nama file di `src/assets/anggota/` (lihat `src/foto-anggota.ts`). |
-| `asisten` | `src/data/asisten.json` | `periode`, `aktif`, `divisi[{ nama, tugas, instagram?, anggota[{ nama, panggilan, jabatan, angkatan?, email?, line?, instagram? }] }]` | 1 periode (`2026/2027`), 5 divisi dan 22 anggota terisi (nama, panggilan, jabatan, angkatan, email, ID LINE, instagram). Email dan ID LINE ditampilkan atas persetujuan 22 aslab, menurut pengelola (20 Des 2026). |
-| `praktikum` | `src/content/praktikum/*.md` | `nama`, `nama_en`, `singkatan?`, `semester?`, `deskripsi`, `deskripsi_en`, `dosen[]`, `tools[]`, `materi[]`, `urutan` | 5 praktikum terisi; baru `logika-pemrograman` yang punya `materi` (Modul 1–3). |
-| `kegiatan` | `src/content/kegiatan/*.md` | `judul`, `tanggal`, `kategori`, `ringkasan`, `cover?`, `galeri[]`, `instagram?` | 6 artikel terisi dari post IG asli. |
-| `modul` | `src/data/modul.json` | `praktikum`, `tahun`, `judul`, `file` (`/modul/*.pdf`), `disetujui_oleh` | 5 modul, semua terbit (izin dikonfirmasi pengelola 20 Des 2026; nama dosennya belum dicatat). Kalau `disetujui_oleh` kosong, `astro.config.mjs` (`saring-modul`) membuang PDF dan gambarnya dari `dist/`. |
-| `bacaan` | `src/content/modul/*.mdx` | `judul`, `praktikum`, `pdf` (id di `modul.json`), `nomor`, `ringkasan`, `halaman` | 16 halaman. Sampulnya `public/images/ilustrasi/modul-*.webp`. |
-| `publikasi` | `src/data/publikasi.json` | `judul`, `penulis`, `tahun`, `venue`, `url?`, `dosen[]` | Masih `[]`. |
-| `instagram` | `src/data/instagram.json` | `url` (`https://www.instagram.com/(p|reel)/.../`), `beranda` | 6 post/reel terisi (3 `beranda: true`). |
+Semua isi divalidasi saat build. Isi yang salah format menggagalkan build, jadi situs yang sedang tayang tidak ikut rusak.
 
----
+| Koleksi | Sumber | Status |
+|---|---|---|
+| `dosen` | `src/content/dosen/*.md` | 8 dosen. Keahlian, bio, dan tautan masih kosong |
+| `asisten` | `src/data/asisten.json` | 5 divisi, 22 aslab, lengkap dengan email, ID LINE, dan Instagram |
+| `praktikum` | `src/content/praktikum/*.md` | 5 praktikum. Daftar materi baru ada di Logpem |
+| `kegiatan` | `src/content/kegiatan/*.md` | 6 kegiatan. Belum ada foto, masih memakai ilustrasi |
+| `modul` | `src/data/modul.json` | 5 PDF, semuanya terbit |
+| `bacaan` | `src/content/modul/*.mdx` | 16 halaman: Logpem 3, IoT 3, Simkom 4, VBA 5, PTI 1 |
+| `publikasi` | `src/data/publikasi.json` | Kosong |
+| `instagram` | `src/data/instagram.json` | 6 post |
 
-## 6. Aturan & Batasan Wajib (Jangan Dilanggar)
+**Modul:** `disetujui_oleh` yang kosong membuat modul itu hanya terlihat di `npm run dev`. Saat build, `saring-modul` di `astro.config.mjs` membuang halaman, gambar, dan PDF-nya.
 
-1. **Jangan mengarang fakta atau data dummy permanen.** Semua data harus dari sumber resmi lab (`@labdss.undip`, dosen, atau aslab). Bila data belum ada (bio, foto, publikasi, modul, anggota), tampilkan empty state yang jujur (`.empty-note` / `.void`).
-2. **Privasi ketat:** Folder `assets-src/` memuat foto pribadi dari Drive dan sengaja ada di `.gitignore`. Jangan salin ke `public/` atau menampilkan foto/nama aslab tanpa konfirmasi izin. **Jangan pernah** mencantumkan NIM, nomor HP, atau data pribadi sensitif. PDF asli di `modul-praktikum/` (gitignored) memuat NIM, email, dan ID Line; jangan salin langsung ke `public/`.
-3. **Bilingual (ID + EN):**
-   - Halaman tetap wajib tetap mendukung `lang: 'id' | 'en'` lewat `src/views/` + `src/i18n.ts` (`enPages`: `/`, `/tentang`, `/dosen`, `/dosen/[slug]`, `/riset`, `/praktikum`, `/fasilitas`, `/kontak`).
-   - Halaman `/kegiatan`, `/modul`, `/praktikum/[slug]`, `/asisten`, `/rekrutmen` saat ini ID-only.
-4. **Ramah aslab non-developer:** Perubahan konten idealnya cukup mengedit file di `src/content/` atau `src/data/` tanpa menyentuh file `.astro`.
-5. **Aksesibilitas WCAG 2.1 AA:** Kontras teks ≥ 4,5:1, navigasi keyboard + `:focus-visible`, target sentuh ≥ 44px, hormati `prefers-reduced-motion`.
-6. **Perhatian saat mengubah komponen:** Komponen `HeroFlow.astro` saat ini **tidak di-import di mana pun** (sisa iterasi pra-Breadboard).
+**Halaman modul dicetak dari PDF.** Suntingan tangan di file `.mdx` tertimpa kalau dicetak ulang. Untuk perbaikan yang harus bertahan, pakai `ganti` atau `sisip` di `scripts/modul_pdf.json`. `sisip` berisi `[judul sub bab, isi]`. Awali dengan `~` kalau sub babnya baris di dalam daftar, misalnya `"~PIR Sensor"`.
 
----
+## 5. Batasan
 
-## 7. Hal yang Masih Terbuka / Belum Diputuskan
+1. **Jangan mengarang fakta.** Data yang belum ada tampil sebagai kosong yang jujur.
+2. **Privasi.** Tidak ada NIM atau nomor HP. Nama, foto, dan kontak hanya dengan izin. Repo ini publik, jadi semua yang di-commit bisa dibaca siapa pun, termasuk riwayatnya.
+3. **PDF modul** tidak pernah disalin langsung dari `modul-praktikum/`. Selalu lewat `--unduhan`.
+4. **Dua bahasa.** Perubahan di `src/views/` harus mengisi teks ID dan EN.
+5. **Ramah aslab.** Perubahan isi cukup lewat `src/content/` dan `src/data/`.
+6. **Aksesibilitas WCAG 2.1 AA.** Rinciannya di `DESIGN.md`.
+7. **Loader logo** (`PageLoader.astro`) buatan pengelola. Jangan diubah tanpa diminta.
 
-- Domain & hosting. Kode di https://github.com/DSSLaboratory/websitedss (publik); push ke `main` otomatis dipasang ke https://lab-dss.vercel.app (akun Vercel lab, tim `dss`, proyek `lab-dss`). Dibuka untuk umum sejak 20 Desember 2026; pratinjau cabang selain `main` hanya bisa dibuka akun lab. `SITE_URL` sekarang berisi alamat itu; ganti kalau sudah punya domain sendiri (lihat README).
-- Email resmi lab, URL YouTube & LinkedIn, link Google Form peminjaman ruang & oprec (`src/data/site.json`).
-- Visi-misi resmi, kapasitas lab, spesifikasi PC, jam operasional, topik riset (`src/data/profil.json`).
-- Data lengkap profil 8 dosen (keahlian, bio, email, Scholar/SINTA/Scopus).
-- Persetujuan 8 dosen dan 22 aslab untuk nama, foto, dan akun Instagram pribadi sebelum situs online.
-- Konfirmasi divisi pengelola Praktikum Proyek Teknik Industri & VBA (saat ini hanya Logpem, IoT, Simkom yang disebut di `Development & Practicum`).
-- Nama dosen penyetuju tiap modul, untuk mengganti "Dikonfirmasi pengelola lab" di `src/data/modul.json`.
-- Keputusan pengelola 20 Des 2026: dari PDF PTI hanya Modul 10 (ERP) yang milik Lab DSS. Untuk Logpem hanya Modul Pembelajaran 2025/2026 yang dirilis; modul praktikum 2026 (REG dan IUP) tidak.
+## 6. Menerbitkan
+
+- Repo: https://github.com/DSSLaboratory/websitedss
+- Push ke `main` otomatis dipasang ke https://lab-dss.vercel.app dalam beberapa menit (Vercel, tim `dss`, proyek `lab-dss`).
+- Cabang lain mendapat pratinjau yang hanya bisa dibuka akun Vercel lab.
+- Alamat situs diatur lewat variabel `SITE_URL` di Vercel.
+
+Graf kode disegarkan setelah perubahan besar: `graphify update src`, lalu salin isi `src/graphify-out/` ke `graphify-out/`.
+
+## 7. Keputusan pengelola
+
+- **20 Des 2026:** situs dibuka untuk umum.
+- **20 Des 2026:** dari PDF PTI hanya Modul 10 (ERP) yang milik Lab DSS.
+- **20 Des 2026:** untuk Logpem hanya Modul Pembelajaran 2025/2026 yang dirilis. Modul praktikum 2026 (REG dan IUP) tidak.
+- **20 Des 2026:** 22 aslab mengizinkan email dan ID LINE ditampilkan, dan kelima modul boleh terbit. Keduanya menurut pengelola.
+
+## 8. Yang masih terbuka
+
+- Nama dosen penyetuju tiap modul. Sementara tertulis "Dikonfirmasi pengelola lab".
+- Ketidakcocokan di modul IoT 2025, perlu dikonfirmasi penyusunnya. Simulator memakai versi yang bekerja:
+  - Stepper (Modul 1): panduan menulis pin 9 ke IN3 dan pin 10 ke IN2, padahal sketch sudah menukar urutannya. Yang benar pin 8–11 ke IN1–IN4.
+  - Push button (Modul 2): teks memakai resistor pull-down ke 5V, sketch memakai `INPUT_PULLUP` dan membaca 0 saat ditekan. Tombolnya harus ke GND.
+  - Sensor suhu (Modul 2): disebut LM35, tetapi rumus dan gambarnya untuk TMP36.
+  - Servo (Modul 1): `int kondisi` dideklarasikan di dalam `setup()`, jadi sketch tidak bisa dikompilasi.
+- Foto kegiatan untuk mengganti ilustrasi. Foto bersama 22 aslab sudah ada (`public/images/foto/aslab-bersama.webp`).
+- Profil 8 dosen: keahlian, bio, email, Scholar, SINTA, Scopus.
+- Visi-misi resmi, topik riset, publikasi, kapasitas ruang, spesifikasi PC, jam operasional.
+- Email resmi lab, YouTube, LinkedIn, formulir peminjaman ruang dan rekrutmen.
+- Divisi pengelola praktikum PTI dan VBA.
+- Domain sendiri.

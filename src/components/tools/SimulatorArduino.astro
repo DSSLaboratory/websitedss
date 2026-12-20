@@ -1,0 +1,728 @@
+---
+/**
+ * Simulator rangkaian Arduino 3D. Data rangkaian di src/simulasi/rangkaian.ts, model 3D dimuat belakangan.
+ * Pilihan, keterangan, sketch, dan daftar sambungan sudah ada di HTML, jadi tetap terbaca tanpa WebGL.
+ */
+import { namaPin, rangkaian, sambungan, tulisOhm } from '../../simulasi/rangkaian';
+import { warnaiIno } from '../../simulasi/warnai';
+import { semuaBacaan, sebutan } from '../../modul';
+
+const modul = Object.fromEntries((await semuaBacaan()).map((b) => [b.id, sebutan(b)]));
+const baris = (r: (typeof rangkaian)[number]) =>
+  sambungan(r).map((s) => ({
+    nama: s.nama,
+    kaki: s.kaki,
+    ke:
+      [...s.pin.map(namaPin), ...s.lewat.map((l) => `${namaPin(l.pin)} lewat resistor ${tulisOhm(l.ohm)}`)].join(' dan ') ||
+      (s.kaki.startsWith('COM') ? 'Terhubung ke COM di dalam komponen' : 'Tidak dipakai'),
+  }));
+const AWAL = rangkaian[0].id;
+---
+
+<div class="win sim" data-simulator>
+  <div class="win__bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    Simulator rangkaian
+    <span class="uno">Arduino Uno</span>
+  </div>
+
+  <div class="rangka">
+    <div class="pilih">
+      <label class="ringkas">
+        <span>Rangkaian</span>
+        <select data-pilih>
+          {(['Input', 'Output'] as const).map((a) => (
+            <optgroup label={a}>{rangkaian.filter((r) => r.arah === a).map((r) => <option value={r.id}>{r.nama}</option>)}</optgroup>
+          ))}
+        </select>
+      </label>
+      <div class="daftar">
+        {(['Input', 'Output'] as const).map((a) => (
+          <div role="group" aria-label={a}>
+            <p>{a}</p>
+            {rangkaian.filter((r) => r.arah === a).map((r) => <button type="button" data-ke={r.id} aria-pressed={r.id === AWAL ? 'true' : 'false'}>{r.nama}</button>)}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="layar">
+      <div class="kanvas" data-kanvas role="img" aria-label="Model 3D rangkaian. Daftar sambungannya ada di tab Sambungan.">
+        <p class="status" data-status>Memuat model 3D…</p>
+      </div>
+      <div class="bawah">
+      <p class="sorot" data-sorot aria-live="polite">Ketuk komponen atau kabel untuk melihat sambungannya.</p>
+      <div class="pandang" role="group" aria-label="Sudut pandang">
+        <button type="button" data-pandang="kiri" aria-label="Putar ke kiri"><svg viewBox="0 0 20 20"><path d="M4 10a6 6 0 1 0 2-4.5M6 2v4h4"></path></svg></button>
+        <button type="button" data-pandang="kanan" aria-label="Putar ke kanan"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2-4.5M14 2v4h-4"></path></svg></button>
+        <button type="button" data-pandang="besar" aria-label="Perbesar"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"></path></svg></button>
+        <button type="button" data-pandang="kecil" aria-label="Perkecil"><svg viewBox="0 0 20 20"><path d="M4 10h12"></path></svg></button>
+        <button type="button" data-pandang="atas">Atas</button>
+        <button type="button" data-pandang="awal">Reset</button>
+      </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="jalan">
+        <button class="mulai" type="button" data-mulai disabled>Mulai simulasi</button>
+        {rangkaian.map((r) => {
+          const k = r.kontrol;
+          return k && (
+            <div class="kontrol" data-untuk={r.id} hidden={r.id !== AWAL}>
+              {k.jenis === 'geser' ? (
+                <label>
+                  <span>{k.label}<output data-nilai>{k.awal}{k.satuan}</output></span>
+                  <input type="range" min={k.min} max={k.max} step={k.langkah ?? 1} value={k.awal} data-kunci={k.kunci} data-satuan={k.satuan} disabled />
+                </label>
+              ) : (
+                <button type="button" data-aksi={k.jenis} data-kunci={k.kunci} aria-pressed={k.jenis === 'suara' ? 'false' : undefined} disabled>{k.label}</button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <div class="keluaran" data-jenis={rangkaian[0].keluaran}>
+        <p data-judul>Pin Arduino</p>
+        <pre data-keluaran>Simulasi belum berjalan.</pre>
+      </div>
+      {rangkaian.map((r) => (
+        <div class="ket" data-untuk={r.id} hidden={r.id !== AWAL}>
+          <h2>{r.nama}</h2>
+          <p>{r.ket}</p>
+          {r.catatan && <p class="catatan">{r.catatan}</p>}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="rinci">
+    <div class="tab" role="tablist" aria-label="Rincian rangkaian">
+      <button type="button" role="tab" id="tab-sambungan" aria-controls="isi-sambungan" aria-selected="true">Sambungan</button>
+      <button type="button" role="tab" id="tab-kode" aria-controls="isi-kode" aria-selected="false" tabindex="-1">Sketch</button>
+    </div>
+    <div id="isi-sambungan" role="tabpanel" aria-labelledby="tab-sambungan">
+      {rangkaian.map((r) => (
+        <table data-untuk={r.id} hidden={r.id !== AWAL}>
+          <thead><tr><th scope="col">Komponen</th><th scope="col">Kaki</th><th scope="col">Ke Arduino</th></tr></thead>
+          <tbody>
+            {baris(r).map((b, i, semua) => (
+              <tr class:list={[semua[i - 1]?.nama !== b.nama && 'baru']}>
+                <td>{semua[i - 1]?.nama !== b.nama && b.nama}</td>
+                <td>{b.kaki}</td>
+                <td>{b.ke}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+    </div>
+    <div id="isi-kode" role="tabpanel" aria-labelledby="tab-kode" hidden>
+      {rangkaian.map((r) => (
+        <div data-untuk={r.id} hidden={r.id !== AWAL}>
+          <pre class="ino">{warnaiIno(r.kode).map((l) => <span class="l" set:html={l || ' '} />)}</pre>
+          {modul[r.modul] && <p class="asal">Diringkas dari <a class="link" href={`/modul/${r.modul}`}>{modul[r.modul]} praktikum IoT</a></p>}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  import { namaPin, rangkaian, sambungan, tulisOhm } from '../../simulasi/rangkaian';
+  import { Papan } from '../../simulasi/sketsa';
+  import { tenang } from '../../scripts/gerak';
+
+  document.querySelectorAll<HTMLElement>('[data-simulator]').forEach((win) => {
+    const $ = <T extends HTMLElement>(s: string) => win.querySelector<T>(s)!;
+    const $$ = <T extends HTMLElement>(s: string) => [...win.querySelectorAll<T>(s)];
+    const status = $('[data-status]');
+    const mulai = $<HTMLButtonElement>('[data-mulai]');
+    const keluaran = $('[data-keluaran]');
+    const sorot = $('[data-sorot]');
+    const pilih = $<HTMLSelectElement>('[data-pilih]');
+    const PETUNJUK = sorot.textContent!;
+
+    let r = rangkaian[0];
+    let papan = new Papan(r.id, {});
+    let panggung: Awaited<ReturnType<typeof siapkan>> | null = null;
+
+    // ---------- Suara buzzer: hanya setelah tombolnya ditekan ----------
+    let audio: { ctx: AudioContext; gain: GainNode } | null = null;
+    const bunyi = () => {
+      if (!audio) return;
+      const keras = papan.jalan && papan.nada > 0 && papan.masuk.suara ? 0.04 : 0;
+      audio.gain.gain.setTargetAtTime(keras, audio.ctx.currentTime, 0.005);
+    };
+    const siapkanSuara = () => {
+      if (audio) return;
+      const ctx = new AudioContext();
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      const osc = ctx.createOscillator();
+      osc.type = 'square';
+      osc.frequency.value = 1000;
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      audio = { ctx, gain };
+    };
+
+    // ---------- Keluaran ----------
+    let terakhir = '';
+    const tampilkan = () => {
+      let teks = 'Simulasi belum berjalan.';
+      if (papan.jalan) {
+        if (r.keluaran === 'serial') teks = papan.serial.join('\n');
+        else if (r.keluaran === 'lcd') teks = papan.lcd.join('\n');
+        else {
+          const pin = r.kabel.filter((k) => /^D\d/.test(k.dari)).map((k) => +k.dari.slice(1)).sort((a, b) => a - b);
+          teks = pin
+            .map((p) => {
+              const isi = r.id === 'servo' ? `${papan.sudut}°` : r.id === 'buzzer' && papan.nada ? `${papan.nada} Hz` : papan.pin[p] ? 'HIGH' : 'LOW';
+              return `${namaPin(p < 0 ? '' : `D${p}`).padEnd(7)}: ${isi}`;
+            })
+            .concat(r.kabel.some((k) => k.dari === 'A0') ? [`${'A0'.padEnd(7)}: ${papan.analog}`] : [])
+            .join('\n');
+        }
+      }
+      if (teks !== terakhir) keluaran.textContent = terakhir = teks;
+      bunyi();
+    };
+
+    const jalankan = (ya: boolean) => {
+      if (ya) papan.mulai();
+      else papan.berhenti();
+      mulai.textContent = ya ? 'Hentikan simulasi' : 'Mulai simulasi';
+      mulai.classList.toggle('is-jalan', ya);
+      tampilkan();
+      panggung?.segarkan();
+    };
+    const pastikanJalan = () => papan.jalan || jalankan(true);
+
+    const ganti = (id: string) => {
+      r = rangkaian.find((x) => x.id === id) ?? rangkaian[0];
+      const k = r.kontrol;
+      papan.berhenti();
+      papan = new Papan(r.id, k ? { [k.kunci]: k.awal } : {});
+      $$('[data-untuk]').forEach((e) => (e.hidden = e.dataset.untuk !== r.id));
+      $$('[data-ke]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ke === r.id)));
+      pilih.value = r.id;
+      const geser = $<HTMLInputElement>(`[data-untuk="${r.id}"] input`);
+      if (geser && k) {
+        geser.value = String(k.awal);
+        nilai(geser);
+      }
+      $$('[data-aksi="suara"]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      $('[data-judul]').textContent = { serial: 'Serial Monitor', lcd: 'Tampilan LCD', pin: 'Pin Arduino' }[r.keluaran];
+      $('.keluaran').dataset.jenis = r.keluaran;
+      sorot.textContent = PETUNJUK;
+      panggung?.muat(r, papan);
+      jalankan(false);
+    };
+    const nilai = (i: HTMLInputElement) => {
+      const t = `${i.value.replace('.', ',')}${i.dataset.satuan}`;
+      i.closest('label')!.querySelector('output')!.textContent = t;
+      i.setAttribute('aria-valuetext', t);
+    };
+
+    const tekan = (ya: boolean) => {
+      if (ya) pastikanJalan();
+      papan.masuk.tekan = ya ? 1 : 0;
+      panggung?.segarkan();
+    };
+
+    // ---------- Kendali ----------
+    mulai.addEventListener('click', () => jalankan(!papan.jalan));
+    $$('[data-ke]').forEach((b) => b.addEventListener('click', () => pindah(b.dataset.ke!)));
+    pilih.addEventListener('change', () => pindah(pilih.value));
+    const pindah = (id: string) => {
+      ganti(id);
+      history.replaceState(null, '', `#${id}`);
+    };
+    $$<HTMLInputElement>('input[type="range"]').forEach((i) =>
+      i.addEventListener('input', () => {
+        papan.masuk[i.dataset.kunci!] = i.valueAsNumber;
+        nilai(i);
+        pastikanJalan();
+        panggung?.segarkan();
+      }),
+    );
+    $$<HTMLButtonElement>('[data-aksi]').forEach((b) => {
+      const jenis = b.dataset.aksi;
+      if (jenis === 'picu')
+        b.addEventListener('click', () => {
+          pastikanJalan();
+          panggung?.lewat();
+        });
+      if (jenis === 'suara')
+        b.addEventListener('click', () => {
+          siapkanSuara();
+          papan.masuk.suara = papan.masuk.suara ? 0 : 1;
+          b.setAttribute('aria-pressed', String(!!papan.masuk.suara));
+          if (papan.masuk.suara) pastikanJalan();
+          bunyi();
+        });
+      if (jenis === 'tahan') {
+        b.addEventListener('pointerdown', () => tekan(true));
+        ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((e) => b.addEventListener(e, () => papan.masuk.tekan && tekan(false)));
+        b.addEventListener('keydown', (e) => [' ', 'Enter'].includes(e.key) && !e.repeat && (e.preventDefault(), tekan(true)));
+        b.addEventListener('keyup', (e) => [' ', 'Enter'].includes(e.key) && tekan(false));
+        b.addEventListener('contextmenu', (e) => e.preventDefault());
+      }
+    });
+    const pandang: Record<string, () => void> = {
+      kiri: () => panggung?.putar(-30),
+      kanan: () => panggung?.putar(30),
+      besar: () => panggung?.perbesar(1.3),
+      kecil: () => panggung?.perbesar(1 / 1.3),
+      atas: () => panggung?.dariAtas(),
+      awal: () => panggung?.bingkai(),
+    };
+    $$('[data-pandang]').forEach((b) => b.addEventListener('click', () => pandang[b.dataset.pandang!]()));
+
+    const tab = $$<HTMLButtonElement>('[role="tab"]');
+    const buka = (i: number) =>
+      tab.forEach((t, n) => {
+        t.setAttribute('aria-selected', String(n === i));
+        t.tabIndex = n === i ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = n !== i;
+      });
+    tab.forEach((t, i) => {
+      t.addEventListener('click', () => buka(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        buka(1 - i);
+        tab[1 - i].focus();
+      });
+    });
+
+    // ---------- Panggung 3D ----------
+    const siapkan = async () => {
+      const { pasang } = await import('../../simulasi/panggung');
+      await document.fonts.ready; // tulisan di papan digambar memakai huruf situs
+      return pasang($('[data-kanvas]'), {
+        tenang,
+        berubah: tampilkan,
+        tekan,
+        sentuh: ({ bagian, kabel }) => {
+          if (kabel) sorot.textContent = `Kabel dari ${namaPin(kabel.dari)} ke ${/^([a-j]|[bt][+-])\d/.test(kabel.ke) ? `lubang ${kabel.ke.replace(/^[bt]([+-])/, 'rel $1 ')}` : kabel.ke.split('.')[1]}.`;
+          const b = r.bagian.find((x) => x.id === bagian);
+          if (!b) return;
+          if (b.jenis === 'resistor') sorot.textContent = `${b.nama}: ${tulisOhm(b.ohm!)}.`;
+          else
+            sorot.textContent = `${b.nama}: ${sambungan(r)
+              .filter((s) => s.bagian === bagian && (s.pin.length || s.lewat.length))
+              .map((s) => `${s.kaki} ke ${[...s.pin, ...s.lewat.map((l) => l.pin)].map(namaPin).join(' dan ')}`)
+              .join(', ')}.`;
+        },
+      });
+    };
+
+    ganti(location.hash.slice(1));
+    addEventListener('hashchange', () => rangkaian.some((x) => x.id === location.hash.slice(1)) && ganti(location.hash.slice(1)));
+    siapkan()
+      .then((p) => {
+        panggung = p;
+        panggung.muat(r, papan);
+        status.remove();
+        $$<HTMLButtonElement>('[data-mulai], [data-aksi], input[type="range"]').forEach((e) => (e.disabled = false));
+      })
+      .catch((e) => {
+        console.error(e);
+        status.textContent = 'Model 3D tidak bisa ditampilkan di browser ini. Sambungan dan sketch tetap bisa dibaca di bawah.';
+      });
+  });
+</script>
+
+<style>
+  .win__bar {
+    background: #00686f;
+    color: #fff;
+  }
+  .uno {
+    margin-left: auto;
+    background: rgb(0 0 0 / 0.22);
+    padding: 3px 10px;
+    border-radius: var(--r);
+  }
+  .rangka {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr) 320px;
+  }
+  .pilih {
+    padding: 10px;
+    border-right: 1px solid #dfe3e3;
+  }
+  .ringkas {
+    display: none;
+  }
+  .daftar p {
+    padding: 8px 10px 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .daftar > div + div {
+    margin-top: 10px;
+  }
+  .daftar button {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--r);
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .daftar button:hover {
+    background: #eef2f2;
+  }
+  .daftar button[aria-pressed='true'] {
+    background: var(--c-iot);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .layar {
+    position: relative;
+    display: grid;
+    align-content: start;
+    min-width: 0;
+  }
+  .kanvas {
+    position: relative;
+    height: 580px;
+    background: #eef1ef;
+    cursor: grab;
+  }
+  .kanvas:active {
+    cursor: grabbing;
+  }
+  .kanvas :global(canvas) {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    padding: 24px;
+    text-align: center;
+    color: var(--ink-2);
+  }
+  .bawah {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 66px;
+    padding: 8px 10px 8px 16px;
+    border-top: 1px solid #dfe3e3;
+  }
+  .pandang {
+    display: flex;
+    gap: 4px;
+  }
+  .pandang button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 8px;
+    border: 1px solid #cfd6d6;
+    border-radius: var(--r);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pandang button:hover {
+    background: #e4eaea;
+  }
+  .pandang svg {
+    width: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sorot {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .panel {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+    padding: 18px;
+    border-left: 1px solid #dfe3e3;
+  }
+  .jalan {
+    display: grid;
+    gap: 14px;
+  }
+  .mulai,
+  .kontrol button {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--r);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .mulai {
+    background: var(--orange);
+    color: var(--ink);
+  }
+  .mulai:hover {
+    background: #ff7a26;
+  }
+  .mulai.is-jalan {
+    background: var(--ink);
+    color: #fff;
+  }
+  .kontrol button {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--c-iot);
+    color: #00686f;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .kontrol button:hover {
+    background: #e6f1f1;
+  }
+  .kontrol button:active,
+  .kontrol button[aria-pressed='true'] {
+    background: var(--c-iot);
+    color: #fff;
+  }
+  .sim button:disabled,
+  .kontrol input:disabled {
+    cursor: progress;
+  }
+  .kontrol label span {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  output {
+    font-variant-numeric: tabular-nums;
+  }
+  input[type='range'] {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    accent-color: var(--c-iot);
+    cursor: pointer;
+  }
+  .keluaran {
+    border: 1px solid #dfe3e3;
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+  .keluaran p {
+    padding: 7px 12px;
+    background: #eef2f2;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .keluaran pre {
+    min-height: 66px;
+    margin: 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .keluaran[data-jenis='serial'] pre {
+    height: 158px; /* enam baris tetap, supaya halaman tidak bergerak saat log bertambah */
+    overflow: hidden;
+  }
+  .ket {
+    display: grid;
+    gap: 8px;
+  }
+  .ket h2 {
+    font-size: 1.35rem;
+  }
+  .ket p {
+    font-size: 16px;
+    color: var(--ink-2);
+  }
+  .ket .catatan {
+    font-size: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #dfe3e3;
+  }
+  .sim [hidden] {
+    display: none;
+  }
+
+  .rinci {
+    border-top: 1px solid #dfe3e3;
+  }
+  .tab {
+    display: flex;
+    background: #eef2f2;
+    border-bottom: 1px solid #dfe3e3;
+  }
+  .tab button {
+    min-height: 46px;
+    padding: 0 20px;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab button[aria-selected='true'] {
+    background: #fff;
+    color: var(--ink);
+    font-weight: 800;
+    box-shadow: inset 0 3px 0 var(--c-iot);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th,
+  td {
+    padding: 9px 18px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .baru td {
+    border-top: 1px solid #dfe3e3;
+  }
+  td:first-child {
+    font-weight: 700;
+    width: 38%;
+  }
+  .ino {
+    margin: 0;
+    padding: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .l {
+    display: block;
+  }
+  .ino :global(.k) {
+    color: #007a82;
+  }
+  .ino :global(.f) {
+    color: #b84800;
+  }
+  .ino :global(.s) {
+    color: #005c5f;
+  }
+  .ino :global(.c) {
+    color: #5c696a;
+  }
+  .asal {
+    padding: 0 18px 18px;
+    font-size: 15px;
+  }
+
+  @media (max-width: 1100px) {
+    .rangka {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+    .pilih {
+      grid-column: 1 / -1;
+      border-right: 0;
+      border-bottom: 1px solid #dfe3e3;
+    }
+    .daftar {
+      display: none;
+    }
+    .ringkas {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+    select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 10px;
+      border: 2px solid var(--ink);
+      border-radius: var(--r);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+    }
+  }
+  @media (max-width: 900px) {
+    .bawah {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 8px;
+      padding: 8px 8px 10px;
+    }
+    .pandang button {
+      flex: 1;
+    }
+    .sorot {
+      min-height: 44px;
+      padding-inline: 6px;
+    }
+  }
+  @media (max-width: 760px) {
+    .rangka {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kanvas {
+      height: min(104vw, 60svh);
+    }
+    .panel {
+      padding: 14px;
+      border-left: 0;
+      border-top: 1px solid #dfe3e3;
+    }
+    .tab button {
+      flex: 1;
+    }
+    table {
+      font-size: 14px;
+    }
+    th,
+    td {
+      padding: 8px 6px;
+    }
+    th:first-child,
+    td:first-child {
+      padding-left: 12px;
+      width: 34%;
+    }
+    .ino {
+      padding: 14px 12px;
+      font-size: 12px;
+    }
+    .asal {
+      padding: 0 12px 14px;
+    }
+  }
+</style>

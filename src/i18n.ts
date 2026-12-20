@@ -2,7 +2,7 @@ export type Lang = 'id' | 'en';
 
 const dict = {
   id: {
-    nav: { kegiatan: 'Kegiatan', praktikum: 'Praktikum', modul: 'Modul', dosen: 'Dosen', riset: 'Riset', fasilitas: 'Fasilitas', tentang: 'Tentang', kontak: 'Kontak' },
+    nav: { kegiatan: 'Kegiatan', praktikum: 'Praktikum', modul: 'Modul', dosen: 'Dosen', asisten: 'Aslab', riset: 'Riset', fasilitas: 'Fasilitas', tentang: 'Tentang', kontak: 'Kontak' },
     asisten: 'Asisten Lab',
     rekrutmen: 'Rekrutmen',
     lihatPraktikum: 'Lihat Praktikum',
@@ -35,7 +35,7 @@ const dict = {
     bahasa: 'English',
   },
   en: {
-    nav: { kegiatan: 'Activities', praktikum: 'Practicum', modul: 'Modules', dosen: 'Lecturers', riset: 'Research', fasilitas: 'Facilities', tentang: 'About', kontak: 'Contact' },
+    nav: { kegiatan: 'Activities', praktikum: 'Practicum', modul: 'Modules', dosen: 'Lecturers', asisten: 'Assistants', riset: 'Research', fasilitas: 'Facilities', tentang: 'About', kontak: 'Contact' },
     asisten: 'Lab Assistants',
     rekrutmen: 'Recruitment',
     lihatPraktikum: 'See Practicum',

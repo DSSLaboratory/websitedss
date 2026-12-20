@@ -190,6 +190,8 @@ Pada parameter Value, bisa memasukkan HIGH atau LOW, Arduino akan menunggu hingg
 
 PIR (<em>Passive Infrared Receiver</em>) adalah perangkat input pada Arduino yang berfungsi mendeteksi perubahan radiasi inframerah di lingkungan sekitar yang umumnya berasal dari pergerakan manusia atau objek. Sensor PIR menggunakan komponen pyroelectric yang mampu mendeteksi pancaran inframerah dalam jangkauan tertentu. Berikut adalah gambar dari sensor PIR:
 
+<Ilustrasi nama="pir">Sensor bereaksi pada perubahan, jadi yang terdeteksi adalah gerakan.</Ilustrasi>
+
 <Gambar src="/images/modul/iot-2025-modul-2/g008.webp" w={376} h={201} lebar={145} alt="Gambar 2. 6 Sensor PIR">Gambar 2. 6 Sensor PIR <small>Sumber: Tokopedia.com</small></Gambar>
 
 Sensor PIR memiliki 3 buah kaki, sebuah kaki berfungsi sebagai GND, satu kaki berfungsi sebagai <em>power</em>, dan satu kaki sebagai pin. Cara kerja dari sensor pir adalah sensor infrared akan memindai lingkungan sekitar, jika ada gerakan sensor inframerah akan mengirimkan sinyal kepada mikrokontroller bahwa terdeteksi sebuah gerakan. Berikut adalah contoh rangkaian PIR sensor.
@@ -230,6 +232,8 @@ Serial.println("There is no Motion...");
 
 <em>Photoresistor</em> atau sensor cahaya merupakan sebuah sensor Arduino yang menerima rangsangan cahaya yang ada di sekitar. <em>Photoresistor</em> merupakan sebuah <em>resistor</em> yang terbuat dari sel cahaya yang sensitif terhadap cahaya. Berikut adalah gambar sensor cahaya.
 
+<Ilustrasi nama="ldr">Batas di sketch di bawah adalah 500. Angka 800 dan 200 hanya contoh.</Ilustrasi>
+
 <Gambar src="/images/modul/iot-2025-modul-2/g010.webp" w={266} h={243} lebar={102} alt="Gambar 2. 8 Photoresistor">Gambar 2. 8 Photoresistor <small>Sumber: Tokopedia.com</small></Gambar>
 
 Photoresistor atau LDR (<em>Light Dependent Resistor)</em> memiliki dua kaki terminal. Salah satu kaki dihubungkan ke tegangan positif (VCC), sedangkan kaki lainnya dihubungkan ke pin analog Arduino dan ke <em>ground</em> (GND/negatif) dengan ditambahkan resistor<em>.</em> Cara kerja photoresistor atau LDR adalah menerima cahaya dari lingkungan sekitar sehingga nilai hambatannya berubah sesuai intensitas cahaya yang diterima. Perubahan hambatan tersebut menghasilkan perubahan tegangan yang kemudian dibaca oleh mikrokontroler melalui pin analog untuk diolah sesuai program yang digunakan. Berikut adalah contoh rangkaian <em>photoresistor</em>.
@@ -267,6 +271,8 @@ delay(200);
 <p><strong><em>Temperature Sensor</em></strong></p>
 
 <em>Temperature sensor</em> adalah sebuah sensor yang digunakan untuk mendeteksi suhu yang ada di sekitar perangkat. Sensor yang sering digunakan adalah sensor LM35 yang mampu mendeteksi suhu pada rentang -55°C hingga 150°C. Selain itu terdapat sensor lain yaitu DHT22 merupakan sensor suhu dan kelembapan yang memiliki kalibrasi lebih baik serta melakukan konversi data secara internal sehingga hasil pengukuran dalam satuan Celsius dapat langsung dikirim dalam bentuk digital dan dibaca oleh mikrokontroler tanpa konversi tambahan. Berikut merupakan gambar dari sensor suhu LM35.
+
+<Ilustrasi nama="suhu">Suhu menjadi tegangan, tegangan menjadi angka, lalu rumus mengembalikannya ke derajat.</Ilustrasi>
 
 <Gambar src="/images/modul/iot-2025-modul-2/g012.webp" w={329} h={357} lebar={127} alt="Gambar 2. 10 Sensor LM35">Gambar 2. 10 Sensor LM35 <small>Sumber: shopee.com</small></Gambar>
 
@@ -353,6 +359,8 @@ dht.begin();
 <li>
 
 <p><strong><em>Push Button</em></strong></p>
+
+<Ilustrasi nama="bouncing">Getaran saat tombol ditekan bisa terbaca sebagai beberapa kali tekan.</Ilustrasi>
 
 </li>
 
@@ -465,6 +473,8 @@ Satu hal penting dalam penggunaan push button adalah fenomena Bouncing, yaitu ad
 ## 2.3 Integrasi Sistem <em>Input</em> dan <em>Output</em>
 
 Pada banyak keadaan, perangkat IoT Arduino menggunakan kombinasi perangkat input dan output untuk membentuk suatu sistem yang memiliki fungsi tertentu. Perangkat input berperan membaca kondisi yang ada, sedangkan perangkat <em>output</em> digunakan untuk menyampaikan informasi dari kondisi tersebut. Contoh perangkat Arduino yang menggunakan <em>input</em> dan <em>output</em> adalah alat penghitung jarak yang memanfaatkan sensor ultrasonik sebagai input untuk mengukur jarak, serta LCD sebagai <em>output</em> untuk menampilkan hasil pengukuran. Berikut ini merupakan gambar rangkaiannya.
+
+<Ilustrasi nama="integrasi">Sensor memberi data, Arduino mengolah, LCD menampilkan.</Ilustrasi>
 
 <Gambar src="/images/modul/iot-2025-modul-2/g018.webp" w={770} h={392} lebar={296} alt="Gambar 2. 16 Rangkaian Sensor Jarak dan LCD">Gambar 2. 16 Rangkaian Sensor Jarak dan LCD <small>Sumber: Tinkercad.com</small></Gambar>
 

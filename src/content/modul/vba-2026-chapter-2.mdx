@@ -283,6 +283,8 @@ Untuk mengubah nama modul, Anda dapat melakukannya dengan mengeklik modul yang i
 
 <em>Special cells</em> merupakan fitur di Excel yang dapat membantu dalam pembuatan makro dinamis (<em>dynamic Macro</em>). Fitur ini digunakan untuk membantu memanipulasi kumpulan data dengan perekam <em>Visual Basic</em> (<em>Visual Basic Recorder</em>), sehingga pengguna dapat memeriksa serta memperbaiki kesalahan yang muncul selama proses perekaman makro berlangsung. Agar aplikasinya lebih mudah dipahami, digunakan contoh sederhana pada kumpulan data di bawah ini:
 
+<Ilustrasi nama="selkosong">Hanya sel kosong yang terpilih, jadi sekali tulis langsung mengisi semuanya.</Ilustrasi>
+
 <Gambar src="/images/modul/vba-2026-chapter-2/g012.webp" w={992} h={789} lebar={382} alt="Gambar 28 Raw Data">Gambar 28 Raw Data</Gambar>
 
 Permasalahannya yaitu terdapat sel-sel pada kolom <em>Red Flag</em> yang masih kosong. Maka, tujuan dari pembuatan makro ini nantinya adalah memilih seluruh area kumpulan data, mendeteksi sel-sel yang kosong, dan mengisi huruf "N" di dalam sel-sel tersebut.
@@ -506,6 +508,8 @@ Tekan Ctrl + <em>Shift</em> + F untuk menyorot (<em>highlight</em>) sel-sel yang
 ## 2.4 Copy Data dengan <em>Macro</em>
 
 Agar dapat menyalin data menggunakan makro, kita perlu memahami algoritma penulisan kodenya terlebih dahulu. Terdapat dua metode penulisan kode, yaitu perekaman mutlak (<em>absolute recording</em>) dan perekaman relatif (<em>relative recording</em>). Secara umum, Excel akan menulis kode menggunakan referensi mutlak (<em>absolute references</em>). Kita dapat mengaktifkan mode perekaman referensi relatif dengan membuka <em>Tab</em> <strong><em>Developer</em></strong> lalu mengeklik tombol <strong><em>Use Relative References</em></strong>. Apabila tombol tersebut berubah menjadi warna abu-abu, artinya mode perekaman relatif sedang aktif. Selanjutnya, jika tombol itu Anda klik sekali lagi, posisi Anda akan kembali ke mode perekaman mutlak (<em>absolute recording</em>).
+
+<Ilustrasi nama="relatif">Mutlak mengingat alamat sel, relatif mengingat arah perpindahannya.</Ilustrasi>
 
 <Gambar src="/images/modul/vba-2026-chapter-2/g019.webp" w={965} h={369} lebar={371} alt="Gambar 35 Fitur Use Relative References">Gambar 35 Fitur <em>Use Relative References</em></Gambar>
 

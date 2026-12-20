@@ -159,6 +159,10 @@ const bab = headings.reduce<{ slug: string; text: string; sub: typeof headings }
     font-weight: 700;
     font-size: 16px;
   }
+  .judul nav a {
+    padding-block: 10px; /* target sentuh 44px */
+    margin-block: -10px;
+  }
   h1 {
     font-size: clamp(2.8rem, 6vw, 4.8rem);
   }
@@ -364,8 +368,12 @@ const bab = headings.reduce<{ slug: string; text: string; sub: typeof headings }
   }
   .akhir nav {
     display: grid;
-    gap: 14px;
     justify-items: start;
+  }
+  .akhir nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   @media (max-width: 1000px) {

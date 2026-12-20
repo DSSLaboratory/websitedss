@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import SimulatorArduino from '../../../components/tools/SimulatorArduino.astro';
+---
+
+<Base title="Simulasi rangkaian Arduino" description="Simulator 3D rangkaian Arduino dari Modul 1 dan 2 praktikum Internet of Things Lab DSS.">
+  <PageHead
+    crumb="Simulasi"
+    parent={{ label: 'Internet of Things', href: '/praktikum/internet-of-things' }}
+    title="Simulasi rangkaian Arduino"
+    lead="Pilih rangkaian dari Modul 1 dan 2, putar modelnya, lalu jalankan sketch-nya."
+  />
+  <section class="sec holes meja">
+    <div class="wrap">
+      <SimulatorArduino />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .meja {
+    padding-top: 2.5rem;
+  }
+  @media (max-width: 760px) {
+    .meja {
+      padding-top: 1rem;
+    }
+  }
+</style>

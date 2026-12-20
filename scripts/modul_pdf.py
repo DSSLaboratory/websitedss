@@ -836,7 +836,12 @@ def ubah(kunci):
                 raise SystemExit(f'{idb}: teks untuk "ganti" tidak ditemukan: {lama[:60]}')
             isi = isi.replace(lama, ganti, 1)
         for judul_sub, jsx in cfg.get('sisip', {}).get(akhir, []):
-            m = re.search(rf'^#+ [^\n]*{re.escape(judul_sub)}[^\n]*\n\n(?:(?!<(?:ol|ul|div|Gambar)|#|```)[^\n]+\n\n)?', isi, re.M)
+            lanjut = r'\n\n(?:(?!</?(?:ol|ul|li|div|p|img|Gambar)\b|#|```)[^\n]+\n\n)?'
+            if judul_sub.startswith('~'):  # "~PIR Sensor": baris yang isinya persis itu, untuk sub bab di dalam daftar
+                baris = next((b for b in isi.split('\n') if re.sub(r'<[^>]+>', '', b).strip() == judul_sub[1:]), None)
+                m = baris and re.search(rf'^{re.escape(baris)}' + lanjut, isi, re.M)
+            else:
+                m = re.search(rf'^#+ [^\n]*{re.escape(judul_sub)}[^\n]*' + lanjut, isi, re.M)
             if not m:
                 raise SystemExit(f'{idb}: judul "{judul_sub}" untuk ilustrasi tidak ditemukan')
             isi = isi[:m.end()] + jsx + '\n\n' + isi[m.end():]

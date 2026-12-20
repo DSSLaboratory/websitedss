@@ -118,6 +118,8 @@ Setiap baris kode akan ditutup dengan titik koma (semicolon) “;‟, kecuali di
 
 Mikrokontroler merupakan perangkat semikonduktor yang dirancang khusus untuk menjalankan tugas kontrol tertentu dalam sistem tertanam, di mana efisiensi daya dan integrasi komponen lebih diutamakan daripada kecepatan pemrosesan murni (Crisp, 2004). Komponen pada mikrokontroler ini hampir mirip dengan sebuah perangkat komputer (PC) biasa. Dalam diskusi sehari-hari dan di forum internet, mikrokontroller sering dikenal dengan sebut μC, uC, atau MCU. Dari pengertian tersebut, bisa dikatakan bahwa mikrokontroller adalah komputer yang berukuran mikro dalam satu chip IC (integrated circuit) yang terdiri dari processor, memory, dan antarmuka yang bisa diprogram. Jadi disebut komputer mikro karena dalam IC atau chip mikrokontroller terdiri dari CPU, memory, dan I/O yang bisa dikontrol dengan memprogramnya. I/O juga sering disebut dengan GPIO (General Purpose Input Output Pins) yang berarti pin yang bisa diprogram sebagai input atau output sesuai kebutuhan.
 
+<Ilustrasi nama="mikro">Masukan dan keluaran sama-sama lewat I/O, dan CPU yang mengolahnya.</Ilustrasi>
+
 <Gambar src="/images/modul/iot-2025-modul-1/g002.webp" w={765} h={709} lebar={294} alt="Gambar 1. 2 Mikrokontroler Arduino">Gambar 1. 2 Mikrokontroler Arduino <small>Sumber: tokopedia.com</small></Gambar>
 
 Arduino Uno <em>Board</em> Arduino terdiri dari <em>hardware</em> / modul mikrokontroller yang siap pakai dan <em>software</em> IDE yang digunakan untuk memprogram sehingga bisa dipelajari dengan mudah. Kelebihan dari arduino yaitu pengguna tidak direpotkan dengan rangkaian minimum sistem dan programmer karena sudah <em>built in</em> dalam satu <em>board</em>. Oleh sebab itu pengguna bisa fokus kepada pengembangan sistem.
@@ -125,6 +127,8 @@ Arduino Uno <em>Board</em> Arduino terdiri dari <em>hardware</em> / modul mikrok
 ### 1.2.4 Dasar Kelistrikan Arduino
 
 Dalam penerapannya, untuk memudahkan pemasangan <em>input-output</em> di arduino dibutuhkan adanya alat alat, antara lain <em>breadbroad</em> dan kabel <em>jumper</em>, begitupun juga komponen-komponen lain seperti <em>resistor</em>, <em>potentiometer</em>, dan lain sebagainya.
+
+<Ilustrasi nama="breadboard">Dua kaki komponen di kolom yang sama berarti sudah tersambung. Jangan taruh kedua kaki LED di satu kolom.</Ilustrasi>
 
 <Gambar src="/images/modul/iot-2025-modul-1/g003.webp" w={671} h={184} lebar={258} alt="Gambar 1. 3 Komponen Kelistrikan Arduino">Gambar 1. 3 Komponen Kelistrikan Arduino <small>Sumber: Tokopedia.com</small></Gambar>
 
@@ -222,6 +226,8 @@ void loop() {
 
 GPIO didefinisikan sebagai titik kontak fisik pada sirkuit terpadu atau papan mikrokontroler yang tidak memiliki fungsi khusus yang ditentukan secara permanen, sehingga perilakunya dapat dikonfigurasi sepenuhnya oleh pengguna melalui perangkat lunak untuk bertindak sebagai input atau output (Noergaard, 2012). GPIO merupakan kanal komunikasi biner yang memungkinkan unit pemrosesan pusat (CPU) untuk berinteraksi dengan lingkungan eksternal melalui manipulasi level tegangan listrik yang merepresentasikan status logika tinggi (<em>High</em>) atau rendah (<em>Low</em>) (Balasubramanian, 2018). Contoh penerapan GPIO dalam dunia nyata adalah penggunaan pin digital sebagai <em>Input</em> untuk menerima sinyal dari sensor gerak (PIR) dan sebagai <em>Output</em> untuk mengaktifkan sirine alarm. Berikut ini merupakan klasifikasi fungsional dari GPIO:
 
+<Ilustrasi nama="gpio">Pin digital menjawab ada atau tidak, pin analog menjawab seberapa besar.</Ilustrasi>
+
 <ol>
 
 <li>
@@ -261,6 +267,8 @@ Analog Input: Meskipun GPIO secara alami bersifat digital, beberapa pin dilengka
 <p><strong>LED</strong></p>
 
 LED merupakan singkatan dari <em>Light Emiting Diode</em>, yaitu diode yang mampu mengubah listrik menjadi cahaya. Sebagaimana sifat diode, lampu LED memiliki kaki positif dan negatif. Sehingga pemasangannya tidak boleh terbalik, jika dipasang terbalik maka arus tidak akan mengalir dan LED pun tidak akan menyala. Arduino memiliki kemampuan arus yang terbatas pada tiap pin, sehingga penggunaan resistor diperlukan untuk mencegah kerusakan LED akibat arus berlebih, <em>resistor</em> berguna sebagai pembatas arus yang masuk ke LED. LED memiliki tegangan kerja yang disebut dengan <em>forward voltage</em> (vf) yang mana tegangan ini adalah tegangan yang dibutuhkan LED untuk bisa menyala dengan baik. Ukuran <em>resistor</em> yang bisa dipakai adalah 100Ω hingga 1KΩ (Ω dibaca ohm, satuan dari resistansi/hambatan), makin besar nilai <em>resistor</em> maka nyala LED akan semakin redup. Pada Arduino, tegangan yang keluar dari pin-pinnya adalah 0-5 volt. Sementara catu daya untuk Arduino antara 5-12 volt. Oleh sebab itu, pemilihan <em>resistor</em> tergantung tegangan mana yang akan digunakan.
+
+<Ilustrasi nama="polaritas">Kaki panjang LED ke pin digital, kaki pendek ke GND lewat resistor.</Ilustrasi>
 
 Pada umumnya LED dibuat beraneka ragam warna, ada led yang hanya bisa menampilkan satu warna, namun ada juga LED yang bisa menampilkan banyak warna. Untuk penjalasan yang akan dicontohkan LED yang digunakan hanya bisa menampilkan satu warna. Berikut adalah gambar dari LED.
 
@@ -351,6 +359,8 @@ Hertz
 <p><strong>Seven Segment</strong></p>
 
 <em>Seven segment</em> adalah sebuah display LED yang terdiri dari 7 segmen led yang tersusun sehingga dapat menampilkan objek berupa angka dari 0 hingga 9 atau objek serupa yang dapat terbentuk dari ketujuh garis tersebut. Berikut adalah gambar dari seven segment.
+
+<Ilustrasi nama="segmen">Angka 1 dari sketch di bawah. Pada common anode, LOW justru menyalakan segmen.</Ilustrasi>
 
 <Gambar src="/images/modul/iot-2025-modul-1/g008.webp" w={536} h={257} lebar={206} alt="Gambar 1. 8 Seven Segment">Gambar 1. 8 <em>Seven Segment</em> <small>Sumber: elektronikahendry.com</small></Gambar>
 
@@ -576,6 +586,8 @@ Fungsi <em>begin(kolom, baris, charsize)</em> memiliki 2 parameter wajib dan 1 p
 
 <p><strong>LCD I2C (</strong><strong><em>Liquid Crystal Display I2C</em></strong><strong>)</strong></p>
 
+<Ilustrasi nama="i2c">Dua kabel data cukup untuk mengirim semua tulisan.</Ilustrasi>
+
 <Gambar src="/images/modul/iot-2025-modul-1/g012.webp" w={473} h={387} lebar={182} alt="Gambar 1. 12 LCD I2C">Gambar 1. 12 LCD I2C <small>Sumber: Tokopedia.com</small></Gambar>
 
 LCD I2C adalah modul penampil kristal cair yang telah dilengkapi dengan modul konverter serial I2C (biasanya menggunakan chip PCF8574). Penambahan modul ini bertujuan untuk meminimalkan penggunaan pin pada Arduino (Molloy, 2018). Jika LCD 1602 konvensional memerlukan setidaknya 6 hingga 10 pin digital, LCD jenis I2C ini hanya memerlukan 2 pin data (SDA dan SCL) serta 2 pin daya (VCC dan GND) (Margolis, 2012).
@@ -693,6 +705,8 @@ Pada Arduino, pengendalian LCD I2C memerlukan <em>library</em> tambahan. Dalam <
 
 Stepper motor 28BYJ-48 didefinisikan sebagai motor sinkron fase-4 unipolar yang menggunakan mekanisme pengurangan gigi (<em>gear reduction</em>) internal untuk menghasilkan torsi yang lebih tinggi dan resolusi langkah yang lebih halus dibandingkan motor stepper standar tanpa gigi (Kurniawan, 2021). Motor ini memiliki perbandingan gigi internal sebesar 1:64, yang berarti motor internal harus berputar 64 kali untuk menghasilkan satu putaran penuh pada poros luar. Hal ini meningkatkan presisi langkah menjadi sekitar 2048 langkah per putaran penuh (Monk, 2022). Karena mikrokontroler tidak dapat menyuplai arus yang cukup untuk menggerakkan koil motor, 28BYJ-48 biasanya dipasangkan dengan IC ULN2003 yang berfungsi sebagai penguat arus dan sakelar untuk mengaktifkan fase koil secara berurutan.
 
+<Ilustrasi nama="stepper">Sudut putar ditentukan oleh jumlah langkah.</Ilustrasi>
+
 Berikut adalah kode program (<em>sketch</em>) yang menggunakan library standar <code>Stepper.h</code>. Kode ini dirancang untuk memutar motor 180 derajat searah jarum jam, lalu kembali ke posisi awal.
 
 <p class="kep">Tabel 1. 10 <em>Sketch</em> Stepper Motor</p>
@@ -806,6 +820,8 @@ Fungsi step(langkah) berfungsi untuk menggerakkan motor sebanyak jumlah langkah 
 <p><strong>Servo</strong></p>
 
 Motor servo adalah perangkat aktuator yang dirancang untuk dapat berputar dan berhenti pada posisi sudut tertentu dengan tingkat akurasi yang tinggi (Molloy, Derek, 2018). Berbeda dengan motor DC biasa yang berputar tanpa henti, servo memiliki sistem kontrol <em>closed-loop</em> internal yang memungkinkannya mempertahankan posisi porosnya agar tetap stabil pada sudut yang diinginkan (Monk, 2022). Di pasaran terdapat berbagai jenis servo, mulai dari ukuran mikro seperti SG90 hingga servo metal gear yang lebih kuat seperti MG996R. Umumnya, motor servo yang digunakan untuk praktikum dasar memiliki jangkauan sudut 0 hingga 180 derajat. Servo ini bekerja pada tegangan 5 volt, sehingga sangat praktis karena bisa disambungkan secara langsung ke pin 5V pada board Arduino. Jika menggunakan servo dengan torsi besar, disarankan menggunakan sumber daya tambahan agar tidak membebani regulator Arduino.
+
+<Ilustrasi nama="pwm">Makin lebar pulsanya, makin besar sudut servonya.</Ilustrasi>
 
 Motor servo umumnya memiliki 3 kabel dengan fungsi yang dibedakan melalui warnanya sebagai berikut:
 

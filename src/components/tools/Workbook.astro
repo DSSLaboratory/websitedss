@@ -2,6 +2,7 @@
 /**
  * Workbook Excel. Tiap sheet = slot bernama sesuai id. Isi sheet berupa <table class="sheet">.
  * Tab bawah berpindah sheet; klik sel mengisi kotak nama & formula bar.
+ * Tabel tiga kolom atau lebih: tambah kelas "tumpuk" dan data-l="nama kolom" di tiap sel, supaya di HP tiap baris turun ke bawah.
  */
 interface Props {
   file: string;
@@ -195,5 +196,53 @@ const rendered = await Promise.all(sheets.map(async (s) => ({ ...s, html: await 
     color: var(--c-vba);
     font-weight: 700;
     border-bottom-color: var(--c-vba);
+  }
+  @media (max-width: 760px) {
+    .tabs button {
+      min-height: 44px;
+    }
+    .xl :global(table.sheet) {
+      min-width: 0;
+    }
+    .xl :global(.tumpuk),
+    .xl :global(.tumpuk tbody) {
+      display: block;
+    }
+    .xl :global(.tumpuk thead),
+    .xl :global(.tumpuk .hdr) {
+      display: none;
+    }
+    .xl :global(.tumpuk tr) {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+    }
+    .xl :global(.tumpuk tr + tr:not(.hdr + tr)) {
+      border-top: 2px solid var(--c-vba);
+    }
+    .xl :global(.tumpuk td) {
+      grid-column: 2;
+      border-width: 0 0 1px 1px;
+    }
+    .xl :global(.tumpuk .rn) {
+      grid-column: 1;
+      grid-row: 1 / span 9;
+      width: auto;
+      border-left: 0;
+    }
+    .xl :global(.tumpuk [data-l]) {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 10px;
+    }
+    .xl :global(.tumpuk [data-l]::before) {
+      content: attr(data-l);
+      color: #605e5c;
+    }
+    .xl :global(.tumpuk td a) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-block: -8px;
+    }
   }
 </style>

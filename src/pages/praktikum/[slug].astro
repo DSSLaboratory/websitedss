@@ -4,15 +4,11 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ModulSheet from '../../components/ModulSheet.astro';
 import AlurPraktikum from '../../components/AlurPraktikum.astro';
-import PyWindow from '../../components/tools/PyWindow.astro';
-import SerialMonitor from '../../components/tools/SerialMonitor.astro';
-import SimWorksheet from '../../components/tools/SimWorksheet.astro';
-import OdooWindow from '../../components/tools/OdooWindow.astro';
-import Workbook from '../../components/tools/Workbook.astro';
-import Vbe from '../../components/tools/Vbe.astro';
-import { arsipModul } from '../../modul';
+import ContohModul from '../../components/ContohModul.astro';
+import { semuaBacaan, sebutan } from '../../modul';
 import asisten from '../../data/asisten.json';
 import { chipOf } from '../../data/alat';
+import { contoh } from '../../data/contoh';
 
 export async function getStaticPaths() {
   const all = (await getCollection('praktikum')).sort((a, b) => a.data.urutan - b.data.urutan);
@@ -26,30 +22,21 @@ const { p, all } = Astro.props;
 const d = p.data;
 const c = chipOf(p.id);
 const names = Object.fromEntries(all.map((x) => [x.id, x.data.nama]));
-const nModul = arsipModul.filter((m) => m.praktikum === p.id).length;
+const bab = (await semuaBacaan()).filter((b) => b.data.praktikum === p.id);
+const asal = bab.find((b) => b.id === contoh[p.id]?.modul);
 
 // Pengelola menurut data kepengurusan aktif; yang tidak disebut ditulis apa adanya.
 const aktif = asisten.find((a) => a.aktif);
 const div = aktif?.divisi.find((x) => x.tugas.toLowerCase().includes(c.pendek.toLowerCase()));
 const pengelola = div ? `Divisi ${div.nama}` : 'Belum dikonfirmasi';
 const tools = d.tools.length ? d.tools.join(', ') : c.alat;
-const materiKosong = 'Belum ada materi yang dicatat';
+const info = [
+  { k: 'Alat', v: tools },
+  ...(d.singkatan ? [{ k: 'Singkatan', v: d.singkatan }] : []),
+  { k: 'Pengelola', v: pengelola, kosong: !div },
+  { k: 'Modul di web', v: bab.length ? `${bab.length} modul` : 'Belum ada', kosong: !bab.length },
+];
 
-const pyFiles = d.materi.map((m, i) => {
-  const [no, judul] = m.split(':').map((s) => s.trim());
-  return {
-    id: `m${i + 1}`,
-    name: `modul_${i + 1}.py`,
-    title: judul ?? m,
-    code: `"""
-${no}: ${judul ?? ''}
-${d.nama}, Lab DSS
-"""
-
-# Isi lengkap modul ada di arsip modul (PDF).
-# Ditulis di sini sebagai satu file per modul.`,
-  };
-});
 const idx = all.findIndex((x) => x.id === p.id);
 const prev = all[(idx - 1 + all.length) % all.length];
 const next = all[(idx + 1) % all.length];
@@ -59,151 +46,25 @@ const next = all[(idx + 1) % all.length];
   <PageHead crumb={d.singkatan ?? d.nama} parent={{ label: 'Praktikum', href: '/praktikum' }} title={d.nama} lead={d.deskripsi}>
     <div slot="aside" class="spec">
       <img class="ikon" src={`/images/ilustrasi/praktikum-${p.id}.webp`} alt="" width="1000" height="860" fetchpriority="high" />
-      <dl>
-        <div><dt>Alat</dt><dd>{tools}</dd></div>
-        {d.singkatan && <div><dt>Singkatan</dt><dd>{d.singkatan}</dd></div>}
-        <div><dt>Pengelola</dt><dd class:list={[!div && 'empty-note']}>{pengelola}</dd></div>
-        <div><dt>Arsip modul</dt><dd class:list={[!nModul && 'empty-note']}>{nModul ? `${nModul} modul` : 'Belum ada'}</dd></div>
-      </dl>
+      <dl class="di-lebar">{info.map((i) => <div><dt>{i.k}</dt><dd class:list={[i.kosong && 'empty-note']}>{i.v}</dd></div>)}</dl>
     </div>
   </PageHead>
 
-  <section class="sec holes" data-jumper>
+  <section class="sec holes contoh" data-jumper>
     <div class="wrap tool">
       <svg class="jumper" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 104 C 55 104, 45 22, 100 22" pathLength="100" stroke={c.warna} vector-effect="non-scaling-stroke"></path>
       </svg>
 
-      {
-        p.id === 'logika-pemrograman' &&
-          (pyFiles.length ? (
-            <PyWindow
-              file="modul_1.py"
-              files={pyFiles}
-              code=""
-              cmd="ls modul/"
-              runLabel="Run"
-              output={[...pyFiles.map((f) => ({ text: `${f.name.padEnd(12, ' ')} ${f.title}` })), { text: 'Buka arsip modul', href: '#arsip' }]}
-            />
-          ) : (
-            <p class="empty-note">{materiKosong}.</p>
-          ))
-      }
-
-      {
-        p.id === 'internet-of-things' && (
-          <SerialMonitor
-            title="Serial Monitor"
-            sketch={{
-              file: 'praktikum_iot.ino',
-              code: `// ${d.nama}, Lab DSS
-// ${d.deskripsi.split(' untuk ')[0]}
-
-void setup() {
-  Serial.begin(9600);
-  Serial.println("Praktikum IoT, Lab DSS");
-}
-
-void loop() {
-  // baca sensor, olah, kirim datanya
-}`,
-            }}
-            lines={[
-              { k: 'alat', v: tools },
-              { k: 'pengelola', v: pengelola },
-              { k: 'materi', v: d.materi.length ? `${d.materi.length} modul` : materiKosong.toLowerCase(), signal: !d.materi.length },
-              { k: 'arsip modul', v: nModul ? `${nModul} file` : 'belum ada', signal: !nModul },
-            ]}
-            action={{ label: 'Buka arsip modul', href: '#arsip' }}
-          />
-        )
-      }
-
-      {
-        p.id === 'simulasi-komputer' && <SimWorksheet />
-      }
-
-      {
-        p.id === 'proyek-teknik-industri' && (
-          <div data-odoo-form>
-            <OdooWindow app="Praktikum" menus={['Praktikum', 'Modul', 'Konfigurasi']} crumbs={['Praktikum', d.nama]}>
-              <div class="o-form">
-                <div class="o-sheet">
-                  <p class="o-ref">{d.singkatan}</p>
-                  <h2 class="o-title">{d.nama}</h2>
-                  <div class="o-fields">
-                    <div><span>Alat</span><span><b class="o-tag">{tools}</b></span></div>
-                    <div><span>Bentuk</span><span>Proyek terpadu</span></div>
-                    <div><span>Pengelola</span><span class:list={[!div && 'o-empty']}>{pengelola}</span></div>
-                    <div><span>Lab</span><span>Lab DSS, Teknik Industri Undip</span></div>
-                  </div>
-                  <div class="o-tabs" role="tablist" aria-label="Detail praktikum">
-                    <button type="button" role="tab" aria-selected="true" data-t="desk">Deskripsi</button>
-                    <button type="button" role="tab" aria-selected="false" data-t="materi">Materi</button>
-                    <button type="button" role="tab" aria-selected="false" data-t="modul">Arsip modul</button>
-                  </div>
-                  <div class="o-pane" data-p="desk"><p>{d.deskripsi}</p></div>
-                  <div class="o-pane" data-p="materi" hidden>
-                    {d.materi.length ? <ul>{d.materi.map((m) => <li>{m}</li>)}</ul> : <p class="o-nocontent"><b>{materiKosong}</b>Tahapan proyek dicantumkan setelah dikonfirmasi asisten lab.</p>}
-                  </div>
-                  <div class="o-pane" data-p="modul" hidden>
-                    {nModul ? <p>{nModul} modul tersedia di arsip di bawah.</p> : <p class="o-nocontent"><b>Belum ada modul</b>Modul muncul di arsip setelah disetujui dosen.</p>}
-                  </div>
-                </div>
-              </div>
-            </OdooWindow>
-          </div>
-        )
-      }
-
-      {
-        p.id === 'vba' && (
-          <>
-            <Workbook file="praktikum_vba.xlsm" ref="B2" fx={tools} sheets={[{ id: 'info', label: 'Info' }, { id: 'materi', label: 'Materi' }]}>
-              <table class="sheet" slot="info">
-                <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
-                <tbody>
-                  <tr class="hdr"><td class="rn">1</td><td>Kolom</td><td>Isi</td></tr>
-                  <tr><td class="rn">2</td><td data-c="A2">Alat</td><td data-c="B2" class="sel">{tools}</td></tr>
-                  <tr><td class="rn">3</td><td data-c="A3">Pengelola</td><td data-c="B3" class:list={[!div && 'void']}>{pengelola}</td></tr>
-                  <tr><td class="rn">4</td><td data-c="A4">Kelas terbuka</td><td data-c="B4">Kelas VBA juga dibuka untuk mahasiswa FEB</td></tr>
-                  <tr><td class="rn">5</td><td data-c="A5">Arsip modul</td><td data-c="B5" class:list={[!nModul && 'void']}>{nModul ? `${nModul} modul` : 'Belum ada'}</td></tr>
-                </tbody>
-              </table>
-              <table class="sheet" slot="materi">
-                <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
-                <tbody>
-                  <tr class="hdr"><td class="rn">1</td><td>No</td><td>Materi</td></tr>
-                  {d.materi.length ? (
-                    d.materi.map((m, i) => (
-                      <tr>
-                        <td class="rn">{i + 2}</td>
-                        <td class="num" data-c={`A${i + 2}`}>{i + 1}</td>
-                        <td data-c={`B${i + 2}`}>{m}</td>
-                      </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td class="rn">2</td>
-                      <td colspan="2" class="void" data-c="A2">{materiKosong}</td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </Workbook>
-            <div class="vbe-wrap">
-              <Vbe
-                title="Microsoft Visual Basic: Module1"
-                code={`Sub InfoPraktikum()
-    ' ${d.nama}, Lab DSS
-    MsgBox "Otomasi pekerjaan di Excel," & _
-           " dari makro sampai alat bantu olah data"
-End Sub`}
-              />
-            </div>
-          </>
-        )
-      }
+      <ContohModul slug={p.id} />
+      {asal && <p class="asal">Contoh dari <a class="link" href={`/modul/${asal.id}`}>{sebutan(asal)}: {asal.data.judul}</a></p>}
+      {p.id === 'internet-of-things' && (
+        <p class="coba">
+          <a class="cta cta--ink" href="/praktikum/internet-of-things/simulasi">Coba simulasikan</a>
+          <span>11 rangkaian 3D dari Modul 1 dan 2, lengkap dengan kabel dan sketch-nya.</span>
+        </p>
+      )}
+      <dl class="di-hp">{info.map((i) => <div><dt>{i.k}</dt><dd class:list={[i.kosong && 'empty-note']}>{i.v}</dd></div>)}</dl>
     </div>
   </section>
   <div class="rail" aria-hidden="true"></div>
@@ -218,7 +79,14 @@ End Sub`}
         <p>Modul {d.nama} dari tahun-tahun sebelumnya. Modul dicantumkan setelah disetujui dosen.</p>
       </div>
       <ModulSheet names={names} only={p.id} />
-      <p class="rak"><a class="cta cta--ink" href="/modul">Baca modul di web</a></p>
+      {
+        bab.length > 0 && (
+          <div class="bab">
+            <h3>Baca di web</h3>
+            <ol>{bab.map((b) => <li><a href={`/modul/${b.id}`}><span>{sebutan(b)}</span>{b.data.judul}</a></li>)}</ol>
+          </div>
+        )
+      }
       <nav class="sib" aria-label="Praktikum lain">
         <a class="ic" href={`/praktikum/${prev.id}`} style={`--c:${chipOf(prev.id).warna}`}><small>Sebelumnya</small>{chipOf(prev.id).pendek}</a>
         <a class="ic" href={`/praktikum/${next.id}`} style={`--c:${chipOf(next.id).warna}`}><small>Berikutnya</small>{chipOf(next.id).pendek}</a>
@@ -226,18 +94,6 @@ End Sub`}
     </div>
   </section>
 </Base>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-odoo-form]').forEach((f) => {
-    const tabs = [...f.querySelectorAll<HTMLButtonElement>('[data-t]')];
-    tabs.forEach((t) =>
-      t.addEventListener('click', () => {
-        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-        f.querySelectorAll<HTMLElement>('[data-p]').forEach((p) => (p.hidden = p.dataset.p !== t.dataset.t));
-      }),
-    );
-  });
-</script>
 
 <style>
   .spec {
@@ -248,8 +104,54 @@ End Sub`}
     width: 100%;
     height: auto;
   }
-  .rak {
-    margin-top: 28px;
+  .asal {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 8px 4px 0;
+    background: var(--board);
+  }
+  .coba {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 20px;
+  }
+  .coba span {
+    background: var(--board);
+    max-width: 44ch;
+  }
+  .di-hp {
+    display: none;
+  }
+  .bab {
+    margin-top: 40px;
+  }
+  .bab ol {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    max-width: 720px;
+  }
+  .bab li {
+    border-top: 1px solid #dcdad3;
+  }
+  .bab a {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .bab a:hover {
+    color: var(--orange-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .bab span {
+    color: var(--muted);
+    font-weight: 600;
   }
   dl {
     margin: 0;
@@ -287,10 +189,6 @@ End Sub`}
     width: calc((100vw - 100%) / 2);
     height: 120px;
   }
-  .vbe-wrap {
-    margin-top: 16px;
-    max-width: 640px;
-  }
   .sib {
     display: flex;
     flex-wrap: wrap;
@@ -303,130 +201,39 @@ End Sub`}
   .sib .ic small {
     margin: 0 0 4px;
   }
-  /* Form view Odoo */
-  .o-form {
-    padding: 16px;
-  }
-  .o-status {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 12px;
-  }
-  .o-pill {
-    padding: 5px 16px;
-    font-size: 13px;
-    background: #fff;
-    border: 1px solid #d8dadd;
-    color: #6b7280;
-  }
-  .o-pill + .o-pill {
-    border-left: 0;
-  }
-  .o-pill.on {
-    background: #e9dfe6;
-    color: #4a2f43;
-    font-weight: 600;
-  }
-  .o-sheet {
-    max-width: 980px;
-    margin: 0 auto;
-    background: #fff;
-    border: 1px solid #dee2e6;
-    padding: 28px 32px;
-    color: #374151;
-  }
-  .o-ref {
-    font-size: 13px;
-    color: #6b7280;
-  }
-  .o-title {
-    font-family: inherit;
-    font-stretch: 100%;
-    letter-spacing: 0;
-    font-weight: 600;
-    font-size: 26px;
-    color: #111827;
-    margin: 2px 0 22px;
-  }
-  .o-fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 40px;
-    font-size: 15px;
-  }
-  .o-fields div {
-    display: grid;
-    grid-template-columns: 7rem 1fr;
-    gap: 12px;
-    padding: 4px 0;
-    border-bottom: 1px solid #f1f3f5;
-  }
-  .o-fields div span:first-child {
-    font-weight: 600;
-    color: #111827;
-  }
-  .o-tag {
-    background: #e9dfe6;
-    color: #4a2f43;
-    font-weight: 600;
-    padding: 1px 10px;
-    border-radius: 10px;
-    font-size: 13px;
-  }
-  .o-empty {
-    color: #6b7280;
-    font-style: italic;
-  }
-  .o-tabs {
-    display: flex;
-    gap: 2px;
-    margin-top: 26px;
-    border-bottom: 1px solid #dee2e6;
-  }
-  .o-tabs button {
-    min-height: 40px;
-    padding: 0 16px;
-    border: 1px solid transparent;
-    border-bottom: 0;
-    background: none;
-    font: inherit;
-    font-size: 14px;
-    color: #4b5563;
-    cursor: pointer;
-    margin-bottom: -1px;
-  }
-  .o-tabs button[aria-selected='true'] {
-    background: #fff;
-    border-color: #dee2e6;
-    color: #111827;
-    font-weight: 600;
-  }
-  .o-pane {
-    padding: 18px 2px 4px;
-    font-size: 15px;
-    max-width: 70ch;
-  }
-  .o-nocontent {
-    display: grid;
-    gap: 4px;
-    padding: 20px;
-    text-align: center;
-    color: #6b7280;
-    max-width: none;
-  }
-  .o-nocontent b {
-    color: #374151;
-    font-size: 17px;
-  }
-  @media (max-width: 760px) {
-    .jumper {
+  /* HP dan tablet: jendela alat naik tepat di bawah deskripsi, ilustrasi mengecil di sampingnya, data praktikum turun ke bawah jendela. */
+  @media (max-width: 900px) {
+    :global(.page-head:has(.spec)) {
+      padding-block: 24px 20px;
+    }
+    :global(.page-head:has(.spec) + .rail) {
       display: none;
     }
-    .o-fields {
-      grid-template-columns: 1fr;
+    :global(.page-head:has(.spec) .ph) {
+      grid-template-columns: minmax(0, 1fr) clamp(112px, 28vw, 240px);
+      gap: 14px 12px;
+      align-items: center;
     }
-    .o-sheet {
-      padding: 20px 16px;
+    :global(.page-head:has(.spec) .ph__main) {
+      display: contents;
+    }
+    :global(.page-head:has(.spec) :is(.crumbs, h1)) {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+    .contoh {
+      padding-top: 0;
+    }
+    .jumper,
+    .di-lebar {
+      display: none;
+    }
+    .di-hp {
+      display: grid;
+      margin-top: 24px;
+    }
+    .bab a {
+      grid-template-columns: 5.5rem 1fr;
     }
   }
 </style>

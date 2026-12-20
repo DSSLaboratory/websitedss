@@ -37,9 +37,13 @@ Praktikkan dapat mengaplikasikan penggunaan Arduino secara terintegrasi dalam ke
 
 <em>Bluetooth</em> merupakan protokol komunikasi <em>wireless</em> yang bekerja pada frekuensi radio 2.4 GHz untuk pertukaran data jarak dekat (Saputra, Febriansyah, & Kuswara, 2014). Pada implementasinya menggunakan modul HC-05, proses komunikasi data dilakukan secara serial dengan kecepatan komunikasi yang umumnya berada pada kisaran 9600 bps hingga 115200 bps, tergantung konfigurasi modul yang digunakan. Dalam penggunaannya, HC-05 dapat beroperasi tanpa menggunakan <em>driver</em> khusus. Untuk menggunakan komunikasi antar <em>bluetooth</em> pada HC-05, minimal harus memenuhi dua kondisi berikut: 1. Komunikasi harus antara master dan <em>slave</em>. 2. <em>Password</em> harus benar (saat melakukan <em>pairing</em>). Modul <em>bluetooth</em> HC-05 memiliki spesifikasi yang dapat menghubungkan perangkat dengan jarak 30 meter dengan kondisi tanpa halangan dan efektif dalam rentang jarak 10 meter.
 
+<Ilustrasi nama="pairing">Dua syarat tersambung: satu master dan satu slave, dan password-nya cocok.</Ilustrasi>
+
 HC-05 adalah modul <em>bluetooth</em> yang dirancang untuk komunikasi nirkabel (<em>wireless</em>). Modul HC-05 dapat bekerja pada rentang tegangan 3,3 V hingga 5 V DC, beroperasi dengan frekuensi 2.4 GHz. Dalam implementasinya dengan Arduino, kecepatan komunikasi HC-05 ditentukan oleh kecepatan komunikasi serial, yang secara <em>default</em> umumnya menggunkan 9600 bps. Modul HC-05 memiliki 2 mode konfigurasi, yaitu AT mode dan <em>Communication</em> mode. AT mode berfungsi melakukan pengaturan konfigurasi dari HC-05. Sedangkan <em>Communication</em> mode berfungsi untuk melakukan komunikasi <em>bluetooth</em> dengan perangkat lain. Modul ini dapat digunakan dalam konfigurasi “<em>master</em>” yang berarti dapat digunakan untuk mengirimkan (<em>transmitting</em>) data ataupun “<em>slave</em>” yang berarti dapat digunakan untuk menerima (<em>receiving</em>) data.
 
 ### 3.2.2 Cara penggunaan HC-05
+
+<Ilustrasi nama="txrx">Yang mengirim (TX) disambung ke yang menerima (RX).</Ilustrasi>
 
 <Gambar src="/images/modul/iot-2025-modul-3/g001.webp" w={971} h={668} lebar={373} alt="Gambar 3. 1 Modul Bluetooth HC-05">Gambar 3. 1 Modul <em>Bluetooth</em> HC-05 <small>Sumber: theengineeringprojects.com</small></Gambar>
 

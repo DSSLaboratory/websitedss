@@ -69,6 +69,8 @@ const hasAside = Astro.slots.has('aside');
     padding: 4px 8px 4px 0;
   }
   .crumbs a {
+    padding-block: 12px; /* target sentuh 44px tanpa menambah tinggi baris */
+    margin-block: -12px;
     color: var(--ink-2);
     text-decoration: none;
   }

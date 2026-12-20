@@ -5,7 +5,6 @@
  */
 interface Out {
   text: string;
-  href?: string;
   dim?: boolean;
 }
 interface Props {
@@ -13,11 +12,9 @@ interface Props {
   code: string;
   cmd: string;
   output: Out[];
-  files?: { name: string; id: string; code: string }[];
   runLabel?: string;
-  lang?: 'id' | 'en';
 }
-const { file, code, cmd, output, files = [], runLabel = 'Run', lang = 'id' } = Astro.props;
+const { file, code, cmd, output, runLabel = 'Run' } = Astro.props;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const KW = /\b(for|in|def|return|if|elif|else|import|from|as|while|and|or|not|True|False|None)\b/g;
@@ -44,49 +41,25 @@ function hl(src: string) {
   });
 }
 const lines = hl(code);
-const fileViews = files.map((f) => ({ ...f, lines: hl(f.code) }));
 const uid = `py-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <div class="win py" data-py id={uid}>
   <div class="win__bar">
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="fname" data-fname>{files.length ? files[0].name : file}</span>
+    <span class="fname">{file}</span>
     <button class="run" type="button" data-run aria-controls={`${uid}-term`}>
       <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"></path></svg>
       {runLabel}
     </button>
   </div>
-  <div class:list={['split', files.length && 'has-tree']}>
-    {
-      files.length > 0 && (
-        <nav class="tree" aria-label={lang === 'en' ? 'Module files' : 'File modul'}>
-          <p>{lang === 'en' ? 'modules/' : 'modul/'}</p>
-          {fileViews.map((f, i) => (
-            <button type="button" data-file={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
-              <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1h6l4 4v8H1z" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
-              {f.name}
-            </button>
-          ))}
-        </nav>
-      )
-    }
+  <div class="split">
     <div class="src">
-      {
-        files.length ? (
-          fileViews.map((f, i) => (
-            <pre class="code" data-view={f.id} hidden={i !== 0} data-name={f.name}>
-              {f.lines.map((l) => <span class="l" set:html={l || ' '} />)}
-            </pre>
-          ))
-        ) : (
-          <pre class="code">{lines.map((l) => <span class="l" set:html={l || ' '} />)}</pre>
-        )
-      }
+      <pre class="code">{lines.map((l) => <span class="l" set:html={l || ' '} />)}</pre>
     </div>
     <div class="term">
       <div class="win__bar">Terminal</div>
-      <pre id={`${uid}-term`} aria-live="polite"><span class="c l0">$ {cmd}</span>{output.map((o) => (o.href ? <a class="o go" href={o.href}>{o.text}</a> : <span class:list={['o', o.dim && 'c']}>{o.text}</span>))}</pre>
+      <pre id={`${uid}-term`} aria-live="polite"><span class="c l0">$ {cmd}</span>{output.map((o) => <span class:list={['o', o.dim && 'c']}>{o.text}</span>)}</pre>
     </div>
   </div>
 </div>
@@ -109,16 +82,6 @@ const uid = `py-${Math.random().toString(36).slice(2, 8)}`;
         else run.disabled = false;
       };
       timer = window.setTimeout(step, 260);
-    });
-    const name = win.querySelector<HTMLElement>('[data-fname]');
-    win.querySelectorAll<HTMLButtonElement>('[data-file]').forEach((b) => {
-      b.addEventListener('click', () => {
-        win.querySelectorAll<HTMLButtonElement>('[data-file]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        win.querySelectorAll<HTMLElement>('[data-view]').forEach((v) => {
-          v.hidden = v.dataset.view !== b.dataset.file;
-          if (!v.hidden && name) name.textContent = v.dataset.name ?? '';
-        });
-      });
     });
   });
 </script>
@@ -162,9 +125,6 @@ const uid = `py-${Math.random().toString(36).slice(2, 8)}`;
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   }
-  .split.has-tree {
-    grid-template-columns: 190px minmax(0, 1.4fr) minmax(0, 1fr);
-  }
   pre {
     margin: 0;
     font-size: 15px;
@@ -201,42 +161,6 @@ const uid = `py-${Math.random().toString(36).slice(2, 8)}`;
   .py :global(.f) {
     color: #7fd3da;
   }
-  .tree {
-    background: #18171f;
-    border-right: 1px solid #2a2935;
-    padding: 14px 10px;
-    display: grid;
-    align-content: start;
-    gap: 2px;
-    font-family: var(--mono);
-    font-size: 13px;
-  }
-  .tree p {
-    color: #8e8aa3;
-    padding: 0 8px 6px;
-  }
-  .tree button {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 34px;
-    padding: 0 8px;
-    border: 0;
-    border-radius: var(--r);
-    background: none;
-    color: #c9c6d6;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  .tree button:hover {
-    background: #26252f;
-  }
-  .tree button[aria-pressed='true'] {
-    background: #2d2c38;
-    color: #fff;
-    box-shadow: inset 0 0 0 1px var(--orange);
-  }
   .term {
     background: #100f15;
     border-left: 1px solid #2a2935;
@@ -260,41 +184,22 @@ const uid = `py-${Math.random().toString(36).slice(2, 8)}`;
   .o.off {
     opacity: 0;
   }
-  .go {
-    color: var(--yellow);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--orange);
-    text-decoration-thickness: 2px;
-  }
-  .go::before {
-    content: '>>> ';
-  }
-  .go:hover {
-    color: #fff;
-  }
   @media (max-width: 860px) {
-    .split,
-    .split.has-tree {
+    .split {
       grid-template-columns: minmax(0, 1fr);
     }
     .term {
       border-left: 0;
       border-top: 1px solid #2a2935;
     }
-    .tree {
-      border-right: 0;
-      border-bottom: 1px solid #2a2935;
-      grid-auto-flow: column;
-      grid-auto-columns: max-content;
-      overflow-x: auto;
-    }
-    .tree p {
-      display: none;
-    }
     pre {
       font-size: 13.5px;
       padding: 16px;
+    }
+  }
+  @media (max-width: 760px) {
+    .run {
+      min-height: 44px;
     }
   }
 </style>

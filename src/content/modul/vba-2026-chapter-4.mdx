@@ -19,6 +19,8 @@ Tipe data berfungsi untuk mendeklarasikan suatu variabel dengan tujuan agar kode
 
 Struktur With ... End With memberi tiga keuntungan:
 
+<Ilustrasi nama="with">Bagian berwarna adalah nama objek yang ditulis berulang.</Ilustrasi>
+
 <ol>
 
 <li>
@@ -66,6 +68,8 @@ Dari kedua contoh terlihat bahwa penulisan kode jadi lebih ringkas. Eksekusinya 
 ## 4.2 For Each untuk <em>Looping</em> pada Collection
 
 VBA memudahkan kita mengulang (<em>looping</em>) proses pada objek-objek yang sejenis. Misalnya:
+
+<Ilustrasi nama="foreach">Tidak perlu tahu jumlah sheet-nya. Semua didatangi.</Ilustrasi>
 
 <ol>
 
@@ -139,6 +143,8 @@ Next sh
 
 <em>Statement</em> If <em>Then</em> dipakai ketika ada hasil yang bergantung pada kondisi (<em>conditional outcomes</em>). Statement ini cocok bila terdapat dua kondisi atau lebih, misalnya state True atau False. Fungsinya mirip dengan rumus IF di Excel. If Then juga bisa dikombinasikan dengan operator AND dan OR, dan bila kondisinya lebih banyak dapat diperluas menjadi struktur If, Then, ElseIf, dan Else.
 
+<Ilustrasi nama="salinsel">Kode di bawahnya hanya berjalan kalau syaratnya benar.</Ilustrasi>
+
 <ol type="a">
 
 <li>
@@ -189,6 +195,8 @@ Pada contoh ini, <em>sheet</em> bernama "purpose" dan "with" diproteksi tanpa pa
 ## 4.4 <em>Project</em> : Mencari Total Cell yang Menggunakan <em>Form</em>ula
 
 Pada <em>Project</em> ini kita mencari berapa banyak cell yang berisi <em>form</em>ula. Logika yang dipakai adalah <em>looping</em> dan <em>if</em>. Langkah pengerjaannya:
+
+<Ilustrasi nama="hitungrumus">Looping mendatangi sel, If menentukan mana yang dihitung.</Ilustrasi>
 
 <ol>
 
@@ -308,6 +316,8 @@ Perulangan terus terjadi sampai i mencapai LastRow, sehingga setiap item dengan 
 
 <em>Nested loop</em> adalah perulangan di dalam perulangan. Perulangan yang di dalam diselesaikan terlebih dahulu, lalu proses kembali ke perulangan yang di luar untuk melanjutkan putarannya. Studi kasus subbab ini: memisahkan huruf dan angka pada data yang cukup banyak ke dalam kolom yang berbeda.
 
+<Ilustrasi nama="nested">Satu putaran loop luar berisi enam putaran loop dalam.</Ilustrasi>
+
 Pada data tersedia dua kolom kosong, yaitu <em>Company Name</em> (kolom H) dan <em>Company Number</em> (kolom I). Kedua kolom ini akan diisi dari Company ID (kolom A) yang huruf dan angkanya dipisahkan. Cara praktisnya memakai VBA, dengan kode berikut:
 
 ```vb
@@ -417,6 +427,8 @@ Hasilnya, Company ID otomatis terpisah ke kolom berbeda; misalnya AT1030 menjadi
 
 <em>Looping</em> biasanya berjalan maju dari i = 1 ke i = n, tetapi dapat juga dilakukan secara terbalik (<em>reverse</em>), yaitu dari i = n ke i = 1. Contoh berikut memakai reverse loop untuk menghapus atau memberi tanda pada setiap <em>Bar</em>is yang tersembunyi (<em>Hidden</em>). Pada data tersedia kolom <em>Hidden</em> untuk menandai <em>Bar</em>is yang disembunyikan. Sebagai contoh, kita menyembunyikan (lewat filter) semua <em>Bar</em>is dengan Company ID AT1030 dan 1030AT. Setelah itu dibuat kode VBA agar pemberian tanda pada <em>Bar</em>is tersembunyi bisa dilakukan lebih cepat dan praktis.
 
+<Ilustrasi nama="mundur">Bergerak dari baris terakhir aman untuk menghapus baris, karena baris yang belum diperiksa tidak bergeser.</Ilustrasi>
+
 ```vb
 Sub Delete_Hidden_filteRed_Rows()
     Dim r As Long
@@ -507,6 +519,8 @@ Konsep Do Loop hampir sama dengan <em>For Next</em> yang telah dipelajari, hanya
 
 <em>Do Until</em> terus berjalan sampai suatu kondisi terpenuhi, misalnya "loop ke cell-cell hingga cell menjadi kosong". Artinya, proses berulang terus sampai ditemukan cell yang kosong.
 
+<Ilustrasi nama="dountil">Data dan hasilnya sama dengan contoh di bawah.</Ilustrasi>
+
 ```vb
 Sub Simple_Do_Until_V1()
     StartCell = 8
@@ -571,6 +585,8 @@ Langkahnya hampir sama dengan Do Until; yang berubah hanyalah kata <em>until</em
 
 Exit Do adalah perintah untuk meninggalkan loop kapan pun diinginkan. Ketika kita memeriksa kondisi di dalam loop dan kondisi tersebut sesuai, perintah Exit Do dapat dijalankan untuk mengakhiri loop.
 
+<Ilustrasi nama="exitdo">Loop berhenti di nilai 0, jadi baris di bawahnya tidak diproses.</Ilustrasi>
+
 ```vb
 Sub Simple_Do_Until_Conditional()
     StartCell = 8
@@ -587,6 +603,8 @@ Pada kasus ini, Exit Do aktif apabila loop menemukan kondisi tertentu, yaitu cel
 ## 4.9 Practical Do Loop with Input Box
 
 Contoh praktis lain dari Do Loop adalah dengan input box. Di sini dibuat input box yang meminta input berupa angka. Pengguna tidak dapat menutup input box jika yang dimasukkan bukan angka; do loop terus berjalan hingga input angka ditemukan, dan <em>Bar</em>u setelah itu input box selesai.
+
+<Ilustrasi nama="inputbox">Loop menolak keluar sampai isinya angka.</Ilustrasi>
 
 ```vb
 Sub Input_Number_Only()

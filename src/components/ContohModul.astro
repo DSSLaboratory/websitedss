@@ -1,0 +1,81 @@
+---
+/** Jendela alat berisi satu contoh asli dari modul praktikum itu. Dipakai di Beranda dan halaman praktikum. */
+import PyWindow from './tools/PyWindow.astro';
+import SensorJarak from './tools/SensorJarak.astro';
+import SimWorksheet from './tools/SimWorksheet.astro';
+import OdooApps from './tools/OdooApps.astro';
+import Workbook from './tools/Workbook.astro';
+import Vbe from './tools/Vbe.astro';
+import type { Lang } from '../i18n';
+
+interface Props {
+  slug: string;
+  lang?: Lang;
+}
+const { slug, lang = 'id' } = Astro.props;
+const en = lang === 'en';
+
+// Logpem, Modul 2, Gambar 29 dan 30.
+const py = `for i in range(5):
+    if i == 3:
+        print("Ketemu angka 3!")
+    else:
+        print("Angka:", i)`;
+const pyOut = ['Angka: 0', 'Angka: 1', 'Angka: 2', 'Ketemu angka 3!', 'Angka: 4'].map((text) => ({ text }));
+
+// VBA, Chapter 4, bagian 4.4. Spasi menjorok 2 supaya muat di layar HP.
+const vb = `Sub HitungFormula()
+  Dim cell As Range
+  Dim CountFormula As Long
+
+  For Each cell In ActiveSheet.UsedRange
+    If cell.HasFormula Then
+      CountFormula = CountFormula + 1
+    End If
+  Next cell
+
+  Range("B6").Value = CountFormula
+End Sub`;
+// [label, isi sel, rumus]. Baris 6 = hasil macro: dua sel di atasnya memakai rumus.
+const sheet: [string, string, string?][] = en
+  ? [['Item', 'Quantity'], ['Table', '4'], ['Chair', '6'], ['Total', '10', '=SUM(B2:B3)'], ['Average', '5', '=AVERAGE(B2:B3)'], ['Cells with a formula', '2']]
+  : [['Barang', 'Jumlah'], ['Meja', '4'], ['Kursi', '6'], ['Total', '10', '=SUM(B2:B3)'], ['Rata-rata', '5', '=AVERAGE(B2:B3)'], ['Sel berformula', '2']];
+---
+
+{slug === 'logika-pemrograman' && <PyWindow file="logpem.py" code={py} cmd="python logpem.py" output={pyOut} />}
+{slug === 'internet-of-things' && <SensorJarak lang={lang} />}
+{slug === 'simulasi-komputer' && <SimWorksheet lang={lang} />}
+{slug === 'proyek-teknik-industri' && <OdooApps lang={lang} />}
+{
+  slug === 'vba' && (
+    <div class="vba">
+      <Workbook file={en ? 'sample.xlsm' : 'contoh.xlsm'} lang={lang} ref="B6" fx="2" sheets={[{ id: 'data', label: 'Sheet1' }]}>
+        <table class="sheet" slot="data">
+          <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+          <tbody>
+            {sheet.map(([a, b, rumus], i) => (
+              <tr class:list={[i === 0 && 'hdr']}>
+                <td class="rn">{i + 1}</td>
+                <td data-c={`A${i + 1}`}>{a}</td>
+                <td data-c={`B${i + 1}`} data-v={rumus} class:list={['num', i === 5 && 'sel']}>{b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Workbook>
+      <Vbe title="Microsoft Visual Basic: Module1" code={vb} />
+    </div>
+  )
+}
+
+<style>
+  .vba {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .vba :global(.xl table.sheet) {
+    min-width: 0;
+  }
+</style>

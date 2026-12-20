@@ -10,7 +10,7 @@ const lines = code.split('\n').map((raw) => {
   const ci = raw.indexOf("'");
   const body = esc(ci >= 0 ? raw.slice(0, ci) : raw)
     .replace(/("[^"]*")/g, '<span class="s">$1</span>')
-    .replace(/\b(Sub|End|Function|Dim|As|String|Integer|For|Each|In|Next|If|Then|Else|With|Set|Call)\b/g, '<span class="k">$1</span>');
+    .replace(/\b(Sub|End|Function|Dim|As|String|Long|Integer|For|Each|In|Next|If|Then|Else|With|Set|Call)\b/g, '<span class="k">$1</span>');
   return body + (ci >= 0 ? `<span class="c">${esc(raw.slice(ci))}</span>` : '');
 });
 ---
@@ -37,6 +37,12 @@ const lines = code.split('\n').map((raw) => {
   }
   .l {
     display: block;
+  }
+  @media (max-width: 760px) {
+    pre {
+      padding: 14px 12px;
+      font-size: 13px;
+    }
   }
   pre :global(.k) {
     color: #1f4fbf;

@@ -32,7 +32,7 @@ const riset = profil.riset as string[];
     <div class="wrap">
       <h2 class="ttl">{en ? 'Publications' : 'Publikasi'}</h2>
       <Workbook file={en ? 'publications.xlsx' : 'publikasi.xlsx'} lang={lang} sheets={[{ id: 'pub', label: en ? 'Publications' : 'Publikasi' }]}>
-        <table class="sheet" slot="pub">
+        <table class="sheet tumpuk" slot="pub">
           <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
           <tbody>
             <tr class="hdr"><td class="rn">1</td><td>{en ? 'Year' : 'Tahun'}</td><td>{en ? 'Title' : 'Judul'}</td><td>{en ? 'Authors' : 'Penulis'}</td><td>Venue</td></tr>
@@ -41,10 +41,10 @@ const riset = profil.riset as string[];
                 pubs.map((p, i) => (
                   <tr>
                     <td class="rn">{i + 2}</td>
-                    <td class="num" data-c={`A${i + 2}`}>{p.tahun}</td>
-                    <td data-c={`B${i + 2}`}>{p.url ? <a href={p.url}>{p.judul}</a> : p.judul}</td>
-                    <td data-c={`C${i + 2}`}>{p.penulis}</td>
-                    <td data-c={`D${i + 2}`}>{p.venue}</td>
+                    <td class="num" data-l={en ? 'Year' : 'Tahun'} data-c={`A${i + 2}`}>{p.tahun}</td>
+                    <td data-l={en ? 'Title' : 'Judul'} data-c={`B${i + 2}`}>{p.url ? <a href={p.url}>{p.judul}</a> : p.judul}</td>
+                    <td data-l={en ? 'Authors' : 'Penulis'} data-c={`C${i + 2}`}>{p.penulis}</td>
+                    <td data-l="Venue" data-c={`D${i + 2}`}>{p.venue}</td>
                   </tr>
                 ))
               ) : (

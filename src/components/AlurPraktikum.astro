@@ -2,6 +2,8 @@
 /**
  * Alur satu modul praktikum: lima adegan di satu kabel.
  * Dasar: grid biasa. Dengan `geser` di layar lebar, section dipaku dan adegan bergeser mengikuti scroll (ScrollTrigger).
+ * Di HP adegan berjajar ke samping dan bisa dipilih lewat nomor. Dengan `geser`, section berhenti (CSS sticky) dan scroll
+ * turun menggeser adegannya. Tanpa `geser`, di HP pendek, atau saat gerak dikurangi: adegan diusap dengan jari.
  */
 import type { Lang } from '../i18n';
 
@@ -29,13 +31,22 @@ const tahap = en
 ---
 
 <section class="alur holes" id="alur" data-alur={geser ? 'geser' : 'diam'}>
-  <div class="dalam">
+  <div class="dalam" data-dalam>
     <div class="wrap kepala">
-      <h2>{en ? 'One module, start to finish' : 'Satu modul, dari awal sampai tuntas'}</h2>
-      <p>{en ? 'Every practicum follows the same five steps.' : 'Semua praktikum berjalan lewat lima tahap yang sama.'}</p>
+      <h2>{en ? 'Practicum flow' : 'Alur praktikum'}</h2>
+      <p>{en ? 'Every module goes through the same five steps.' : 'Setiap modul berjalan lewat lima tahap yang sama.'}</p>
+    </div>
+    <div class="nomor" role="group" aria-label={en ? 'Steps' : 'Tahap'}>
+      {
+        tahap.map(([judul], i) => (
+          <button type="button" data-ke={i} aria-label={`${i + 1}. ${judul}`} aria-current={i === 0 ? 'step' : undefined}>
+            {i + 1}
+          </button>
+        ))
+      }
     </div>
     <ol class="lajur" data-lajur>
-      <svg class="kabel" aria-hidden="true" data-kabel><path class="k0"></path><path class="k1" pathLength="1"></path></svg>
+      <svg class="kabel" aria-hidden="true" data-kabel><path class="k0"></path><path class="k1" pathLength="1000"></path></svg>
       {
         tahap.map(([judul, isi], i) => (
           <li>
@@ -54,49 +65,114 @@ const tahap = en
 <script>
   import { gsap, ScrollTrigger, tenang } from '../scripts/gerak';
 
-  document.querySelectorAll<HTMLElement>('[data-alur="geser"]').forEach((sec) => {
-    if (tenang) return;
+  document.querySelectorAll<HTMLElement>('[data-alur]').forEach((sec) => {
+    const dalam = sec.querySelector<HTMLElement>('[data-dalam]')!;
     const lajur = sec.querySelector<HTMLElement>('[data-lajur]')!;
     const adegan = [...lajur.querySelectorAll<HTMLElement>('li')];
+    const gambar = adegan.map((li) => li.querySelector('img')!);
     const svg = lajur.querySelector<SVGSVGElement>('[data-kabel]')!;
     const garis = [...svg.querySelectorAll('path')];
 
+    // Kabel lewat di belakang alas tiap adegan, turun-naik di antaranya.
+    const rute = (ayun: number) => {
+      svg.style.width = '0';
+      const w = lajur.scrollWidth;
+      const c = adegan.map((li, i) => {
+        const g = gambar[i];
+        return [li.offsetLeft + g.offsetLeft + g.offsetWidth / 2, li.offsetTop + g.offsetTop + g.offsetHeight * 0.7];
+      });
+      const t = [[-40, c[0][1] + 60], ...c, [w + 40, c[4][1] + 60]];
+      const d = t.slice(1).reduce((s, [x, y], i) => {
+        const [a, b] = t[i];
+        const m = (x - a) / 2;
+        return `${s} C${a + m} ${b + ayun} ${x - m} ${y + ayun} ${x} ${y}`;
+      }, `M${t[0].join(' ')}`);
+      svg.setAttribute('viewBox', `0 0 ${w} ${lajur.offsetHeight}`);
+      svg.style.width = `${w}px`;
+      garis.forEach((g) => g.setAttribute('d', d));
+    };
+
     const mm = gsap.matchMedia();
+
+    mm.add('(max-width: 640px)', () => {
+      const tombol = [...sec.querySelectorAll<HTMLButtonElement>('[data-ke]')];
+      const langkah = () => adegan[1].offsetLeft - adegan[0].offsetLeft;
+      let kini = 0;
+      let sampai = 0; // adegan terjauh yang sudah dilewati arus
+      const ikut = (p: number) => {
+        // Arus berhenti di adegan yang dilihat (5 adegan = 6 ruas). Di adegan terakhir menyala sampai ujung.
+        const nyala = p > 3.9 ? 1 : (p + 1) / 6;
+        garis[1].style.strokeDashoffset = String(1000 * (1 - nyala));
+        const i = Math.min(4, Math.round(p));
+        if (i !== kini) {
+          kini = i;
+          tombol.forEach((b, n) => (n === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+        }
+        // Adegan "tercolok" saat arus sampai, sekali saja.
+        if (i > sampai && !tenang) gsap.to(gambar.slice(sampai + 1, i + 1), { y: 0, rotation: 0, duration: 0.5, ease: 'back.out(1.5)', stagger: 0.08 });
+        sampai = Math.max(sampai, i);
+      };
+      if (!tenang) gsap.set(gambar.slice(1), { y: -22, rotation: (i) => (i % 2 ? 4 : -4) });
+
+      // Tinggi layar perangkat, bukan jendela: tinggi jendela berubah-ubah saat bilah alamat HP sembunyi.
+      const paku = sec.dataset.alur === 'geser' && !tenang && screen.height >= 740;
+      sec.classList.add('is-hp', paku ? 'is-paku' : 'is-usap');
+      const ukur = () => rute(56);
+      ukur();
+      ScrollTrigger.addEventListener('refreshInit', ukur);
+
+      let keTahap: (i: number) => void;
+      const ikutUsap = () => ikut(lajur.scrollLeft / langkah());
+      if (paku) {
+        // Tiap adegan berhenti sebentar (0.4) sebelum bergeser (0.6) ke berikutnya.
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: sec, start: 'top top+=64', end: () => `+=${sec.offsetHeight - dalam.offsetHeight}`, scrub: 0.3, invalidateOnRefresh: true },
+          onUpdate: () => ikut(-Number(gsap.getProperty(lajur, 'x')) / langkah()),
+        });
+        tl.to({}, { duration: 0.35 });
+        for (let i = 1; i < 5; i++) tl.to(lajur, { x: () => -i * langkah(), duration: 0.6, ease: 'power1.inOut' }).to({}, { duration: 0.4 });
+        ikut(0);
+        keTahap = (i) => {
+          const st = tl.scrollTrigger!;
+          const t = i ? i + 0.15 : 0; // di tengah jeda adegan ke-i
+          scrollTo({ top: st.start + ((st.end - st.start) * t) / tl.duration(), behavior: 'smooth' });
+        };
+      } else {
+        ikutUsap();
+        lajur.addEventListener('scroll', ikutUsap, { passive: true });
+        keTahap = (i) => lajur.scrollTo({ left: i * langkah(), behavior: tenang ? 'auto' : 'smooth' });
+      }
+      const pilih = (e: Event) => keTahap(Number((e.currentTarget as HTMLElement).dataset.ke));
+      tombol.forEach((b) => b.addEventListener('click', pilih));
+      return () => {
+        sec.classList.remove('is-hp', 'is-paku', 'is-usap');
+        garis[1].style.strokeDashoffset = '';
+        lajur.removeEventListener('scroll', ikutUsap);
+        tombol.forEach((b) => b.removeEventListener('click', pilih));
+        ScrollTrigger.removeEventListener('refreshInit', ukur);
+      };
+    });
+
+    if (sec.dataset.alur !== 'geser' || tenang) return;
     mm.add('(min-width: 900px) and (min-height: 620px)', () => {
       sec.classList.add('is-geser');
-      // Kabel lewat di belakang alas tiap adegan, turun-naik di antaranya.
-      const rute = () => {
-        const w = lajur.scrollWidth;
-        const c = adegan.map((li) => {
-          const g = li.querySelector('img')!;
-          return [li.offsetLeft + g.offsetLeft + g.offsetWidth / 2, li.offsetTop + g.offsetTop + g.offsetHeight * 0.7];
-        });
-        const t = [[-40, c[0][1] + 60], ...c, [w + 40, c[4][1] + 60]];
-        const d = t.slice(1).reduce((s, [x, y], i) => {
-          const [a, b] = t[i];
-          const m = (x - a) / 2;
-          return `${s} C${a + m} ${b + 110} ${x - m} ${y + 110} ${x} ${y}`;
-        }, `M${t[0].join(' ')}`);
-        svg.setAttribute('viewBox', `0 0 ${w} ${lajur.offsetHeight}`);
-        svg.style.width = `${w}px`;
-        garis.forEach((g) => g.setAttribute('d', d));
-      };
-      rute();
-      ScrollTrigger.addEventListener('refreshInit', rute);
+      const ukur = () => rute(110);
+      ukur();
+      ScrollTrigger.addEventListener('refreshInit', ukur);
 
       const jarak = () => lajur.scrollWidth - innerWidth;
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: sec, start: 'top top+=75', end: () => `+=${jarak()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },
       });
-      tl.to(lajur, { x: () => -jarak(), duration: 1 }, 0).fromTo(garis[1], { strokeDashoffset: 0.82 }, { strokeDashoffset: 0, duration: 1 }, 0);
+      tl.to(lajur, { x: () => -jarak(), duration: 1 }, 0).fromTo(garis[1], { strokeDashoffset: 820 }, { strokeDashoffset: 0, duration: 1 }, 0);
       // Adegan "tercolok" saat arus sampai.
-      adegan.slice(1).forEach((li, i) => {
-        tl.fromTo(li.querySelector('img'), { y: -70, rotation: i % 2 ? 4 : -4 }, { y: 0, rotation: 0, duration: 0.16, ease: 'power2.out' }, Math.max(0, (i + 0.1) * 0.22));
+      gambar.slice(1).forEach((g, i) => {
+        tl.fromTo(g, { y: -70, rotation: i % 2 ? 4 : -4 }, { y: 0, rotation: 0, duration: 0.16, ease: 'power2.out' }, Math.max(0, (i + 0.1) * 0.22));
       });
       return () => {
         sec.classList.remove('is-geser');
-        ScrollTrigger.removeEventListener('refreshInit', rute);
+        ScrollTrigger.removeEventListener('refreshInit', ukur);
       };
     });
   });
@@ -136,7 +212,8 @@ const tahap = en
     grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
     gap: 32px 20px;
   }
-  .kabel {
+  .kabel,
+  .nomor {
     display: none;
   }
   li {
@@ -212,17 +289,89 @@ const tahap = en
   }
   .k1 {
     stroke: var(--orange);
-    stroke-dasharray: 1;
+    stroke-dasharray: 1000; /* bukan 1: GSAP membulatkan nilai px */
   }
 
+  /* HP: lajur ke samping. Tanpa JavaScript tetap bisa diusap, hanya tanpa kabel dan nomor. */
   @media (max-width: 640px) {
-    li {
-      grid-template-columns: 128px 1fr;
-      align-items: center;
-      gap: 16px;
+    .kepala {
+      margin-bottom: 20px;
     }
     .lajur {
-      gap: 16px;
+      --adegan: min(74vw, 360px);
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      padding: 28px calc(100vw - var(--adegan) - 1.25rem) 4px 1.25rem;
+      margin-top: -12px;
+      overflow: auto hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 1.25rem;
+      scrollbar-width: none;
+    }
+    li {
+      flex: 0 0 var(--adegan);
+      scroll-snap-align: start;
+      gap: 12px;
+    }
+    li h3 {
+      font-size: 1.6rem;
+    }
+    .is-hp .kabel {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      max-width: none;
+    }
+    .is-hp .kabel path {
+      stroke-width: 6;
+    }
+    .is-hp .nomor {
+      display: flex;
+      justify-content: space-between;
+      width: calc(100% - 2.5rem);
+      margin-inline: auto;
+      background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat;
+    }
+    .nomor button {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--board);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color var(--t-fast) var(--ease);
+    }
+    .nomor button[aria-current] {
+      background: var(--orange);
+    }
+    /* Dipaku selama dua layar scroll. 64px = tinggi header di HP. */
+    .is-paku {
+      overflow: clip;
+      height: calc(300svh - 64px);
+      padding-block: 0;
+    }
+    .is-paku .dalam {
+      position: sticky;
+      top: 64px;
+      height: calc(100svh - 64px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+    }
+    .is-paku .lajur {
+      overflow: visible;
+      width: max-content; /* kabel dihitung sampai ujung padding kanan */
+    }
+    .is-paku li img {
+      width: min(100%, 36svh);
     }
   }
 </style>

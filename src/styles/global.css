@@ -16,8 +16,8 @@
   --ink-2: #3b3a44;
   --muted: #55536a; /* 7,1:1 di papan */
   --orange: #ed5e02; /* kabel aktif & aksi utama; teks di atasnya pakai ink (5,05:1) */
-  --orange-ink: #b84800; /* teks/link oranye di papan (5,2:1) */
-  --yellow: #ecb705; /* LED status; tidak untuk teks di papan */
+  --orange-ink: #b84800; /* teks/link oranye di papan (5,06:1) */
+  --yellow: #ecb705; /* LED dan latar bagian modul; tidak untuk teks di papan */
   --rail-red: #d9342b;
   --rail-blue: #2b59c3;
   --white: #fff;
@@ -433,7 +433,8 @@ a.ic:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  *,
+  /* Loader dikecualikan: ia menghilang lewat animasinya sendiri. Kalau dimatikan, ia menutupi halaman terus. */
+  *:not(.dss-loader),
   *::before,
   *::after {
     transition-duration: 0.01ms !important;

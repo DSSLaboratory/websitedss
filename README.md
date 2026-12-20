@@ -103,7 +103,7 @@ Yang bisa disisipkan di antara paragraf:
 <Ilustrasi nama="percabangan">Keterangan gambar.</Ilustrasi>
 ```
 
-Nama ilustrasi yang tersedia: `variabel`, `percabangan`, `perulangan`, `fungsi`, `setuploop`, `ultrasonik`, `bluetooth`, `antrian`, `blok`, `makro`, `userform`, `objek`, `erp`.
+Nama ilustrasi yang tersedia: semua nama di `src/ilustrasi/*.ts`, ditambah `variabel`, `percabangan`, `perulangan`, `fungsi`, `setuploop`, `ultrasonik`, `bluetooth`, `antrian`, `blok`, `makro`, `userform`, `objek`, `erp`.
 
 Di teks biasa, tanda `{` dan `<` ditulis `\{` dan `\<`. Di dalam blok kode tidak perlu.
 

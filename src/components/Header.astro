@@ -149,6 +149,12 @@ const isActive = (key: string) => path === `/${key}` || path.startsWith(`/${key}
     display: none;
   }
 
+  /* Sembilan menu: teks kecil di bawah logo mengalah dulu. */
+  @media (min-width: 1024px) and (max-width: 1150px) {
+    .brand small {
+      display: none;
+    }
+  }
   @media (max-width: 1023px) {
     .bar {
       min-height: 62px;

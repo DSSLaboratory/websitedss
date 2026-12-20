@@ -17,3 +17,7 @@ src/assets/anggota/lapisan/
 
 # PDF modul asli dari lab: beberapa memuat NIM, email, dan ID Line. Salinan bersihnya ada di public/modul/
 modul-praktikum/
+__pycache__/
+
+# Foto mentah 12 MB; yang dipakai situs ada di public/images/foto/aslab-bersama*.webp
+src/assets/foto-aslab-all.JPG
