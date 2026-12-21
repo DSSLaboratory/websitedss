@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { rakModul, sampulModul, sebutan } from '../../modul';
 import { chipOf } from '../../data/alat';
 import { bank } from '../../belajar/bank';
+import { semuaKursus } from '../../udemy';
 
 const rak = await rakModul();
 ---
@@ -35,6 +36,11 @@ const rak = await rakModul();
                 <h2 id={`r-${r.id}`}>{c.pendek}</h2>
                 <p>{c.alat}</p>
                 <p class="maju" data-maju hidden />
+                {semuaKursus.filter((k) => k.praktikum === r.id).map((k) => (
+                  <p class="udemy">
+                    <a href={k.url} target="_blank" rel="noopener">Video di Udemy: {k.judul}</a>
+                  </p>
+                ))}
               </div>
             </header>
             <div class="buku-buku">
@@ -292,6 +298,13 @@ const rak = await rakModul();
     margin-top: 4px;
     font-weight: 700;
     color: var(--ink);
+  }
+  .udemy a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
   }
   .led {
     flex: none;

@@ -6,7 +6,7 @@ interface Data {
   id: string;
   nama: string;
   latihan: Soal[];
-  kuis: (Soal & { judul: string; slug: string })[];
+  kuis: (Soal & { judul: string; slug: string; video?: string })[];
   lanjut?: { url: string; nama: string };
 }
 const wadah = document.querySelector<HTMLElement>('[data-kuis]');
@@ -106,7 +106,7 @@ if (wadah && data) {
         else if (r.checked) r.parentElement!.classList.add('salah');
       });
       kabar.className = `soal-kabar ${benar ? 'benar' : 'salah'}`;
-      kabar.innerHTML = `${benar ? '' : `<div><strong>Belum tepat.</strong> Jawabannya: ${jawabanBenar(s)}</div>`}<p>${benar ? '<strong>Benar.</strong> ' : ''}${teks(s.kenapa)}</p>${benar ? '' : `<p><a class="link" href="#${s.slug}">Baca lagi ${s.judul}</a></p>`}`;
+      kabar.innerHTML = `${benar ? '' : `<div><strong>Belum tepat.</strong> Jawabannya: ${jawabanBenar(s)}</div>`}<p>${benar ? '<strong>Benar.</strong> ' : ''}${teks(s.kenapa)}</p>${benar ? '' : `<p><a class="link" href="#${s.slug}">Baca lagi ${s.judul}</a></p>${s.video ? `<p><a class="link" href="${s.video}" target="_blank" rel="noopener">Tonton penjelasannya di Udemy</a></p>` : ''}`}`;
       tombol.textContent = hasil.length === jumlah ? 'Lihat hasil' : 'Soal berikutnya';
       tombol.focus({ preventScroll: true });
     });

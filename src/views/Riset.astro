@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Workbook from '../components/tools/Workbook.astro';
 import profil from '../data/profil.json';
+import proyek from '../data/proyek.json';
 import publikasi from '../data/publikasi.json';
 import { getCollection } from 'astro:content';
 import { href, pick, type Lang } from '../i18n';
@@ -28,6 +29,20 @@ const riset = profil.riset as string[];
   </PageHead>
   <section class="page-sec">
     <div class="wrap two">
+      <div>
+        <h2>{en ? 'Projects' : 'Proyek'}</h2>
+        <ul class="proyek">
+          {
+            proyek.map((p) => (
+              <li>
+                {p.logo && <img src={p.logo} alt="" height="56" loading="lazy" />}
+                <h3>{pick(lang, p.judul, p.judul_en)}</h3>
+                <p>{p.mitra}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
       <div class="prose">
         <h2>{en ? 'Research topics' : 'Topik riset'}</h2>
         {riset.length ? <ul>{riset.map((r) => <li>{r}</li>)}</ul> : <p class="empty-note">{en ? 'Research topics have not been listed yet.' : 'Topik riset belum dicantumkan.'}</p>}
@@ -82,6 +97,33 @@ const riset = profil.riset as string[];
     justify-self: start;
     display: inline-block;
     padding-right: 8px;
+  }
+  .proyek {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .proyek li {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    padding: 24px 28px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--white);
+  }
+  .proyek img {
+    width: auto;
+    height: 56px;
+    margin-bottom: 6px;
+    padding: 8px 12px;
+    border-radius: var(--r);
+    background: var(--white);
+  }
+  .proyek p {
+    font-weight: 700;
   }
   .lengkap {
     display: grid;

@@ -112,6 +112,24 @@ Latihan, kuis, dan contoh Python tidak ditulis di file `.mdx`. Semuanya ada di `
 
 Setelah mengubah soal, jalankan `node scripts/cek_soal.ts`. Pemeriksa itu mencocokkan sub babnya dan menjalankan soal Python.
 
+### Menyambungkan kursus Udemy
+
+Isi `src/data/udemy.json`. Selama isinya `[]`, situs tidak menampilkan apa pun tentang video.
+
+```json
+[
+  {
+    "praktikum": "logika-pemrograman",
+    "judul": "Judul kursusnya",
+    "url": "https://www.udemy.com/course/nama-kursus/?referralCode=KODE",
+    "bahas": { "logpem-2025-modul-2": ["1.2.2", "1.3"] }
+  }
+]
+```
+
+- `url`: pakai tautan rujukan dari halaman pengajar Udemy, karena bagian pengajar lebih besar kalau pembeli datang lewat tautan sendiri.
+- `bahas`: soal kuis mana yang dijelaskan di kursus itu. Angkanya sama dengan `sub` di bank soal. Tautannya muncul saat soal itu dijawab salah.
+
 Nama ilustrasi yang tersedia: semua nama di `src/ilustrasi/*.ts`, ditambah `variabel`, `percabangan`, `perulangan`, `fungsi`, `setuploop`, `ultrasonik`, `bluetooth`, `antrian`, `blok`, `makro`, `userform`, `objek`, `erp`.
 
 Di teks biasa, tanda `{` dan `<` ditulis `\{` dan `\<`. Di dalam blok kode tidak perlu.
@@ -158,6 +176,7 @@ Logo dan bayangannya dibuat otomatis. Tanpa file `.png`, kartu menampilkan foto 
 | Buka atau tutup rekrutmen, syarat, tahapan, link formulir | `src/data/site.json`, bagian `oprec` |
 | Email lab, media sosial, formulir peminjaman ruang | `src/data/site.json` |
 | Visi, misi, topik riset, fasilitas | `src/data/profil.json` |
+| Proyek lab | `src/data/proyek.json`. Logo di `public/images/proyek/`, isi `logo` dengan alamatnya |
 | Publikasi | Otomatis: `node scripts/publikasi.ts`. ID OpenAlex dosen ada di `src/content/dosen/*.md` |
 | Post Instagram di halaman Kegiatan | `src/data/instagram.json` |
 

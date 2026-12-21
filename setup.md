@@ -69,6 +69,7 @@ python scripts/ilustrasi/modul.py <folder>  # sampul modul
 │   ├── i18n.ts                 # Kamus ID/EN, href(), pick(), daftar enPages
 │   ├── modul.ts                # Modul yang boleh tampil, rak modul, sampul modul
 │   ├── sampul.ts               # Sampul kegiatan: foto, atau ilustrasi per kategori
+│   ├── udemy.ts                # Kursus Udemy yang ditautkan dari kuis dan halaman Belajar
 │   ├── orang-lab.ts            # Daftar orang untuk /status dan /piket
 │   ├── foto-anggota.ts         # Mencari foto anggota dari nama file
 │   ├── scripts/gerak.ts        # GSAP, ScrollTrigger, cek gerak dikurangi
@@ -167,7 +168,7 @@ Login Google sudah dipasang (21 Des 2026). Kalau perlu dipasang ulang: Client ID
 
 - **21 Des 2026:** publikasi diambil dari OpenAlex dengan `node scripts/publikasi.ts`, karena Google Scholar tidak punya API resmi. ID dosen ada di field `openalex`.
 - **21 Des 2026:** status lab diisi aslab piket lewat akun Google masing-masing.
-- **21 Des 2026:** video pembelajaran berbayar, sekali bayar per praktikum, masuk rekening resmi lab/departemen. Modul, latihan, kuis, dan simulator tetap gratis.
+- **21 Des 2026:** video pembelajaran berbayar dijual lewat Udemy, bukan sistem sendiri. Situs hanya menautkan (`src/data/udemy.json`). Modul, latihan, kuis, dan simulator tetap gratis.
 - **20 Des 2026:** situs dibuka untuk umum.
 - **20 Des 2026:** dari PDF PTI hanya Modul 10 (ERP) yang milik Lab DSS.
 - **20 Des 2026:** untuk Logpem hanya Modul Pembelajaran 2025/2026 yang dirilis. Modul praktikum 2026 (REG dan IUP) tidak.
@@ -175,6 +176,8 @@ Login Google sudah dipasang (21 Des 2026). Kalau perlu dipasang ulang: Client ID
 
 ## 9. Yang masih terbuka
 
+- Kursus Udemy belum ada. Perlu dicek apakah pencairannya bisa ke rekening resmi lab.
+- Proyek Pertamina: arti "BPT", judul resmi, izin tampil, dan logonya.
 - Persetujuan dosen bahwa keberadaannya tampil di `/status`.
 
 - Nama dosen penyetuju tiap modul. Sementara tertulis "Dikonfirmasi pengelola lab".
