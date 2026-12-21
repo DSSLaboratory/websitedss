@@ -1,0 +1,38 @@
+---
+/**
+ * Isi modul ditambah latihan, kode yang bisa dijalankan, dan tautan simulator di akhir sub babnya.
+ * Sisipannya datang dari src/belajar/bank/, jadi file .mdx hasil cetak PDF tidak perlu disentuh.
+ */
+import type { MarkdownHeading } from 'astro';
+import { bank, cariSub } from '../../belajar/bank';
+import { cobaHTML, latihanHTML, simulatorHTML } from '../../belajar/soal';
+
+interface Props {
+  id: string;
+  headings: MarkdownHeading[];
+}
+const { id, headings } = Astro.props;
+const b = bank[id];
+let html = await Astro.slots.render('default');
+
+const tambahan = new Map<number, string>();
+const taruh = (sub: string, isi: string) => {
+  const h = cariSub(headings, sub);
+  if (!h) throw new Error(`Bank soal ${id}: sub bab "${sub}" tidak ada`);
+  const i = headings.indexOf(h);
+  tambahan.set(i, (tambahan.get(i) ?? '') + isi);
+};
+b?.coba?.forEach((c, i) => taruh(c.sub, cobaHTML(c, i)));
+b?.simulator?.forEach((s) => taruh(s.sub, simulatorHTML(s.daftar)));
+b?.latihan.forEach((s, i) => taruh(s.sub, latihanHTML(s, i, id)));
+
+// Dari belakang ke depan supaya posisi di depannya tidak bergeser.
+for (const [i, isi] of [...tambahan].sort((x, y) => y[0] - x[0])) {
+  const lanjut = headings[i + 1];
+  const letak = lanjut ? html.search(new RegExp(`<h${lanjut.depth}[^>]* id="${lanjut.slug}"`)) : html.length;
+  if (letak < 0) throw new Error(`${id}: judul "${lanjut!.text}" tidak ditemukan di halaman`);
+  html = html.slice(0, letak) + isi + html.slice(letak);
+}
+---
+
+<Fragment set:html={html} />

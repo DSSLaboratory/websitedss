@@ -501,8 +501,8 @@ a.ic:focus-visible {
 
 .photo {
   width: 100%;
+  height: auto; /* tanpa ini atribut height di <img> memotong fotonya */
   border-radius: 6px;
-  object-fit: cover;
 }
 
 @media (max-width: 900px) {

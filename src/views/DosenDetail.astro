@@ -39,13 +39,27 @@ const none = en ? 'Not filled in yet' : 'Belum diisi';
           <h2>{en ? 'Publications' : 'Publikasi'}</h2>
           {
             pubs.length ? (
-              <ul>
-                {pubs.map((p) => (
-                  <li>
-                    {p.url ? <a class="link" href={p.url}>{p.judul}</a> : p.judul} <span class="muted">({p.venue}, {p.tahun})</span>
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul>
+                  {pubs.slice(0, 10).map((p) => (
+                    <li>
+                      {p.url ? <a class="link" href={p.url}>{p.judul}</a> : p.judul} <span class="muted">({p.venue}, {p.tahun})</span>
+                    </li>
+                  ))}
+                </ul>
+                {pubs.length > 10 && (
+                  <details class="sisa">
+                    <summary>{en ? `Show ${pubs.length - 10} more` : `Tampilkan ${pubs.length - 10} lainnya`}</summary>
+                    <ul>
+                      {pubs.slice(10).map((p) => (
+                        <li>
+                          {p.url ? <a class="link" href={p.url}>{p.judul}</a> : p.judul} <span class="muted">({p.venue}, {p.tahun})</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </>
             ) : (
               <p class="empty-note">{en ? 'No publications listed yet.' : 'Belum ada publikasi yang dicantumkan.'}</p>
             )
@@ -82,6 +96,14 @@ const none = en ? 'Not filled in yet' : 'Belum diisi';
   .body :global(.photo) {
     height: auto;
     max-width: 24rem;
+  }
+  .sisa summary {
+    width: fit-content;
+    padding-block: 10px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    cursor: pointer;
   }
   .prof .win__bar {
     background: var(--ink);

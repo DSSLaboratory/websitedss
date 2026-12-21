@@ -19,6 +19,7 @@ const dosen = defineCollection({
     bio_en: z.string().default(''),
     email: z.string().optional(),
     scholar: z.string().url().optional(),
+    openalex: z.array(z.string().regex(/^A\d+$/)).optional(), // dipakai scripts/publikasi.ts
     sinta: z.string().url().optional(),
     scopus: z.string().url().optional(),
     urutan: z.number().default(99),

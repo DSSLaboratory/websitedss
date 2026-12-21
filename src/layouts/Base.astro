@@ -12,8 +12,10 @@ interface Props {
   lang?: Lang;
   /** Path versi bahasa lain. Kosongkan kalau halaman ini hanya ada dalam bahasa Indonesia. */
   alt?: string;
+  /** Halaman belakang: jangan muncul di mesin pencari. */
+  noindex?: boolean;
 }
-const { title, description, lang = 'id', alt } = Astro.props;
+const { title, description, lang = 'id', alt, noindex } = Astro.props;
 const siteName = pick(lang, site.nama, site.nama_en);
 const fullTitle = title ? `${title} · ${siteName}` : `${siteName} · Undip`;
 const desc = description ?? pick(lang, `${site.nama}, ${site.departemen}.`, `${site.nama_en}, ${site.departemen_en}.`);
@@ -30,6 +32,7 @@ const abs = (path: string) => new URL(path.replace(/\/?$/, '/'), Astro.site).hre
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <meta property="og:title" content={fullTitle} />

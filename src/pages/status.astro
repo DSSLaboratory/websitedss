@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { orangLab } from '../orang-lab';
+
+const kelompok = await orangLab();
+---
+
+<Base title="Status lab" description="Siapa yang sedang ada di Lab DSS hari ini, diisi oleh aslab piket.">
+  <PageHead title="Siapa yang ada di lab" crumb="Status lab" lead="Diisi aslab yang piket hari ini, dan dikosongkan lagi tiap tengah malam.">
+    <p class="kabar" data-kabar role="status">Memuat status.</p>
+  </PageHead>
+  <section class="page-sec">
+    <div class="wrap kelompok">
+      {
+        kelompok.map((k) => (
+          <section aria-labelledby={`k-${k.id}`}>
+            <h2 id={`k-${k.id}`}>{k.judul}</h2>
+            <ul>
+              {k.orang.map((o) => (
+                <li data-orang={o.slug}>
+                  <i class="lampu-status" aria-hidden="true" />
+                  <span class="nama">
+                    <strong>{o.nama}</strong>
+                    <small>{o.ket}</small>
+                  </span>
+                  <span class="status" data-status>
+                    Belum diperbarui
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="muted">Status ini hanya perkiraan. Sebelum datang jauh-jauh, tanyakan dulu lewat <a class="link" href="/kontak">kontak lab</a>. Aslab piket mengisinya di <a class="link" href="/piket">halaman piket</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { SUPABASE_KUNCI, SUPABASE_URL } from '../data/supabase';
+
+  type Baris = { slug: string; status_lab: { ada: boolean; diperbarui: string } | null };
+  const kabar = document.querySelector<HTMLElement>('[data-kabar]')!;
+
+  const muat = async () => {
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/orang?select=slug,status_lab(ada,diperbarui)`, { headers: { apikey: SUPABASE_KUNCI } });
+      if (!r.ok) throw new Error(String(r.status));
+      const data = new Map(((await r.json()) as Baris[]).map((b) => [b.slug, b.status_lab]));
+      let ada = 0;
+      let akhir = '';
+      document.querySelectorAll<HTMLElement>('[data-orang]').forEach((li) => {
+        const s = data.get(li.dataset.orang!);
+        li.hidden = !data.has(li.dataset.orang!); // disembunyikan lewat kolom `tampil`
+        li.dataset.ada = s ? String(s.ada) : '';
+        li.querySelector('[data-status]')!.textContent = !s ? 'Belum diperbarui' : s.ada ? 'Ada di lab' : 'Tidak di lab';
+        if (s?.ada) ada++;
+        if (s && s.diperbarui > akhir) akhir = s.diperbarui;
+      });
+      document.querySelectorAll<HTMLElement>('.kelompok > section').forEach((k) => (k.hidden = !k.querySelector('[data-orang]:not([hidden])')));
+      kabar.textContent = akhir
+        ? `${ada} orang ada di lab. Diperbarui pukul ${new Date(akhir).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' })} WIB.`
+        : 'Status hari ini belum diisi.';
+    } catch {
+      kabar.textContent = 'Statusnya tidak bisa dimuat. Periksa internet, lalu muat ulang halaman ini.';
+    }
+  };
+  muat();
+  setInterval(() => document.visibilityState === 'visible' && muat(), 60_000);
+</script>
+
+<style>
+  .kabar {
+    padding: 8px 14px;
+    border-radius: var(--r);
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 700;
+  }
+  .kelompok {
+    display: grid;
+    gap: 48px;
+  }
+  h2 {
+    margin-bottom: 16px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+    gap: 0 40px;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 0;
+    border-top: 1px solid #dcd9d1;
+  }
+  .nama {
+    display: grid;
+    line-height: 1.35;
+  }
+  .nama small {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .status {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .lampu-status {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid #8b8898;
+    border-radius: 50%;
+  }
+  [data-ada='true'] .status {
+    color: #0b6b36;
+  }
+  [data-ada='true'] .lampu-status {
+    border-color: var(--ink);
+    background: #1f9d55;
+  }
+</style>

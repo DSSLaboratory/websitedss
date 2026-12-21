@@ -60,6 +60,8 @@ python scripts/ilustrasi/modul.py <folder>  # sampul modul
 │   │   ├── papan_hero.py       #   papan hero berlapis + src/data/papan.json
 │   │   ├── adegan.py           #   ikon praktikum dan alur modul
 │   │   └── modul.py            #   sampul modul
+│   ├── cek_soal.ts             # Pemeriksa bank soal; soal Python dijalankan betulan
+│   ├── publikasi.ts            # Mengambil publikasi dosen dari OpenAlex
 │   ├── cek_rangkaian.ts        # Pemeriksa sambungan kabel simulator
 │   └── lapisan-kartu.mjs       # Lapisan foto kartu anggota
 ├── src/
@@ -67,9 +69,11 @@ python scripts/ilustrasi/modul.py <folder>  # sampul modul
 │   ├── i18n.ts                 # Kamus ID/EN, href(), pick(), daftar enPages
 │   ├── modul.ts                # Modul yang boleh tampil, rak modul, sampul modul
 │   ├── sampul.ts               # Sampul kegiatan: foto, atau ilustrasi per kategori
+│   ├── orang-lab.ts            # Daftar orang untuk /status dan /piket
 │   ├── foto-anggota.ts         # Mencari foto anggota dari nama file
 │   ├── scripts/gerak.ts        # GSAP, ScrollTrigger, cek gerak dikurangi
 │   ├── simulasi/               # Simulator Arduino 3D: rangkaian (data), sketsa (logika), model dan panggung (Three.js)
+│   ├── belajar/                # Latihan dan kuis: bank/ (soal), soal.ts (bentuk dan tampilan), halaman.ts (interaksi), progres.ts, python.worker.ts
 │   ├── ilustrasi/              # Ilustrasi bergerak di modul, satu file per praktikum; alat.ts = alat gambar dan geraknya
 │   ├── styles/global.css       # Token dan kelas bersama
 │   ├── layouts/Base.astro      # Kerangka HTML, meta, loader, header, footer
@@ -88,6 +92,7 @@ python scripts/ilustrasi/modul.py <folder>  # sampul modul
 ├── public/
 │   ├── modul/                  # PDF unduhan, sudah bersih dari data pribadi
 │   └── images/                 # foto, icons, ilustrasi, papan, modul
+├── supabase/status-lab.sql     # Tabel dan aturan akses status lab
 ├── modul-praktikum/            # [TIDAK DI GIT] PDF asli; sebagian memuat NIM dan email
 ├── assets-src/                 # [TIDAK DI GIT] Foto mentah, modul yang tidak dirilis
 └── graphify-out/               # [TIDAK DI GIT] Graf kode
@@ -126,6 +131,8 @@ Semua isi divalidasi saat build. Isi yang salah format menggagalkan build, jadi 
 
 ## 5. Batasan
 
+Python di halaman modul memakai Pyodide dari jsDelivr (versi dikunci di `src/belajar/python.worker.ts`), diunduh hanya saat tombol Jalankan ditekan. pandas dan matplotlib belum tersedia.
+
 1. **Jangan mengarang fakta.** Data yang belum ada tampil sebagai kosong yang jujur.
 2. **Privasi.** Tidak ada NIM atau nomor HP. Nama, foto, dan kontak hanya dengan izin. Repo ini publik, jadi semua yang di-commit bisa dibaca siapa pun, termasuk riwayatnya.
 3. **PDF modul** tidak pernah disalin langsung dari `modul-praktikum/`. Selalu lewat `--unduhan`.
@@ -143,14 +150,32 @@ Semua isi divalidasi saat build. Isi yang salah format menggagalkan build, jadi 
 
 Graf kode disegarkan setelah perubahan besar: `graphify update src`, lalu salin isi `src/graphify-out/` ke `graphify-out/`.
 
-## 7. Keputusan pengelola
+## 7. Status lab
 
+`/status` membaca Supabase langsung dari browser. `/piket` memakai login Google dan hanya menerima email di tabel `petugas`. Proyeknya `lab-dss` di akun Supabase lab, dan kunci di `src/data/supabase.ts` memang untuk umum.
+
+Yang dikerjakan lewat Table Editor Supabase:
+
+- **Ganti kepengurusan:** ubah isi `petugas` (email) dan `orang` (slug). Slug harus sama dengan nama tanpa gelar, kalau tidak `/piket` gagal menyimpan.
+- **Menyembunyikan seseorang dari publik:** isi `orang.tampil` dengan `false`. Namanya juga hilang dari `/piket`. Per 21 Des 2026 kedelapan dosen masih `false`, menunggu persetujuan mereka.
+
+Proyek gratis berhenti kalau sekitar seminggu tidak ada aktivitas. Buka dasbor Supabase lalu pilih Restore.
+
+Login Google sudah dipasang (21 Des 2026). Kalau perlu dipasang ulang: Client ID dan Secret dari Google Cloud diisi di Authentication > Providers > Google. Alamat baliknya `https://ntrbipxlmbgnmlrperlm.supabase.co/auth/v1/callback`. Di Authentication > URL Configuration, daftarkan `https://lab-dss.vercel.app/piket` dan `http://localhost:4321/piket`.
+
+## 8. Keputusan pengelola
+
+- **21 Des 2026:** publikasi diambil dari OpenAlex dengan `node scripts/publikasi.ts`, karena Google Scholar tidak punya API resmi. ID dosen ada di field `openalex`.
+- **21 Des 2026:** status lab diisi aslab piket lewat akun Google masing-masing.
+- **21 Des 2026:** video pembelajaran berbayar, sekali bayar per praktikum, masuk rekening resmi lab/departemen. Modul, latihan, kuis, dan simulator tetap gratis.
 - **20 Des 2026:** situs dibuka untuk umum.
 - **20 Des 2026:** dari PDF PTI hanya Modul 10 (ERP) yang milik Lab DSS.
 - **20 Des 2026:** untuk Logpem hanya Modul Pembelajaran 2025/2026 yang dirilis. Modul praktikum 2026 (REG dan IUP) tidak.
 - **20 Des 2026:** 22 aslab mengizinkan email dan ID LINE ditampilkan, dan kelima modul boleh terbit. Keduanya menurut pengelola.
 
-## 8. Yang masih terbuka
+## 9. Yang masih terbuka
+
+- Persetujuan dosen bahwa keberadaannya tampil di `/status`.
 
 - Nama dosen penyetuju tiap modul. Sementara tertulis "Dikonfirmasi pengelola lab".
 - Ketidakcocokan di modul IoT 2025, perlu dikonfirmasi penyusunnya. Simulator memakai versi yang bekerja:
@@ -158,9 +183,13 @@ Graf kode disegarkan setelah perubahan besar: `graphify update src`, lalu salin 
   - Push button (Modul 2): teks memakai resistor pull-down ke 5V, sketch memakai `INPUT_PULLUP` dan membaca 0 saat ditekan. Tombolnya harus ke GND.
   - Sensor suhu (Modul 2): disebut LM35, tetapi rumus dan gambarnya untuk TMP36.
   - Servo (Modul 1): `int kondisi` dideklarasikan di dalam `setup()`, jadi sketch tidak bisa dikompilasi.
+- Bank soal (231 soal) disusun dari isi modul dan belum dicek aslab.
+- Kekeliruan di modul Logpem dan VBA yang perlu dikonfirmasi penyusunnya. Soalnya memakai yang benar:
+  - Logpem Modul 2: `else kondisi 4:` tidak bisa dijalankan, karena `else` tidak memakai syarat. Operator `not is` seharusnya `is not`.
+  - VBA Chapter 2: nama macro disebut boleh memakai strip `-`. Excel menolaknya, yang boleh hanya garis bawah `_`.
 - Foto kegiatan untuk mengganti ilustrasi. Foto bersama 22 aslab sudah ada (`public/images/foto/aslab-bersama.webp`).
 - Profil 8 dosen: keahlian, bio, email, Scholar, SINTA, Scopus.
-- Visi-misi resmi, topik riset, publikasi, kapasitas ruang, spesifikasi PC, jam operasional.
+- Visi-misi resmi, topik riset, kapasitas ruang, spesifikasi PC, jam operasional.
 - Email resmi lab, YouTube, LinkedIn, formulir peminjaman ruang dan rekrutmen.
 - Divisi pengelola praktikum PTI dan VBA.
 - Domain sendiri.

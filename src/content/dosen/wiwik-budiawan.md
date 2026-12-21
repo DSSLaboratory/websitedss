@@ -5,6 +5,7 @@ peran: kepala
 jabatan: Kepala Laboratorium
 jabatan_en: Head of Laboratory
 urutan: 1
+openalex: [A5013971480]
 # Lengkapi field di bawah (hapus tanda # di depannya):
 # keahlian: ["...", "..."]
 # bio: "..."

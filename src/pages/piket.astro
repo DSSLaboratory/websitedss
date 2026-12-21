@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { orangLab } from '../orang-lab';
+
+const kelompok = await orangLab();
+---
+
+<Base title="Piket" description="Halaman aslab piket untuk mengisi status lab." noindex>
+  <PageHead title="Isi status lab" crumb="Piket" lead="Khusus aslab. Centang semua yang ada di lab sekarang, lalu simpan." />
+  <section class="page-sec">
+    <div class="wrap isi">
+      <div data-masuk hidden>
+        <button class="cta" type="button" data-google>Masuk dengan Google</button>
+        <p class="muted">Pakai email yang terdaftar sebagai aslab.</p>
+      </div>
+      <form data-form hidden>
+        <p class="siapa"><span data-siapa></span> <button type="button" data-keluar>Keluar</button></p>
+        {
+          kelompok.map((k) => (
+            <fieldset>
+              <legend>{k.judul}</legend>
+              <div class="daftar">
+                {k.orang.map((o) => (
+                  <label>
+                    <input type="checkbox" name="ada" value={o.slug} />
+                    <span>{o.nama}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+        <div class="simpan">
+          <button class="cta" type="submit">Simpan status</button>
+          <p class="kabar" data-kabar-simpan role="status"></p>
+          <a class="link" href="/status">Lihat halaman status</a>
+        </div>
+      </form>
+      <p class="kabar" data-kabar role="status">Memeriksa akun.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { createClient } from '@supabase/supabase-js';
+  import { SUPABASE_KUNCI, SUPABASE_URL } from '../data/supabase';
+
+  const db = createClient(SUPABASE_URL, SUPABASE_KUNCI, { auth: { flowType: 'pkce' } });
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const masuk = $('[data-masuk]');
+  const form = $<HTMLFormElement>('[data-form]');
+  const kabar = $('[data-kabar]');
+  const kabarSimpan = $('[data-kabar-simpan]');
+  let kotak = [...form.querySelectorAll<HTMLInputElement>('[name="ada"]')];
+
+  const mulai = async () => {
+    const gagalMasuk = new URLSearchParams(location.search).get('error_description');
+    const { data } = await db.auth.getSession();
+    if (!data.session) {
+      masuk.hidden = false;
+      kabar.textContent = gagalMasuk ? 'Gagal masuk. Coba sekali lagi.' : '';
+      return;
+    }
+    const email = data.session.user.email!;
+    const { data: aku, error } = await db.from('petugas').select('nama').maybeSingle();
+    if (error || !aku) {
+      await db.auth.signOut();
+      masuk.hidden = false;
+      kabar.textContent = error ? 'Data tidak bisa dimuat. Periksa internet, lalu coba lagi.' : `${email} tidak terdaftar sebagai aslab. Minta pengelola menambahkannya, atau masuk dengan email lain.`;
+      return;
+    }
+    // Yang sudah dicentang hari ini tetap tercentang.
+    const [{ data: kini, error: gagal }, { data: orang }] = await Promise.all([db.from('status_lab').select('slug, ada, diperbarui'), db.from('orang').select('slug').eq('tampil', true)]);
+    if (gagal || !orang) return void (kabar.textContent = 'Status sekarang tidak bisa dimuat. Muat ulang halaman ini sebelum mengisi.');
+    const hari = (t: string | Date) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+    const ada = new Set(kini.filter((s) => s.ada && hari(s.diperbarui) === hari(new Date())).map((s) => s.slug));
+    // Yang tidak tampil ke publik juga tidak dicatat.
+    const tampil = new Set(orang.map((o) => o.slug));
+    kotak = kotak.filter((k) => tampil.has(k.value) || k.closest('label')!.remove());
+    form.querySelectorAll('fieldset').forEach((f) => (f.hidden = !f.querySelector('label')));
+    kotak.forEach((k) => (k.checked = ada.has(k.value)));
+    $('[data-siapa]').textContent = `Masuk sebagai ${aku.nama}.`;
+    form.hidden = false;
+    kabar.textContent = '';
+  };
+
+  $('[data-google]').addEventListener('click', async () => {
+    const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/piket`, queryParams: { prompt: 'select_account' } } });
+    if (error) kabar.textContent = 'Halaman masuk Google tidak bisa dibuka. Coba lagi.';
+  });
+  $('[data-keluar]').addEventListener('click', async () => {
+    await db.auth.signOut();
+    location.href = '/piket';
+  });
+  form.addEventListener('change', () => (kabarSimpan.textContent = 'Belum disimpan.'));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const tombol = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    tombol.disabled = true;
+    kabarSimpan.textContent = 'Menyimpan.';
+    const { error } = await db.from('status_lab').upsert(kotak.map((k) => ({ slug: k.value, ada: k.checked })));
+    tombol.disabled = false;
+    kabarSimpan.textContent = error ? 'Belum tersimpan. Periksa internet, lalu coba lagi.' : `Tersimpan. ${kotak.filter((k) => k.checked).length} orang ada di lab.`;
+  });
+  mulai();
+</script>
+
+<style>
+  .isi {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  [data-masuk],
+  form {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  form {
+    width: 100%;
+    gap: 32px;
+  }
+  button.cta {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .siapa button {
+    min-height: 44px;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  fieldset {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 14px;
+    font-size: 1.8rem;
+    font-weight: 900;
+    font-stretch: 82%;
+  }
+  .daftar {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 8px 16px;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 54px;
+    padding: 8px 16px;
+    border: 2px solid #b9b5ab;
+    border-radius: 6px;
+    background: var(--white);
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  label:has(:checked) {
+    border-color: #0b6b36;
+    background: #e3f3e8;
+    font-weight: 700;
+  }
+  input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: #0b6b36;
+  }
+  /* Selalu terlihat: daftarnya 30 nama, jadi tombol di ujung mudah terlewat. */
+  .simpan {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    padding-block: 14px;
+    border-top: 3px solid var(--ink);
+    background: var(--board);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+  .kabar {
+    font-weight: 700;
+  }
+  .kabar:empty {
+    display: none;
+  }
+</style>

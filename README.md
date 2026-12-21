@@ -103,6 +103,15 @@ Yang bisa disisipkan di antara paragraf:
 <Ilustrasi nama="percabangan">Keterangan gambar.</Ilustrasi>
 ```
 
+Latihan, kuis, dan contoh Python tidak ditulis di file `.mdx`. Semuanya ada di `src/belajar/bank/<praktikum>.ts`:
+
+- `latihan`: satu soal yang muncul di akhir sub bab `sub`.
+- `kuis`: soal di akhir bab.
+- `coba`: kode Python yang bisa dijalankan di halaman.
+- Pada soal `pilihan`, jawaban yang benar **selalu ditulis pertama**. Urutannya diacak sendiri saat tampil.
+
+Setelah mengubah soal, jalankan `node scripts/cek_soal.ts`. Pemeriksa itu mencocokkan sub babnya dan menjalankan soal Python.
+
 Nama ilustrasi yang tersedia: semua nama di `src/ilustrasi/*.ts`, ditambah `variabel`, `percabangan`, `perulangan`, `fungsi`, `setuploop`, `ultrasonik`, `bluetooth`, `antrian`, `blok`, `makro`, `userform`, `objek`, `erp`.
 
 Di teks biasa, tanda `{` dan `<` ditulis `\{` dan `\<`. Di dalam blok kode tidak perlu.
@@ -149,7 +158,7 @@ Logo dan bayangannya dibuat otomatis. Tanpa file `.png`, kartu menampilkan foto 
 | Buka atau tutup rekrutmen, syarat, tahapan, link formulir | `src/data/site.json`, bagian `oprec` |
 | Email lab, media sosial, formulir peminjaman ruang | `src/data/site.json` |
 | Visi, misi, topik riset, fasilitas | `src/data/profil.json` |
-| Publikasi | `src/data/publikasi.json` |
+| Publikasi | Otomatis: `node scripts/publikasi.ts`. ID OpenAlex dosen ada di `src/content/dosen/*.md` |
 | Post Instagram di halaman Kegiatan | `src/data/instagram.json` |
 
 ## Mengirim perubahan

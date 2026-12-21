@@ -1,0 +1,103 @@
+import type { Bab } from '../soal';
+
+export default {
+  'vba-2026-chapter-1': {
+    latihan: [
+      { sub: 'B.', tanya: 'Pilihan Macro Settings mana yang disarankan modul?', pilihan: ['Disable all Macros with notification', 'Enable all Macros', 'Disable all Macros without notification', 'Disable all Macros except digitally signed Macros'], petunjuk: 'Macro tidak langsung berjalan, tetapi Excel memberi tahu.', kenapa: 'Macro tetap mati sampai diaktifkan sendiri, jadi file yang mencurigakan tidak langsung berjalan.' },
+      { sub: 'D.', tanya: 'File yang berisi macro harus disimpan sebagai jenis apa?', pilihan: ['Excel Macro-Enabled Workbook', 'Excel Workbook', 'CSV', 'PDF'], petunjuk: 'Cari kata "Macro" di daftar Save as type.', kenapa: 'Jenis ini berakhiran .xlsm dan bisa menyimpan macro.' },
+    ],
+    kuis: [
+      { sub: '1.1', tanya: 'VBA terutama dipakai untuk apa di Excel?', pilihan: ['Mengotomatiskan pekerjaan yang berulang', 'Mempercantik tampilan sel', 'Menyambungkan komputer ke internet', 'Mengganti sistem operasi'], kenapa: 'Serangkaian langkah bisa dijalankan dengan satu perintah.' },
+      { sub: 'A.', tanya: 'Tab Developer belum muncul. Di mana cara mengaktifkannya?', pilihan: ['Customize Ribbon', 'Page Layout', 'Data Validation', 'Print Settings'], kenapa: 'Di Customize Ribbon, centang Developer pada daftar Main Tabs.' },
+      { sub: 'B.', tanya: 'Apa akibat memilih Disable all Macros without notification?', pilihan: ['Macro mati dan tidak ada pemberitahuan', 'Macro langsung berjalan', 'Excel bertanya dulu', 'File tidak bisa dibuka'], kenapa: 'File tetap terbuka, tetapi macro di dalamnya tidak bisa dijalankan.' },
+      { sub: 'B.', tanya: 'Kenapa Enable all Macros tidak disarankan?', pilihan: ['Kode berbahaya bisa langsung berjalan', 'Excel menjadi berbayar', 'Rumus berhenti bekerja', 'Macro menjadi lambat'], kenapa: 'Semua macro berjalan otomatis saat file dibuka, termasuk yang tidak dipercaya.' },
+      { sub: 'B.', tanya: 'Lewat menu mana Macro Settings dibuka?', pilihan: ['Trust Center Settings', 'Page Setup', 'Name Manager', 'Conditional Formatting'], kenapa: 'Pengaturan keamanan macro ada di Trust Center.' },
+      { sub: 'C.', tanya: 'Apa guna Trusted Locations?', pilihan: ['Macro di folder itu berjalan otomatis', 'File di folder itu tersimpan ke internet', 'Folder itu tidak bisa dihapus', 'File di folder itu diberi password'], kenapa: 'Workbook di folder yang dipercaya tidak perlu diaktifkan macronya satu per satu.' },
+      { sub: 'D.', tanya: 'Workbook berisi macro disimpan sebagai Excel Workbook biasa (.xlsx). Apa yang terjadi?', pilihan: ['Macronya tidak ikut tersimpan', 'Macronya berjalan lebih cepat', 'Datanya hilang semua', 'Filenya terkunci'], kenapa: 'File .xlsx tidak bisa memuat macro, jadi pilih Macro-Enabled Workbook.' },
+      { sub: 'E.', tanya: 'File macro dari laptop lain tidak bisa dijalankan. Apa yang dicentang di Properties?', pilihan: ['Unblock', 'Hidden', 'Read-only', 'Archive'], kenapa: 'Windows memblokir file dari komputer lain. Centang Unblock, lalu klik OK.' },
+    ],
+  },
+  'vba-2026-chapter-2': {
+    latihan: [
+      { sub: '2.1', tanya: 'Nama macro mana yang boleh dipakai?', pilihan: ['Rekap_Data', 'Rekap Data', '1Rekap', 'Rekap@Data'], petunjuk: 'Tidak boleh ada spasi, angka di depan, atau karakter spesial.', kenapa: 'Garis bawah boleh dipakai sebagai pengganti spasi.' },
+      { sub: '2.2', tanya: 'Tulis penutup dari prosedur ini.', kode: `Sub DeleteSheet()\n\n____`, isi: ['End Sub'], bebas: true, petunjuk: 'Dua kata, dan kata keduanya sama dengan pembukanya.', kenapa: 'Tiap `Sub` harus ditutup dengan `End Sub`.' },
+      { sub: '2.3', tanya: 'Lengkapi supaya hanya sel kosong yang terpilih.', kode: `Selection.SpecialCells(xlCellType____).Select`, isi: ['Blanks'], bebas: true, petunjuk: 'Sama dengan pilihan di jendela Go To Special.', kenapa: '`xlCellTypeBlanks` memilih sel yang kosong. Setelah itu satu perintah bisa mengisi semuanya.' },
+      { sub: '2.4', tanya: 'Lengkapi supaya sel aktif pindah satu baris ke bawah.', kode: `ActiveCell.Offset(____, 0).Select`, isi: ['1'], petunjuk: 'Angka pertama untuk baris. Ke bawah bernilai positif.', kenapa: '`Offset(baris, kolom)` bergerak dari sel aktif. 1 berarti turun satu baris.' },
+    ],
+    kuis: [
+      { sub: '2.1', tanya: 'Shortcut key macro diisi huruf kapital N. Tombol apa yang ditekan untuk menjalankannya?', pilihan: ['Ctrl + Shift + N', 'Ctrl + N', 'Alt + N', 'Shift + N'], kenapa: 'Huruf kapital memakai Ctrl + Shift, jadi tidak menimpa shortcut bawaan seperti Ctrl + N.' },
+      { sub: '2.1', tanya: 'Macro disimpan di This Workbook. Artinya disimpan di mana?', pilihan: ['Workbook yang sedang dibuka', 'Workbook baru', 'Semua file Excel di komputer', 'Folder XLSTART'], kenapa: 'Yang disimpan di folder XLSTART adalah Personal Macro Workbook.' },
+      { sub: '2.2', tanya: 'Tombol apa yang membuka Visual Basic Editor?', pilihan: ['Alt + F11', 'Ctrl + F11', 'Alt + F8', 'F5'], kenapa: 'Alt + F11 membuka VBE, dan menekannya lagi akan kembali ke Excel.' },
+      { sub: '2.2', tanya: 'Apa yang terjadi pada VBE saat workbook-nya ditutup?', pilihan: ['Ikut tertutup', 'Tetap terbuka', 'Kodenya terhapus', 'Excel memulai ulang'], kenapa: 'VBE terhubung dengan workbook. Sebaliknya, menutup VBE tidak menutup workbook.' },
+      { sub: '2.2', tanya: 'Di jendela mana kode VBA ditulis?', pilihan: ['Code Window', 'Project Window', 'Properties Window', 'Formula Bar'], kenapa: 'Project Window menampilkan daftar workbook, sheet, dan modul. Properties Window menampilkan rinciannya.' },
+      { sub: '2.3', tanya: 'Semua sel kosong sudah terpilih dan huruf N sudah diketik. Kenapa yang ditekan Ctrl + Enter?', pilihan: ['Supaya semua sel yang terpilih terisi', 'Supaya filenya tersimpan', 'Supaya macronya berhenti', 'Supaya selnya terhapus'], kenapa: 'Enter biasa hanya mengisi satu sel.' },
+      { sub: '2.4', tanya: 'Apa yang direkam oleh absolute recording?', pilihan: ['Alamat sel yang tetap', 'Arah perpindahan dari sel aktif', 'Warna sel', 'Waktu perekaman'], kenapa: 'Kodenya selalu menunjuk sel yang sama, misalnya `Range("A9")`, walaupun datanya bertambah.' },
+      { sub: '2.4', tanya: 'Sel aktif ada di C5. Ke mana `ActiveCell.Offset(2, -1)` pindah?', pilihan: ['B7', 'D7', 'A4', 'E4'], kenapa: 'Turun 2 baris dari 5 ke 7, lalu ke kiri 1 kolom dari C ke B.' },
+      { sub: '2.4', tanya: '`Selection.End(xlDown).Select` sama dengan menekan tombol apa?', pilihan: ['Ctrl + panah bawah', 'Panah bawah', 'Page Down', 'Ctrl + End'], kenapa: 'Kursor melompat ke sel terakhir yang terisi berurutan ke bawah.' },
+      { sub: '2.5', tanya: 'Tombol apa yang membuka daftar macro untuk dijalankan?', pilihan: ['Alt + F8', 'Alt + F11', 'Ctrl + F8', 'F2'], kenapa: 'Setelah daftarnya muncul, pilih macronya lalu klik Run.' },
+    ],
+  },
+  'vba-2026-chapter-3': {
+    latihan: [
+      { sub: '3.3', tanya: 'Susun objek Excel dari yang paling besar.', urut: ['Application', 'Workbook', 'Worksheet', 'Range'], petunjuk: 'Sel ada di dalam sheet, dan sheet ada di dalam file.', kenapa: 'Urutan ini juga dipakai saat menulis kode, dipisahkan dengan titik.' },
+      { sub: '3.4', tanya: 'Lengkapi supaya huruf di sel A1 menjadi merah.', kode: `Range("A1").Font.____ = vbRed`, isi: ['Color'], bebas: true, petunjuk: 'Bahasa Inggris Amerika dari "warna".', kenapa: '`Color` adalah properti dari `Font`, dan `Font` milik `Range`.' },
+      { sub: '3.5', tanya: 'Mana yang merupakan metode, bukan properti?', pilihan: ['`Range("A2").Clear`', '`Range("A2").Value`', '`Range("A2").Address`', '`Range("A2").Font.Color`'], petunjuk: 'Metode adalah tindakan.', kenapa: '`Clear` melakukan sesuatu, yaitu mengosongkan sel. Yang lain adalah sifat dari selnya.' },
+    ],
+    kuis: [
+      { sub: '3.1', tanya: 'Tombol apa yang membuka pustaka objek?', pilihan: ['F2', 'F1', 'F5', 'F8'], kenapa: 'F2 membuka pustaka objek, sedangkan F1 membuka bantuan.' },
+      { sub: '3.2', tanya: 'Di VBE, warna biru dipakai untuk apa?', pilihan: ['Kata kunci', 'Komentar', 'Kesalahan', 'Nama sheet'], kenapa: 'Kata seperti `Sub`, `If`, dan `For` berwarna biru supaya kodenya lebih mudah dibaca.' },
+      { sub: '3.2', tanya: 'Bagaimana cara menggeser baris kode kembali ke kiri?', pilihan: ['Shift + Tab', 'Tab', 'Ctrl + Tab', 'Backspace dua kali'], kenapa: 'Tab menambah indentasi, dan Shift + Tab menguranginya.' },
+      { sub: '3.2', tanya: 'Apa beda Function Procedure dengan Sub Procedure?', pilihan: ['Function bisa mengembalikan nilai', 'Function tidak bisa dipanggil', 'Sub hanya untuk warna', 'Sub harus ditulis di sel'], kenapa: 'Function Procedure juga bisa dipakai seperti rumus biasa di Excel.' },
+      { sub: '3.3', tanya: 'Kode hanya menulis `Range("A1")` tanpa menyebut sheet. Sel A1 di mana yang dipakai?', pilihan: ['Di worksheet yang sedang aktif', 'Di worksheet pertama', 'Di semua worksheet', 'Tidak ada, kodenya error'], kenapa: 'VBA menganggap yang dimaksud adalah worksheet yang aktif.' },
+      { sub: '3.4', tanya: 'Properti mana yang hanya bisa dibaca?', pilihan: ['Address', 'Value', 'Font.Color', 'Font.Size'], kenapa: 'Alamat sel tidak bisa diganti. Nilai dan warnanya bisa.' },
+      { sub: '3.4', tanya: 'Sel aktifnya C7. Apa isi A1 setelah kode ini dijalankan?', kode: `Range("A1").Value = ActiveCell.Address`, pilihan: ['Alamat sel C7', 'Isi sel C7', 'Alamat sel A1', 'Kosong'], kenapa: '`Address` membaca alamat sel aktif, lalu alamat itu ditulis sebagai nilai A1.' },
+      { sub: '3.5', tanya: 'Apa yang dilakukan `Range("A2").Delete xlShiftToLeft`?', pilihan: ['Menghapus A2 dan menggeser sel di sebelahnya ke kiri', 'Mengosongkan isi A2 saja', 'Menghapus seluruh baris 2', 'Memindahkan A2 ke kiri'], kenapa: '`xlShiftToLeft` adalah argumen yang menentukan arah pergeseran sel.' },
+      { sub: '3.5', tanya: 'Di mana salinannya muncul setelah `Sheet1.Copy After:=Sheet3`?', pilihan: ['Tepat setelah Sheet3', 'Tepat sebelum Sheet3', 'Di workbook baru', 'Menggantikan Sheet3'], kenapa: 'Argumen `After` menentukan posisinya. Ada juga `Before` untuk sebelum.' },
+      { sub: '3.6', tanya: 'Lupa nama properti di tengah menulis kode. Tombol apa yang memunculkan sarannya?', pilihan: ['Ctrl + Space', 'Ctrl + Enter', 'Alt + F4', 'Shift + F2'], kenapa: 'VBA memunculkan daftar kata yang cocok untuk melengkapi kode.' },
+    ],
+  },
+  'vba-2026-chapter-4': {
+    latihan: [
+      { sub: '4.1', tanya: 'Tulis penutup dari struktur With.', kode: `With myRange.Font\n    .Name = "Arial"\n    .Size = 12\n____`, isi: ['End With'], bebas: true, petunjuk: 'Polanya sama dengan `End Sub` dan `End If`.', kenapa: 'Semua baris yang diawali titik di antara `With` dan `End With` mengacu ke `myRange.Font`.' },
+      { sub: '4.2', tanya: 'Lengkapi supaya semua worksheet didatangi satu per satu.', kode: `For ____ sh In ThisWorkbook.Worksheets\n    sh.Protect "test"\nNext sh`, isi: ['Each'], bebas: true, petunjuk: 'Bahasa Inggris dari "setiap".', kenapa: '`For Each` mendatangi tiap objek di dalam collection tanpa perlu tahu jumlahnya.' },
+      { sub: '4.4', tanya: 'Properti apa yang memeriksa apakah sel berisi rumus?', kode: `If cell.____ Then\n    CountFormula = CountFormula + 1\nEnd If`, isi: ['HasFormula'], bebas: true, petunjuk: 'Has berarti "punya".', kenapa: '`HasFormula` bernilai True kalau selnya berisi rumus.' },
+      { sub: '4.5', tanya: 'Kuantitas di sebuah baris tepat 400. Berapa nilainya setelah kode berjalan?', kode: `If myValue > 400 Then Range("F" & i).Value = myValue + 10`, pilihan: ['400', '410', '10', '390'], petunjuk: 'Perhatikan tanda perbandingannya.', kenapa: '`> 400` berarti harus lebih besar dari 400. Nilai 400 tepat tidak berubah.' },
+      { sub: '4.7', tanya: 'Lengkapi supaya perulangan berjalan dari baris terakhir ke atas.', kode: `For r = LastRow To StartRow Step ____`, isi: ['-1'], petunjuk: 'Tiap putaran, nilai r berkurang satu.', kenapa: 'Tanpa `Step -1`, r akan bertambah dan perulangannya tidak berjalan.' },
+      { sub: 'Do Until Loop', tanya: 'Lengkapi supaya perulangan berhenti saat bertemu sel kosong.', kode: `Do Until Range("A" & StartCell).Value = ____\n    StartCell = StartCell + 1\nLoop`, isi: ['""'], petunjuk: 'Teks kosong ditulis sebagai dua tanda kutip tanpa isi.', kenapa: '`""` berarti tidak ada isi. `Do Until` berjalan sampai syarat itu terpenuhi.' },
+      { sub: '4.9', tanya: 'Pengguna mengetik "dua" di input box. Apa yang terjadi?', kode: `Do While IsNumeric(myAnswer) = False\n    myAnswer = VBA.InputBox("Please input Quantity")\n    If IsNumeric(myAnswer) Then MsgBox "Well Done!"\nLoop`, pilihan: ['Input box muncul lagi', 'Muncul pesan "Well Done!"', 'Excel tertutup', 'Kata "dua" diubah menjadi 2'], petunjuk: 'Periksa apakah "dua" termasuk angka.', kenapa: '"dua" adalah teks, jadi `IsNumeric` masih False dan perulangan berlanjut.' },
+    ],
+    kuis: [
+      { sub: '4.1', tanya: 'Apa keuntungan memakai With ... End With?', pilihan: ['Nama objek tidak perlu ditulis berulang', 'Kodenya tidak bisa error', 'Datanya otomatis tersimpan', 'Macro bisa berjalan tanpa Excel'], kenapa: 'Kodenya lebih ringkas, lebih mudah dirawat, dan lebih cepat dijalankan.' },
+      { sub: '4.3', tanya: 'Apa arti `If Range("B3").Value <> "" Then`?', pilihan: ['Jika B3 tidak kosong', 'Jika B3 kosong', 'Jika B3 berisi angka', 'Jika B3 sama dengan 0'], kenapa: '`<>` berarti tidak sama dengan, dan `""` berarti kosong.' },
+      { sub: '4.3', tanya: 'Bagaimana sheet bernama "with" diproteksi?', kode: `If Sh.Name = "purpose" Then\n    Sh.Protect\nElseIf Sh.Name = "with" Then\n    Sh.Protect\nElse\n    Sh.Protect "test", True, True, True\nEnd If`, pilihan: ['Diproteksi tanpa password', 'Diproteksi dengan password "test"', 'Tidak diproteksi', 'Dihapus'], kenapa: 'Nama "with" cocok dengan syarat ElseIf, dan di sana `Protect` ditulis tanpa password.' },
+      { sub: '4.5', tanya: 'Kapan `Exit For` dijalankan di contoh kuantitas penjualan?', pilihan: ['Saat kuantitasnya negatif', 'Saat kuantitasnya lebih dari 400', 'Saat barisnya genap', 'Setiap putaran'], kenapa: 'Kuantitas pembelian tidak mungkin negatif, jadi perulangan dihentikan.' },
+      { sub: '4.6', tanya: 'Company ID `1030SE6` dipisah menjadi huruf dan angka. Apa hasilnya?', pilihan: ['SE dan 10306', 'SE dan 1030', 'SE6 dan 1030', 'S dan 1030'], kenapa: 'Tiap karakter diperiksa satu per satu. Semua angka digabung berurutan, termasuk angka 6 di akhir.' },
+      { sub: '4.6', tanya: 'Apa hasil `Mid("AT1030", 2, 1)`?', pilihan: ['T', 'A', 'AT', '1'], kenapa: 'Mulai dari karakter ke-2, ambil 1 karakter. Hitungan Mid mulai dari 1, bukan 0.' },
+      { sub: '4.7', tanya: 'Kenapa baris lebih aman dihapus dari bawah ke atas?', pilihan: ['Baris yang belum diperiksa tidak bergeser', 'Kodenya menjadi lebih pendek', 'Excel tidak bisa menghapus dari atas', 'Datanya otomatis urut'], kenapa: 'Kalau dari atas, baris di bawahnya naik dan ada yang terlewat.' },
+      { sub: '4.8', tanya: 'Apa beda Do Until dengan Do While?', pilihan: ['Until berjalan sampai syarat terpenuhi, While selama syarat terpenuhi', 'Until lebih cepat dari While', 'While hanya untuk angka', 'Until harus memakai counter'], kenapa: '`Do Until` sel kosong sama hasilnya dengan `Do While` sel tidak kosong.' },
+      { sub: 'Exit Do', tanya: 'Isi kolom A berurutan: 530, 530, 160, 0, 910, 800. Berapa baris yang diproses sebelum loop berhenti?', kode: `If Range("A" & StartCell).Value = 0 Then Exit Do`, pilihan: ['3', '4', '6', '0'], kenapa: 'Tiga baris pertama diproses. Saat bertemu 0, loop berhenti dan sisanya dilewati.' },
+      { sub: '4.6', tanya: 'Pada nested loop, perulangan mana yang diselesaikan lebih dulu?', pilihan: ['Yang di dalam', 'Yang di luar', 'Keduanya bersamaan', 'Yang datanya paling banyak'], kenapa: 'Untuk satu putaran luar, perulangan dalam dijalankan sampai selesai dulu.' },
+    ],
+  },
+  'vba-2026-chapter-5': {
+    latihan: [
+      { sub: '5.1.3', tanya: 'Susun langkah membuat UserForm.', urut: ['Buka tab Developer', 'Klik Visual Basic', 'Buka menu Insert', 'Pilih UserForm', 'Tambahkan komponen dari Toolbox'], petunjuk: 'Menu Insert ada di dalam Visual Basic Editor.', kenapa: 'Form dibuat di Visual Basic Editor, lalu diisi komponen dari Toolbox.' },
+      { sub: '5.2.2', tanya: 'Pengguna harus memilih tepat satu status: Aktif atau Cuti. Komponen apa yang cocok?', pilihan: ['OptionButton', 'CheckBox', 'TextBox', 'Label'], petunjuk: 'CheckBox memungkinkan memilih lebih dari satu.', kenapa: 'Dalam satu kelompok, hanya satu OptionButton yang bisa dipilih.' },
+      { sub: '5.2.4', tanya: 'Properti apa yang mengubah tulisan di atas tombol?', pilihan: ['Caption', '(Name)', 'BackColor', 'Enabled'], petunjuk: '(Name) dipakai di dalam kode, bukan yang dilihat pengguna.', kenapa: '`Caption` adalah teks yang tampil. `(Name)` adalah nama yang dipanggil dari kode.' },
+      { sub: 'Menutup Form', tanya: 'Lengkapi perintah untuk menutup form.', kode: `Private Sub cmdKeluar_Click()\n    ____ Me\nEnd Sub`, isi: ['Unload'], bebas: true, petunjuk: 'Lawan kata dari load.', kenapa: '`Unload Me` menutup form dan mengeluarkannya dari memori.' },
+      { sub: 'Hubungan Ketiga', tanya: 'Data mana yang harus diisi paling dulu?', pilihan: ['Kategori barang', 'Barang', 'Pengadaan barang', 'Gambar barang'], petunjuk: 'Form Barang mengambil pilihannya dari data ini.', kenapa: 'Kategori dipakai saat mencatat barang, dan barang dipakai saat mencatat pengadaan.' },
+    ],
+    kuis: [
+      { sub: '5.2.2', tanya: 'Komponen apa yang menampilkan pilihan sebagai menu tarik-turun?', pilihan: ['ComboBox', 'Listbox', 'Frame', 'Image'], kenapa: 'Listbox menampilkan daftarnya langsung, sedangkan ComboBox menghemat tempat.' },
+      { sub: '5.2.2', tanya: 'Pengguna boleh memilih beberapa fasilitas sekaligus. Komponen apa yang dipakai?', pilihan: ['CheckBox', 'OptionButton', 'SpinButton', 'Label'], kenapa: 'Tiap CheckBox dipilih atau dibatalkan sendiri-sendiri.' },
+      { sub: '5.2.2', tanya: 'Komponen apa yang punya panah untuk menaikkan dan menurunkan angka?', pilihan: ['SpinButton', 'ScrollBar', 'ToggleButton', 'MultiPage'], kenapa: 'SpinButton cocok untuk mengatur jumlah barang sedikit demi sedikit.' },
+      { sub: '5.2.2', tanya: 'Untuk apa Frame dipakai?', pilihan: ['Mengelompokkan komponen yang berkaitan', 'Menampilkan gambar', 'Menyimpan data ke sheet', 'Menjalankan perintah saat diklik'], kenapa: 'Dua OptionButton di dalam satu Frame menjadi satu kelompok pilihan.' },
+      { sub: '5.2.4', tanya: 'Kenapa `(Name)` sebaiknya diganti, misalnya dari TextBox1 menjadi txtNama?', pilihan: ['Supaya mudah dikenali di dalam kode', 'Supaya tulisannya berubah di form', 'Supaya ukurannya pas', 'Supaya form lebih cepat'], kenapa: '`(Name)` dipakai untuk memanggil komponen dari kode.' },
+      { sub: '5.2.4', tanya: 'Properti apa yang menampilkan teks bantuan saat kursor diarahkan ke komponen?', pilihan: ['ControlTipText', 'Caption', 'Visible', 'ForeColor'], kenapa: 'ControlTipText cocok untuk penjelasan singkat, misalnya format isian.' },
+      { sub: '5.3.2', tanya: 'Worksheet mana yang menyimpan data inventaris per ruang?', pilihan: ['DatabaseInventory', 'DatabaseKategori', 'DatabaseBarang', 'DatabaseRuang'], kenapa: 'DatabaseRuang hanya menyimpan daftar ruangnya.' },
+      { sub: 'Proses Menambahkan Kategori', tanya: 'Sebelum menyimpan kategori baru, apa yang diperiksa program?', pilihan: ['Apakah kategorinya sudah ada', 'Apakah hurufnya kapital', 'Apakah internetnya tersambung', 'Apakah sheet-nya terkunci'], kenapa: 'Pemeriksaan ini mencegah data ganda di database.' },
+      { sub: 'Proses Navigasi Data Barang', tanya: 'Di Form Barang, komponen apa yang dipakai untuk berpindah antar record?', pilihan: ['ScrollBar', 'Image', 'CheckBox', 'Frame'], kenapa: 'Saat nilai ScrollBar berubah, program menampilkan record di posisi itu.' },
+      { sub: 'Mengambil Informasi Barang', tanya: 'Nama barang dipilih, lalu satuan dan harganya muncul sendiri. Metode apa yang mencari datanya?', pilihan: ['Find', 'Unload', 'Protect', 'Copy'], kenapa: 'Program mencari nama itu di Named Range NamaBarang, lalu membaca kolom di sebelahnya.' },
+    ],
+  },
+} satisfies Record<string, Bab>;

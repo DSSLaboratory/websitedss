@@ -2,15 +2,24 @@
 import Base from '../../layouts/Base.astro';
 import { rakModul, sampulModul, sebutan } from '../../modul';
 import { chipOf } from '../../data/alat';
+import { bank } from '../../belajar/bank';
 
 const rak = await rakModul();
 ---
 
-<Base title="Modul" description="Modul praktikum Lab DSS yang bisa dibaca langsung di web, per bab dan dengan ilustrasi, plus PDF aslinya.">
+<Base title="Belajar" description="Belajar dari modul praktikum Lab DSS: baca per bab, kerjakan latihan dan kuis, dan jalankan contoh Python di browser. Tanpa login.">
   <section class="atas">
     <div class="wrap">
-      <h1>Rak modul praktikum</h1>
-      <p class="lead">Baca modul langsung di sini, per bab dan dengan ilustrasi. PDF aslinya bisa diunduh dari halaman yang sama.</p>
+      <div class="kata">
+        <h1>Belajar modul praktikum</h1>
+        <p class="lead">Baca per bab, kerjakan latihannya, lalu uji dengan kuis. Contoh Python bisa langsung dijalankan. Tanpa login dan tidak dinilai.</p>
+      </div>
+      <div class="lanjut" data-lanjut hidden>
+        <p class="lanjut-jd">Terakhir dibaca</p>
+        <p><strong data-nama></strong><br /><span data-sub></span></p>
+        <a class="cta cta--ink" data-url href="/modul">Lanjut dari sini</a>
+        <p class="kecil">Progres hanya tersimpan di browser ini. <button type="button" data-hapus>Hapus progres</button></p>
+      </div>
     </div>
   </section>
 
@@ -25,6 +34,7 @@ const rak = await rakModul();
               <div>
                 <h2 id={`r-${r.id}`}>{c.pendek}</h2>
                 <p>{c.alat}</p>
+                <p class="maju" data-maju hidden />
               </div>
             </header>
             <div class="buku-buku">
@@ -39,13 +49,21 @@ const rak = await rakModul();
                   </div>
                   <ul>
                     {b.bab.map((m) => (
-                      <li data-lembar>
+                      <li data-lembar data-bab={m.id}>
                         <img src={sampulModul(m)} alt="" width="1000" height="860" loading="lazy" />
                         <span class="no">{sebutan(m)}</span>
                         <h4>
                           <a href={`/modul/${m.id}`}>{m.data.judul}</a>
                         </h4>
                         <p>{m.data.ringkasan}</p>
+                        {bank[m.id] && (
+                          <p class="isi-bab">
+                            <i class="led" aria-hidden="true" />
+                            <span data-status data-latihan={bank[m.id]!.latihan.length}>
+                              {bank[m.id]!.latihan.length} latihan, {bank[m.id]!.kuis.length} soal kuis
+                            </span>
+                          </p>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -66,6 +84,40 @@ const rak = await rakModul();
 
 <script>
   import { gsap, ScrollTrigger, tenang } from '../../scripts/gerak';
+  import { baca, hapus } from '../../belajar/progres';
+
+  const p = baca();
+  document.querySelectorAll<HTMLElement>('[data-papan]').forEach((papan) => {
+    const bab = [...papan.querySelectorAll<HTMLElement>('[data-bab]')];
+    let selesai = 0;
+    bab.forEach((li) => {
+      const c = p.bab[li.dataset.bab!];
+      const status = li.querySelector<HTMLElement>('[data-status]');
+      if (!c || !status) return;
+      const latihan = `latihan ${c.latihan?.length ?? 0} dari ${status.dataset.latihan}`;
+      status.textContent = c.dari ? `Kuis ${c.benar} dari ${c.dari}, ${latihan}` : `Sudah ${latihan}`;
+      if (c.dari) selesai++;
+      li.classList.toggle('selesai', !!c.dari);
+    });
+    const maju = papan.querySelector<HTMLElement>('[data-maju]');
+    if (maju && selesai) {
+      maju.textContent = `${selesai} dari ${bab.length} kuis selesai`;
+      maju.hidden = false;
+    }
+  });
+  const lanjut = document.querySelector<HTMLElement>('[data-lanjut]')!;
+  const tujuan = p.terakhir && document.querySelector(`[data-bab="${CSS.escape(p.terakhir.id)}"]`);
+  if (p.terakhir && tujuan) {
+    lanjut.querySelector('[data-nama]')!.textContent = p.terakhir.nama;
+    lanjut.querySelector('[data-sub]')!.textContent = p.terakhir.sub;
+    lanjut.querySelector<HTMLAnchorElement>('[data-url]')!.href = `/modul/${p.terakhir.id}#${encodeURIComponent(p.terakhir.hash)}`;
+    lanjut.hidden = false;
+  }
+  lanjut.querySelector('[data-hapus]')!.addEventListener('click', () => {
+    if (!confirm('Hapus semua progres belajar di browser ini?')) return;
+    hapus();
+    location.reload();
+  });
 
   if (!tenang) {
     ScrollTrigger.batch('[data-lembar]', {
@@ -85,8 +137,46 @@ const rak = await rakModul();
     padding-block: clamp(3rem, 7vw, 5.5rem);
   }
   .atas .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 36px 64px;
+  }
+  .kata {
     display: grid;
     gap: 20px;
+  }
+  .lanjut {
+    flex: 0 1 400px;
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    padding: 24px;
+    border-radius: 6px;
+    background: var(--white);
+  }
+  .lanjut-jd {
+    font-weight: 850;
+    font-stretch: 88%;
+    font-size: 1.35rem;
+    line-height: 1.1;
+  }
+  .kecil {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .kecil button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
   }
   h1 {
     max-width: 11ch;
@@ -194,6 +284,24 @@ const rak = await rakModul();
     font-size: 15px;
     line-height: 1.45;
     color: var(--ink-2);
+  }
+  li .isi-bab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .led {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 2.5px solid var(--ink);
+    border-radius: 50%;
+  }
+  .selesai .led {
+    background: #1f9d55;
   }
   li a {
     text-decoration: none;

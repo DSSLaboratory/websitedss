@@ -5,6 +5,7 @@ peran: dosen
 jabatan: Dosen Ahli
 jabatan_en: Expert Lecturer
 urutan: 6
+openalex: [A5045169746, A5050526617]
 # Lengkapi field di bawah (hapus tanda # di depannya):
 # keahlian: ["...", "..."]
 # bio: "..."

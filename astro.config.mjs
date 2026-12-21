@@ -10,7 +10,7 @@ const sitemap = {
   hooks: {
     'astro:build:done': async ({ pages, dir }) => {
       if (!process.env.SITE_URL) return;
-      const urls = pages.filter((p) => !p.pathname.startsWith('404')).map((p) => `<url><loc>${new URL(p.pathname, process.env.SITE_URL).href}</loc></url>`);
+      const urls = pages.filter((p) => !/^(404|piket)/.test(p.pathname)).map((p) => `<url><loc>${new URL(p.pathname, process.env.SITE_URL).href}</loc></url>`);
       await writeFile(new URL('sitemap.xml', dir), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
       await writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', process.env.SITE_URL).href}\n`);
     },

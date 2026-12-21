@@ -4,14 +4,21 @@ import PageHead from '../components/PageHead.astro';
 import Workbook from '../components/tools/Workbook.astro';
 import profil from '../data/profil.json';
 import publikasi from '../data/publikasi.json';
-import { pick, type Lang } from '../i18n';
+import { getCollection } from 'astro:content';
+import { href, pick, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const pubs = (publikasi as { judul: string; penulis: string; tahun: number; venue: string; url?: string }[]).sort((a, b) => b.tahun - a.tahun);
+const semua = publikasi as { judul: string; penulis: string; tahun: number; venue: string; url?: string; dosen: string[] }[]; // sudah urut dari yang terbaru
+const pubs = semua.slice(0, 20);
+const penulis = (p: string) => (p.split(', ').length > 5 ? `${p.split(', ').slice(0, 5).join(', ')}, ${en ? 'et al.' : 'dkk.'}` : p);
+const dosen = (await getCollection('dosen'))
+  .sort((a, b) => a.data.urutan - b.data.urutan)
+  .map((d) => ({ id: d.id, nama: d.data.nama, jumlah: semua.filter((p) => p.dosen.includes(d.id)).length }))
+  .filter((d) => d.jumlah);
 const riset = profil.riset as string[];
 ---
 
@@ -30,7 +37,7 @@ const riset = profil.riset as string[];
   <div class="rail" aria-hidden="true"></div>
   <section class="page-sec holes">
     <div class="wrap">
-      <h2 class="ttl">{en ? 'Publications' : 'Publikasi'}</h2>
+      <h2 class="ttl">{en ? 'Latest publications' : 'Publikasi terbaru'}</h2>
       <Workbook file={en ? 'publications.xlsx' : 'publikasi.xlsx'} lang={lang} sheets={[{ id: 'pub', label: en ? 'Publications' : 'Publikasi' }]}>
         <table class="sheet tumpuk" slot="pub">
           <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
@@ -43,7 +50,7 @@ const riset = profil.riset as string[];
                     <td class="rn">{i + 2}</td>
                     <td class="num" data-l={en ? 'Year' : 'Tahun'} data-c={`A${i + 2}`}>{p.tahun}</td>
                     <td data-l={en ? 'Title' : 'Judul'} data-c={`B${i + 2}`}>{p.url ? <a href={p.url}>{p.judul}</a> : p.judul}</td>
-                    <td data-l={en ? 'Authors' : 'Penulis'} data-c={`C${i + 2}`}>{p.penulis}</td>
+                    <td data-l={en ? 'Authors' : 'Penulis'} data-c={`C${i + 2}`}>{penulis(p.penulis)}</td>
                     <td data-l="Venue" data-c={`D${i + 2}`}>{p.venue}</td>
                   </tr>
                 ))
@@ -57,6 +64,13 @@ const riset = profil.riset as string[];
           </tbody>
         </table>
       </Workbook>
+      {dosen.length > 0 && (
+        <div class="lengkap">
+          <h3>{en ? 'Full list by lecturer' : 'Daftar lengkap per dosen'}</h3>
+          <ul>{dosen.map((d) => <li><a class="link" href={href(lang, `/dosen/${d.id}`)}>{d.nama}</a> <span>{d.jumlah}</span></li>)}</ul>
+          <p class="muted">{en ? 'Source: OpenAlex, limited to works listing a Diponegoro University affiliation. The list may be incomplete.' : 'Sumber: OpenAlex, hanya karya yang mencantumkan afiliasi Universitas Diponegoro. Daftarnya bisa belum lengkap.'}</p>
+        </div>
+      )}
     </div>
   </section>
 </Base>
@@ -68,5 +82,35 @@ const riset = profil.riset as string[];
     justify-self: start;
     display: inline-block;
     padding-right: 8px;
+  }
+  .lengkap {
+    display: grid;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-radius: 6px;
+    background: var(--white);
+  }
+  .lengkap ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 0 32px;
+  }
+  .lengkap li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    border-top: 1px solid #e6e5e1;
+  }
+  .lengkap li a {
+    padding-block: 10px;
+  }
+  .lengkap li span {
+    font-weight: 800;
   }
 </style>

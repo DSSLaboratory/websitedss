@@ -78,6 +78,7 @@ Pakai ini dulu sebelum membuat yang baru.
 | Tahapan praktikum | `AlurPraktikum.astro`. `geser`: section berhenti dan scroll turun menggeser adegannya (Beranda, `/praktikum`). Tanpa `geser`, di HP diusap atau dipilih lewat nomor |
 | Lima praktikum di Beranda | `PanggungAlat.astro`. Laptop: tab. HP dan tablet: semua panel ke bawah, tab menempel dan warna latar mengikuti panel |
 | Gambar, catatan, ilustrasi di modul | `modul/Gambar`, `modul/Catatan`, `modul/Ilustrasi` |
+| Latihan, kuis, Python di modul | Bank soal `src/belajar/bank/`, tampilannya `src/styles/belajar.css`. Lampu `.lampu`: satu LED per soal, salah juga ditandai garis |
 | Data belum ada | `.empty-note` dengan kalimat yang jujur |
 
 `PageLoader.astro` adalah logo beranimasi buatan pengelola. Jangan diubah atau dihapus tanpa diminta.
@@ -124,10 +125,12 @@ Gerak harus menjelaskan sesuatu: urutan, sebab-akibat, atau perpindahan.
 - Jendela alat praktikum berisi contoh dari modul praktikum itu, bukan perkenalan atau info umum lab.
 - Tombol menyebut tujuannya: "Buka modul", "Unduh PDF".
 - Tanpa tanda seru, kata promosi, testimoni, atau angka capaian yang tidak ada sumbernya.
+- Soal latihan memberi petunjuk dulu, baru jawabannya kalau diminta. Kata yang dipakai "Belum tepat", bukan "Salah".
 - Data yang belum ada ditulis apa adanya: "Belum ada modul yang diunggah".
 
 ## 9. Privasi
 
+- Progres belajar hanya disimpan di browser pengunjung (`localStorage`). Tidak ada login, dan tidak ada jawaban yang dikirim.
 - Tidak ada NIM dan nomor HP di situs, gambar, atau PDF.
 - Nama, foto, email, dan ID LINE hanya tampil dengan izin pemiliknya.
 - Periksa juga tangkapan layar di dalam gambar.

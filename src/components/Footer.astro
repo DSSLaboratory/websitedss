@@ -35,6 +35,7 @@ const names: Record<string, string> = { instagram: 'Instagram', tiktok: 'TikTok'
       <ul>
         <li><a href="/modul">{l.nav.modul}</a></li>
         <li><a href={href(lang, '/fasilitas')}>{l.nav.fasilitas}</a></li>
+        <li><a href="/status">{lang === 'en' ? 'Lab status' : 'Status lab'}</a></li>
         <li><a href="/rekrutmen">{l.rekrutmen}</a></li>
         <li><a href={href(lang, '/kontak')}>{l.nav.kontak}</a></li>
       </ul>

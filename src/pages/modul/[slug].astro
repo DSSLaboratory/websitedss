@@ -6,6 +6,9 @@ import Catatan from '../../components/modul/Catatan.astro';
 import Gambar from '../../components/modul/Gambar.astro';
 import { sampulModul, semuaBacaan, sebutan, type Bacaan } from '../../modul';
 import { chipOf } from '../../data/alat';
+import IsiModul from '../../components/belajar/IsiModul.astro';
+import { bank, cariSub } from '../../belajar/bank';
+import '../../styles/belajar.css';
 
 export async function getStaticPaths() {
   const semua = await semuaBacaan();
@@ -29,6 +32,14 @@ const bab = headings.reduce<{ slug: string; text: string; sub: typeof headings }
   else if (h.depth === 3) r.at(-1)?.sub.push(h);
   return r;
 }, []);
+const soal = bank[b.id];
+const kuis = soal?.kuis.map((s) => {
+  const h = cariSub(headings, s.sub);
+  if (!h) throw new Error(`Kuis ${b.id}: sub bab "${s.sub}" tidak ada`);
+  return { ...s, judul: h.text, slug: h.slug };
+});
+if (kuis) bab.push({ slug: 'kuis', text: 'Kuis', sub: [] });
+const dataBelajar = JSON.stringify({ id: b.id, nama: `${c.pendek}, ${sebutan(b)}`, latihan: soal?.latihan, kuis, lanjut: next && { url: `/modul/${next.id}`, nama: sebutan(next) } }).replace(/</g, '\\u003c');
 ---
 
 <Base title={`${sebutan(b)}: ${b.data.judul}`} description={b.data.ringkasan}>
@@ -36,12 +47,13 @@ const bab = headings.reduce<{ slug: string; text: string; sub: typeof headings }
     <header class="kepala">
       <div class="wrap">
         <div class="judul">
-          <nav aria-label="Breadcrumb"><a href="/modul">Modul</a><span aria-hidden="true">/</span><a href={`/praktikum/${b.data.praktikum}`}>{c.pendek}</a></nav>
+          <nav aria-label="Breadcrumb"><a href="/modul">Belajar</a><span aria-hidden="true">/</span><a href={`/praktikum/${b.data.praktikum}`}>{c.pendek}</a></nav>
           {!b.asli.disetujui_oleh && <p class="draf">Belum terbit. Menunggu nama dosen penyetuju di src/data/modul.json.</p>}
           <h1>{b.data.judul}</h1>
           <p class="lead">{b.data.ringkasan}</p>
           <div class="tombol">
-            <a class="cta" href={b.asli.file} download>Unduh PDF</a>
+            {kuis && <a class="cta" href="#kuis">Kerjakan kuis</a>}
+            <a class:list={['cta', kuis && 'cta--garis']} href={b.asli.file} download>Unduh PDF</a>
             <span class="info">{sebutan(b)}, {b.asli.judul}</span>
           </div>
         </div>
@@ -76,10 +88,25 @@ const bab = headings.reduce<{ slug: string; text: string; sub: typeof headings }
       </aside>
 
       <article class="artikel" data-artikel>
-        <div class="isian"><Content components={{ Ilustrasi, Catatan, Gambar }} /></div>
+        <div class="isian"><IsiModul id={b.id} headings={headings}><Content components={{ Ilustrasi, Catatan, Gambar }} /></IsiModul></div>
+        {
+          kuis && (
+            <section id="kuis" aria-labelledby="kuis-h">
+              <h2 id="kuis-h">Kuis {sebutan(b)}</h2>
+              <div class="kuis-kotak" data-kuis>
+                <div class="kuis-awal">
+                  <p>{kuis.length} soal dari bab ini, dengan pembahasan di tiap soal. Boleh diulang dan tidak dinilai. <strong data-skor /></p>
+                  <button class="cta cta--ink" type="button" data-mulai disabled>Mulai kuis</button>
+                  <noscript><p>Kuis butuh JavaScript. Nyalakan dulu di browser ini.</p></noscript>
+                </div>
+              </div>
+              <script is:inline type="application/json" id="data-belajar" set:html={dataBelajar} />
+            </section>
+          )
+        }
         <footer class="akhir">
           <div class="unduh">
-            <p>Halaman ini dipindahkan dari PDF {b.asli.judul}, mulai halaman {b.data.halaman}. Kalau ada yang berbeda, ikuti PDF-nya.</p>
+            <p>Materinya dipindahkan dari PDF {b.asli.judul}, mulai halaman {b.data.halaman}. Latihan, kuis, dan contoh yang bisa dijalankan adalah tambahan situs. Kalau ada yang berbeda, ikuti PDF-nya.</p>
             <a class="cta" href={b.asli.file} download>Unduh PDF</a>
           </div>
           <nav aria-label="Modul lain">
@@ -96,6 +123,7 @@ const bab = headings.reduce<{ slug: string; text: string; sub: typeof headings }
 <script>
   import { animate, inView, scroll } from 'motion';
   import { tenang } from '../../scripts/gerak';
+  import '../../belajar/halaman';
 
   const artikel = document.querySelector<HTMLElement>('[data-artikel]')!;
   const isi = document.querySelector<HTMLElement>('[data-isi]')!;
