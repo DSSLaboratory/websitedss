@@ -1,0 +1,213 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.323
+Sepuluh dibagi dua, hasilnya lima titik nol, bukan lima.
+
+2
+00:00:04.323 --> 00:00:06.984
+Kenapa Python menambahkan koma nol?
+
+3
+00:00:06.984 --> 00:00:11.137
+Dan apa bedanya garis miring satu dengan garis miring dua?
+
+4
+00:00:11.137 --> 00:00:15.550
+Di video ini, semua operator hitung dan pembanding jadi jelas.
+
+5
+00:00:16.767 --> 00:00:19.712
+Kita mulai dari dua kotak sederhana.
+
+6
+00:00:19.712 --> 00:00:22.378
+A isinya sepuluh, B isinya tiga.
+
+7
+00:00:22.378 --> 00:00:27.007
+Dua angka ini akan kita pakai untuk mencoba operator hitung.
+
+8
+00:00:28.200 --> 00:00:32.049
+Tambah, kurang, dan kali bekerja seperti biasa.
+
+9
+00:00:32.049 --> 00:00:34.809
+Sepuluh tambah tiga, tiga belas.
+
+10
+00:00:34.809 --> 00:00:37.205
+Sepuluh kurang tiga, tujuh.
+
+11
+00:00:37.205 --> 00:00:39.820
+Sepuluh kali tiga, tiga puluh.
+
+12
+00:00:41.233 --> 00:00:44.319
+Untuk pangkat, pakai dua tanda bintang.
+
+13
+00:00:44.319 --> 00:00:48.913
+A pangkat dua artinya sepuluh kali sepuluh, hasilnya seratus.
+
+14
+00:00:50.300 --> 00:00:51.918
+Sekarang pembagian.
+
+15
+00:00:51.918 --> 00:00:56.191
+Satu garis miring selalu memberi float, yaitu angka berkoma.
+
+16
+00:00:56.191 --> 00:01:00.010
+Walaupun habis dibagi, hasilnya tetap lima titik nol.
+
+17
+00:01:01.200 --> 00:01:05.252
+Kalau mau hasil bulat ke bawah, pakai dua garis miring.
+
+18
+00:01:05.252 --> 00:01:08.640
+Sepuluh dibagi tiga, setiap orang dapat tiga.
+
+19
+00:01:10.633 --> 00:01:15.628
+Nah, sisa satu itu diambil dengan tanda persen, namanya modulo.
+
+20
+00:01:15.628 --> 00:01:18.523
+Sepuluh modulo tiga hasilnya satu.
+
+21
+00:01:19.933 --> 00:01:24.187
+Modulo berguna sekali untuk cek genap atau ganjil.
+
+22
+00:01:24.187 --> 00:01:27.833
+Delapan dibagi dua sisanya nol, maka True.
+
+23
+00:01:27.833 --> 00:01:30.643
+Tujuh sisanya satu, maka False.
+
+24
+00:01:31.833 --> 00:01:34.651
+Tadi kita lihat dua tanda sama dengan.
+
+25
+00:01:34.651 --> 00:01:37.340
+Itu bagian dari operator pembanding.
+
+26
+00:01:37.340 --> 00:01:39.901
+Jawabannya selalu True atau False.
+
+27
+00:01:39.901 --> 00:01:42.014
+Sama dengan pakai dua kali.
+
+28
+00:01:42.014 --> 00:01:45.216
+Tidak sama pakai tanda seru dan sama dengan.
+
+29
+00:01:45.216 --> 00:01:47.713
+Lalu lebih besar dan lebih kecil.
+
+30
+00:01:48.900 --> 00:01:51.889
+Ada juga lebih kecil atau sama dengan,
+
+31
+00:01:51.889 --> 00:01:55.774
+ditulis tanda kurang dari diikuti sama dengan.
+
+32
+00:01:55.774 --> 00:02:02.350
+Contohnya satu titik satu lebih kecil atau sama dengan empat belas, hasilnya True.
+
+33
+00:02:03.567 --> 00:02:06.835
+Hati-hati dua kesalahan yang sering terjadi.
+
+34
+00:02:06.835 --> 00:02:11.148
+Pertama, memakai satu tanda sama dengan untuk membandingkan.
+
+35
+00:02:11.148 --> 00:02:14.808
+Di Python, satu sama dengan artinya mengisi kotak.
+
+36
+00:02:14.808 --> 00:02:17.227
+Untuk membandingkan, pakai dua.
+
+37
+00:02:18.433 --> 00:02:23.109
+Kedua, tanda kurung sudut berhadapan ini sudah dihapus di Python tiga.
+
+38
+00:02:23.109 --> 00:02:25.693
+Ganti dengan tanda seru sama dengan.
+
+39
+00:02:28.500 --> 00:02:31.699
+Sekarang kita gabungkan di program kasir kecil.
+
+40
+00:02:31.699 --> 00:02:34.173
+Tanya total belanja dan uang bayar.
+
+41
+00:02:34.173 --> 00:02:36.587
+Hitung kembaliannya dengan kurang.
+
+42
+00:02:36.587 --> 00:02:39.242
+Lalu cek apakah dapat gratis ongkir dengan
+
+43
+00:02:39.242 --> 00:02:42.320
+lebih besar atau sama dengan lima puluh ribu.
+
+44
+00:02:45.533 --> 00:02:46.736
+Giliran kamu.
+
+45
+00:02:46.736 --> 00:02:49.456
+Buat program yang menanyakan nilai ujian,
+
+46
+00:02:49.456 --> 00:02:53.569
+lalu tampilkan True jika nilainya minimal tujuh puluh lima.
+
+47
+00:02:53.569 --> 00:02:58.442
+Tambahkan satu baris untuk menampilkan sisa bagi tujuh belas oleh lima.
+
+48
+00:02:58.442 --> 00:03:00.213
+Jeda videonya dulu ya.
+
+49
+00:03:09.000 --> 00:03:13.771
+Nilai diubah dulu dengan int, lalu dibandingkan dengan tujuh puluh lima.
+
+50
+00:03:13.771 --> 00:03:16.340
+Tujuh belas modulo lima sisanya dua.
+
+51
+00:03:19.933 --> 00:03:24.631
+Programmu sekarang bisa berhitung lengkap dan menjawab benar atau salah.
+
+52
+00:03:24.631 --> 00:03:27.582
+Berikutnya, kita pakai jawaban itu agar program
+
+53
+00:03:27.582 --> 00:03:30.713
+bisa memilih jalan sendiri dengan if dan else.

@@ -1,6 +1,6 @@
 [
   {"no": 1, "judul": "Program pertamamu", "detik": 270, "inti": "input() selalu memberi teks, jadi ubah dulu ke angka sebelum dihitung.", "bab": "logpem-2025-modul-1", "sub": "1.8.3"},
-  {"no": 2, "judul": "Operator hitung dan pembanding"},
+  {"no": 2, "judul": "Operator hitung dan pembanding", "detik": 212, "inti": "/ selalu memberi angka berkoma, // membulatkan ke bawah, % memberi sisa bagi, dan pembanding selalu menjawab True atau False.", "bab": "logpem-2025-modul-1", "sub": "1.7"},
   {"no": 3, "judul": "Program yang bisa memilih", "detik": 357, "inti": "Dengan percabangan, program bisa mengambil keputusan sendiri dari kondisi True atau False.", "bab": "logpem-2025-modul-2", "sub": "1.1"},
   {"no": 4, "judul": "IF dan IF ELSE", "detik": 413, "inti": "if dan else memilih blok kode berdasarkan kondisi True atau False; titik dua dan indentasi wajib di Python.", "bab": "logpem-2025-modul-2", "sub": "1.1"},
   {"no": 5, "judul": "ELIF: banyak pilihan, satu jawaban", "detik": 397, "inti": "elif diperiksa dari atas ke bawah; begitu satu kondisi True, sisanya langsung dilewati.", "bab": "logpem-2025-modul-2", "sub": "1.1"},
