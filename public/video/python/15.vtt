@@ -1,0 +1,257 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:05.563
+Di video bonus ini kita bikin tampilan proyek rekap nilai terasa jauh lebih hidup.
+
+2
+00:00:05.563 --> 00:00:08.613
+Lihat output terminal biasa ini: semua putih.
+
+3
+00:00:08.613 --> 00:00:10.945
+Kalau mahasiswanya ada seratus orang,
+
+4
+00:00:10.945 --> 00:00:15.431
+mata kita cepat lelah membedakan mana yang lulus dan mana yang belum.
+
+5
+00:00:15.431 --> 00:00:18.660
+Dengan warna, semuanya terbaca dalam satu detik.
+
+6
+00:00:19.867 --> 00:00:23.778
+Colorama bukan bawaan Python, jadi kita pasang dulu satu kali
+
+7
+00:00:23.778 --> 00:00:27.752
+saja lewat terminal memakai perintah pip install colorama.
+
+8
+00:00:27.752 --> 00:00:31.663
+Tunggu sebentar sampai muncul tulisan berhasil terpasang.
+
+9
+00:00:31.663 --> 00:00:35.637
+Setelah itu colorama siap diimpor di file Python mana pun.
+
+10
+00:00:36.833 --> 00:00:39.870
+Kita impor init dan Fore dari colorama.
+
+11
+00:00:39.870 --> 00:00:45.403
+Baris dua, init dengan autoreset True, sangat penting terutama di Windows supaya
+
+12
+00:00:45.403 --> 00:00:50.936
+kode warna ANSI terbaca rapi dan otomatis kembali normal setelah tiap print.
+
+13
+00:00:50.936 --> 00:00:53.972
+Lalu tinggal gabungkan Fore dot GREEN, RED,
+
+14
+00:00:53.972 --> 00:00:57.413
+atau YELLOW dengan tanda tambah sebelum teks.
+
+15
+00:00:58.600 --> 00:01:01.916
+Nah, ini jebakan kecil yang paling sering terjadi:
+
+16
+00:01:01.916 --> 00:01:05.741
+lupa menulis autoreset sama dengan True di dalam init.
+
+17
+00:01:05.741 --> 00:01:09.694
+Lihat efeknya di terminal: bukan cuma kata Belum yang merah,
+
+18
+00:01:09.694 --> 00:01:15.050
+baris biasa di bawahnya ikut ketularan merah terus sampai warna diganti ulang!
+
+19
+00:01:16.267 --> 00:01:19.921
+Sekarang kita gabungkan ke proyek rekap nilai kita!
+
+20
+00:01:19.921 --> 00:01:24.601
+Begitu nilai minimal tujuh puluh lima, cetak dengan Fore dot GREEN.
+
+21
+00:01:24.601 --> 00:01:27.421
+Selain itu, cetak dengan Fore dot RED.
+
+22
+00:01:27.421 --> 00:01:31.652
+Lihat hasilnya di terminal: Andi dan Citra langsung hijau cerah,
+
+23
+00:01:31.652 --> 00:01:34.345
+sementara Budi, Dina, dan Eko merah.
+
+24
+00:01:34.345 --> 00:01:36.717
+Sekali lirik langsung ketahuan.
+
+25
+00:01:37.933 --> 00:01:41.169
+Ingat pelajaran Video satu tentang TypeError?
+
+26
+00:01:41.169 --> 00:01:44.721
+Fore dot GREEN itu sebenarnya berupa teks rahasia.
+
+27
+00:01:44.721 --> 00:01:49.860
+Jadi jangan sekali-kali menambahkan langsung dengan angka pakai tanda plus.
+
+28
+00:01:49.860 --> 00:01:54.173
+Selalu pisahkan memakai koma atau ubah angkanya jadi str dulu.
+
+29
+00:01:55.367 --> 00:02:00.476
+Bagian ringkasan akhir pun bisa kita hias biar seperti aplikasi profesional.
+
+30
+00:02:00.476 --> 00:02:03.093
+Cyan untuk rata-rata, hijau untuk lulus,
+
+31
+00:02:03.093 --> 00:02:06.832
+merah untuk belum, dan kuning cerah untuk juara kelas.
+
+32
+00:02:06.832 --> 00:02:11.007
+Benar-benar terasa seperti dashboard kecil di dalam terminal.
+
+33
+00:02:12.200 --> 00:02:16.685
+Satu latihan terakhir sebelum penutup: tambahkan satu cabang elif agar
+
+34
+00:02:16.685 --> 00:02:21.233
+mahasiswa bernilai minimal sembilan puluh tampil berwarna kuning dengan
+
+35
+00:02:21.233 --> 00:02:26.217
+tulisan Istimewa, minimal tujuh puluh lima tetap hijau, dan lainnya merah.
+
+36
+00:02:26.217 --> 00:02:28.210
+Jeda videonya sebentar ya.
+
+37
+00:02:39.000 --> 00:02:42.020
+Perhatikan syarat sembilan puluh ditaruh
+
+38
+00:02:42.020 --> 00:02:45.688
+paling atas sesuai aturan elif di Video lima.
+
+39
+00:02:45.688 --> 00:02:49.427
+Hasilnya Andi tetap hijau Lulus, Budi merah Belum,
+
+40
+00:02:49.427 --> 00:02:53.310
+dan Citra bersinar kuning dengan label Istimewa!
+
+41
+00:02:54.500 --> 00:02:59.355
+Gunakan warna dengan bijak sebagai penanda arti: hijau untuk sukses,
+
+42
+00:02:59.355 --> 00:03:03.377
+kuning untuk peringatan atau sorotan, merah untuk error,
+
+43
+00:03:03.377 --> 00:03:06.290
+dan biru muda untuk informasi utama.
+
+44
+00:03:06.290 --> 00:03:10.590
+Jangan warnai semua teks supaya warna tetap punya makna.
+
+45
+00:03:11.800 --> 00:03:15.754
+Yuk mundur sejenak dan lihat sejauh apa perjalananmu.
+
+46
+00:03:15.754 --> 00:03:20.445
+Mulai dari satu baris print Halo di Video satu, tipe data dan input,
+
+47
+00:03:20.445 --> 00:03:24.734
+operator hitung dan pembanding, lalu akhirnya berhasil membuat
+
+48
+00:03:24.734 --> 00:03:29.090
+program yang bisa berpikir memakai if, elif, dan nested if.
+
+49
+00:03:30.300 --> 00:03:34.850
+Lalu kamu lanjut menaklukkan perulangan for dan while, nested loop,
+
+50
+00:03:34.850 --> 00:03:40.456
+menggabungkan loop dan if, mencari data dengan break, membentengi input dari error,
+
+51
+00:03:40.456 --> 00:03:45.600
+sampai membangun proyek rekap nilai kelas yang dihias warna di terminal.
+
+52
+00:03:46.800 --> 00:03:48.600
+Setelah ini mau ke mana?
+
+53
+00:03:48.600 --> 00:03:53.040
+Tiga langkah paling seru: belajar membuat fungsi memakai def agar kodemu
+
+54
+00:03:53.040 --> 00:03:57.420
+tidak berulang, belajar menyimpan data ke file supaya tidak hilang saat
+
+55
+00:03:57.420 --> 00:04:01.920
+program ditutup, lalu bikin satu proyek mini untuk masalahmu sendiri.
+
+56
+00:04:03.133 --> 00:04:06.670
+Empat hal praktis dari colorama: install lewat pip,
+
+57
+00:04:06.670 --> 00:04:11.140
+selalu panggil init dengan autoreset True, pilih warna dari Fore,
+
+58
+00:04:11.140 --> 00:04:15.143
+dan pisahkan teks warna dari angka memakai tanda koma.
+
+59
+00:04:16.333 --> 00:04:21.801
+Terima kasih banyak sudah mengikuti seluruh lima belas video seri ini sampai tuntas.
+
+60
+00:04:21.801 --> 00:04:25.871
+Ingat, programmer yang jago bukan yang tidak pernah ketemu error,
+
+61
+00:04:25.871 --> 00:04:30.123
+tapi yang sabar membaca error lalu memperbaikinya satu per satu.
+
+62
+00:04:31.333 --> 00:04:32.980
+Selamat sekali lagi!
+
+63
+00:04:32.980 --> 00:04:38.555
+Dari satu baris print sampai proyek rekap nilai berwarna, semua sudah kamu kuasai.
+
+64
+00:04:38.555 --> 00:04:43.243
+Terus berlatih, terus berkarya, dan sampai jumpa di seri berikutnya!

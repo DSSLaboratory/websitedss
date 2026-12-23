@@ -1,0 +1,297 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.173
+Selamat datang di Bagian tiga: menggabungkan semuanya.
+
+2
+00:00:04.173 --> 00:00:09.078
+Di sini ada daftar lima nilai ujian: delapan puluh lima, enam puluh tujuh,
+
+3
+00:00:09.078 --> 00:00:13.467
+sembilan puluh dua, tujuh puluh empat, dan lima puluh delapan.
+
+4
+00:00:13.467 --> 00:00:19.147
+Kita ingin menyaring yang lulus, menghitung jumlahnya, lalu menjumlahkan nilainya.
+
+5
+00:00:19.147 --> 00:00:22.890
+Semua itu dikerjakan dengan menaruh if di dalam for.
+
+6
+00:00:24.100 --> 00:00:27.295
+Pola pertama adalah filter atau penyaring.
+
+7
+00:00:27.295 --> 00:00:30.291
+Setiap nilai masuk ke if di dalam loop.
+
+8
+00:00:30.291 --> 00:00:32.954
+Delapan puluh lima lolos, dicetak.
+
+9
+00:00:32.954 --> 00:00:35.284
+Enam puluh tujuh gagal, diam.
+
+10
+00:00:35.284 --> 00:00:37.946
+Sembilan puluh dua lolos, dicetak.
+
+11
+00:00:37.946 --> 00:00:41.474
+Tujuh puluh empat dan lima puluh delapan gagal.
+
+12
+00:00:41.474 --> 00:00:44.470
+Jadi hanya dua baris lulus yang keluar.
+
+13
+00:00:45.667 --> 00:00:48.601
+Pola kedua adalah counter atau penghitung.
+
+14
+00:00:48.601 --> 00:00:53.736
+Sebelum loop mulai, kita siapkan satu kotak kosong bernama lulus bernilai nol.
+
+15
+00:00:53.736 --> 00:00:57.099
+Setiap kali menemukan nilai minimal tujuh puluh lima,
+
+16
+00:00:57.099 --> 00:00:59.361
+isi kotak lulus bertambah satu.
+
+17
+00:00:59.361 --> 00:01:03.457
+Setelah loop selesai, baru kita cetak hasilnya di baris lima.
+
+18
+00:01:04.667 --> 00:01:07.378
+Yuk kita telusuri pelan-pelan di rak.
+
+19
+00:01:07.378 --> 00:01:08.892
+Awalnya lulus nol.
+
+20
+00:01:08.892 --> 00:01:11.729
+Masuk angka pertama delapan puluh lima.
+
+21
+00:01:11.729 --> 00:01:12.928
+Lolos syarat?
+
+22
+00:01:12.928 --> 00:01:13.621
+True!
+
+23
+00:01:13.621 --> 00:01:16.207
+Jadi kotak lulus naik menjadi satu.
+
+24
+00:01:17.400 --> 00:01:20.032
+Masuk angka kedua enam puluh tujuh.
+
+25
+00:01:20.032 --> 00:01:22.470
+Apakah minimal tujuh puluh lima?
+
+26
+00:01:22.470 --> 00:01:23.241
+False.
+
+27
+00:01:23.241 --> 00:01:27.220
+Baris tambah satu dilewati, jadi kotak lulus tetap satu.
+
+28
+00:01:28.433 --> 00:01:30.814
+Masuk angka sembilan puluh dua.
+
+29
+00:01:30.814 --> 00:01:34.417
+Lolos lagi, sehingga kotak lulus naik menjadi dua.
+
+30
+00:01:34.417 --> 00:01:38.471
+Lalu tujuh puluh empat dan lima puluh delapan keduanya gagal,
+
+31
+00:01:38.471 --> 00:01:41.623
+jadi sampai akhir loop isi lulus tetap dua.
+
+32
+00:01:42.833 --> 00:01:48.360
+Nah, ini kesalahan paling legendaris: menaruh lulus sama dengan nol di dalam loop.
+
+33
+00:01:48.360 --> 00:01:53.950
+Setiap kali putaran baru mulai, isi kotak lulus langsung dihapus ulang menjadi nol!
+
+34
+00:01:53.950 --> 00:01:57.467
+Putaran terakhir adalah lima puluh delapan yang gagal,
+
+35
+00:01:57.467 --> 00:02:00.356
+sehingga hasil akhirnya nol orang lulus.
+
+36
+00:02:00.356 --> 00:02:02.993
+Selalu buat penghitung di luar loop.
+
+37
+00:02:04.200 --> 00:02:09.772
+Kesalahan kecil kedua adalah menaruh print ringkasan di dalam loop atau di dalam if.
+
+38
+00:02:09.772 --> 00:02:13.673
+Hasilnya ia ikut tercetak berulang-ulang di tengah jalan.
+
+39
+00:02:13.673 --> 00:02:16.273
+Kalau cuma butuh satu angka total akhir,
+
+40
+00:02:16.273 --> 00:02:20.050
+kembalikan baris print ke nol spasi sejajar dengan for.
+
+41
+00:02:21.267 --> 00:02:25.229
+Beda tipis dengan penghitung: di penghitung kita menambah satu,
+
+42
+00:02:25.229 --> 00:02:27.851
+di akumulator kita menambah nilainya.
+
+43
+00:02:27.851 --> 00:02:32.728
+Dengan menulis total lulus plus sama dengan nilai, Python menjumlahkan delapan
+
+44
+00:02:32.728 --> 00:02:37.667
+puluh lima ditambah sembilan puluh dua, hasilnya seratus tujuh puluh tujuh.
+
+45
+00:02:38.867 --> 00:02:42.398
+Pola yang sama bisa langsung dipakai untuk apa saja.
+
+46
+00:02:42.398 --> 00:02:45.077
+Misalnya menghitung berapa banyak bilangan
+
+47
+00:02:45.077 --> 00:02:48.243
+genap dalam sebuah list memakai sisa bagi dua.
+
+48
+00:02:48.243 --> 00:02:51.105
+Angka yang lolos adalah delapan, empat belas,
+
+49
+00:02:51.105 --> 00:02:53.967
+dan dua puluh, jadi jumlah genapnya tiga.
+
+50
+00:02:55.167 --> 00:02:56.339
+Giliran kamu.
+
+51
+00:02:56.339 --> 00:03:00.782
+Dari daftar lima nilai tadi, hitung berapa mahasiswa yang belum lulus,
+
+52
+00:03:00.782 --> 00:03:03.683
+yaitu nilainya di bawah tujuh puluh lima.
+
+53
+00:03:03.683 --> 00:03:07.077
+Jeda videonya sebentar dan tulis sendiri kodenya.
+
+54
+00:03:17.867 --> 00:03:21.910
+Cukup ubah syaratnya menjadi kurang dari tujuh puluh lima.
+
+55
+00:03:21.910 --> 00:03:26.586
+Enam puluh tujuh, tujuh puluh empat, dan lima puluh delapan masuk semua,
+
+56
+00:03:26.586 --> 00:03:29.177
+sehingga hasilnya tiga belum lulus.
+
+57
+00:03:30.367 --> 00:03:35.146
+Tantangan seru kedua: cari nilai tertinggi tanpa memakai fungsi bawaan.
+
+58
+00:03:35.146 --> 00:03:40.173
+Mulai dengan menganggap nilai pertama sebagai juara sementara bernama maks.
+
+59
+00:03:40.173 --> 00:03:44.146
+Setiap putaran, kalau ketemu nilai yang lebih besar dari maks,
+
+60
+00:03:44.146 --> 00:03:46.939
+ganti nilai maks dengan angka baru itu.
+
+61
+00:03:46.939 --> 00:03:48.677
+Jeda videonya dulu ya.
+
+62
+00:03:59.467 --> 00:04:00.615
+Lihat alurnya.
+
+63
+00:04:00.615 --> 00:04:03.199
+Awalnya maks berisi delapan puluh lima.
+
+64
+00:04:03.199 --> 00:04:04.865
+Enam puluh tujuh kalah.
+
+65
+00:04:04.865 --> 00:04:09.918
+Sembilan puluh dua menang, jadi maks langsung diupdate menjadi sembilan puluh dua.
+
+66
+00:04:09.918 --> 00:04:12.962
+Tujuh puluh empat dan lima puluh delapan kalah.
+
+67
+00:04:12.962 --> 00:04:15.259
+Hasil akhirnya sembilan puluh dua!
+
+68
+00:04:15.259 --> 00:04:19.107
+Pola ini bakal kepakai lagi di tugas akhir Video empat belas.
+
+69
+00:04:20.300 --> 00:04:25.489
+Tiga posisi wajib ini akan menyelamatkanmu dari hampir semua bug perulangan:
+
+70
+00:04:25.489 --> 00:04:29.215
+inisialisasi di luar sebelum loop, update di dalam if,
+
+71
+00:04:29.215 --> 00:04:32.940
+lalu cetak ringkasan di luar setelah loop selesai.
+
+72
+00:04:34.133 --> 00:04:37.903
+Sekarang kita tingkatkan lagi gabungan for dan if untuk salah
+
+73
+00:04:37.903 --> 00:04:42.631
+satu tugas paling klasik di ilmu komputer: mencari sebuah data di dalam list,
+
+74
+00:04:42.631 --> 00:04:45.443
+lengkap dengan indeks dan perintah break.

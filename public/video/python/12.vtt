@@ -1,0 +1,261 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:05.209
+Sebelum mencari data, kita pastikan satu aturan penting tentang list:
+
+2
+00:00:05.209 --> 00:00:09.080
+nomor urut atau indeksnya selalu dimulai dari nol.
+
+3
+00:00:09.080 --> 00:00:14.611
+Apel ada di indeks nol, jeruk satu, pisang dua, dan mangga di indeks tiga.
+
+4
+00:00:14.611 --> 00:00:19.520
+Jadi walaupun isinya empat buah, indeks tertingginya adalah tiga.
+
+5
+00:00:20.733 --> 00:00:24.554
+Untuk mengetahui panjang list, kita pakai fungsi len.
+
+6
+00:00:24.554 --> 00:00:26.820
+Len dari data bernilai empat.
+
+7
+00:00:26.820 --> 00:00:28.763
+Masih ingat range empat?
+
+8
+00:00:28.763 --> 00:00:30.965
+Isinya nol, satu, dua, tiga.
+
+9
+00:00:30.965 --> 00:00:35.303
+Itu cocok persis dengan seluruh indeks valid milik list kita.
+
+10
+00:00:36.500 --> 00:00:39.783
+Lihat error klasik yang bakal sering kamu temui:
+
+11
+00:00:39.783 --> 00:00:42.540
+IndexError, list index out of range.
+
+12
+00:00:42.540 --> 00:00:48.120
+Karena panjangnya empat, banyak orang mengira elemen terakhir itu indeks empat.
+
+13
+00:00:48.120 --> 00:00:50.812
+Padahal indeksnya cuma nol sampai tiga,
+
+14
+00:00:50.812 --> 00:00:54.160
+jadi indeks empat dianggap di luar jangkauan.
+
+15
+00:00:55.367 --> 00:00:58.890
+Inilah program pencarian linear lengkap di Python.
+
+16
+00:00:58.890 --> 00:01:01.218
+Kita ulangi i dari nol sampai tiga,
+
+17
+00:01:01.218 --> 00:01:05.434
+lalu periksa apakah data ke i sama dengan barang yang dicari.
+
+18
+00:01:05.434 --> 00:01:07.321
+Begitu cocok di indeks tiga,
+
+19
+00:01:07.321 --> 00:01:11.537
+program mencetak hasilnya lalu langsung keluar memakai break.
+
+20
+00:01:12.733 --> 00:01:14.982
+Kita telusuri satu per satu.
+
+21
+00:01:14.982 --> 00:01:18.354
+Saat i bernilai nol, data ke nol adalah apel.
+
+22
+00:01:18.354 --> 00:01:20.933
+Tidak sama dengan mangga, lanjut.
+
+23
+00:01:22.133 --> 00:01:25.712
+Saat i bernilai satu, data ke satu adalah jeruk.
+
+24
+00:01:25.712 --> 00:01:28.163
+Masih belum cocok, lanjut lagi.
+
+25
+00:01:29.367 --> 00:01:32.528
+Indeks dua berisi pisang, belum cocok juga.
+
+26
+00:01:32.528 --> 00:01:35.367
+Maju satu langkah lagi ke indeks tiga.
+
+27
+00:01:36.567 --> 00:01:39.865
+Nah, di indeks tiga, mangga sama dengan mangga!
+
+28
+00:01:39.865 --> 00:01:40.549
+True.
+
+29
+00:01:40.549 --> 00:01:44.470
+Cetak Ketemu di indeks tiga, lalu break langsung menghentikan
+
+30
+00:01:44.470 --> 00:01:48.577
+loop saat itu juga tanpa membuang waktu memeriksa sisa data.
+
+31
+00:01:49.767 --> 00:01:53.203
+Biar tahu bedanya pakai break dan tidak: tanpa break,
+
+32
+00:01:53.203 --> 00:01:57.077
+program tidak berhenti walau sudah ketemu di indeks nol.
+
+33
+00:01:57.077 --> 00:02:01.576
+Kalau mau mencari semua posisi kemunculan, hapus break memang pas.
+
+34
+00:02:01.576 --> 00:02:07.137
+Tapi kalau cuma butuh satu jawaban pertama dan hemat waktu, selalu tambahkan break.
+
+35
+00:02:08.333 --> 00:02:12.128
+Fitur unik Python yang keren banget: else milik for!
+
+36
+00:02:12.128 --> 00:02:16.903
+Lihat indentasinya di nol spasi, sejajar dengan kata for, bukan if.
+
+37
+00:02:16.903 --> 00:02:19.978
+Blok else ini hanya berjalan kalau perulangan
+
+38
+00:02:19.978 --> 00:02:23.183
+selesai alami tanpa pernah menyentuh break.
+
+39
+00:02:23.183 --> 00:02:27.893
+Jadi saat mencari durian yang tidak ada, tercetak Tidak ditemukan.
+
+40
+00:02:29.100 --> 00:02:35.170
+Bandingkan kalau else salah ditaruh menjorok empat spasi sehingga menjadi milik if.
+
+41
+00:02:35.170 --> 00:02:39.739
+Setiap buah yang bukan durian langsung berteriak Tidak ditemukan,
+
+42
+00:02:39.739 --> 00:02:41.990
+sehingga muncul empat kali!
+
+43
+00:02:41.990 --> 00:02:45.400
+Jadi posisi sejajar dengan for itu kuncinya.
+
+44
+00:02:46.600 --> 00:02:51.974
+Bonus tips praktis: kalau kamu cuma perlu tahu ada atau tidak tanpa peduli
+
+45
+00:02:51.974 --> 00:02:57.348
+nomor indeksnya, Python punya jalan pintas super rapi memakai kata in.
+
+46
+00:02:57.348 --> 00:03:02.580
+Mangga in data menghasilkan True, durian in data menghasilkan False.
+
+47
+00:03:03.767 --> 00:03:04.890
+Giliran kamu.
+
+48
+00:03:04.890 --> 00:03:07.728
+Ubah target pencarian menjadi pisang dan tulis
+
+49
+00:03:07.728 --> 00:03:10.625
+ulang alur loop beserta break dan else nya.
+
+50
+00:03:10.625 --> 00:03:12.635
+Berapa indeks yang tercetak?
+
+51
+00:03:12.635 --> 00:03:14.527
+Jeda videonya sebentar ya.
+
+52
+00:03:25.333 --> 00:03:27.835
+Apel nol, jeruk satu, pisang dua.
+
+53
+00:03:27.835 --> 00:03:31.619
+Jadi hasilnya Ketemu di indeks dua, lalu mangga di indeks
+
+54
+00:03:31.619 --> 00:03:35.723
+tiga bahkan tidak perlu diperiksa karena sudah kena break.
+
+55
+00:03:36.933 --> 00:03:41.616
+Latihan kedua: sekarang isinya bukan teks, melainkan angka nilai.
+
+56
+00:03:41.616 --> 00:03:46.365
+Cari posisi angka tujuh puluh empat memakai pola yang persis sama.
+
+57
+00:03:46.365 --> 00:03:49.333
+Jeda videonya dulu dan coba selesaikan.
+
+58
+00:04:00.133 --> 00:04:05.385
+Sama persis alurnya, hanya ganti nama list dan angkanya tanpa tanda kutip.
+
+59
+00:04:05.385 --> 00:04:10.373
+Angka tujuh puluh empat berada di urutan keempat, jadi indeksnya tiga.
+
+60
+00:04:11.567 --> 00:04:15.414
+Simpan empat poin inti video ini: indeks mulai dari nol,
+
+61
+00:04:15.414 --> 00:04:20.655
+pakai range len data agar tidak kena IndexError, gunakan break begitu ketemu,
+
+62
+00:04:20.655 --> 00:04:25.697
+dan taruh else sejajar dengan for untuk menangani data yang tidak ada.
+
+63
+00:04:26.900 --> 00:04:31.466
+Program kita makin pintar, tapi masih punya satu kelemahan fatal:
+
+64
+00:04:31.466 --> 00:04:37.055
+begitu pengguna salah ketik huruf saat diminta angka, program langsung mati.
+
+65
+00:04:37.055 --> 00:04:42.780
+Di video berikutnya, kita bentengi program dengan try, except, dan while True.

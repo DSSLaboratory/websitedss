@@ -123,8 +123,10 @@ Repo ini publik, jadi **jangan commit file videonya**.
    ```
    mkdir assets-src/video-web/11
    cd assets-src/video-web/11
-   ffmpeg -i video-11.mp4 -c:v libx264 -preset slow -crf 23 -tune animation -g 150 -pix_fmt yuv420p -c:a aac -b:a 96k -ac 1 -map_metadata -1 -f hls -hls_time 10 -hls_playlist_type vod -hls_segment_type fmp4 -hls_fmp4_init_filename awal.mp4 -hls_segment_filename "%03d.m4s" daftar.m3u8
+   ffmpeg -i video-11.mp4 -c:v libx264 -preset slow -crf 23 -tune animation -g 150 -pix_fmt yuv420p -af "pan=mono|c0=.5*c0+.5*c1" -c:a aac -b:a 96k -map_metadata -1 -f hls -hls_time 10 -hls_playlist_type vod -hls_segment_type fmp4 -hls_fmp4_init_filename awal.mp4 -hls_segment_filename "%03d.m4s" daftar.m3u8
    ```
+
+   Jangan ganti bagian `pan=mono` dengan `-ac 1`: volumenya naik 3 dB dan suaranya pecah.
 
    Lalu kirim dari folder utama. Semua folder di `assets-src/video-web/` harus lengkap, karena yang tidak ada akan ikut hilang dari Cloudflare:
 

@@ -179,7 +179,7 @@ Login Google sudah dipasang (21 Des 2026). Kalau perlu dipasang ulang: Client ID
 
 ## 9. Yang masih terbuka
 
-- Video Python nomor 2 dan 11–15 belum punya suara, jadi di situs tertulis "Menyusul".
+- Video Python nomor 2 belum punya suara, jadi di situs tertulis "Menyusul".
 - Proyek Pertamina: arti "BPT", judul resmi, izin tampil, dan logonya.
 
 - Nama dosen penyetuju tiap modul. Sementara tertulis "Dikonfirmasi pengelola lab".

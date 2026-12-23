@@ -9,9 +9,9 @@
   {"no": 8, "judul": "WHILE, dan kenapa program tidak berhenti", "detik": 383, "inti": "while butuh tiga hal wajib: nilai awal, syarat, dan perubahan nilai agar tidak infinite loop.", "bab": "logpem-2025-modul-2", "sub": "1.2.2"},
   {"no": 9, "judul": "Memilih FOR atau WHILE", "detik": 303, "inti": "Pakai FOR saat jumlah putaran sudah jelas; pakai WHILE saat menunggu kondisi berubah.", "bab": "logpem-2025-modul-2", "sub": "1.2.2"},
   {"no": 10, "judul": "Perulangan di dalam perulangan", "detik": 349, "inti": "Loop dalam menyelesaikan seluruh putarannya dulu sebelum loop luar maju satu langkah.", "bab": "logpem-2025-modul-2", "sub": "1.2.2"},
-  {"no": 11, "judul": "Perulangan dan IF jadi satu"},
-  {"no": 12, "judul": "Mencari data di list"},
-  {"no": 13, "judul": "Menolak input yang salah"},
-  {"no": 14, "judul": "Proyek: rekap nilai satu kelas"},
-  {"no": 15, "judul": "Warna di terminal dengan colorama"}
+  {"no": 11, "judul": "Perulangan dan IF jadi satu", "detik": 287, "inti": "Variabel penghitung wajib dibuat sebelum perulangan dimulai, bukan di dalamnya.", "bab": "logpem-2025-modul-2", "sub": "1.3"},
+  {"no": 12, "judul": "Mencari data di list", "detik": 284, "inti": "Indeks list mulai dari 0; break menghentikan loop, dan else milik for jalan kalau tidak pernah break.", "bab": "logpem-2025-modul-3", "sub": "1.1"},
+  {"no": 13, "judul": "Menolak input yang salah", "detik": 307, "inti": "Gabungkan while True, try/except ValueError, dan pengecekan rentang supaya input selalu aman.", "bab": "logpem-2025-modul-3", "sub": "1.1"},
+  {"no": 14, "judul": "Proyek: rekap nilai satu kelas", "detik": 302, "inti": "Dictionary, for, kondisi lulus, total, penghitung, dan nilai tertinggi digabung jadi satu program utuh.", "bab": "logpem-2025-modul-3", "sub": "1.1"},
+  {"no": 15, "judul": "Warna di terminal dengan colorama", "detik": 285, "inti": "init(autoreset=True) membuat warna kembali normal di setiap baris.", "bab": "logpem-2025-modul-2", "sub": "1.7"}
 ]

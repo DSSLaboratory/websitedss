@@ -1,0 +1,269 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.475
+Ini mimpi buruk setiap program yang menerima input pengguna.
+
+2
+00:00:04.475 --> 00:00:09.471
+Kita minta angka nilai, tapi pengguna tidak sengaja mengetik huruf a b c.
+
+3
+00:00:09.471 --> 00:00:13.077
+Python tidak bisa mengubah huruf menjadi angka pecahan,
+
+4
+00:00:13.077 --> 00:00:16.935
+langsung melempar ValueError dan program mati seketika.
+
+5
+00:00:16.935 --> 00:00:20.540
+Di video ini kita bikin program yang tahan banting.
+
+6
+00:00:21.733 --> 00:00:25.857
+Senjata pertama kita adalah try dan except ValueError.
+
+7
+00:00:25.857 --> 00:00:29.155
+Artinya: coba jalankan baris di dalam try.
+
+8
+00:00:29.155 --> 00:00:35.203
+Kalau sampai muncul ValueError karena user mengetik huruf, jangan matikan program.
+
+9
+00:00:35.203 --> 00:00:41.113
+Tangkap errornya, lalu jalankan pesan sopan di blok except yaitu Masukkan angka.
+
+10
+00:00:42.300 --> 00:00:46.124
+Masalahnya tadi cuma bertanya satu kali lalu selesai.
+
+11
+00:00:46.124 --> 00:00:51.569
+Nah, kita bungkus blok try except tadi memakai while True dari Video sembilan.
+
+12
+00:00:51.569 --> 00:00:55.134
+Jika user salah ketik, loop mengulang tanya lagi.
+
+13
+00:00:55.134 --> 00:00:57.078
+Jika berhasil menjadi angka,
+
+14
+00:00:57.078 --> 00:01:01.810
+baris break dijalankan dan keluar membawa nilai n yang sudah valid.
+
+15
+00:01:03.000 --> 00:01:05.867
+Sekarang tinggal satu lapis pengaman lagi:
+
+16
+00:01:05.867 --> 00:01:09.776
+bagaimana kalau user mengetik angka seratus dua puluh?
+
+17
+00:01:09.776 --> 00:01:14.923
+Secara tipe itu memang angka, tapi nilai ujian tidak boleh lewat seratus.
+
+18
+00:01:14.923 --> 00:01:18.441
+Kita tambahkan if nol kurang dari atau sama dengan n
+
+19
+00:01:18.441 --> 00:01:22.220
+kurang dari atau sama dengan seratus, barulah break.
+
+20
+00:01:23.433 --> 00:01:27.401
+Mari kita telusuri setiap kasus uji satu per satu.
+
+21
+00:01:27.401 --> 00:01:33.635
+Saat user mengetik a b c, fungsi float di baris tiga langsung melempar ValueError.
+
+22
+00:01:33.635 --> 00:01:38.452
+Baris empat sampai enam dilewati, lompat ke except di baris tujuh,
+
+23
+00:01:38.452 --> 00:01:41.923
+cetak Masukkan angka, lalu kembali ke atas.
+
+24
+00:01:43.133 --> 00:01:46.607
+Kasus kedua: user mengetik seratus dua puluh.
+
+25
+00:01:46.607 --> 00:01:49.673
+Baris float sukses, tidak masuk except!
+
+26
+00:01:49.673 --> 00:01:54.305
+Tapi di baris empat, syarat nol sampai seratus bernilai False.
+
+27
+00:01:54.305 --> 00:02:00.163
+Jadi break dilewati, mencetak Harus nol sampai seratus, lalu loop bertanya lagi.
+
+28
+00:02:01.367 --> 00:02:05.979
+Sama halnya kalau user iseng memasukkan angka negatif seperti minus lima.
+
+29
+00:02:05.979 --> 00:02:07.730
+Karena lebih kecil dari nol,
+
+30
+00:02:07.730 --> 00:02:11.758
+pengecekan rentang langsung menolaknya dan meminta input ulang.
+
+31
+00:02:11.758 --> 00:02:15.787
+Satu baris syarat menjaga kedua batas bawah dan atas sekaligus.
+
+32
+00:02:17.000 --> 00:02:21.977
+Akhirnya saat user memasukkan enam puluh lima: berubah menjadi float enam
+
+33
+00:02:21.977 --> 00:02:27.220
+puluh lima titik nol, berada di rentang nol sampai seratus, break terpanggil,
+
+34
+00:02:27.220 --> 00:02:32.396
+keluar dari while True, dan mencetak Diterima enam puluh lima titik nol.
+
+35
+00:02:32.396 --> 00:02:33.790
+Aman dan mulus!
+
+36
+00:02:35.000 --> 00:02:38.123
+Tips profesional penting: jangan pernah menulis
+
+37
+00:02:38.123 --> 00:02:41.437
+except polos tanpa menyebutkan jenis errornya.
+
+38
+00:02:41.437 --> 00:02:42.265
+Kenapa?
+
+39
+00:02:42.265 --> 00:02:47.746
+Karena except polos menelan semua kesalahan, termasuk bug salah ketik nama variabel,
+
+40
+00:02:47.746 --> 00:02:51.379
+bahkan tombol Control C untuk menghentikan program.
+
+41
+00:02:51.379 --> 00:02:54.820
+Selalu sebut spesifik seperti except ValueError.
+
+42
+00:02:56.033 --> 00:03:00.271
+Kerennya Python, kita boleh menulis nol kurang dari sama dengan
+
+43
+00:03:00.271 --> 00:03:04.639
+n kurang dari sama dengan seratus seperti matematika di buku.
+
+44
+00:03:04.639 --> 00:03:08.029
+Uji juga angka batas tepi seperti nol dan seratus:
+
+45
+00:03:08.029 --> 00:03:12.983
+keduanya tetap diterima, sementara seratus koma satu langsung ditolak.
+
+46
+00:03:14.200 --> 00:03:15.401
+Giliran kamu.
+
+47
+00:03:15.401 --> 00:03:18.939
+Biar pengguna tidak terus-terusan mengulang selamanya,
+
+48
+00:03:18.939 --> 00:03:24.374
+tambahkan variabel coba sama dengan nol dan batasi maksimal tiga kali percobaan.
+
+49
+00:03:24.374 --> 00:03:28.418
+Jika tiga kali gagal, cetak Percobaan habis lalu berhenti.
+
+50
+00:03:28.418 --> 00:03:30.440
+Jeda videonya sebentar ya.
+
+51
+00:03:41.233 --> 00:03:43.843
+Ini jawabannya yang super rapi.
+
+52
+00:03:43.843 --> 00:03:47.723
+Ganti while True menjadi while coba kurang dari tiga,
+
+53
+00:03:47.723 --> 00:03:52.308
+dan tambah coba plus sama dengan satu di bagian bawah loop.
+
+54
+00:03:52.308 --> 00:03:54.565
+Jika berhasil, kena break.
+
+55
+00:03:54.565 --> 00:04:00.843
+Jika tiga kali gagal semua, else milik while berjalan dan mencetak Percobaan habis!
+
+56
+00:04:02.033 --> 00:04:06.730
+Satu latihan singkat lagi: ubah program validasi tadi supaya meminta umur
+
+57
+00:04:06.730 --> 00:04:11.802
+bilangan bulat memakai int, dengan batas sah satu sampai seratus dua puluh.
+
+58
+00:04:11.802 --> 00:04:14.933
+Jeda videonya dulu sebelum lihat jawabannya.
+
+59
+00:04:25.733 --> 00:04:29.385
+Karena pakai int, bahkan angka pecahan dua puluh koma lima
+
+60
+00:04:29.385 --> 00:04:33.281
+ikut ditolak rapi oleh ValueError dan meminta angka bulat.
+
+61
+00:04:33.281 --> 00:04:37.663
+Saat pengguna mengetik dua puluh, program menerimanya dengan aman.
+
+62
+00:04:38.867 --> 00:04:43.723
+Ingat empat langkah resep validasi ini di setiap aplikasi yang menerima
+
+63
+00:04:43.723 --> 00:04:49.177
+ketikan manusia: bungkus loop, konversi di dalam try, cek rentang sebelum break,
+
+64
+00:04:49.177 --> 00:04:53.967
+dan tangkap ValueError secara spesifik dengan pesan yang membantu.
+
+65
+00:04:55.167 --> 00:04:58.569
+Semua perkakas sekarang sudah lengkap di tanganmu!
+
+66
+00:04:58.569 --> 00:05:02.033
+Di video berikutnya, kita rakit proyek puncak seri ini:
+
+67
+00:05:02.033 --> 00:05:05.557
+program rekap nilai satu kelas dari nol sampai jadi.
