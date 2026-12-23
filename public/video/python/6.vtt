@@ -1,0 +1,337 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.532
+Kadang di program nyata, satu syarat baru masuk
+
+2
+00:00:03.532 --> 00:00:07.293
+akal diperiksa setelah syarat sebelumnya terpenuhi.
+
+3
+00:00:07.293 --> 00:00:09.602
+Contohnya predikat kelulusan.
+
+4
+00:00:09.602 --> 00:00:15.341
+Mahasiswa tidak mungkin dapat predikat Istimewa atau Baik kalau lulus saja belum.
+
+5
+00:00:15.341 --> 00:00:19.035
+Di situasi seperti inilah kita menaruh if di dalam if,
+
+6
+00:00:19.035 --> 00:00:21.740
+atau disebut percabangan bersarang.
+
+7
+00:00:22.933 --> 00:00:25.596
+Lihat struktur kodenya baik-baik.
+
+8
+00:00:25.596 --> 00:00:28.327
+Ada dua tingkat indentasi di sini.
+
+9
+00:00:28.327 --> 00:00:31.605
+Baris dua adalah if luar dengan nol spasi.
+
+10
+00:00:31.605 --> 00:00:35.223
+Baris empat adalah if dalam dengan empat spasi.
+
+11
+00:00:35.223 --> 00:00:40.276
+Saat nilai sembilan puluh dua masuk, if luar benar jadi cetak Lulus.
+
+12
+00:00:40.276 --> 00:00:44.919
+Lalu masuk ke if dalam: sembilan puluh dua minimal sembilan puluh,
+
+13
+00:00:44.919 --> 00:00:47.513
+benar lagi, jadi cetak Istimewa.
+
+14
+00:00:48.700 --> 00:00:51.631
+Sekarang kita uji nilai delapan puluh.
+
+15
+00:00:51.631 --> 00:00:56.094
+If luar tetap True karena delapan puluh minimal tujuh puluh lima,
+
+16
+00:00:56.094 --> 00:00:57.826
+maka tercetak Lulus.
+
+17
+00:00:57.826 --> 00:01:03.488
+Kemudian Python masuk ke if dalam: apakah delapan puluh minimal sembilan puluh?
+
+18
+00:01:03.488 --> 00:01:04.288
+False!
+
+19
+00:01:04.288 --> 00:01:09.750
+Karena itu program pindah ke else yang sejajar di dalam, lalu mencetak Baik.
+
+20
+00:01:10.967 --> 00:01:13.780
+Bagaimana kalau nilainya enam puluh?
+
+21
+00:01:13.780 --> 00:01:18.469
+Python memeriksa baris dua: enam puluh minimal tujuh puluh lima?
+
+22
+00:01:18.469 --> 00:01:19.876
+Langsung False!
+
+23
+00:01:19.876 --> 00:01:22.823
+Artinya seluruh isi di dalam blok if luar,
+
+24
+00:01:22.823 --> 00:01:27.780
+termasuk if dalam dan else dalam, sama sekali tidak pernah disentuh.
+
+25
+00:01:27.780 --> 00:01:33.407
+Program melompat lurus ke else luar di baris delapan dan mencetak Tidak lulus.
+
+26
+00:01:34.600 --> 00:01:40.786
+Ini cara membaca nested if tanpa pernah bingung: cari garis vertikal yang sama.
+
+27
+00:01:40.786 --> 00:01:43.624
+If di baris dua mulai dari nol spasi,
+
+28
+00:01:43.624 --> 00:01:48.863
+jadi pasangannya adalah else di baris delapan yang juga nol spasi.
+
+29
+00:01:48.863 --> 00:01:52.502
+Sementara if baris empat mulai dari empat spasi,
+
+30
+00:01:52.502 --> 00:01:57.450
+jadi pasangannya adalah else baris enam yang juga empat spasi.
+
+31
+00:01:58.667 --> 00:02:04.192
+Satu tingkat di dalam, pasangan birunya juga rapi sejajar di kolom empat spasi.
+
+32
+00:02:04.192 --> 00:02:08.677
+Setiap kali kamu melihat kode bersarang, cukup tarik garis lurus ke
+
+33
+00:02:08.677 --> 00:02:13.422
+bawah dari huruf i pada kata if sampai ketemu huruf e yang sejajar.
+
+34
+00:02:13.422 --> 00:02:15.827
+Dijamin tidak bakal salah baca.
+
+35
+00:02:17.033 --> 00:02:18.700
+Lihat bug halus ini.
+
+36
+00:02:18.700 --> 00:02:21.906
+Tidak ada error merah, tapi hasilnya kosong!
+
+37
+00:02:21.906 --> 00:02:25.303
+Kenapa nilai delapan puluh tidak mencetak Baik?
+
+38
+00:02:25.303 --> 00:02:28.701
+Karena kata else di baris lima mundur ke nol spasi,
+
+39
+00:02:28.701 --> 00:02:33.189
+sehingga ia berpasangan dengan if luar, bukan if sembilan puluh.
+
+40
+00:02:33.189 --> 00:02:36.715
+Nilai delapan puluh lolos if luar, gagal di if dalam,
+
+41
+00:02:36.715 --> 00:02:39.279
+dan tidak menemukan else di dalam.
+
+42
+00:02:39.279 --> 00:02:41.843
+Hati-hati banget dengan spasi ini.
+
+43
+00:02:43.033 --> 00:02:48.014
+Mungkin kamu bertanya, bukankah dua syarat bisa digabung pakai and saja?
+
+44
+00:02:48.014 --> 00:02:48.781
+Benar!
+
+45
+00:02:48.781 --> 00:02:51.590
+Kalau pesan penolakan atau tujuannya sama,
+
+46
+00:02:51.590 --> 00:02:54.719
+memakai and justru lebih pendek dan bersih.
+
+47
+00:02:54.719 --> 00:02:58.934
+Tapi kalau kamu butuh pesan berbeda saat gagal di syarat pertama
+
+48
+00:02:58.934 --> 00:03:03.723
+dibanding gagal di syarat kedua, nested if adalah pilihan yang tepat.
+
+49
+00:03:04.933 --> 00:03:07.606
+Contoh nyatanya di halaman login.
+
+50
+00:03:07.606 --> 00:03:10.347
+Kita cek dulu apakah username ada.
+
+51
+00:03:10.347 --> 00:03:13.294
+Kalau ada, baru kita cek passwordnya.
+
+52
+00:03:13.294 --> 00:03:18.228
+Dengan nested if, program bisa memberi pesan yang jauh lebih membantu:
+
+53
+00:03:18.228 --> 00:03:24.053
+Sandi salah kalau username benar, atau User tidak ada kalau usernamenya keliru.
+
+54
+00:03:25.267 --> 00:03:30.522
+Saat user diubah menjadi tamu, walau sandinya benar satu dua tiga empat,
+
+55
+00:03:30.522 --> 00:03:35.706
+program langsung menolak di baris tiga dan mencetak User tidak ada.
+
+56
+00:03:35.706 --> 00:03:40.677
+Inilah kenapa login di aplikasi asli memeriksa tahap demi tahap.
+
+57
+00:03:41.867 --> 00:03:43.090
+Giliran kamu.
+
+58
+00:03:43.090 --> 00:03:47.337
+Bayangkan kode nilai tadi diberi angka pas tujuh puluh lima.
+
+59
+00:03:47.337 --> 00:03:52.550
+Tebak baris mana saja yang jalan dan apa persisnya yang tampil di terminal.
+
+60
+00:03:52.550 --> 00:03:55.447
+Jeda videonya dulu sebelum gw jalankan.
+
+61
+00:04:06.233 --> 00:04:08.240
+Hasilnya Lulus dan Baik.
+
+62
+00:04:08.240 --> 00:04:12.253
+Tujuh puluh lima lolos di syarat luar karena memakai lebih
+
+63
+00:04:12.253 --> 00:04:16.133
+besar atau sama dengan, lalu masuk ke if dalam dan gagal
+
+64
+00:04:16.133 --> 00:04:20.413
+di syarat sembilan puluh, sehingga mendarat di else dalam.
+
+65
+00:04:21.600 --> 00:04:25.039
+Latihan kedua: buat pengecekan masuk bioskop.
+
+66
+00:04:25.039 --> 00:04:27.737
+Syarat luar memeriksa punya tiket.
+
+67
+00:04:27.737 --> 00:04:32.592
+Jika punya, syarat dalam memeriksa umur minimal tujuh belas tahun.
+
+68
+00:04:32.592 --> 00:04:37.920
+Jeda videonya dulu dan coba tulis dengan dua tingkat indentasi yang rapi.
+
+69
+00:04:48.733 --> 00:04:51.066
+Kodenya persis seperti ini.
+
+70
+00:04:51.066 --> 00:04:54.317
+Karena tiket True, ia lolos ke if dalam.
+
+71
+00:04:54.317 --> 00:04:57.850
+Lalu lima belas dibandingkan dengan tujuh belas,
+
+72
+00:04:57.850 --> 00:05:01.454
+salah, maka tercetak Khusus tujuh belas plus.
+
+73
+00:05:01.454 --> 00:05:03.433
+Rapi dan mudah dibaca.
+
+74
+00:05:04.633 --> 00:05:08.439
+Satu nasihat biar kodemu tetap enak dibaca orang lain:
+
+75
+00:05:08.439 --> 00:05:13.468
+usahakan jangan menumpuk if sampai empat atau lima tingkat ke kanan.
+
+76
+00:05:13.468 --> 00:05:16.458
+Idealnya dua sampai tiga tingkat saja.
+
+77
+00:05:16.458 --> 00:05:18.768
+Kalau sudah mulai terlalu dalam,
+
+78
+00:05:18.768 --> 00:05:22.913
+biasanya bisa dirapikan memakai elif atau operator and.
+
+79
+00:05:24.100 --> 00:05:29.916
+Selamat, kamu baru saja menamatkan Bagian satu tentang Mengambil Keputusan!
+
+80
+00:05:29.916 --> 00:05:34.225
+Kamu sudah bisa memakai if, else, elif, dan nested if.
+
+81
+00:05:34.225 --> 00:05:40.400
+Pegang satu kunci utama: else selalu menjadi milik if yang indentasinya sejajar.
+
+82
+00:05:41.600 --> 00:05:44.230
+Di bagian dua mulai video berikutnya,
+
+83
+00:05:44.230 --> 00:05:49.086
+kita belajar membuat komputer mengulang pekerjaan secara otomatis.
+
+84
+00:05:49.086 --> 00:05:55.020
+Pertama, kita mulai dari perulangan yang paling ramah untuk pemula: for dan range.

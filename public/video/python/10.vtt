@@ -1,0 +1,297 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.636
+Sebelum melihat kodenya, bayangkan jam dinding.
+
+2
+00:00:03.636 --> 00:00:08.295
+Ada jarum jam sebagai loop luar, dan jarum menit sebagai loop dalam.
+
+3
+00:00:08.295 --> 00:00:11.757
+Jarum jam tidak akan maju ke angka berikutnya sebelum
+
+4
+00:00:11.757 --> 00:00:14.967
+jarum menit menyelesaikan satu putaran penuh.
+
+5
+00:00:14.967 --> 00:00:18.870
+Itulah persis cara kerja perulangan di dalam perulangan.
+
+6
+00:00:20.067 --> 00:00:21.925
+Lihat empat baris ini.
+
+7
+00:00:21.925 --> 00:00:25.443
+Loop luar mengatur baris dari satu sampai tiga.
+
+8
+00:00:25.443 --> 00:00:29.027
+Loop dalam mengatur kolom dari satu sampai tiga.
+
+9
+00:00:29.027 --> 00:00:33.805
+Setiap pasangan dikalikan dan dicetak dengan spasi di belakangnya.
+
+10
+00:00:33.805 --> 00:00:37.987
+Hasilnya tabel perkalian tiga kali tiga yang rapi banget.
+
+11
+00:00:39.200 --> 00:00:43.483
+Mari kita telusuri satu per satu supaya tidak bingung.
+
+12
+00:00:43.483 --> 00:00:46.766
+Saat loop luar mulai, baris berisi satu.
+
+13
+00:00:46.766 --> 00:00:50.978
+Lalu kita masuk ke loop dalam: kolom mulai dari satu.
+
+14
+00:00:50.978 --> 00:00:53.690
+Satu kali satu sama dengan satu.
+
+15
+00:00:54.900 --> 00:00:58.921
+Selama loop dalam belum habis, nilai baris tetap satu!
+
+16
+00:00:58.921 --> 00:01:03.747
+Kolom berubah jadi dua mencetak dua, lalu jadi tiga mencetak tiga.
+
+17
+00:01:03.747 --> 00:01:07.165
+Barulah loop dalam selesai, dan baris empat print
+
+18
+00:01:07.165 --> 00:01:10.650
+kosong memindahkan kursor turun ke baris baru.
+
+19
+00:01:11.867 --> 00:01:15.930
+Sekarang barulah loop luar maju menjadi baris dua.
+
+20
+00:01:15.930 --> 00:01:19.994
+Loop dalam mulai lagi dari awal: kolom satu dapat dua,
+
+21
+00:01:19.994 --> 00:01:23.695
+kolom dua dapat empat, kolom tiga dapat enam.
+
+22
+00:01:23.695 --> 00:01:27.977
+Setelah habis, print kosong kembali menurunkan baris.
+
+23
+00:01:29.167 --> 00:01:35.468
+Putaran terakhir: baris tiga, kolom satu dua tiga mencetak tiga, enam, sembilan.
+
+24
+00:01:35.468 --> 00:01:41.843
+Total perintah print di baris tiga dijalankan tiga kali tiga yaitu sembilan kali.
+
+25
+00:01:41.843 --> 00:01:45.433
+Pola inilah yang membuat nested loop luar biasa
+
+26
+00:01:45.433 --> 00:01:49.537
+kuat untuk mengolah tabel atau gambar dua dimensi.
+
+27
+00:01:50.733 --> 00:01:54.149
+Biar nggak penasaran sama end sama dengan spasi:
+
+28
+00:01:54.149 --> 00:02:00.023
+normalnya setiap kali kita memanggil print, Python otomatis turun ke baris baru.
+
+29
+00:02:00.023 --> 00:02:05.009
+Dengan menulis end sama dengan spasi, kita minta Python mengganti enter
+
+30
+00:02:05.009 --> 00:02:10.473
+itu menjadi spasi saja, supaya huruf A, B, dan C berjajar rapi ke samping.
+
+31
+00:02:11.667 --> 00:02:16.690
+Lihat apa jadinya kalau kita lupa menulis print kosong di baris empat.
+
+32
+00:02:16.690 --> 00:02:22.640
+Semua sembilan angka langsung nyambung memanjang jadi satu baris tanpa pindah baris!
+
+33
+00:02:22.640 --> 00:02:28.457
+Jadi pastikan print kosong selalu sejajar dengan loop dalam, yaitu di empat spasi.
+
+34
+00:02:29.667 --> 00:02:35.086
+Dan sebaliknya, kalau print kosong malah terlalu menjorok delapan spasi masuk ke
+
+35
+00:02:35.086 --> 00:02:40.571
+loop dalam, maka setiap angka langsung turun ke bawah menjadi sembilan baris.
+
+36
+00:02:40.571 --> 00:02:44.867
+Lagi-lagi di Python, posisi indentasi menentukan segalanya.
+
+37
+00:02:46.067 --> 00:02:50.809
+Kalau kamu mau melihat langsung pasangan nilai luar dan dalamnya,
+
+38
+00:02:50.809 --> 00:02:54.207
+cetak saja koordinat b koma k seperti ini.
+
+39
+00:02:54.207 --> 00:02:58.100
+Baris satu berisi satu satu, satu dua, satu tiga.
+
+40
+00:02:58.100 --> 00:03:01.710
+Baris dua berisi dua satu, dua dua, dua tiga.
+
+41
+00:03:01.710 --> 00:03:05.887
+Persis seperti kursi bioskop atau sel di spreadsheet.
+
+42
+00:03:07.100 --> 00:03:12.585
+Cara gampang menghafal pola: loop luar mengatur tinggi atau jumlah baris ke bawah,
+
+43
+00:03:12.585 --> 00:03:17.090
+sementara loop dalam mengatur lebar atau jumlah isi ke samping.
+
+44
+00:03:17.090 --> 00:03:22.510
+Tiga baris dan empat kolom langsung menggambar kotak bintang tiga kali empat.
+
+45
+00:03:23.700 --> 00:03:29.179
+Lihat trik keren ini: batas atas loop dalam diganti jadi baris tambah satu.
+
+46
+00:03:29.179 --> 00:03:32.020
+Saat baris satu, cetak satu bintang.
+
+47
+00:03:32.020 --> 00:03:34.726
+Saat baris dua, cetak dua bintang.
+
+48
+00:03:34.726 --> 00:03:38.311
+Baris tiga cetak tiga, baris empat cetak empat.
+
+49
+00:03:38.311 --> 00:03:41.220
+Jadilah segitiga bintang yang cantik.
+
+50
+00:03:42.433 --> 00:03:43.757
+Giliran kamu.
+
+51
+00:03:43.757 --> 00:03:49.747
+Ubah tabel perkalian tiga kali tiga tadi menjadi tabel perkalian lima kali lima.
+
+52
+00:03:49.747 --> 00:03:53.369
+Ingat angka batas di range tidak ikut dicetak.
+
+53
+00:03:53.369 --> 00:03:56.643
+Jeda videonya sebentar dan coba kerjakan.
+
+54
+00:04:07.433 --> 00:04:10.665
+Tinggal ganti kedua angka empat menjadi enam.
+
+55
+00:04:10.665 --> 00:04:15.671
+Sekarang tabel perkalian lima kali lima langsung muncul rapi di terminal.
+
+56
+00:04:15.671 --> 00:04:20.043
+Lima kali lima sama dengan dua puluh lima di pojok kanan bawah.
+
+57
+00:04:21.233 --> 00:04:27.605
+Latihan kedua: dari kode segitiga bintang tadi, ubah satu bagian saja supaya yang
+
+58
+00:04:27.605 --> 00:04:33.977
+tercetak adalah angka satu, satu dua, satu dua tiga, dan satu dua tiga empat.
+
+59
+00:04:33.977 --> 00:04:36.433
+Jeda videonya sebentar ya.
+
+60
+00:04:47.233 --> 00:04:50.709
+Cuma ganti tanda bintang menjadi variabel kolom.
+
+61
+00:04:50.709 --> 00:04:53.542
+Lihat betapa fleksibelnya nested loop.
+
+62
+00:04:53.542 --> 00:04:57.147
+Kalau nanti kamu ganti jadi baris, hasilnya jadi satu,
+
+63
+00:04:57.147 --> 00:05:00.687
+dua dua, tiga tiga tiga, empat empat empat empat.
+
+64
+00:05:00.687 --> 00:05:03.133
+Seru banget buat dicoba sendiri.
+
+65
+00:05:04.333 --> 00:05:07.967
+Satu catatan buat masa depanmu sebagai programmer:
+
+66
+00:05:07.967 --> 00:05:12.370
+jumlah putaran nested loop itu dikalikan, bukan ditambah.
+
+67
+00:05:12.370 --> 00:05:18.590
+Sepuluh kali sepuluh cuma seratus, tapi seribu kali seribu langsung sejuta putaran.
+
+68
+00:05:18.590 --> 00:05:22.643
+Jadi pakai nested loop secukupnya saat memang butuh.
+
+69
+00:05:23.833 --> 00:05:24.593
+Keren!
+
+70
+00:05:24.593 --> 00:05:29.337
+Kamu sudah menamatkan seluruh Bagian dua tentang Mengulang Pekerjaan.
+
+71
+00:05:29.337 --> 00:05:32.501
+Ingat aturan nested loop: perulangan dalam wajib
+
+72
+00:05:32.501 --> 00:05:36.233
+habis dulu sebelum perulangan luar maju satu langkah.
+
+73
+00:05:37.433 --> 00:05:41.600
+Mulai video berikutnya, kita masuk Bagian tiga yang paling seru:
+
+74
+00:05:41.600 --> 00:05:47.093
+menggabungkan perulangan dan percabangan menjadi program pengolah data sungguhan!

@@ -1,11 +1,12 @@
 ---
 /**
- * Isi modul ditambah latihan, kode yang bisa dijalankan, dan tautan simulator di akhir sub babnya.
+ * Isi modul ditambah video, latihan, kode yang bisa dijalankan, dan tautan simulator di akhir sub babnya.
  * Sisipannya datang dari src/belajar/bank/, jadi file .mdx hasil cetak PDF tidak perlu disentuh.
  */
 import type { MarkdownHeading } from 'astro';
 import { bank, cariSub } from '../../belajar/bank';
-import { cobaHTML, latihanHTML, simulatorHTML } from '../../belajar/soal';
+import { cobaHTML, latihanHTML, simulatorHTML, videoHTML } from '../../belajar/soal';
+import { alamatVideo, lama, videoJadi } from '../../video';
 
 interface Props {
   id: string;
@@ -22,6 +23,10 @@ const taruh = (sub: string, isi: string) => {
   const i = headings.indexOf(h);
   tambahan.set(i, (tambahan.get(i) ?? '') + isi);
 };
+const video = videoJadi.filter((v) => v.bab === id);
+new Set(video.map((v) => v.sub!)).forEach((sub) =>
+  taruh(sub, videoHTML(video.filter((v) => v.sub === sub).map((v) => ({ url: alamatVideo(v.no), judul: v.judul, lama: lama(v.detik!) })))),
+);
 b?.coba?.forEach((c, i) => taruh(c.sub, cobaHTML(c, i)));
 b?.simulator?.forEach((s) => taruh(s.sub, simulatorHTML(s.daftar)));
 b?.latihan.forEach((s, i) => taruh(s.sub, latihanHTML(s, i, id)));

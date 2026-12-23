@@ -112,23 +112,29 @@ Latihan, kuis, dan contoh Python tidak ditulis di file `.mdx`. Semuanya ada di `
 
 Setelah mengubah soal, jalankan `node scripts/cek_soal.ts`. Pemeriksa itu mencocokkan sub babnya dan menjalankan soal Python.
 
-### Menyambungkan kursus Udemy
+### Menambah video Python
 
-Isi `src/data/udemy.json`. Selama isinya `[]`, situs tidak menampilkan apa pun tentang video.
+Daftarnya di `src/data/video.json`. Videonya disimpan di Cloudflare dan hanya bisa diputar dari situs ini. Subtitle dan sampulnya di `public/video/python/`. Video tanpa `detik` tampil dengan tulisan "Menyusul".
 
-```json
-[
-  {
-    "praktikum": "logika-pemrograman",
-    "judul": "Judul kursusnya",
-    "url": "https://www.udemy.com/course/nama-kursus/?referralCode=KODE",
-    "bahas": { "logpem-2025-modul-2": ["1.2.2", "1.3"] }
-  }
-]
-```
+Repo ini publik, jadi **jangan commit file videonya**.
 
-- `url`: pakai tautan rujukan dari halaman pengajar Udemy, karena bagian pengajar lebih besar kalau pembeli datang lewat tautan sendiri.
-- `bahas`: soal kuis mana yang dijelaskan di kursus itu. Angkanya sama dengan `sub` di bank soal. Tautannya muncul saat soal itu dijawab salah.
+1. Potong videonya jadi bagian 10 detik ke `assets-src/video-web/11/` (folder ini tidak ikut di-commit):
+
+   ```
+   mkdir assets-src/video-web/11
+   cd assets-src/video-web/11
+   ffmpeg -i video-11.mp4 -c:v libx264 -preset slow -crf 23 -tune animation -g 150 -pix_fmt yuv420p -c:a aac -b:a 96k -ac 1 -map_metadata -1 -f hls -hls_time 10 -hls_playlist_type vod -hls_segment_type fmp4 -hls_fmp4_init_filename awal.mp4 -hls_segment_filename "%03d.m4s" daftar.m3u8
+   ```
+
+   Lalu kirim dari folder utama. Semua folder di `assets-src/video-web/` harus lengkap, karena yang tidak ada akan ikut hilang dari Cloudflare:
+
+   ```
+   npx wrangler deploy --config penyimpanan-video/wrangler.jsonc
+   ```
+
+2. Taruh `11.vtt` (subtitle) dan `11.webp` (cuplikan 1280 x 720) di `public/video/python/`.
+3. Lengkapi barisnya di `video.json`: `detik`, `inti` (satu kalimat yang harus diingat), `bab` (nama file modul), dan `sub` (angka sub bab). Tautannya muncul sendiri di akhir sub bab itu.
+4. Kalau ada soal kuis yang dijelaskan video itu, tambahkan `video: 11` pada soalnya di bank soal. Tautannya muncul saat jawabannya belum tepat.
 
 Nama ilustrasi yang tersedia: semua nama di `src/ilustrasi/*.ts`, ditambah `variabel`, `percabangan`, `perulangan`, `fungsi`, `setuploop`, `ultrasonik`, `bluetooth`, `antrian`, `blok`, `makro`, `userform`, `objek`, `erp`.
 

@@ -1,0 +1,381 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.604
+Di kampus, nilai ujian jarang cuma Lulus atau Tidak.
+
+2
+00:00:04.604 --> 00:00:09.501
+Biasanya ada empat kategori: A untuk minimal delapan puluh lima,
+
+3
+00:00:09.501 --> 00:00:16.031
+B untuk minimal tujuh puluh lima, C untuk minimal enam puluh, dan D untuk sisanya.
+
+4
+00:00:16.031 --> 00:00:20.780
+Kalau cuma pakai if dan else, jelas dua jalur tidak cukup.
+
+5
+00:00:21.967 --> 00:00:27.163
+Sering ada pemula yang mencoba menumpuk beberapa if terpisah seperti ini.
+
+6
+00:00:27.163 --> 00:00:31.439
+Lihat apa yang terjadi saat nilainya delapan puluh delapan.
+
+7
+00:00:31.439 --> 00:00:34.530
+Syarat delapan puluh lima benar, cetak A.
+
+8
+00:00:34.530 --> 00:00:37.359
+Lalu Python tetap mengecek if berikutnya:
+
+9
+00:00:37.359 --> 00:00:41.963
+delapan puluh delapan juga lebih dari tujuh puluh lima, cetak B.
+
+10
+00:00:41.963 --> 00:00:44.726
+Lebih dari enam puluh juga, cetak C.
+
+11
+00:00:44.726 --> 00:00:48.607
+Kacau kan, satu mahasiswa dapat tiga nilai sekaligus.
+
+12
+00:00:49.800 --> 00:00:51.768
+Di sinilah elif masuk.
+
+13
+00:00:51.768 --> 00:00:58.022
+Elif itu singkatan dari else if, artinya kalau yang di atas salah, coba syarat ini.
+
+14
+00:00:58.022 --> 00:01:03.152
+Semua baris if, elif, dan else saling tersambung dalam satu rantai.
+
+15
+00:01:03.152 --> 00:01:08.563
+Begitu nilai delapan puluh delapan lolos di baris dua dan mencetak Nilai A,
+
+16
+00:01:08.563 --> 00:01:12.990
+seluruh sisa elif dan else di bawahnya langsung dilewati.
+
+17
+00:01:14.200 --> 00:01:17.645
+Yuk kita telusuri untuk nilai tujuh puluh delapan.
+
+18
+00:01:17.645 --> 00:01:19.860
+Python selalu mulai dari atas.
+
+19
+00:01:19.860 --> 00:01:23.551
+Apakah tujuh puluh delapan minimal delapan puluh lima?
+
+20
+00:01:23.551 --> 00:01:25.766
+False, lanjut ke elif pertama.
+
+21
+00:01:25.766 --> 00:01:29.334
+Apakah tujuh puluh delapan minimal tujuh puluh lima?
+
+22
+00:01:29.334 --> 00:01:30.011
+True!
+
+23
+00:01:30.011 --> 00:01:34.440
+Cetak Nilai B, lalu baris enam sampai sembilan langsung diabaikan.
+
+24
+00:01:35.633 --> 00:01:38.543
+Lanjut untuk nilai enam puluh lima.
+
+25
+00:01:38.543 --> 00:01:43.369
+Baris dua gagal, baris empat gagal, barulah di baris enam bernilai
+
+26
+00:01:43.369 --> 00:01:48.621
+True karena enam puluh lima lebih besar atau sama dengan enam puluh.
+
+27
+00:01:48.621 --> 00:01:51.673
+Tercetak Nilai C, lalu else dilewati.
+
+28
+00:01:52.867 --> 00:01:55.980
+Bagaimana dengan nilai empat puluh lima?
+
+29
+00:01:55.980 --> 00:01:59.905
+Syarat A salah, syarat B salah, syarat C juga salah.
+
+30
+00:01:59.905 --> 00:02:04.303
+Karena tidak ada satu pun yang cocok, program otomatis jatuh ke
+
+31
+00:02:04.303 --> 00:02:08.905
+jaring pengaman paling bawah yaitu else, dan mencetak Nilai D.
+
+32
+00:02:08.905 --> 00:02:12.627
+Ingat, jumlah elif boleh sebanyak yang kamu butuhkan,
+
+33
+00:02:12.627 --> 00:02:15.537
+tapi else cukup satu di paling bawah.
+
+34
+00:02:16.733 --> 00:02:20.961
+Sekarang hati-hati jebakan klasik nomor satu: urutan terbalik!
+
+35
+00:02:20.961 --> 00:02:24.318
+Bayangkan syarat enam puluh ditaruh paling atas.
+
+36
+00:02:24.318 --> 00:02:26.867
+Saat nilai delapan puluh delapan masuk,
+
+37
+00:02:26.867 --> 00:02:31.218
+Python langsung bilang delapan puluh delapan minimal enam puluh?
+
+38
+00:02:31.218 --> 00:02:31.902
+True!
+
+39
+00:02:31.902 --> 00:02:34.762
+Ia mencetak Nilai C lalu berhenti total.
+
+40
+00:02:34.762 --> 00:02:39.113
+Baris Nilai A di bawah tidak akan pernah tersentuh seumur hidup.
+
+41
+00:02:40.300 --> 00:02:42.902
+Aturan praktisnya gampang diingat.
+
+42
+00:02:42.902 --> 00:02:47.650
+Kalau syaratmu memakai lebih besar atau sama dengan, urutkan dari angka
+
+43
+00:02:47.650 --> 00:02:52.658
+terbesar ke terkecil: delapan puluh lima, tujuh puluh lima, enam puluh.
+
+44
+00:02:52.658 --> 00:02:56.235
+Sebaliknya, kalau pakai lebih kecil atau sama dengan,
+
+45
+00:02:56.235 --> 00:02:59.227
+urutkan dari angka terkecil ke terbesar.
+
+46
+00:02:59.227 --> 00:03:03.130
+Dengan begitu syarat paling ketat selalu dicek duluan.
+
+47
+00:03:04.333 --> 00:03:08.716
+Jebakan kedua ini bahkan pernah tertulis di catatan modul lama:
+
+48
+00:03:08.716 --> 00:03:14.379
+memberi syarat setelah else, misalnya else nilai kurang dari tujuh puluh lima.
+
+49
+00:03:14.379 --> 00:03:17.346
+Python langsung menolak dengan SyntaxError
+
+50
+00:03:17.346 --> 00:03:20.986
+karena else artinya semua sisa kasus yang gagal.
+
+51
+00:03:20.986 --> 00:03:25.773
+Kalau memang mau menuliskan syarat, ganti kata else menjadi elif.
+
+52
+00:03:26.967 --> 00:03:33.172
+Lihat penerapan nyata pakai tanda lebih kecil atau sama dengan: hitung ongkir paket.
+
+53
+00:03:33.172 --> 00:03:35.517
+Beratnya dua koma lima kilo.
+
+54
+00:03:35.517 --> 00:03:38.758
+Apakah kurang dari atau sama dengan satu?
+
+55
+00:03:38.758 --> 00:03:39.585
+False.
+
+56
+00:03:39.585 --> 00:03:42.826
+Apakah kurang dari atau sama dengan tiga?
+
+57
+00:03:42.826 --> 00:03:45.929
+True, jadi ongkir diisi dua puluh ribu.
+
+58
+00:03:45.929 --> 00:03:50.687
+Di akhir program, satu perintah print cukup untuk semua cabang.
+
+59
+00:03:51.900 --> 00:03:55.370
+Uji cabang paling bawah dengan berat lima kilo.
+
+60
+00:03:55.370 --> 00:03:58.905
+Syarat satu kilo gagal, syarat tiga kilo juga gagal,
+
+61
+00:03:58.905 --> 00:04:02.899
+akhirnya masuk else dengan ongkir tiga puluh lima ribu.
+
+62
+00:04:02.899 --> 00:04:06.304
+Biasakan selalu menguji semua cabang kode buatanmu
+
+63
+00:04:06.304 --> 00:04:09.970
+satu per satu supaya yakin tidak ada celah logika.
+
+64
+00:04:11.167 --> 00:04:12.437
+Giliran kamu.
+
+65
+00:04:12.437 --> 00:04:16.180
+Dari program huruf mutu tadi, tambahkan kategori baru:
+
+66
+00:04:16.180 --> 00:04:19.322
+Nilai E untuk nilai di bawah empat puluh.
+
+67
+00:04:19.322 --> 00:04:25.338
+Berarti Nilai D sekarang hanya untuk rentang empat puluh sampai lima puluh sembilan.
+
+68
+00:04:25.338 --> 00:04:29.817
+Jeda videonya sebentar dan coba susun urutannya dengan benar.
+
+69
+00:04:40.633 --> 00:04:44.102
+Kuncinya adalah mengubah else lama menjadi elif nilai
+
+70
+00:04:44.102 --> 00:04:47.949
+lebih besar atau sama dengan empat puluh untuk Nilai D.
+
+71
+00:04:47.949 --> 00:04:52.742
+Setelah itu barulah tambahkan else di bawahnya untuk mencetak Nilai E.
+
+72
+00:04:52.742 --> 00:04:56.463
+Yuk kita lihat versi lengkap yang ringkas dijalankan.
+
+73
+00:04:57.667 --> 00:05:00.874
+Nah, ini versi lengkapnya dari A sampai E.
+
+74
+00:05:00.874 --> 00:05:05.618
+Karena tiga puluh dua lebih kecil dari semua ambang batas di atasnya,
+
+75
+00:05:05.618 --> 00:05:09.026
+Python langsung masuk ke else dan mencetak E.
+
+76
+00:05:09.026 --> 00:05:12.768
+Jika diuji nilai empat puluh dua, akan mencetak D.
+
+77
+00:05:12.768 --> 00:05:14.907
+Semua cabang bekerja rapi.
+
+78
+00:05:16.100 --> 00:05:20.745
+Latihan kedua biar makin mantap: buat program kategori umur.
+
+79
+00:05:20.745 --> 00:05:23.068
+Di bawah tiga belas cetak Anak,
+
+80
+00:05:23.068 --> 00:05:27.291
+di bawah delapan belas cetak Remaja, selainnya Dewasa.
+
+81
+00:05:27.291 --> 00:05:29.614
+Uji dengan umur lima belas.
+
+82
+00:05:29.614 --> 00:05:32.500
+Jeda videonya dulu dan kerjakan ya.
+
+83
+00:05:43.300 --> 00:05:46.388
+Perhatikan karena memakai tanda kurang dari,
+
+84
+00:05:46.388 --> 00:05:50.348
+kita urutkan dari tiga belas dulu baru delapan belas.
+
+85
+00:05:50.348 --> 00:05:53.369
+Lima belas gagal di kurang dari tiga belas,
+
+86
+00:05:53.369 --> 00:05:58.202
+lalu lolos di kurang dari delapan belas, sehingga tercetak Remaja.
+
+87
+00:05:58.202 --> 00:06:00.350
+Bersih dan gampang dibaca.
+
+88
+00:06:01.567 --> 00:06:04.392
+Kita rangkum empat poin dari video ini.
+
+89
+00:06:04.392 --> 00:06:08.348
+Elif menghubungkan banyak pilihan jadi satu jawaban saja.
+
+90
+00:06:08.348 --> 00:06:13.560
+Python memeriksa dari atas dan langsung berhenti di syarat pertama yang True.
+
+91
+00:06:13.560 --> 00:06:16.763
+Selalu urutkan syarat dari yang paling ketat.
+
+92
+00:06:16.763 --> 00:06:20.217
+Dan ingat, else selalu paling bawah tanpa syarat.
+
+93
+00:06:21.400 --> 00:06:26.263
+Sekarang bagaimana kalau satu keputusan baru boleh dicek setelah keputusan
+
+94
+00:06:26.263 --> 00:06:31.125
+sebelumnya lolos, seperti memeriksa predikat setelah dinyatakan lulus?
+
+95
+00:06:31.125 --> 00:06:35.220
+Di video selanjutnya, kita belajar menaruh if di dalam if.

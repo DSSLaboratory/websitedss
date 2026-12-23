@@ -1,0 +1,232 @@
+---
+import { readFileSync } from 'node:fs';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { sebutan, semuaBacaan } from '../../../modul';
+import { cariSub } from '../../../belajar/bank';
+import { alamatVideo, lama, semuaVideo, videoJadi, type Video } from '../../../video';
+
+export const getStaticPaths = () => videoJadi.map((v, i) => ({ params: { no: String(v.no) }, props: { v, prev: videoJadi[i - 1], next: videoJadi[i + 1] } }));
+
+interface Props {
+  v: Video;
+  prev?: Video;
+  next?: Video;
+}
+const { v, prev, next } = Astro.props;
+const berkas = `/video/python/${v.no}`;
+const bab = (await semuaBacaan()).find((b) => b.id === v.bab);
+const sub = bab && cariSub((await render(bab)).headings, v.sub!);
+if (!sub) throw new Error(`src/data/video.json nomor ${v.no}: sub bab "${v.sub}" di "${v.bab}" tidak ada`);
+// Naskah diambil dari subtitle: potongan kalimat digabung, lalu dibagi per empat kalimat supaya enak dibaca.
+const kalimat = readFileSync(`public${berkas}.vtt`, 'utf8')
+  .split(/\r?\n/)
+  .filter((b) => b && b !== 'WEBVTT' && !/^\d+$/.test(b) && !b.includes('-->'))
+  .join(' ')
+  .split(/(?<=[.?!]) (?=[A-Z])/);
+const naskah = Array.from({ length: Math.ceil(kalimat.length / 4) }, (_, i) => kalimat.slice(i * 4, i * 4 + 4).join(' '));
+---
+
+<Base title={`Video ${v.no}: ${v.judul}`} description={v.inti}>
+  <section class="layar">
+    <div class="wrap">
+      <nav class="jejak" aria-label="Breadcrumb"><a href="/modul">Belajar</a><span aria-hidden="true">/</span><a href="/modul#video">Video Python</a></nav>
+      <h1>{v.judul}</h1>
+      <div class="putar">
+        <video controls controlslist="nodownload" playsinline crossorigin="anonymous" poster={`${berkas}.webp`} width="1920" height="1080" aria-label={`Video ${v.no}: ${v.judul}`} data-video={v.no}>
+          <track kind="captions" src={`${berkas}.vtt`} srclang="id" label="Bahasa Indonesia" />
+        </video>
+        <p class="kabar" role="status" data-kabar></p>
+        <noscript><p class="kabar">Nyalakan JavaScript di browser untuk memutar video ini.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-sec bawah">
+    <div class="wrap">
+      <div class="teks">
+        <h2>Yang perlu diingat</h2>
+        <p class="lead">{v.inti}</p>
+        <div class="tombol">
+          {next && <a class="cta" href={alamatVideo(next.no)}>Video berikutnya</a>}
+          {bab && <a class="cta cta--garis" href={`/modul/${bab.id}#${sub.slug}`}>Baca {sebutan(bab)}</a>}
+        </div>
+        <details>
+          <summary>Naskah video</summary>
+          {naskah.map((p) => <p>{p}</p>)}
+        </details>
+        {prev && <p><a class="link" href={alamatVideo(prev.no)}>Sebelumnya: {prev.judul}</a></p>}
+      </div>
+      <nav class="daftar" aria-labelledby="daftar-h">
+        <h2 id="daftar-h">Semua video</h2>
+        <ol>
+          {
+            semuaVideo.map((x) => (
+              <li>
+                <span>{x.no}</span>
+                {x.detik ? <a href={alamatVideo(x.no)} aria-current={x.no === v.no ? 'page' : undefined}>{x.judul}</a> : <span>{x.judul}</span>}
+                <span>{x.detik ? lama(x.detik) : 'Menyusul'}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { VIDEO_URL } from '../../../data/video-url';
+
+  const v = document.querySelector<HTMLVideoElement>('[data-video]')!;
+  const kabar = document.querySelector<HTMLElement>('[data-kabar]')!;
+  const gagal = () => (kabar.textContent = 'Videonya tidak bisa dimuat. Periksa internet, lalu muat ulang halaman ini.');
+  v.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  const siapkan = async () => {
+    // Izinnya hanya diberikan ke situs ini dan kedaluwarsa, jadi alamat videonya tidak bisa dibagikan.
+    const r = await fetch(`${VIDEO_URL}/izin`);
+    if (!r.ok) throw new Error(String(r.status));
+    const alamat = `${VIDEO_URL}/${await r.text()}/${v.dataset.video}/daftar.m3u8`;
+    const { default: Hls } = await import('hls.js/light');
+    if (!Hls.isSupported()) {
+      v.addEventListener('error', gagal);
+      v.src = alamat; // iPhone lama memutar formatnya langsung
+      return;
+    }
+    // Sebelum diputar cukup potongan pertama yang diambil, supaya kuota tidak terpakai percuma.
+    const hls = new Hls({ maxBufferLength: 5, maxMaxBufferLength: 60 });
+    v.addEventListener('play', () => (hls.config.maxBufferLength = 40), { once: true });
+    hls.on(Hls.Events.ERROR, (_, d) => d.fatal && gagal());
+    hls.loadSource(alamat);
+    hls.attachMedia(v);
+  };
+  siapkan().catch(gagal);
+</script>
+
+<style>
+  .kabar {
+    margin-top: 12px;
+    font-weight: 700;
+  }
+  .kabar:empty {
+    display: none;
+  }
+  .layar {
+    background: var(--c-logpem);
+    color: var(--white);
+    padding-block: 28px 48px;
+  }
+  .jejak {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+  }
+  .jejak a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-underline-offset: 4px;
+  }
+  h1 {
+    margin: 6px 0 24px;
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+  }
+  /* Selebar mungkin, tapi tinggi videonya tetap muat di satu layar */
+  .putar {
+    max-width: calc((100svh - 150px) * 16 / 9);
+    min-width: min(100%, 560px);
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    background: #15141c;
+  }
+  .layar :focus-visible {
+    outline-color: var(--yellow);
+  }
+  .bawah .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: 48px 72px;
+    align-items: start;
+  }
+  .teks {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+  }
+  h2 {
+    font-size: 1.6rem;
+  }
+  .lead {
+    max-width: 44ch;
+  }
+  .tombol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  details {
+    width: 100%;
+    max-width: 66ch;
+  }
+  summary {
+    min-height: 44px;
+    padding-block: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  details p {
+    margin-bottom: 0.8rem;
+  }
+  .daftar ol {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+  }
+  .daftar li {
+    display: grid;
+    grid-template-columns: 2ch 1fr auto;
+    gap: 14px;
+    align-items: center;
+    border-top: 1px solid var(--line, #dcdad2);
+    color: var(--muted);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .daftar li > :nth-child(2) {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding-block: 6px;
+    font-size: 1rem;
+  }
+  .daftar a {
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .daftar a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .daftar a[aria-current] {
+    font-weight: 850;
+    box-shadow: inset 0 -3px var(--orange);
+  }
+  @media (max-width: 900px) {
+    .layar {
+      padding-bottom: 32px;
+    }
+    .bawah .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

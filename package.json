@@ -16,6 +16,7 @@
     "@supabase/supabase-js": "^2.120.1",
     "astro": "^7.5.2",
     "gsap": "^3.15.1",
+    "hls.js": "^1.7.5",
     "motion": "^15.0.3",
     "three": "^0.187.0"
   }

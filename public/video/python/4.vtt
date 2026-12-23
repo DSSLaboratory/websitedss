@@ -1,0 +1,389 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.882
+Di video ini kita bangun program penentu kelulusan paling dasar.
+
+2
+00:00:04.882 --> 00:00:07.696
+Ada satu nilai, misalnya tujuh puluh.
+
+3
+00:00:07.696 --> 00:00:10.184
+Batas lulusnya tujuh puluh lima.
+
+4
+00:00:10.184 --> 00:00:12.802
+Kalau memenuhi batas, cetak Lulus.
+
+5
+00:00:12.802 --> 00:00:15.224
+Kalau tidak, cetak Belum lulus.
+
+6
+00:00:15.224 --> 00:00:18.496
+Kelihatannya sederhana, tapi ada beberapa aturan
+
+7
+00:00:18.496 --> 00:00:21.900
+kecil Python yang wajib kamu hafal sejak awal.
+
+8
+00:00:23.100 --> 00:00:25.786
+Kita mulai dari if saja, tanpa else.
+
+9
+00:00:25.786 --> 00:00:28.344
+Nilai kita isi delapan puluh lima.
+
+10
+00:00:28.344 --> 00:00:33.907
+Lalu Python memeriksa syarat nilai lebih besar atau sama dengan tujuh puluh lima.
+
+11
+00:00:33.907 --> 00:00:38.063
+Karena delapan puluh lima memenuhi syarat, jawabannya True.
+
+12
+00:00:38.063 --> 00:00:42.220
+Baris print Lulus di dalam blok if pun langsung dijalankan.
+
+13
+00:00:43.433 --> 00:00:48.560
+Sekarang lihat apa yang terjadi kalau nilainya kita ganti jadi enam puluh.
+
+14
+00:00:48.560 --> 00:00:52.598
+Enam puluh lebih besar atau sama dengan tujuh puluh lima?
+
+15
+00:00:52.598 --> 00:00:54.072
+Jawabannya False.
+
+16
+00:00:54.072 --> 00:00:56.315
+Karena tidak ada cabang cadangan,
+
+17
+00:00:56.315 --> 00:01:00.673
+baris print Lulus dilewati dan terminalnya benar-benar kosong.
+
+18
+00:01:00.673 --> 00:01:04.903
+Bukan error, memang tidak ada yang diperintahkan saat salah.
+
+19
+00:01:06.100 --> 00:01:11.628
+Supaya pengguna tidak bengong melihat layar kosong, kita tambahkan else.
+
+20
+00:01:11.628 --> 00:01:16.305
+Anggap saja else itu artinya selain itu atau jalur cadangan.
+
+21
+00:01:16.305 --> 00:01:18.785
+Saat syarat di if bernilai False,
+
+22
+00:01:18.785 --> 00:01:23.604
+program otomatis pindah ke blok else dan mencetak Belum lulus.
+
+23
+00:01:23.604 --> 00:01:27.360
+Jadi selalu ada satu jawaban yang pasti keluar.
+
+24
+00:01:28.567 --> 00:01:31.437
+Perhatikan aturan wajib pertama di Python:
+
+25
+00:01:31.437 --> 00:01:35.937
+tanda titik dua di akhir baris if dan juga di akhir baris else.
+
+26
+00:01:35.937 --> 00:01:40.112
+Titik dua ini memberi tahu Python bahwa setelah baris ini akan
+
+27
+00:01:40.112 --> 00:01:44.417
+ada sekumpulan perintah yang masuk ke dalam cabang tersebut.
+
+28
+00:01:44.417 --> 00:01:48.787
+Tanpa titik dua, Python langsung menolak menjalankan kodenya.
+
+29
+00:01:50.000 --> 00:01:52.572
+Aturan wajib kedua adalah indentasi,
+
+30
+00:01:52.572 --> 00:01:56.429
+yaitu spasi menjorok ke dalam sebanyak empat spasi.
+
+31
+00:01:56.429 --> 00:02:00.354
+Biasanya cukup tekan tombol Tab satu kali di editor.
+
+32
+00:02:00.354 --> 00:02:05.903
+Di bahasa lain mungkin pakai kurung kurawal, tapi di Python, posisi spasi inilah
+
+33
+00:02:05.903 --> 00:02:11.520
+yang menentukan baris mana yang menjadi isi dari if dan mana yang milik else.
+
+34
+00:02:12.733 --> 00:02:18.794
+Kerennya indentasi, kita bisa menaruh lebih dari satu baris di dalam satu cabang.
+
+35
+00:02:18.794 --> 00:02:24.505
+Baris tiga dan empat sama-sama menjorok empat spasi, jadi keduanya milik if.
+
+36
+00:02:24.505 --> 00:02:30.148
+Sementara baris lima sudah kembali rata kiri, artinya ia berada di luar if.
+
+37
+00:02:30.148 --> 00:02:35.093
+Baik lulus maupun tidak, baris Selesai cek selalu tetap tercetak.
+
+38
+00:02:36.300 --> 00:02:39.292
+Coba buktikan dengan nilai lima puluh.
+
+39
+00:02:39.292 --> 00:02:44.324
+Syaratnya salah, maka baris tiga dan baris empat sama-sama dilewati.
+
+40
+00:02:44.324 --> 00:02:49.696
+Tapi baris lima yang rata kiri tetap dieksekusi dan mencetak Selesai cek.
+
+41
+00:02:49.696 --> 00:02:52.756
+Jadi indentasi bukan hiasan biar rapi saja,
+
+42
+00:02:52.756 --> 00:02:56.020
+melainkan penentu struktur logika program.
+
+43
+00:02:57.233 --> 00:03:00.132
+Sekarang kita sengaja buat salah pertama:
+
+44
+00:03:00.132 --> 00:03:03.503
+kita hapus empat spasi di depan print Lulus.
+
+45
+00:03:03.503 --> 00:03:06.671
+Saat dijalankan, muncul IndentationError.
+
+46
+00:03:06.671 --> 00:03:09.840
+Bacanya pelan-pelan: diharapkan ada blok yang
+
+47
+00:03:09.840 --> 00:03:13.211
+menjorok setelah pernyataan if di baris dua.
+
+48
+00:03:13.211 --> 00:03:19.143
+Jadi begitu lihat IndentationError, langsung periksa spasi di baris yang ditunjuk.
+
+49
+00:03:20.333 --> 00:03:24.329
+Kesalahan kedua yang paling sering dialami pemula adalah
+
+50
+00:03:24.329 --> 00:03:28.117
+lupa tanda titik dua di akhir baris if atau else.
+
+51
+00:03:28.117 --> 00:03:34.042
+Lihat pesan errornya sangat jelas: SyntaxError, expected colon, tanda titik dua.
+
+52
+00:03:34.042 --> 00:03:37.692
+Tanda panah kecilnya bahkan menunjuk tepat ke ujung
+
+53
+00:03:37.692 --> 00:03:41.963
+kanan baris dua di mana titik dua itu seharusnya berada.
+
+54
+00:03:43.167 --> 00:03:46.677
+Kesalahan ketiga adalah spasi yang belang-belang.
+
+55
+00:03:46.677 --> 00:03:51.400
+Baris tiga pakai empat spasi, lalu baris empat cuma pakai dua spasi.
+
+56
+00:03:51.400 --> 00:03:55.995
+Python langsung bingung karena tidak sejajar dengan blok mana pun.
+
+57
+00:03:55.995 --> 00:03:58.867
+Jadi biasakan selalu pakai empat spasi yang
+
+58
+00:03:58.867 --> 00:04:01.867
+konsisten untuk setiap tingkat indentasi.
+
+59
+00:04:03.067 --> 00:04:04.923
+Sekarang giliran kamu.
+
+60
+00:04:04.923 --> 00:04:09.827
+Bagaimana kalau nilainya pas di angka batas, yaitu tujuh puluh lima?
+
+61
+00:04:09.827 --> 00:04:13.738
+Coba tebak dulu apa outputnya dan kenapa bisa begitu.
+
+62
+00:04:13.738 --> 00:04:19.107
+Jeda videonya sebentar, atau langsung coba ubah di editormu lalu tekan Run.
+
+63
+00:04:29.900 --> 00:04:31.888
+Jawabannya adalah Lulus.
+
+64
+00:04:31.888 --> 00:04:32.749
+Kenapa?
+
+65
+00:04:32.749 --> 00:04:36.526
+Karena kita memakai tanda lebih besar atau sama dengan,
+
+66
+00:04:36.526 --> 00:04:40.369
+sehingga angka tujuh puluh lima ikut dihitung benar.
+
+67
+00:04:40.369 --> 00:04:45.205
+Hati-hati, kalau kamu menulis tanda lebih besar saja tanpa sama dengan,
+
+68
+00:04:45.205 --> 00:04:49.512
+maka nilai pas tujuh puluh lima malah dianggap Belum lulus.
+
+69
+00:04:49.512 --> 00:04:53.620
+Detail satu karakter ini sering jadi bug di dunia nyata.
+
+70
+00:04:54.833 --> 00:04:59.702
+Kita coba contoh nyata kedua yang menggabungkan materi Video dua.
+
+71
+00:04:59.702 --> 00:05:05.256
+Cek apakah sebuah angka itu genap atau ganjil pakai operator modulo persen.
+
+72
+00:05:05.256 --> 00:05:07.930
+Sembilan dibagi dua sisanya satu.
+
+73
+00:05:07.930 --> 00:05:10.262
+Apakah satu sama dengan nol?
+
+74
+00:05:10.262 --> 00:05:11.085
+False.
+
+75
+00:05:11.085 --> 00:05:14.719
+Jadi program masuk ke else dan mencetak Ganjil.
+
+76
+00:05:14.719 --> 00:05:18.833
+Kalau diganti delapan, sisanya nol dan tercetak Genap.
+
+77
+00:05:20.033 --> 00:05:23.624
+Satu latihan lagi biar tanganmu makin terbiasa.
+
+78
+00:05:23.624 --> 00:05:27.553
+Buat variabel belanja berisi seratus dua puluh ribu.
+
+79
+00:05:27.553 --> 00:05:31.889
+Kalau belanjanya minimal seratus ribu, cetak Dapat diskon.
+
+80
+00:05:31.889 --> 00:05:34.395
+Selain itu, cetak Harga normal.
+
+81
+00:05:34.395 --> 00:05:38.053
+Jeda videonya dulu dan tulis kodenya sendiri ya.
+
+82
+00:05:48.867 --> 00:05:50.227
+Ini jawabannya.
+
+83
+00:05:50.227 --> 00:05:54.178
+Perhatikan titik dua setelah seratus ribu dan setelah else,
+
+84
+00:05:54.178 --> 00:05:57.093
+serta empat spasi di kedua baris print.
+
+85
+00:05:57.093 --> 00:06:00.202
+Karena seratus dua puluh ribu lebih besar atau
+
+86
+00:06:00.202 --> 00:06:03.700
+sama dengan seratus ribu, hasilnya Dapat diskon.
+
+87
+00:06:03.700 --> 00:06:06.939
+Coba sendiri di rumah dengan nilai delapan puluh
+
+88
+00:06:06.939 --> 00:06:10.437
+ribu untuk memastikan cabang else juga berjalan.
+
+89
+00:06:11.633 --> 00:06:15.728
+Empat aturan emas yang perlu kamu bawa dari video ini.
+
+90
+00:06:15.728 --> 00:06:21.256
+Satu, syarat memakai operator pembanding sehingga bernilai True atau False.
+
+91
+00:06:21.256 --> 00:06:25.282
+Dua, selalu tutup baris if dan else dengan titik dua.
+
+92
+00:06:25.282 --> 00:06:29.240
+Tiga, isi blok wajib menjorok empat spasi konsisten.
+
+93
+00:06:29.240 --> 00:06:32.993
+Empat, else tidak pernah memakai syarat tambahan.
+
+94
+00:06:34.200 --> 00:06:40.234
+Kalau pilihannya cuma dua seperti Lulus atau Belum, if dan else sudah cukup.
+
+95
+00:06:40.234 --> 00:06:43.618
+Tapi gimana kalau kita punya empat atau lima
+
+96
+00:06:43.618 --> 00:06:47.224
+pilihan seperti nilai huruf A, B, C, dan D?
+
+97
+00:06:47.224 --> 00:06:51.050
+Di video berikutnya, kita kenalan dengan elif.

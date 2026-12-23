@@ -24,6 +24,8 @@ export interface Soal {
   /** Huruf besar kecil tidak dibedakan (VBA). */
   bebas?: boolean;
   petunjuk?: string;
+  /** Nomor video di src/data/video.json yang menjelaskan soal kuis ini. Tautannya muncul kalau jawabannya belum tepat. */
+  video?: number;
 }
 export interface Coba {
   sub: string;
@@ -102,6 +104,9 @@ export const cobaHTML = (c: Coba, no: number) => {
   const baris = c.kode.split('\n').length;
   return `<section class="coba" aria-label="Coba sendiri, program Python"><div class="coba-bar"><p class="coba-jd">Coba sendiri</p><button type="button" data-awal hidden>Kembalikan kode</button><button class="coba-run" type="button" data-jalan disabled>Jalankan</button></div><textarea class="coba-kode" id="coba-${no}" aria-label="Kode Python, bisa diubah" rows="${baris + 1}" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${esc(c.kode)}</textarea><div class="coba-masukan" data-masukan ${/\binput\s*\(/.test(c.kode) ? '' : 'hidden'}><label for="coba-m-${no}">Jawaban untuk <code>input()</code>, satu baris tiap pertanyaan</label><textarea id="coba-m-${no}" rows="${Math.max(1, (c.masukan ?? '').split('\n').length)}" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(c.masukan ?? '')}</textarea></div><pre class="coba-hasil" data-hasil role="log" aria-label="Hasil program" tabindex="0">Tekan Jalankan untuk melihat hasilnya.</pre></section>`;
 };
+
+export const videoHTML = (daftar: { url: string; judul: string; lama: string }[]) =>
+  `<nav class="ke-sim" aria-label="Video sub bab ini"><p>Tonton penjelasannya</p><ul>${daftar.map((v) => `<li><a href="${v.url}">${esc(v.judul)} (${v.lama})</a></li>`).join('')}</ul></nav>`;
 
 export const simulatorHTML = (daftar: [string, string][]) =>
   `<nav class="ke-sim" aria-label="Rangkaian di simulator"><p>Rakit dan jalankan rangkaiannya di simulator 3D</p><ul>${daftar.map(([id, nama]) => `<li><a href="/praktikum/internet-of-things/simulasi#${id}">${esc(nama)}</a></li>`).join('')}</ul></nav>`;

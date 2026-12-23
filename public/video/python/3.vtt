@@ -1,0 +1,345 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.387
+Bayangkan kamu membuat program kasir kecil untuk warung.
+
+2
+00:00:04.387 --> 00:00:08.738
+Selama ini program kita cuma jalan lurus dari atas ke bawah.
+
+3
+00:00:08.738 --> 00:00:12.232
+Nah, kalau stok barangnya habis, program harus tahu
+
+4
+00:00:12.232 --> 00:00:16.121
+kapan harus memesan lagi dan kapan cukup bilang aman.
+
+5
+00:00:16.121 --> 00:00:20.670
+Mulai video ini, programmu akhirnya bisa memilih jalan sendiri.
+
+6
+00:00:21.867 --> 00:00:25.948
+Lihat masalahnya kalau kita tidak memakai percabangan.
+
+7
+00:00:25.948 --> 00:00:29.757
+Python menjalankan semua baris tanpa pandang bulu.
+
+8
+00:00:29.757 --> 00:00:34.519
+Akibatnya, pesan Pesan lagi dan Stok aman malah muncul barengan.
+
+9
+00:00:34.519 --> 00:00:36.219
+Padahal di dunia nyata,
+
+10
+00:00:36.219 --> 00:00:40.777
+kita cuma butuh salah satu saja sesuai keadaan stok saat itu.
+
+11
+00:00:41.967 --> 00:00:46.910
+Sebenarnya otak kita sudah terbiasa berpikir seperti ini setiap hari.
+
+12
+00:00:46.910 --> 00:00:49.283
+Kalau hujan, kita bawa payung.
+
+13
+00:00:49.283 --> 00:00:52.645
+Kalau lampu lalu lintas merah, kita berhenti.
+
+14
+00:00:52.645 --> 00:00:55.149
+Kalau stok nol, kita pesan lagi.
+
+15
+00:00:55.149 --> 00:01:00.225
+Kalau nilai ujian minimal tujuh puluh lima, mahasiswa dinyatakan lulus.
+
+16
+00:01:00.225 --> 00:01:06.157
+Semua kalimat itu punya satu pola yang sama: jika syarat terpenuhi, lakukan sesuatu.
+
+17
+00:01:07.367 --> 00:01:11.425
+Di video sebelumnya, kita sudah belajar operator pembanding
+
+18
+00:01:11.425 --> 00:01:15.949
+seperti sama dengan dua kali dan lebih besar atau sama dengan.
+
+19
+00:01:15.949 --> 00:01:17.745
+Masih ingat hasilnya?
+
+20
+00:01:17.745 --> 00:01:20.273
+Selalu boolean: True atau False.
+
+21
+00:01:20.273 --> 00:01:23.999
+Nah, jawaban kuning inilah yang dipakai Python sebagai
+
+22
+00:01:23.999 --> 00:01:28.257
+saklar untuk menentukan cabang mana yang harus dijalankan.
+
+23
+00:01:29.467 --> 00:01:32.880
+Sekarang kita coba ubah nilai stok jadi lima.
+
+24
+00:01:32.880 --> 00:01:37.031
+Python memeriksa baris dua: apakah lima sama dengan nol?
+
+25
+00:01:37.031 --> 00:01:38.570
+Jawabannya False.
+
+26
+00:01:38.570 --> 00:01:41.984
+Karena salah, baris tiga dilewati begitu saja dan
+
+27
+00:01:41.984 --> 00:01:45.732
+program melompat ke else, lalu mencetak Stok aman.
+
+28
+00:01:45.732 --> 00:01:50.887
+Jadi satu kode yang sama bisa memberi hasil berbeda tergantung datanya.
+
+29
+00:01:52.100 --> 00:01:57.203
+Kalau variabelnya sendiri sudah berupa boolean seperti hujan sama dengan True,
+
+30
+00:01:57.203 --> 00:02:01.030
+kita bahkan tidak perlu menulis sama dengan True lagi.
+
+31
+00:02:01.030 --> 00:02:03.454
+Cukup tulis if hujan, titik dua.
+
+32
+00:02:03.454 --> 00:02:08.557
+Python langsung paham apakah harus mencetak Bawa payung atau Jalan santai.
+
+33
+00:02:08.557 --> 00:02:13.150
+Gaya penulisan ini rapi dan sangat sering dipakai di proyek nyata.
+
+34
+00:02:14.367 --> 00:02:19.914
+Sebelum menyelam ke sintaks, yuk lihat dulu tujuan besar kita di akhir seri ini.
+
+35
+00:02:19.914 --> 00:02:24.623
+Nanti kita akan membangun satu program rekap nilai kelas yang utuh.
+
+36
+00:02:24.623 --> 00:02:27.719
+Langkah pertamanya menyimpan lima nama beserta
+
+37
+00:02:27.719 --> 00:02:30.622
+nilainya dalam satu struktur data rapi.
+
+38
+00:02:30.622 --> 00:02:33.847
+Dari sini, semuanya kita bangun pelan-pelan.
+
+39
+00:02:35.033 --> 00:02:37.977
+Nah, ini hasil akhirnya saat dijalankan.
+
+40
+00:02:37.977 --> 00:02:42.137
+Program memeriksa lima mahasiswa satu per satu secara otomatis,
+
+41
+00:02:42.137 --> 00:02:47.000
+memberi label Lulus atau Belum, menjumlahkan seluruh nilainya menjadi tiga
+
+42
+00:02:47.000 --> 00:02:52.312
+ratus tujuh puluh enam, lalu menghitung rata-rata tujuh puluh lima titik dua.
+
+43
+00:02:52.312 --> 00:02:57.943
+Nanti di Video lima belas, kita hias juga pakai warna hijau dan merah di terminal.
+
+44
+00:02:59.133 --> 00:03:03.691
+Supaya belajarnya terarah, seri ini gw bagi jadi tiga bagian.
+
+45
+00:03:03.691 --> 00:03:08.452
+Bagian pertama fokus mengambil keputusan: mulai dari if dan if else,
+
+46
+00:03:08.452 --> 00:03:11.717
+lanjut ke elif untuk banyak pilihan sekaligus,
+
+47
+00:03:11.717 --> 00:03:15.458
+lalu if di dalam if untuk syarat yang bertingkat.
+
+48
+00:03:15.458 --> 00:03:19.403
+Kuasai bagian ini dulu sebelum pindah ke perulangan.
+
+49
+00:03:20.600 --> 00:03:23.678
+Di bagian kedua, kita belajar membuat komputer
+
+50
+00:03:23.678 --> 00:03:26.885
+mengulang pekerjaan membosankan tanpa lelah.
+
+51
+00:03:26.885 --> 00:03:30.733
+Kita bahas for dengan range, while termasuk kenapa program
+
+52
+00:03:30.733 --> 00:03:34.645
+bisa macet berputar terus, cara memilih di antara keduanya,
+
+53
+00:03:34.645 --> 00:03:38.750
+sampai perulangan di dalam perulangan untuk membuat tabel.
+
+54
+00:03:39.933 --> 00:03:43.945
+Baru di bagian ketiga, semua potongan tadi kita satukan.
+
+55
+00:03:43.945 --> 00:03:49.121
+Menggabungkan loop dan if untuk menghitung data, mencari barang di dalam list,
+
+56
+00:03:49.121 --> 00:03:53.197
+menolak salah ketik dari pengguna supaya program tidak crash,
+
+57
+00:03:53.197 --> 00:03:55.073
+merakit proyek rekap nilai,
+
+58
+00:03:55.073 --> 00:03:59.343
+dan menutup dengan bonus tampilan berwarna memakai colorama.
+
+59
+00:04:00.533 --> 00:04:02.819
+Apa yang harus kamu siapkan?
+
+60
+00:04:02.819 --> 00:04:06.181
+Cuma dua alat gratis: Python versi tiga dan satu
+
+61
+00:04:06.181 --> 00:04:10.148
+editor kode yang nyaman, misalnya Visual Studio Code.
+
+62
+00:04:10.148 --> 00:04:12.972
+Untuk memastikan Python sudah terpasang,
+
+63
+00:04:12.972 --> 00:04:17.276
+buka terminal lalu ketik python spasi minus minus version.
+
+64
+00:04:17.276 --> 00:04:21.713
+Kalau muncul angka tiga titik sekian, kamu sudah siap jalan.
+
+65
+00:04:22.900 --> 00:04:27.068
+Satu tips sebelum mulai: jangan cuma menonton seperti film.
+
+66
+00:04:27.068 --> 00:04:30.082
+Ketik ulang contoh kodenya di komputermu.
+
+67
+00:04:30.082 --> 00:04:32.070
+Setiap kali ada soal latihan,
+
+68
+00:04:32.070 --> 00:04:36.751
+jeda videonya sebentar dan tebak hasilnya dulu sebelum gw jalankan.
+
+69
+00:04:36.751 --> 00:04:40.086
+Dan kalau nanti ketemu pesan error berwarna merah,
+
+70
+00:04:40.086 --> 00:04:44.190
+tenang saja, itu justru petunjuk paling jujur dari Python.
+
+71
+00:04:45.400 --> 00:04:49.254
+Yuk pemanasan singkat sebelum menulis kode pertama.
+
+72
+00:04:49.254 --> 00:04:52.635
+Pikirkan tiga keputusan di aktivitasmu hari ini,
+
+73
+00:04:52.635 --> 00:04:56.151
+lalu ubah jadi kalimat jika syarat, maka aksi.
+
+74
+00:04:56.151 --> 00:05:00.885
+Misalnya kalau baterai di bawah dua puluh persen, colok charger.
+
+75
+00:05:00.885 --> 00:05:05.280
+Jeda videonya sebentar dan coba susun tiga versimu sendiri.
+
+76
+00:05:16.067 --> 00:05:19.538
+Lihat betapa dekatnya logika manusia dengan Python.
+
+77
+00:05:19.538 --> 00:05:23.071
+Baterai kurang dari dua puluh persen, colok charger.
+
+78
+00:05:23.071 --> 00:05:26.299
+Saldo cukup untuk harga barang, bayar berhasil.
+
+79
+00:05:26.299 --> 00:05:29.344
+Jam sudah sepuluh malam, waktunya istirahat.
+
+80
+00:05:29.344 --> 00:05:32.511
+Setiap kali kamu bisa menulis kalimat seperti itu,
+
+81
+00:05:32.511 --> 00:05:36.227
+berarti setengah kode if else sebenarnya sudah selesai.
+
+82
+00:05:37.433 --> 00:05:38.303
+Mantap!
+
+83
+00:05:38.303 --> 00:05:41.714
+Peta belajar sudah jelas dan persiapan beres.
+
+84
+00:05:41.714 --> 00:05:46.330
+Di video berikutnya, kita langsung menulis percabangan pertama kita
+
+85
+00:05:46.330 --> 00:05:50.879
+di file if else dot py: mengenal titik dua, empat spasi indentasi,
+
+86
+00:05:50.879 --> 00:05:55.293
+dan melihat apa yang terjadi kalau spasinya lupa kita tulis.

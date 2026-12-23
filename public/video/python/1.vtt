@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:11.560
+Program ini cuma diminta menambah satu ke angka dua puluh. Tapi malah error. Di akhir video ini, kamu tahu sebabnya, dan bisa memperbaikinya sendiri.
+
+2
+00:00:15.300 --> 00:00:31.840
+Kita mulai dari satu baris. Print artinya tampilkan. Apa pun yang ada di dalam kurung akan muncul di terminal. Kita jalankan. Halo muncul. Itu program pertamamu.
+
+3
+00:00:35.300 --> 00:00:46.440
+Perhatikan tanda kutipnya. Tanda kutip memberi tahu Python bahwa ini teks. Tanda kutipnya sendiri tidak ikut ditampilkan.
+
+4
+00:00:47.733 --> 00:01:02.933
+Sekarang kita simpan sebuah nama. Nama, sama dengan, Rina. Ini disebut variabel. Bayangkan sebuah kotak yang diberi label. Labelnya nama, isinya Rina.
+
+5
+00:01:04.733 --> 00:01:21.653
+Lalu kita panggil labelnya. Perhatikan, nama di sini tidak memakai tanda kutip. Jadi Python tidak menampilkan kata nama. Python membuka kotaknya, dan menampilkan isinya.
+
+6
+00:01:23.467 --> 00:01:35.887
+Isinya boleh diganti. Kita ganti jadi Budi, lalu jalankan lagi. Baris print tidak berubah, tapi hasilnya ikut berubah.
+
+7
+00:01:37.467 --> 00:02:00.407
+Isi kotak punya jenis, namanya tipe data. Teks disebut string. Angka bulat disebut integer. Angka berkoma disebut float, dan komanya ditulis dengan titik. Yang terakhir boolean. Isinya hanya True atau False.
+
+8
+00:02:02.200 --> 00:02:18.820
+Kenapa jenisnya penting? Dua puluh tambah satu hasilnya dua puluh satu. Sekarang keduanya kita beri tanda kutip. Hasilnya dua nol satu. Untuk teks, tanda tambah artinya disambung.
+
+9
+00:02:20.633 --> 00:02:35.413
+Selama ini kita yang mengisi kotaknya. Dengan input, pengguna program yang mengisi. Program berhenti dulu dan menunggu jawaban. Kita ketik dua puluh, lalu Enter.
+
+10
+00:02:37.633 --> 00:02:46.973
+Lihat apa yang masuk ke kotak. Ada tanda kutipnya. Input selalu memberi teks, walaupun yang kita ketik angka.
+
+11
+00:02:51.633 --> 00:03:06.853
+Sekarang kita tambah satu. Ini error yang tadi. Baca baris paling bawah dulu. Str itu teks, int itu angka bulat. Python tidak bisa menyambung teks dengan angka.
+
+12
+00:03:11.633 --> 00:03:22.913
+Perbaikannya, ubah dulu teksnya menjadi angka, dengan int. Tanda kutipnya lepas. Dua puluh tambah satu, dua puluh satu.
+
+13
+00:03:25.633 --> 00:03:35.093
+Ini program lengkapnya. Dibaca dari atas ke bawah, satu baris setiap kali. Tanya nama, tanya umur, sapa, lalu hitung.
+
+14
+00:03:42.633 --> 00:03:52.533
+Giliran kamu. Buat program yang menanyakan harga dan jumlah barang, lalu tampilkan totalnya. Jeda videonya dulu.
+
+15
+00:04:00.833 --> 00:04:11.193
+Harga dan jumlah sama-sama kita ubah dengan int. Lalu dikali. Lima ribu kali tiga, lima belas ribu.
+
+16
+00:04:16.833 --> 00:04:26.413
+Programmu sudah bisa bertanya dan menghitung. Berikutnya, kita pakai lebih banyak operator, termasuk untuk membandingkan dua nilai.

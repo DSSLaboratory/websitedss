@@ -21,3 +21,7 @@ __pycache__/
 
 # Foto mentah 12 MB; yang dipakai situs ada di public/images/foto/aslab-bersama*.webp
 src/assets/foto-aslab-all.JPG
+
+# Cloudflare (penyimpanan-video/)
+.wrangler/
+.dev.vars

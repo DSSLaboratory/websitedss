@@ -3,17 +3,17 @@ import Base from '../../layouts/Base.astro';
 import { rakModul, sampulModul, sebutan } from '../../modul';
 import { chipOf } from '../../data/alat';
 import { bank } from '../../belajar/bank';
-import { semuaKursus } from '../../udemy';
+import { alamatVideo, lama, semuaVideo } from '../../video';
 
 const rak = await rakModul();
 ---
 
-<Base title="Belajar" description="Belajar dari modul praktikum Lab DSS: baca per bab, kerjakan latihan dan kuis, dan jalankan contoh Python di browser. Tanpa login.">
+<Base title="Belajar" description="Belajar dari modul praktikum Lab DSS: baca per bab, tonton video Python, kerjakan latihan dan kuis, dan jalankan contoh Python di browser. Tanpa login.">
   <section class="atas">
     <div class="wrap">
       <div class="kata">
         <h1>Belajar modul praktikum</h1>
-        <p class="lead">Baca per bab, kerjakan latihannya, lalu uji dengan kuis. Contoh Python bisa langsung dijalankan. Tanpa login dan tidak dinilai.</p>
+        <p class="lead">Baca per bab, kerjakan latihannya, lalu uji dengan kuis. Untuk Python ada <a class="link" href="#video">videonya</a>, dan contohnya bisa langsung dijalankan. Tanpa login dan tidak dinilai.</p>
       </div>
       <div class="lanjut" data-lanjut hidden>
         <p class="lanjut-jd">Terakhir dibaca</p>
@@ -36,11 +36,6 @@ const rak = await rakModul();
                 <h2 id={`r-${r.id}`}>{c.pendek}</h2>
                 <p>{c.alat}</p>
                 <p class="maju" data-maju hidden />
-                {semuaKursus.filter((k) => k.praktikum === r.id).map((k) => (
-                  <p class="udemy">
-                    <a href={k.url} target="_blank" rel="noopener">Video di Udemy: {k.judul}</a>
-                  </p>
-                ))}
               </div>
             </header>
             <div class="buku-buku">
@@ -75,6 +70,21 @@ const rak = await rakModul();
                   </ul>
                 </article>
               ))}
+              {r.id === 'logika-pemrograman' && (
+                <nav class="video" id="video" aria-labelledby="video-h">
+                  <h3 id="video-h">Video Python</h3>
+                  <p>Tiap video membahas satu hal, dari program pertama sampai perulangan. Kodenya ditulis dan dijalankan di layar.</p>
+                  <ol>
+                    {semuaVideo.map((v) => (
+                      <li>
+                        <span class="v-no">{v.no}</span>
+                        {v.detik ? <a href={alamatVideo(v.no)}>{v.judul}</a> : <span>{v.judul}</span>}
+                        <span class="v-lama">{v.detik ? lama(v.detik) : 'Menyusul'}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
               {!r.buku.length && (
                 <p class="kosong">
                   Modulnya belum diunggah. <a href={`/praktikum/${r.id}`}>Lihat praktikumnya</a>
@@ -244,7 +254,7 @@ const rak = await rakModul();
     width: 100%;
     font-size: 15px;
   }
-  ul {
+  .buku ul {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -252,7 +262,7 @@ const rak = await rakModul();
     grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
     gap: 14px;
   }
-  li {
+  .buku li {
     position: relative;
     display: grid;
     align-content: start;
@@ -266,7 +276,7 @@ const rak = await rakModul();
     outline-offset: 3px;
     transition: outline-color var(--t-fast) var(--ease);
   }
-  li:hover {
+  .buku li:hover {
     outline-color: var(--yellow);
   }
   li img {
@@ -299,13 +309,6 @@ const rak = await rakModul();
     font-weight: 700;
     color: var(--ink);
   }
-  .udemy a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
-  }
   .led {
     flex: none;
     width: 14px;
@@ -325,11 +328,65 @@ const rak = await rakModul();
     inset: 0;
     border-radius: 6px;
   }
+  .video {
+    scroll-margin-top: 100px;
+  }
+  .video h3 {
+    font-size: 1.4rem;
+  }
+  .video p {
+    margin-top: 6px;
+    max-width: 60ch;
+  }
+  .video ol {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 40px;
+  }
+  .video li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2ch 1fr auto;
+    gap: 14px;
+    align-items: center;
+    min-height: 52px;
+    padding: 4px 0;
+    border-top: 1px solid rgb(255 255 255 / 0.24);
+    break-inside: avoid;
+  }
+  .video a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    color: inherit;
+  }
+  .video a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .v-no,
+  .v-lama {
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+  }
+  .video li:not(:has(a)) {
+    color: #b9b6c4;
+  }
   .kosong {
     font-size: 1.15rem;
   }
   .papan :focus-visible {
     outline-color: var(--white);
+  }
+  @media (max-width: 900px) {
+    .video ol {
+      columns: 1;
+    }
   }
   @media (max-width: 760px) {
     .papan .wrap {

@@ -69,7 +69,7 @@ python scripts/ilustrasi/modul.py <folder>  # sampul modul
 │   ├── i18n.ts                 # Kamus ID/EN, href(), pick(), daftar enPages
 │   ├── modul.ts                # Modul yang boleh tampil, rak modul, sampul modul
 │   ├── sampul.ts               # Sampul kegiatan: foto, atau ilustrasi per kategori
-│   ├── udemy.ts                # Kursus Udemy yang ditautkan dari kuis dan halaman Belajar
+│   ├── video.ts                # Seri video Python: daftar di data/video.json, videonya di Cloudflare
 │   ├── orang-lab.ts            # Daftar orang untuk /status dan /piket
 │   ├── foto-anggota.ts         # Mencari foto anggota dari nama file
 │   ├── scripts/gerak.ts        # GSAP, ScrollTrigger, cek gerak dikurangi
@@ -92,7 +92,9 @@ python scripts/ilustrasi/modul.py <folder>  # sampul modul
 │   └── data/                   # asisten, modul, site, profil, instagram, publikasi, papan (.json), alat.ts, contoh.ts
 ├── public/
 │   ├── modul/                  # PDF unduhan, sudah bersih dari data pribadi
+│   ├── video/python/           # Subtitle (.vtt) dan cuplikan (.webp); videonya tidak di repo
 │   └── images/                 # foto, icons, ilustrasi, papan, modul
+├── penyimpanan-video/         # Cloudflare Worker penyimpan dan penjaga video
 ├── supabase/status-lab.sql     # Tabel dan aturan akses status lab
 ├── modul-praktikum/            # [TIDAK DI GIT] PDF asli; sebagian memuat NIM dan email
 ├── assets-src/                 # [TIDAK DI GIT] Foto mentah, modul yang tidak dirilis
@@ -108,7 +110,7 @@ python scripts/ilustrasi/modul.py <folder>  # sampul modul
 | `/praktikum/[slug]` | `pages/praktikum/[slug].astro` | ID |
 | `/praktikum/internet-of-things/simulasi` | `pages/praktikum/internet-of-things/simulasi.astro` | ID |
 | `/kegiatan`, `/kegiatan/[slug]` | `pages/kegiatan/` | ID |
-| `/modul`, `/modul/[slug]` | `pages/modul/` | ID |
+| `/modul`, `/modul/[slug]`, `/modul/video/[no]` | `pages/modul/` | ID |
 | `/asisten`, `/rekrutmen` | `pages/` | ID |
 
 ## 4. Isi dan skema
@@ -158,7 +160,7 @@ Graf kode disegarkan setelah perubahan besar: `graphify update src`, lalu salin 
 Yang dikerjakan lewat Table Editor Supabase:
 
 - **Ganti kepengurusan:** ubah isi `petugas` (email) dan `orang` (slug). Slug harus sama dengan nama tanpa gelar, kalau tidak `/piket` gagal menyimpan.
-- **Menyembunyikan seseorang dari publik:** isi `orang.tampil` dengan `false`. Namanya juga hilang dari `/piket`. Per 21 Des 2026 kedelapan dosen masih `false`, menunggu persetujuan mereka.
+- **Menyembunyikan seseorang dari publik:** isi `orang.tampil` dengan `false`. Namanya juga hilang dari `/piket`. Kedelapan dosen tampil sejak 23 Des 2026, dengan persetujuan menurut pengelola. Dosen tidak login; aslab piket yang mengisi statusnya.
 
 Proyek gratis berhenti kalau sekitar seminggu tidak ada aktivitas. Buka dasbor Supabase lalu pilih Restore.
 
@@ -168,7 +170,8 @@ Login Google sudah dipasang (21 Des 2026). Kalau perlu dipasang ulang: Client ID
 
 - **21 Des 2026:** publikasi diambil dari OpenAlex dengan `node scripts/publikasi.ts`, karena Google Scholar tidak punya API resmi. ID dosen ada di field `openalex`.
 - **21 Des 2026:** status lab diisi aslab piket lewat akun Google masing-masing.
-- **21 Des 2026:** video pembelajaran berbayar dijual lewat Udemy, bukan sistem sendiri. Situs hanya menautkan (`src/data/udemy.json`). Modul, latihan, kuis, dan simulator tetap gratis.
+- **23 Des 2026:** video Python dipasang gratis di situs sebagai media belajar, tidak jadi dijual lewat Udemy (keputusan 21 Des dibatalkan).
+- **23 Des 2026:** video disimpan di Cloudflare, bukan di repo, karena jalur ke Vercel lambat dan videonya hanya boleh ditonton di situs. Alamatnya bertanda tangan dan kedaluwarsa dalam 3 jam. Perekaman layar tetap tidak bisa dicegah.
 - **20 Des 2026:** situs dibuka untuk umum.
 - **20 Des 2026:** dari PDF PTI hanya Modul 10 (ERP) yang milik Lab DSS.
 - **20 Des 2026:** untuk Logpem hanya Modul Pembelajaran 2025/2026 yang dirilis. Modul praktikum 2026 (REG dan IUP) tidak.
@@ -176,9 +179,8 @@ Login Google sudah dipasang (21 Des 2026). Kalau perlu dipasang ulang: Client ID
 
 ## 9. Yang masih terbuka
 
-- Kursus Udemy belum ada. Perlu dicek apakah pencairannya bisa ke rekening resmi lab.
+- Video Python nomor 2 dan 11–15 belum punya suara, jadi di situs tertulis "Menyusul".
 - Proyek Pertamina: arti "BPT", judul resmi, izin tampil, dan logonya.
-- Persetujuan dosen bahwa keberadaannya tampil di `/status`.
 
 - Nama dosen penyetuju tiap modul. Sementara tertulis "Dikonfirmasi pengelola lab".
 - Ketidakcocokan di modul IoT 2025, perlu dikonfirmasi penyusunnya. Simulator memakai versi yang bekerja:

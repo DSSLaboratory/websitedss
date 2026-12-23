@@ -1,0 +1,317 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.944
+Selamat datang di bagian dua: mengulang pekerjaan.
+
+2
+00:00:03.944 --> 00:00:07.719
+Bayangkan kamu disuruh mencetak kata Halo lima kali.
+
+3
+00:00:07.719 --> 00:00:11.558
+Mungkin masih sanggup menyalin baris print lima kali.
+
+4
+00:00:11.558 --> 00:00:15.333
+Tapi bagaimana kalau seratus kali, atau seribu kali?
+
+5
+00:00:15.333 --> 00:00:18.196
+Programmer tidak pernah melakukan itu.
+
+6
+00:00:18.196 --> 00:00:21.320
+Kita suruh komputer mengulang memakai for.
+
+7
+00:00:22.533 --> 00:00:27.375
+Dengan for, lima baris tadi langsung menyusut jadi dua baris saja.
+
+8
+00:00:27.375 --> 00:00:30.602
+Mau lima kali, seratus kali, atau seribu kali,
+
+9
+00:00:30.602 --> 00:00:33.830
+tinggal ganti angka di dalam kurung range.
+
+10
+00:00:33.830 --> 00:00:39.209
+Perhatikan juga aturan yang sama seperti if: ada titik dua di akhir baris for,
+
+11
+00:00:39.209 --> 00:00:43.243
+dan empat spasi indentasi di baris yang ingin diulang.
+
+12
+00:00:44.433 --> 00:00:50.037
+Sekarang mari kita lihat isi variabel i di dalam kotak rak dengan mencetak i.
+
+13
+00:00:50.037 --> 00:00:53.547
+Kejutan pertama bagi pemula: pada putaran pertama,
+
+14
+00:00:53.547 --> 00:00:57.530
+Python tidak memberi angka satu, melainkan angka nol.
+
+15
+00:00:57.530 --> 00:01:02.323
+Hampir semua bahasa pemrograman memang mulai menghitung dari nol.
+
+16
+00:01:03.533 --> 00:01:08.383
+Lihat urutan lengkapnya: nol, satu, dua, tiga, lalu empat.
+
+17
+00:01:08.383 --> 00:01:11.413
+Totalnya memang tetap lima buah angka,
+
+18
+00:01:11.413 --> 00:01:16.414
+tapi dimulai dari nol dan berhenti tepat sebelum angka lima.
+
+19
+00:01:16.414 --> 00:01:21.263
+Jadi angka batas di dalam range tidak pernah ikut dicetak.
+
+20
+00:01:22.467 --> 00:01:25.209
+Ini jebakan nomor satu pada range.
+
+21
+00:01:25.209 --> 00:01:29.940
+Banyak pemula mengira range lima menghasilkan satu sampai lima.
+
+22
+00:01:29.940 --> 00:01:35.013
+Padahal di Python, range lima selalu berarti mulai nol sampai empat.
+
+23
+00:01:35.013 --> 00:01:40.567
+Kalau benar-benar butuh angka lima ikut tercetak, batas atasnya harus enam.
+
+24
+00:01:41.767 --> 00:01:44.445
+Kalau kamu ingin mulai dari satu,
+
+25
+00:01:44.445 --> 00:01:49.190
+berikan dua angka ke range: nilai mulai dan nilai batas.
+
+26
+00:01:49.190 --> 00:01:52.557
+Menulis range satu koma enam artinya mulai
+
+27
+00:01:52.557 --> 00:01:56.231
+dari satu dan berhenti tepat sebelum enam.
+
+28
+00:01:56.231 --> 00:02:00.517
+Hasilnya rapi persis satu, dua, tiga, empat, lima.
+
+29
+00:02:01.733 --> 00:02:06.670
+Kita bahkan bisa menambah angka ketiga sebagai langkah loncatan.
+
+30
+00:02:06.670 --> 00:02:10.126
+Range nol koma sepuluh koma dua mulai dari nol,
+
+31
+00:02:10.126 --> 00:02:14.358
+lalu melompat dua-dua: nol, dua, empat, enam, delapan.
+
+32
+00:02:14.358 --> 00:02:19.153
+Sepuluh tetap tidak ikut karena batas atas tidak pernah masuk.
+
+33
+00:02:20.367 --> 00:02:25.301
+Dengan langkah minus satu, range juga bisa menghitung mundur.
+
+34
+00:02:25.301 --> 00:02:30.529
+Mulai dari lima, berhenti sebelum nol, turun satu setiap putaran.
+
+35
+00:02:30.529 --> 00:02:33.769
+Hasilnya lima, empat, tiga, dua, satu.
+
+36
+00:02:33.769 --> 00:02:37.157
+Praktis banget untuk efek hitung mundur.
+
+37
+00:02:38.367 --> 00:02:41.951
+Kehebatan for di Python bukan cuma bersama range.
+
+38
+00:02:41.951 --> 00:02:47.491
+Kita bisa langsung menyuruh for mengambil setiap isi sebuah list satu per satu.
+
+39
+00:02:47.491 --> 00:02:53.357
+Di putaran pertama, kotak barang otomatis terisi teks buku lalu dicetak ke terminal.
+
+40
+00:02:54.567 --> 00:02:58.087
+Putaran kedua kotak barang berganti menjadi pensil,
+
+41
+00:02:58.087 --> 00:03:01.409
+lalu putaran ketiga berganti menjadi pulpen.
+
+42
+00:03:01.409 --> 00:03:04.863
+Begitu isi list habis, perulangan berhenti sendiri
+
+43
+00:03:04.863 --> 00:03:08.450
+tanpa perlu kita hitung jumlahnya secara manual.
+
+44
+00:03:08.450 --> 00:03:13.167
+Nama variabel seperti barang bebas kamu pilih asal jelas artinya.
+
+45
+00:03:14.367 --> 00:03:17.725
+Trik tambahan yang sering mengejutkan pemula:
+
+46
+00:03:17.725 --> 00:03:22.297
+teks atau string pun dianggap urutan karakter oleh Python.
+
+47
+00:03:22.297 --> 00:03:27.370
+Jadi for huruf in Halo mencetak H, a, l, dan o di baris terpisah.
+
+48
+00:03:27.370 --> 00:03:32.157
+Sangat berguna nanti saat kamu memeriksa isi kata atau sandi.
+
+49
+00:03:33.367 --> 00:03:38.974
+Ini pola yang nanti bakal sangat sering kita pakai: menjumlahkan isi list.
+
+50
+00:03:38.974 --> 00:03:42.759
+Kita buat kotak total bernilai nol sebelum loop.
+
+51
+00:03:42.759 --> 00:03:48.437
+Setiap putaran, satu harga h ditambahkan ke total memakai plus sama dengan.
+
+52
+00:03:48.437 --> 00:03:52.432
+Lima ribu, tambah dua belas ribu jadi tujuh belas ribu,
+
+53
+00:03:52.432 --> 00:03:56.007
+tambah delapan ribu jadi dua puluh lima ribu.
+
+54
+00:03:57.200 --> 00:03:58.441
+Giliran kamu.
+
+55
+00:03:58.441 --> 00:04:02.751
+Buat perulangan for yang mencetak angka satu sampai sepuluh.
+
+56
+00:04:02.751 --> 00:04:05.429
+Ingat, angka sepuluh harus ikut muncul,
+
+57
+00:04:05.429 --> 00:04:10.000
+jadi pikirkan baik-baik angka batas yang harus ditulis di range.
+
+58
+00:04:10.000 --> 00:04:12.090
+Jeda videonya sebentar ya.
+
+59
+00:04:22.900 --> 00:04:25.641
+Mulai dari satu, batasnya sebelas.
+
+60
+00:04:25.641 --> 00:04:30.711
+Jadi semua angka dari satu sampai sepuluh tercetak rapi di terminal.
+
+61
+00:04:30.711 --> 00:04:35.850
+Kalau tadi kamu menulis sepuluh, hasilnya pasti berhenti di sembilan.
+
+62
+00:04:37.067 --> 00:04:40.644
+Satu latihan lagi: cetak kelipatan lima dari lima
+
+63
+00:04:40.644 --> 00:04:44.501
+sampai dua puluh lima memakai tiga argumen range.
+
+64
+00:04:44.501 --> 00:04:48.990
+Tentukan nilai mulai, batas atasnya, dan besar langkahnya.
+
+65
+00:04:48.990 --> 00:04:52.637
+Jeda videonya dulu sebelum gw buka jawabannya.
+
+66
+00:05:03.433 --> 00:05:06.723
+Mulai lima, batasnya dua puluh enam supaya dua
+
+67
+00:05:06.723 --> 00:05:10.287
+puluh lima ikut tercetak, dan langkahnya lima.
+
+68
+00:05:10.287 --> 00:05:15.016
+Keluarlah lima, sepuluh, lima belas, dua puluh, dua puluh lima.
+
+69
+00:05:15.016 --> 00:05:17.894
+Kalau tadi batasnya cuma dua puluh lima,
+
+70
+00:05:17.894 --> 00:05:21.663
+maka angka terakhir bakal terpotong di dua puluh.
+
+71
+00:05:22.867 --> 00:05:25.597
+Ringkasan cepat untuk kamu simpan.
+
+72
+00:05:25.597 --> 00:05:28.190
+Range satu angka mulai dari nol.
+
+73
+00:05:28.190 --> 00:05:32.422
+Dua angka mengatur mulai dan batas atas yang tidak ikut.
+
+74
+00:05:32.422 --> 00:05:35.357
+Tiga angka menambah langkah loncatan.
+
+75
+00:05:35.357 --> 00:05:39.657
+Dan for juga bisa langsung menyisir isi list maupun teks.
+
+76
+00:05:40.867 --> 00:05:44.437
+For sangat mantap saat jumlah putarannya sudah jelas.
+
+77
+00:05:44.437 --> 00:05:48.735
+Tapi bagaimana kalau kita belum tahu berapa kali harus mengulang?
+
+78
+00:05:48.735 --> 00:05:52.184
+Di video berikutnya, kita kenalan dengan while loop dan
+
+79
+00:05:52.184 --> 00:05:55.937
+melihat kenapa program kadang tidak pernah mau berhenti.

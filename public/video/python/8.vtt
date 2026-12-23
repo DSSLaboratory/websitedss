@@ -1,0 +1,357 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.062
+Program ini tidak akan pernah berhenti.
+
+2
+00:00:03.062 --> 00:00:07.235
+Ia akan terus mencetak angka satu sampai komputermu dimatikan.
+
+3
+00:00:07.235 --> 00:00:10.795
+Di video ini kita cari tahu kenapa hal ini bisa terjadi,
+
+4
+00:00:10.795 --> 00:00:13.250
+bagaimana menghentikannya dengan aman,
+
+5
+00:00:13.250 --> 00:00:16.810
+dan cara menulis while loop yang tidak pernah macet.
+
+6
+00:00:18.000 --> 00:00:23.744
+Cara termudah memahami while adalah menerjemahkannya ke bahasa Indonesia: selama.
+
+7
+00:00:23.744 --> 00:00:27.837
+Selama syaratnya masih benar atau True, semua baris di dalam
+
+8
+00:00:27.837 --> 00:00:32.260
+blok terus diulang lalu kembali mengecek syarat lagi di atas.
+
+9
+00:00:32.260 --> 00:00:37.410
+Begitu syaratnya berubah menjadi False, barulah program lanjut ke bawah.
+
+10
+00:00:38.600 --> 00:00:41.815
+Mari kita tulis kode while yang sehat.
+
+11
+00:00:41.815 --> 00:00:44.373
+Baris satu mulai i dari satu.
+
+12
+00:00:44.373 --> 00:00:49.122
+Baris dua selama i masih kurang dari atau sama dengan lima.
+
+13
+00:00:49.122 --> 00:00:51.388
+Baris tiga cetak nilai i.
+
+14
+00:00:51.388 --> 00:00:57.014
+Baris empat tambah nilai i dengan satu memakai i plus sama dengan satu.
+
+15
+00:00:57.014 --> 00:01:02.860
+Saat dijalankan, keluar satu sampai lima lalu program selesai dengan rapi.
+
+16
+00:01:04.067 --> 00:01:09.111
+Sekarang kita telusuri pelan-pelan isi kotak i di tiap putaran.
+
+17
+00:01:09.111 --> 00:01:11.962
+Putaran pertama, i bernilai satu.
+
+18
+00:01:11.962 --> 00:01:15.763
+Apakah satu kurang dari atau sama dengan lima?
+
+19
+00:01:15.763 --> 00:01:16.568
+True!
+
+20
+00:01:16.568 --> 00:01:22.197
+Maka angka satu dicetak ke terminal, lalu i bertambah satu menjadi dua.
+
+21
+00:01:23.400 --> 00:01:26.216
+Program naik kembali ke baris dua.
+
+22
+00:01:26.216 --> 00:01:28.188
+Sekarang i adalah dua.
+
+23
+00:01:28.188 --> 00:01:31.708
+Dua masih kurang dari atau sama dengan lima?
+
+24
+00:01:31.708 --> 00:01:32.483
+True.
+
+25
+00:01:32.483 --> 00:01:36.003
+Cetak dua, lalu i berubah lagi menjadi tiga.
+
+26
+00:01:36.003 --> 00:01:38.890
+Inilah inti kerja perulangan while.
+
+27
+00:01:40.100 --> 00:01:42.682
+Putaran ketiga: i adalah tiga.
+
+28
+00:01:42.682 --> 00:01:47.199
+Syarat benar, angka tiga tercetak, dan i naik jadi empat.
+
+29
+00:01:47.199 --> 00:01:50.426
+Perhatikan nilai kotak di rak sebelah kanan
+
+30
+00:01:50.426 --> 00:01:53.940
+selalu bergerak mendekati angka batas lima.
+
+31
+00:01:55.133 --> 00:02:01.315
+Putaran keempat: empat masih memenuhi syarat, cetak empat, lalu i menjadi lima.
+
+32
+00:02:01.315 --> 00:02:06.333
+Nah, siap-siap lihat satu putaran terakhir yang paling penting.
+
+33
+00:02:07.533 --> 00:02:12.605
+Putaran kelima: lima kurang dari atau sama dengan lima masih True,
+
+34
+00:02:12.605 --> 00:02:16.185
+cetak lima, lalu i bertambah menjadi enam.
+
+35
+00:02:16.185 --> 00:02:22.152
+Program naik sekali lagi memeriksa enam kurang dari atau sama dengan lima.
+
+36
+00:02:22.152 --> 00:02:23.867
+Jawabannya False!
+
+37
+00:02:23.867 --> 00:02:25.955
+Barulah loop berhenti.
+
+38
+00:02:25.955 --> 00:02:30.803
+Perhatikan nilai terakhir i di rak adalah enam, bukan lima.
+
+39
+00:02:32.000 --> 00:02:36.152
+Sekarang kita paham kenapa program di awal video macet.
+
+40
+00:02:36.152 --> 00:02:39.283
+Saat baris i plus sama dengan satu gw hapus,
+
+41
+00:02:39.283 --> 00:02:42.754
+nilai i tidak pernah berubah dari angka satu.
+
+42
+00:02:42.754 --> 00:02:45.817
+Akibatnya syarat satu kurang dari atau sama
+
+43
+00:02:45.817 --> 00:02:49.152
+dengan lima selalu bernilai True selamanya.
+
+44
+00:02:49.152 --> 00:02:51.670
+Ini yang disebut infinite loop.
+
+45
+00:02:52.867 --> 00:02:57.567
+Kalau suatu hari kamu tidak sengaja membuat program macet berputar terus,
+
+46
+00:02:57.567 --> 00:03:00.701
+jangan panik dan jangan cabut kabel listrik.
+
+47
+00:03:00.701 --> 00:03:05.465
+Klik area terminal, lalu tekan kombinasi tombol Control C di keyboard.
+
+48
+00:03:05.465 --> 00:03:10.291
+Python akan memaksa berhenti dan memunculkan tulisan KeyboardInterrupt.
+
+49
+00:03:10.291 --> 00:03:14.177
+Itu tandanya program berhasil kamu hentikan dengan aman.
+
+50
+00:03:15.367 --> 00:03:21.001
+Kebalikan dari loop tak terbatas adalah loop yang tidak pernah jalan sama sekali.
+
+51
+00:03:21.001 --> 00:03:26.571
+Lihat tanda perbandingannya terbalik: while i lebih besar atau sama dengan lima.
+
+52
+00:03:26.571 --> 00:03:31.234
+Karena awalnya i bernilai satu, cek pertama saja sudah langsung False,
+
+53
+00:03:31.234 --> 00:03:33.890
+sehingga terminal kosong melompong.
+
+54
+00:03:33.890 --> 00:03:37.517
+Biasakan cek tanda kurang dari dan lebih besarnya.
+
+55
+00:03:38.700 --> 00:03:44.203
+Kembalikan barisnya dan hafalkan checklist ini setiap kali menulis while.
+
+56
+00:03:44.203 --> 00:03:46.502
+Satu: harus ada nilai awal.
+
+57
+00:03:46.502 --> 00:03:49.567
+Dua: harus ada syarat yang masuk akal.
+
+58
+00:03:49.567 --> 00:03:53.607
+Tiga: wajib ada perubahan nilai di dalam loop yang makin
+
+59
+00:03:53.607 --> 00:03:57.716
+mendekati batas agar syarat suatu saat menjadi False.
+
+60
+00:03:57.716 --> 00:04:01.060
+Hilang satu saja, loopmu bakal bermasalah.
+
+61
+00:04:02.267 --> 00:04:05.409
+Ini contoh nyata di mana while bersinar.
+
+62
+00:04:05.409 --> 00:04:10.738
+Kamu ingin menabung dua puluh ribu per bulan sampai minimal lima puluh ribu,
+
+63
+00:04:10.738 --> 00:04:13.539
+tapi belum tahu butuh berapa bulan.
+
+64
+00:04:13.539 --> 00:04:16.682
+Bulan satu dua puluh ribu, masih kurang.
+
+65
+00:04:16.682 --> 00:04:19.893
+Bulan dua empat puluh ribu, masih kurang.
+
+66
+00:04:19.893 --> 00:04:23.172
+Bulan tiga enam puluh ribu, syarat kurang dari
+
+67
+00:04:23.172 --> 00:04:26.657
+lima puluh ribu jadi False dan loop berhenti.
+
+68
+00:04:27.867 --> 00:04:29.737
+Sekarang giliran kamu.
+
+69
+00:04:29.737 --> 00:04:34.612
+Ubah program while tadi supaya menghitung mundur dari lima ke satu.
+
+70
+00:04:34.612 --> 00:04:38.352
+Gunakan checklist tiga hal tadi: nilai awalnya berapa,
+
+71
+00:04:38.352 --> 00:04:43.027
+syaratnya apa, dan bagaimana mengubah nilai i di setiap putaran.
+
+72
+00:04:43.027 --> 00:04:44.897
+Jeda videonya dulu ya.
+
+73
+00:04:55.700 --> 00:04:57.850
+Jawabannya seperti ini.
+
+74
+00:04:57.850 --> 00:04:59.481
+Nilai awal lima.
+
+75
+00:04:59.481 --> 00:05:02.891
+Syaratnya selama i lebih besar dari nol.
+
+76
+00:05:02.891 --> 00:05:08.376
+Lalu setiap putaran i dikurangi satu memakai minus sama dengan satu.
+
+77
+00:05:08.376 --> 00:05:14.010
+Begitu i mencapai nol, syarat menjadi False dan program berhenti rapi.
+
+78
+00:05:15.200 --> 00:05:19.584
+Latihan kedua biar makin mantap: cetak angka genap dua,
+
+79
+00:05:19.584 --> 00:05:23.429
+empat, enam, delapan, sepuluh memakai while.
+
+80
+00:05:23.429 --> 00:05:29.120
+Jeda videonya sebentar dan tulis tiga bagian wajibnya dengan teliti.
+
+81
+00:05:39.933 --> 00:05:44.326
+Awalnya dua, syaratnya kurang dari atau sama dengan sepuluh,
+
+82
+00:05:44.326 --> 00:05:47.656
+dan perubahannya tambah dua tiap putaran.
+
+83
+00:05:47.656 --> 00:05:54.033
+Setelah sepuluh tercetak, i naik jadi dua belas, syarat langsung gagal, dan selesai.
+
+84
+00:05:55.233 --> 00:06:01.221
+Oke, tiga hal wajib yang nggak boleh lupa: nilai awal, syarat, dan perubahan nilai.
+
+85
+00:06:01.221 --> 00:06:06.872
+Kalau sampai lupa dan terminal jalan terus tanpa henti, cukup tekan Control C.
+
+86
+00:06:06.872 --> 00:06:08.083
+Gampang kan?
+
+87
+00:06:09.300 --> 00:06:13.896
+Sekarang kamu sudah punya dua senjata perulangan: for dan while.
+
+88
+00:06:13.896 --> 00:06:18.951
+Tapi kapan sih sebaiknya memakai for dan kapan lebih pas memakai while?
+
+89
+00:06:18.951 --> 00:06:21.840
+Kita bahas tuntas di video berikutnya.

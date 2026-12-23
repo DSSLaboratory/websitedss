@@ -8,7 +8,7 @@ import { sampulModul, semuaBacaan, sebutan, type Bacaan } from '../../modul';
 import { chipOf } from '../../data/alat';
 import IsiModul from '../../components/belajar/IsiModul.astro';
 import { bank, cariSub } from '../../belajar/bank';
-import { kursusUntuk } from '../../udemy';
+import { alamatVideo, videoJadi } from '../../video';
 import '../../styles/belajar.css';
 
 export async function getStaticPaths() {
@@ -37,7 +37,9 @@ const soal = bank[b.id];
 const kuis = soal?.kuis.map((s) => {
   const h = cariSub(headings, s.sub);
   if (!h) throw new Error(`Kuis ${b.id}: sub bab "${s.sub}" tidak ada`);
-  return { ...s, judul: h.text, slug: h.slug, video: kursusUntuk(b.id, s.sub)?.url };
+  const video = videoJadi.find((v) => v.no === s.video);
+  if (s.video && !video) throw new Error(`Kuis ${b.id}: video ${s.video} belum ada`);
+  return { ...s, judul: h.text, slug: h.slug, video: video && alamatVideo(video.no) };
 });
 if (kuis) bab.push({ slug: 'kuis', text: 'Kuis', sub: [] });
 const dataBelajar = JSON.stringify({ id: b.id, nama: `${c.pendek}, ${sebutan(b)}`, latihan: soal?.latihan, kuis, lanjut: next && { url: `/modul/${next.id}`, nama: sebutan(next) } }).replace(/</g, '\\u003c');

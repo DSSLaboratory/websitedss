@@ -79,6 +79,7 @@ Pakai ini dulu sebelum membuat yang baru.
 | Lima praktikum di Beranda | `PanggungAlat.astro`. Laptop: tab. HP dan tablet: semua panel ke bawah, tab menempel dan warna latar mengikuti panel |
 | Gambar, catatan, ilustrasi di modul | `modul/Gambar`, `modul/Catatan`, `modul/Ilustrasi` |
 | Latihan, kuis, Python di modul | Bank soal `src/belajar/bank/`, tampilannya `src/styles/belajar.css`. Lampu `.lampu`: satu LED per soal, salah juga ditandai garis |
+| Video belajar | `pages/modul/video/[no].astro`, datanya di `src/data/video.json`. Pemutar bawaan browser tanpa tombol unduh, tidak pernah berputar sendiri, selalu ada subtitle dan naskah |
 | Data belum ada | `.empty-note` dengan kalimat yang jujur |
 
 `PageLoader.astro` adalah logo beranimasi buatan pengelola. Jangan diubah atau dihapus tanpa diminta.
