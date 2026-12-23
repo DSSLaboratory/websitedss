@@ -165,7 +165,7 @@ Tiap orang butuh dua file bernama sama, yaitu nama tanpa gelar, huruf kecil, spa
 | Foto asli `.jpg`, 1600 x 2000, puncak kepala sekitar 8% dari atas | `src/assets/anggota/` |
 | Foto tanpa background `.png`, kanvas sama persis | `src/assets/anggota/tanpa-bg/` |
 
-Logo dan bayangannya dibuat otomatis. Tanpa file `.png`, kartu menampilkan foto biasa. Tanpa keduanya, kartu menampilkan nama panggilan.
+Bayangannya dibuat otomatis, dan logo kecil di pojok kartu sudah terpasang sendiri. Tanpa file `.png`, kartu menampilkan foto biasa. Tanpa keduanya, kartu menampilkan nama panggilan.
 
 ## Isi lain
 

@@ -73,7 +73,7 @@ Pakai ini dulu sebelum membuat yang baru.
 | Data seperti log, tabel, atau jadwal | `SerialMonitor`, `Workbook` (tabel lebar: kelas `tumpuk`), `GanttChart` |
 | Contoh materi tiap praktikum | `ContohModul.astro`, sumbernya di `src/data/contoh.ts` |
 | Kartu kegiatan | `KegiatanCard.astro` |
-| Kartu dosen atau aslab | `AnggotaCard.astro` |
+| Kartu dosen atau aslab | `AnggotaCard.astro`. Logo beranimasi kecil di pojok kiri atas, tidak di belakang orangnya |
 | Rangkaian Arduino 3D | `tools/SimulatorArduino.astro`, datanya di `src/simulasi/rangkaian.ts` |
 | Tahapan praktikum | `AlurPraktikum.astro`. `geser`: section berhenti dan scroll turun menggeser adegannya (Beranda, `/praktikum`). Tanpa `geser`, di HP diusap atau dipilih lewat nomor |
 | Lima praktikum di Beranda | `PanggungAlat.astro`. Laptop: tab. HP dan tablet: semua panel ke bawah, tab menempel dan warna latar mengikuti panel |

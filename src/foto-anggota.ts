@@ -13,8 +13,6 @@ const bySlug = (files: Record<string, ImageMetadata>) =>
 const fotoAsli = bySlug(asli);
 const fotoLapisan = bySlug(lapisan);
 
-export const lapisLogo = (nama: 'kail' | 'cincin' | 'bola' | 'depan') => fotoLapisan.get(`logo-${nama}`)!;
-
 export const slugNama = (nama: string) =>
   nama
     .split(',')[0]
